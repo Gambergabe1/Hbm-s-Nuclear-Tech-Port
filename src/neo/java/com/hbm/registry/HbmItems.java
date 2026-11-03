@@ -2984,6 +2984,57 @@ public final class HbmItems {
     public static final DeferredItem<Item> SCHRABIDIUM_AXE = registerAxeItem("schrabidium_axe", HbmToolTiers.SCHRABIDIUM);
     public static final DeferredItem<Item> SCHRABIDIUM_SHOVEL = registerShovelItem("schrabidium_shovel", HbmToolTiers.SCHRABIDIUM);
 
+    // --- Bulk-ported ItemRTGPellet/ItemCatalyst/ItemFWatzCore/ItemBedrockOre as inert items
+    //     (decay, catalyst stats, reactor core and bedrock-ore processing logic not ported) ---
+    public static final DeferredItem<Item> PELLET_RTG_RADIUM = registerSingleStackControlItem("pellet_rtg_radium");
+    public static final DeferredItem<Item> PELLET_RTG_WEAK = registerSingleStackControlItem("pellet_rtg_weak");
+    public static final DeferredItem<Item> PELLET_RTG = registerSingleStackControlItem("pellet_rtg");
+    public static final DeferredItem<Item> PELLET_RTG_STRONTIUM = registerSingleStackControlItem("pellet_rtg_strontium");
+    public static final DeferredItem<Item> PELLET_RTG_COBALT = registerSingleStackControlItem("pellet_rtg_cobalt");
+    public static final DeferredItem<Item> PELLET_RTG_ACTINIUM = registerSingleStackControlItem("pellet_rtg_actinium");
+    public static final DeferredItem<Item> PELLET_RTG_AMERICIUM = registerSingleStackControlItem("pellet_rtg_americium");
+    public static final DeferredItem<Item> PELLET_RTG_POLONIUM = registerSingleStackControlItem("pellet_rtg_polonium");
+    public static final DeferredItem<Item> PELLET_RTG_GOLD = registerSingleStackControlItem("pellet_rtg_gold");
+    public static final DeferredItem<Item> PELLET_RTG_LEAD = registerSingleStackControlItem("pellet_rtg_lead");
+    public static final DeferredItem<Item> PELLET_RTG_BALEFIRE = registerSingleStackControlItem("pellet_rtg_balefire");
+    public static final DeferredItem<Item> AMS_CATALYST_IRON = registerSingleStackControlItem("ams_catalyst_iron");
+    public static final DeferredItem<Item> AMS_CATALYST_COPPER = registerSingleStackControlItem("ams_catalyst_copper");
+    public static final DeferredItem<Item> AMS_CATALYST_ALUMINIUM = registerSingleStackControlItem("ams_catalyst_aluminium");
+    public static final DeferredItem<Item> AMS_CATALYST_LITHIUM = registerSingleStackControlItem("ams_catalyst_lithium");
+    public static final DeferredItem<Item> AMS_CATALYST_BERYLLIUM = registerSingleStackControlItem("ams_catalyst_beryllium");
+    public static final DeferredItem<Item> AMS_CATALYST_TUNGSTEN = registerSingleStackControlItem("ams_catalyst_tungsten");
+    public static final DeferredItem<Item> AMS_CATALYST_COBALT = registerSingleStackControlItem("ams_catalyst_cobalt");
+    public static final DeferredItem<Item> AMS_CATALYST_NIOBIUM = registerSingleStackControlItem("ams_catalyst_niobium");
+    public static final DeferredItem<Item> AMS_CATALYST_CERIUM = registerSingleStackControlItem("ams_catalyst_cerium");
+    public static final DeferredItem<Item> AMS_CATALYST_THORIUM = registerSingleStackControlItem("ams_catalyst_thorium");
+    public static final DeferredItem<Item> AMS_CATALYST_STRONTIUM = registerSingleStackControlItem("ams_catalyst_strontium");
+    public static final DeferredItem<Item> AMS_CATALYST_CAESIUM = registerSingleStackControlItem("ams_catalyst_caesium");
+    public static final DeferredItem<Item> AMS_CATALYST_SCHRABIDIUM = registerSingleStackControlItem("ams_catalyst_schrabidium");
+    public static final DeferredItem<Item> AMS_CATALYST_EUPHEMIUM = registerSingleStackControlItem("ams_catalyst_euphemium");
+    public static final DeferredItem<Item> AMS_CATALYST_DINEUTRONIUM = registerSingleStackControlItem("ams_catalyst_dineutronium");
+    public static final DeferredItem<Item> CAPSULE_SING_TINY = registerSingleStackControlItem("capsule_sing_tiny");
+    public static final DeferredItem<Item> CAPSULE_SING_COUNTER_TINY = registerSingleStackControlItem("capsule_sing_counter_tiny");
+    public static final DeferredItem<Item> CAPSULE_SING_SUPER_TINY = registerSingleStackControlItem("capsule_sing_super_tiny");
+    public static final DeferredItem<Item> CAPSULE_HOLE_TINY = registerSingleStackControlItem("capsule_hole_tiny");
+    public static final DeferredItem<Item> CAPSULE_SING_SPARK_TINY = registerSingleStackControlItem("capsule_sing_spark_tiny");
+    public static final DeferredItem<Item> SINGULARITY = registerSingleStackControlItem("singularity");
+    public static final DeferredItem<Item> SINGULARITY_COUNTER_RESONANT = registerSingleStackControlItem("singularity_counter_resonant");
+    public static final DeferredItem<Item> SINGULARITY_SUPER_HEATED = registerSingleStackControlItem("singularity_super_heated");
+    public static final DeferredItem<Item> BLACK_HOLE = registerSingleStackControlItem("black_hole");
+    public static final DeferredItem<Item> SINGULARITY_SPARK = registerSingleStackControlItem("singularity_spark");
+    public static final DeferredItem<Item> ORE_BEDROCK = registerSimplePartItem("ore_bedrock");
+    public static final DeferredItem<Item> ORE_BEDROCK_CENTRIFUGED = registerSimplePartItem("ore_bedrock_centrifuged");
+    public static final DeferredItem<Item> ORE_BEDROCK_CLEANED = registerSimplePartItem("ore_bedrock_cleaned");
+    public static final DeferredItem<Item> ORE_BEDROCK_SEPARATED = registerSimplePartItem("ore_bedrock_separated");
+    public static final DeferredItem<Item> ORE_BEDROCK_DEEPCLEANED = registerSimplePartItem("ore_bedrock_deepcleaned");
+    public static final DeferredItem<Item> ORE_BEDROCK_PURIFIED = registerSimplePartItem("ore_bedrock_purified");
+    public static final DeferredItem<Item> ORE_BEDROCK_NITRATED = registerSimplePartItem("ore_bedrock_nitrated");
+    public static final DeferredItem<Item> ORE_BEDROCK_NITROCRYSTALLINE = registerSimplePartItem("ore_bedrock_nitrocrystalline");
+    public static final DeferredItem<Item> ORE_BEDROCK_SEARED = registerSimplePartItem("ore_bedrock_seared");
+    public static final DeferredItem<Item> ORE_BEDROCK_EXQUISITE = registerSimplePartItem("ore_bedrock_exquisite");
+    public static final DeferredItem<Item> ORE_BEDROCK_PERFECT = registerSimplePartItem("ore_bedrock_perfect");
+    public static final DeferredItem<Item> ORE_BEDROCK_ENRICHED = registerSimplePartItem("ore_bedrock_enriched");
+
     private HbmItems() {
     }
 
