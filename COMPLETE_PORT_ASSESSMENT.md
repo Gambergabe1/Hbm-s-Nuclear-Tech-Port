@@ -1,5 +1,56 @@
 # HBM Nuclear Tech - Complete Port Assessment
 
+## Session update (2026-11-03)
+
+Still **no compiler available** (maven hosts remain denied by the network
+proxy), so everything below is statically audited only, never built or run.
+
+**Current coverage** (legacy `ModItems.java`/`ModBlocks.java` declarations
+matched against registered ids, by id or field name): **1,615 / 2,204 items
+(~73.3%)** and **381 / 988 blocks (~38.6%)**. The mod is still far from
+complete; the original 1,280-1,830 hour estimate below is largely unchanged,
+because the remaining work is mostly systems (guns, missiles, machines,
+worldgen, OBJ rendering), not registry entries.
+
+Since the last update:
+- **Compile bug fixed:** `HbmItems.SCHRABIDIUM_SHIELD` referenced
+  `HbmToolTiers.SCHRABIDIUM`, which did not exist. Added it (10000 uses,
+  speed 50, damage 100, enchantability 200, repaired by schrabidium ingot)
+  plus a `MESE_GAVEL` tier (unbreakable, speed 50, damage 0, repaired by PAA
+  plate). A scan confirmed no other `HbmToolTiers.*` reference is dangling.
+- **10 `ItemSwordAbility` items** registered as tiered `SwordItem`s
+  (titanium/steel/alloy/desh/cobalt/cobalt_decorated/starmetal/cmb/
+  schrabidium swords, `mese_gavel`). On-hit `WeaponAbility` effects are not
+  ported.
+- **27 `ItemToolAbility` items** registered as vanilla `PickaxeItem`/
+  `AxeItem`/`ShovelItem` via new `registerPickaxeItem`/`registerAxeItem`/
+  `registerShovelItem` helpers. `ToolAbility` break effects (e.g. recursive
+  vein-mining) are not ported. The constructor shape `(Tier, Item.Properties)`
+  is assumed from the sword/hoe precedent and is unverified.
+- `ItemModInsert` (13 items) confirmed already fully registered.
+
+**Known gaps and risks:**
+- 7 `ItemToolAbility` items remain (`chainsaw`, `centri_stick`,
+  `smashing_hammer`, and the bismuth/volcanic/chlorophyte/mese "miner"
+  pickaxes): they use a custom `EnumToolType.MINER` and need new tiers plus a
+  decision on which vanilla item type represents them.
+- Entirely unported legacy item classes: `ItemClip` (32), `ItemMachineUpgrade`
+  (33), `ItemEnergy` (19, needs per-item potion effects, radiation, empty
+  container return), `ItemFuel` (19), `ItemFuelRod` (15), `ItemCatalyst` (15),
+  `ItemSwordMeteorite` (14), `ItemBedrockOre` (12), `ItemRTGPellet` (11),
+  `ItemFWatzCore` (10), `ItemSyringe` (14 of 15), 7 spark-cell/memory
+  batteries (need long-capacity energy).
+- **Unverified naming risk:** the code uses 1.20.4-era `MobEffects` constants
+  (`CONFUSION`, `DIG_SPEED`, `DIG_SLOWDOWN`, `DAMAGE_BOOST`,
+  `DAMAGE_RESISTANCE`, `JUMP`, `MOVEMENT_SLOWDOWN`). I believe 1.21 renamed
+  these (`NAUSEA`, `HASTE`, `MINING_FATIGUE`, `STRENGTH`, `RESISTANCE`,
+  `JUMP_BOOST`, `SLOWNESS`) but could not confirm it offline (the mappings
+  site was blocked). Check this first once a build works; if right, it is a
+  mass compile error.
+- Pre-existing: 45 mixed-format blockstates, OBJ-model items/blocks (no
+  `neoforge:obj` loader), KubeJS recipe schemas, and the unverified
+  `kubejs_version` in `gradle.properties`.
+
 ## Session update (2026-09-25)
 
 This environment's network policy denies every modding maven host tested
