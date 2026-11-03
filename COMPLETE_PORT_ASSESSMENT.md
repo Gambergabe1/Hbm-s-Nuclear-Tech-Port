@@ -40,13 +40,12 @@ Since the last update:
   `ItemSwordMeteorite` (14), `ItemBedrockOre` (12), `ItemRTGPellet` (11),
   `ItemFWatzCore` (10), `ItemSyringe` (14 of 15), 7 spark-cell/memory
   batteries (need long-capacity energy).
-- **Unverified naming risk:** the code uses 1.20.4-era `MobEffects` constants
-  (`CONFUSION`, `DIG_SPEED`, `DIG_SLOWDOWN`, `DAMAGE_BOOST`,
-  `DAMAGE_RESISTANCE`, `JUMP`, `MOVEMENT_SLOWDOWN`). I believe 1.21 renamed
-  these (`NAUSEA`, `HASTE`, `MINING_FATIGUE`, `STRENGTH`, `RESISTANCE`,
-  `JUMP_BOOST`, `SLOWNESS`) but could not confirm it offline (the mappings
-  site was blocked). Check this first once a build works; if right, it is a
-  mass compile error.
+- **MobEffects naming (downgraded, low risk):** the code uses `CONFUSION`,
+  `DIG_SPEED`, `DAMAGE_BOOST`, etc. I suspected 1.21 renamed these, but
+  those names entered in commit `c4b33fa4`, the same commit that added the
+  datagen output in `src/generated` (which requires a successful build), so
+  they very likely compile on 1.21.1. I could not confirm offline; do not
+  mass-rename without checking against the real mappings.
 - Pre-existing: 45 mixed-format blockstates, OBJ-model items/blocks (no
   `neoforge:obj` loader), KubeJS recipe schemas, and the unverified
   `kubejs_version` in `gradle.properties`.
