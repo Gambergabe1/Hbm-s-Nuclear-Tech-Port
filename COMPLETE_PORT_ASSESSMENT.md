@@ -6,8 +6,8 @@ Still **no compiler available** (maven hosts remain denied by the network
 proxy), so everything below is statically audited only, never built or run.
 
 **Current coverage** (legacy `ModItems.java`/`ModBlocks.java` declarations
-matched against registered ids, by id or field name): **1,728 / 2,204 items
-(~78.4%)** and **381 / 988 blocks (~38.6%)**. The mod is still far from
+matched against registered ids, by id or field name): **1,776 / 2,204 items
+(~80.6%)** and **381 / 988 blocks (~38.6%)**. The mod is still far from
 complete; the original 1,280-1,830 hour estimate below is largely unchanged,
 because the remaining work is mostly systems (guns, missiles, machines,
 worldgen, OBJ rendering), not registry entries.
@@ -31,6 +31,10 @@ Since the last update:
 - 38 more inert items: 11 `ItemRTGPellet`, 15 `ItemCatalyst`, 10 `ItemFWatzCore`,
   12 `ItemBedrockOre`; then 33 `ItemMachineUpgrade` and 32 `ItemClip`
   (113 items total; effects, decay, reload logic not ported).
+- 19 `ItemFuel` items (burn time kept via new `FuelItem.getBurnTime`), 15
+  `ItemFuelRod` (inert) and 14 `ItemSwordMeteorite` swords (per-sword attack
+  damage kept via `SwordItem.createAttributes(tier, damage, -2.4F)`, a 1.21
+  API call that is unverified here; new `METEORITE` tier).
 
 **Known gaps and risks:**
 - 7 `ItemToolAbility` items remain (`chainsaw`, `centri_stick`,
@@ -38,7 +42,7 @@ Since the last update:
   pickaxes): they use a custom `EnumToolType.MINER` and need new tiers plus a
   decision on which vanilla item type represents them.
 - Entirely unported legacy item classes: `ItemEnergy` (19, needs per-item potion effects, radiation, empty
-  container return), `ItemFuel` (19), `ItemFuelRod` (15), `ItemSwordMeteorite` (14), `ItemSyringe` (14 of 15), 7 spark-cell/memory
+  container return), `ItemSyringe` (14 of 15), 7 spark-cell/memory
   batteries (need long-capacity energy).
 - **MobEffects naming (downgraded, low risk):** the code uses `CONFUSION`,
   `DIG_SPEED`, `DAMAGE_BOOST`, etc. I suspected 1.21 renamed these, but

@@ -3103,6 +3103,57 @@ public final class HbmItems {
     public static final DeferredItem<Item> CLIP_DEFABRICATOR = registerClipItem("clip_defabricator");
     public static final DeferredItem<Item> AMMO_CONTAINER = registerClipItem("ammo_container");
 
+    // --- Bulk-ported ItemFuel (burn time kept), ItemFuelRod (inert), ItemSwordMeteorite
+    //     (attack damage kept; fuel-rod depletion and sword ability logic not ported) ---
+    public static final DeferredItem<Item> INGOT_GRAPHITE = registerFuelItem("ingot_graphite", 1600);
+    public static final DeferredItem<Item> POWDER_LIGNITE = registerFuelItem("powder_lignite", 1200);
+    public static final DeferredItem<Item> POWDER_COAL = registerFuelItem("powder_coal", 1600);
+    public static final DeferredItem<Item> POWDER_COAL_TINY = registerFuelItem("powder_coal_tiny", 160);
+    public static final DeferredItem<Item> INGOT_C4 = registerFuelItem("ingot_c4", 1600);
+    public static final DeferredItem<Item> PELLET_COAL = registerFuelItem("pellet_coal", 320);
+    public static final DeferredItem<Item> BIOMASS = registerFuelItem("biomass", 20);
+    public static final DeferredItem<Item> BIOMASS_COMPRESSED = registerFuelItem("biomass_compressed", 800);
+    public static final DeferredItem<Item> BALL_RESIN = registerFuelItem("ball_resin", 80);
+    public static final DeferredItem<Item> COAL_INFERNAL = registerFuelItem("coal_infernal", 4800);
+    public static final DeferredItem<Item> SOLID_FUEL = registerFuelItem("solid_fuel", 3200);
+    public static final DeferredItem<Item> SOLID_FUEL_PRESTO = registerFuelItem("solid_fuel_presto", 6400);
+    public static final DeferredItem<Item> SOLID_FUEL_PRESTO_TRIPLET = registerFuelItem("solid_fuel_presto_triplet", 19200);
+    public static final DeferredItem<Item> ROCKET_FUEL = registerFuelItem("rocket_fuel", 6400);
+    public static final DeferredItem<Item> SOLID_FUEL_BF = registerFuelItem("solid_fuel_bf", 32000);
+    public static final DeferredItem<Item> SOLID_FUEL_PRESTO_BF = registerFuelItem("solid_fuel_presto_bf", 64000);
+    public static final DeferredItem<Item> SOLID_FUEL_PRESTO_TRIPLET_BF = registerFuelItem("solid_fuel_presto_triplet_bf", 192000);
+    public static final DeferredItem<Item> BRIQUETTE_LIGNITE = registerFuelItem("briquette_lignite", 1600);
+    public static final DeferredItem<Item> CRYSTAL_COAL = registerFuelItem("crystal_coal", 6400);
+    public static final DeferredItem<Item> ROD_THORIUM_FUEL = registerSingleStackControlItem("rod_thorium_fuel");
+    public static final DeferredItem<Item> ROD_DUAL_THORIUM_FUEL = registerSingleStackControlItem("rod_dual_thorium_fuel");
+    public static final DeferredItem<Item> ROD_QUAD_THORIUM_FUEL = registerSingleStackControlItem("rod_quad_thorium_fuel");
+    public static final DeferredItem<Item> ROD_URANIUM_FUEL = registerSingleStackControlItem("rod_uranium_fuel");
+    public static final DeferredItem<Item> ROD_DUAL_URANIUM_FUEL = registerSingleStackControlItem("rod_dual_uranium_fuel");
+    public static final DeferredItem<Item> ROD_QUAD_URANIUM_FUEL = registerSingleStackControlItem("rod_quad_uranium_fuel");
+    public static final DeferredItem<Item> ROD_PLUTONIUM_FUEL = registerSingleStackControlItem("rod_plutonium_fuel");
+    public static final DeferredItem<Item> ROD_DUAL_PLUTONIUM_FUEL = registerSingleStackControlItem("rod_dual_plutonium_fuel");
+    public static final DeferredItem<Item> ROD_QUAD_PLUTONIUM_FUEL = registerSingleStackControlItem("rod_quad_plutonium_fuel");
+    public static final DeferredItem<Item> ROD_MOX_FUEL = registerSingleStackControlItem("rod_mox_fuel");
+    public static final DeferredItem<Item> ROD_DUAL_MOX_FUEL = registerSingleStackControlItem("rod_dual_mox_fuel");
+    public static final DeferredItem<Item> ROD_QUAD_MOX_FUEL = registerSingleStackControlItem("rod_quad_mox_fuel");
+    public static final DeferredItem<Item> ROD_SCHRABIDIUM_FUEL = registerSingleStackControlItem("rod_schrabidium_fuel");
+    public static final DeferredItem<Item> ROD_DUAL_SCHRABIDIUM_FUEL = registerSingleStackControlItem("rod_dual_schrabidium_fuel");
+    public static final DeferredItem<Item> ROD_QUAD_SCHRABIDIUM_FUEL = registerSingleStackControlItem("rod_quad_schrabidium_fuel");
+    public static final DeferredItem<Item> METEORITE_SWORD = registerSwordItem("meteorite_sword", HbmToolTiers.METEORITE, 9);
+    public static final DeferredItem<Item> METEORITE_SWORD_SEARED = registerSwordItem("meteorite_sword_seared", HbmToolTiers.METEORITE, 14);
+    public static final DeferredItem<Item> METEORITE_SWORD_REFORGED = registerSwordItem("meteorite_sword_reforged", HbmToolTiers.METEORITE, 24);
+    public static final DeferredItem<Item> METEORITE_SWORD_HARDENED = registerSwordItem("meteorite_sword_hardened", HbmToolTiers.METEORITE, 34);
+    public static final DeferredItem<Item> METEORITE_SWORD_ALLOYED = registerSwordItem("meteorite_sword_alloyed", HbmToolTiers.METEORITE, 49);
+    public static final DeferredItem<Item> METEORITE_SWORD_MACHINED = registerSwordItem("meteorite_sword_machined", HbmToolTiers.METEORITE, 64);
+    public static final DeferredItem<Item> METEORITE_SWORD_TREATED = registerSwordItem("meteorite_sword_treated", HbmToolTiers.METEORITE, 79);
+    public static final DeferredItem<Item> METEORITE_SWORD_ETCHED = registerSwordItem("meteorite_sword_etched", HbmToolTiers.METEORITE, 99);
+    public static final DeferredItem<Item> METEORITE_SWORD_BRED = registerSwordItem("meteorite_sword_bred", HbmToolTiers.METEORITE, 124);
+    public static final DeferredItem<Item> METEORITE_SWORD_IRRADIATED = registerSwordItem("meteorite_sword_irradiated", HbmToolTiers.METEORITE, 174);
+    public static final DeferredItem<Item> METEORITE_SWORD_FUSED = registerSwordItem("meteorite_sword_fused", HbmToolTiers.METEORITE, 249);
+    public static final DeferredItem<Item> METEORITE_SWORD_BALEFUL = registerSwordItem("meteorite_sword_baleful", HbmToolTiers.METEORITE, 499);
+    public static final DeferredItem<Item> METEORITE_SWORD_WARPED = registerSwordItem("meteorite_sword_warped", HbmToolTiers.METEORITE, 2999);
+    public static final DeferredItem<Item> METEORITE_SWORD_DEMONIC = registerSwordItem("meteorite_sword_demonic", HbmToolTiers.METEORITE, 13665);
+
     private HbmItems() {
     }
 
@@ -3219,6 +3270,24 @@ public final class HbmItems {
 
     private static DeferredItem<Item> registerClipItem(String name) {
         DeferredItem<Item> item = ITEMS.register(name, () -> new Item(new Item.Properties().stacksTo(32)));
+        WEAPON_TAB_DYNAMIC_ITEMS.add(item);
+        return item;
+    }
+
+    private static DeferredItem<Item> registerFuelItem(String name, int burnTime) {
+        DeferredItem<Item> item = ITEMS.register(name, () -> new com.hbm.item.FuelItem(new Item.Properties(), burnTime));
+        PARTS_TAB_DYNAMIC_ITEMS.add(item);
+        return item;
+    }
+
+    private static DeferredItem<Item> registerSwordItem(String name, net.minecraft.world.item.Tier tier, int attackDamage) {
+        DeferredItem<Item> item = ITEMS.register(
+            name,
+            () -> new net.minecraft.world.item.SwordItem(
+                tier,
+                new Item.Properties().attributes(net.minecraft.world.item.SwordItem.createAttributes(tier, attackDamage, -2.4F))
+            )
+        );
         WEAPON_TAB_DYNAMIC_ITEMS.add(item);
         return item;
     }
