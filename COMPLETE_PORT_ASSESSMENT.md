@@ -7,7 +7,7 @@ proxy), so everything below is statically audited only, never built or run.
 
 **Current coverage** (legacy `ModItems.java`/`ModBlocks.java` declarations
 matched against registered ids, by id or field name): **1,776 / 2,204 items
-(~80.6%)** and **381 / 988 blocks (~38.6%)**. The mod is still far from
+(~80.6%)** and **415 / 988 blocks (~42.0%)**. The mod is still far from
 complete; the original 1,280-1,830 hour estimate below is largely unchanged,
 because the remaining work is mostly systems (guns, missiles, machines,
 worldgen, OBJ rendering), not registry entries.
@@ -31,6 +31,10 @@ Since the last update:
 - 38 more inert items: 11 `ItemRTGPellet`, 15 `ItemCatalyst`, 10 `ItemFWatzCore`,
   12 `ItemBedrockOre`; then 33 `ItemMachineUpgrade` and 32 `ItemClip`
   (113 items total; effects, decay, reload logic not ported).
+- 34 blocks (with block items and self-drop loot tables): 7 `DecoBlock`,
+  16 `BlockHadronPlating/Coil` (coil strength value dropped), 11 `BlockDepth`
+  (depth-pickaxe gating dropped; plain stone-strength placeholders). Skipped
+  `steel_beam`/`steel_scaffold` (no models) and `BlockDepthOre` (custom drops).
 - 19 `ItemFuel` items (burn time kept via new `FuelItem.getBurnTime`), 15
   `ItemFuelRod` (inert) and 14 `ItemSwordMeteorite` swords (per-sword attack
   damage kept via `SwordItem.createAttributes(tier, damage, -2.4F)`, a 1.21

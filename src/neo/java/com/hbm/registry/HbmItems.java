@@ -3154,6 +3154,41 @@ public final class HbmItems {
     public static final DeferredItem<Item> METEORITE_SWORD_WARPED = registerSwordItem("meteorite_sword_warped", HbmToolTiers.METEORITE, 2999);
     public static final DeferredItem<Item> METEORITE_SWORD_DEMONIC = registerSwordItem("meteorite_sword_demonic", HbmToolTiers.METEORITE, 13665);
 
+    public static final DeferredItem<BlockItem> STONE_DEPTH = ITEMS.registerSimpleBlockItem("stone_depth", HbmBlocks.STONE_DEPTH);
+    public static final DeferredItem<BlockItem> STONE_DEPTH_NETHER = ITEMS.registerSimpleBlockItem("stone_depth_nether", HbmBlocks.STONE_DEPTH_NETHER);
+    public static final DeferredItem<BlockItem> STEEL_WALL = ITEMS.registerSimpleBlockItem("steel_wall", HbmBlocks.STEEL_WALL);
+    public static final DeferredItem<BlockItem> STEEL_CORNER = ITEMS.registerSimpleBlockItem("steel_corner", HbmBlocks.STEEL_CORNER);
+    public static final DeferredItem<BlockItem> STEEL_ROOF = ITEMS.registerSimpleBlockItem("steel_roof", HbmBlocks.STEEL_ROOF);
+    public static final DeferredItem<BlockItem> DEPTH_BRICK = ITEMS.registerSimpleBlockItem("depth_brick", HbmBlocks.DEPTH_BRICK);
+    public static final DeferredItem<BlockItem> DEPTH_TILES = ITEMS.registerSimpleBlockItem("depth_tiles", HbmBlocks.DEPTH_TILES);
+    public static final DeferredItem<BlockItem> DEPTH_NETHER_BRICK = ITEMS.registerSimpleBlockItem("depth_nether_brick", HbmBlocks.DEPTH_NETHER_BRICK);
+    public static final DeferredItem<BlockItem> DEPTH_NETHER_TILES = ITEMS.registerSimpleBlockItem("depth_nether_tiles", HbmBlocks.DEPTH_NETHER_TILES);
+    public static final DeferredItem<BlockItem> DEPTH_DNT = ITEMS.registerSimpleBlockItem("depth_dnt", HbmBlocks.DEPTH_DNT);
+    public static final DeferredItem<BlockItem> HADRON_PLATING = ITEMS.registerSimpleBlockItem("hadron_plating", HbmBlocks.HADRON_PLATING);
+    public static final DeferredItem<BlockItem> HADRON_PLATING_BLUE = ITEMS.registerSimpleBlockItem("hadron_plating_blue", HbmBlocks.HADRON_PLATING_BLUE);
+    public static final DeferredItem<BlockItem> HADRON_PLATING_BLACK = ITEMS.registerSimpleBlockItem("hadron_plating_black", HbmBlocks.HADRON_PLATING_BLACK);
+    public static final DeferredItem<BlockItem> HADRON_PLATING_YELLOW = ITEMS.registerSimpleBlockItem("hadron_plating_yellow", HbmBlocks.HADRON_PLATING_YELLOW);
+    public static final DeferredItem<BlockItem> HADRON_PLATING_STRIPED = ITEMS.registerSimpleBlockItem("hadron_plating_striped", HbmBlocks.HADRON_PLATING_STRIPED);
+    public static final DeferredItem<BlockItem> HADRON_PLATING_VOLTZ = ITEMS.registerSimpleBlockItem("hadron_plating_voltz", HbmBlocks.HADRON_PLATING_VOLTZ);
+    public static final DeferredItem<BlockItem> HADRON_COIL_ALLOY = ITEMS.registerSimpleBlockItem("hadron_coil_alloy", HbmBlocks.HADRON_COIL_ALLOY);
+    public static final DeferredItem<BlockItem> HADRON_COIL_GOLD = ITEMS.registerSimpleBlockItem("hadron_coil_gold", HbmBlocks.HADRON_COIL_GOLD);
+    public static final DeferredItem<BlockItem> HADRON_COIL_NEODYMIUM = ITEMS.registerSimpleBlockItem("hadron_coil_neodymium", HbmBlocks.HADRON_COIL_NEODYMIUM);
+    public static final DeferredItem<BlockItem> HADRON_COIL_MAGTUNG = ITEMS.registerSimpleBlockItem("hadron_coil_magtung", HbmBlocks.HADRON_COIL_MAGTUNG);
+    public static final DeferredItem<BlockItem> HADRON_COIL_SCHRABIDIUM = ITEMS.registerSimpleBlockItem("hadron_coil_schrabidium", HbmBlocks.HADRON_COIL_SCHRABIDIUM);
+    public static final DeferredItem<BlockItem> HADRON_COIL_SCHRABIDATE = ITEMS.registerSimpleBlockItem("hadron_coil_schrabidate", HbmBlocks.HADRON_COIL_SCHRABIDATE);
+    public static final DeferredItem<BlockItem> HADRON_COIL_STARMETAL = ITEMS.registerSimpleBlockItem("hadron_coil_starmetal", HbmBlocks.HADRON_COIL_STARMETAL);
+    public static final DeferredItem<BlockItem> HADRON_COIL_CHLOROPHYTE = ITEMS.registerSimpleBlockItem("hadron_coil_chlorophyte", HbmBlocks.HADRON_COIL_CHLOROPHYTE);
+    public static final DeferredItem<BlockItem> HADRON_COIL_MESE = ITEMS.registerSimpleBlockItem("hadron_coil_mese", HbmBlocks.HADRON_COIL_MESE);
+    public static final DeferredItem<BlockItem> HADRON_ANALYSIS = ITEMS.registerSimpleBlockItem("hadron_analysis", HbmBlocks.HADRON_ANALYSIS);
+    public static final DeferredItem<BlockItem> DECO_SAT_MAPPER = ITEMS.registerSimpleBlockItem("deco_sat_mapper", HbmBlocks.DECO_SAT_MAPPER);
+    public static final DeferredItem<BlockItem> DECO_SAT_RADAR = ITEMS.registerSimpleBlockItem("deco_sat_radar", HbmBlocks.DECO_SAT_RADAR);
+    public static final DeferredItem<BlockItem> DECO_SAT_SCANNER = ITEMS.registerSimpleBlockItem("deco_sat_scanner", HbmBlocks.DECO_SAT_SCANNER);
+    public static final DeferredItem<BlockItem> DECO_SAT_LASER = ITEMS.registerSimpleBlockItem("deco_sat_laser", HbmBlocks.DECO_SAT_LASER);
+    public static final DeferredItem<BlockItem> DECO_SAT_FOEQ = ITEMS.registerSimpleBlockItem("deco_sat_foeq", HbmBlocks.DECO_SAT_FOEQ);
+    public static final DeferredItem<BlockItem> DECO_SAT_RESONATOR = ITEMS.registerSimpleBlockItem("deco_sat_resonator", HbmBlocks.DECO_SAT_RESONATOR);
+    public static final DeferredItem<BlockItem> BOXCAR = ITEMS.registerSimpleBlockItem("boxcar", HbmBlocks.BOXCAR);
+    public static final DeferredItem<BlockItem> BOAT = ITEMS.registerSimpleBlockItem("boat", HbmBlocks.BOAT);
+
     private HbmItems() {
     }
 

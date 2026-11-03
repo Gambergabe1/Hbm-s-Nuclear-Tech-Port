@@ -691,6 +691,43 @@ public final class HbmBlocks {
     public static final DeferredBlock<Block> BLOCK_CORIUM_COBBLE = registerOreBlock("block_corium_cobble", 2);
     public static final DeferredBlock<Block> ANCIENT_SCRAP = registerOreBlock("ancient_scrap", 2);
 
+    // --- Bulk-ported DecoBlock / BlockHadronPlating / BlockHadronCoil / BlockDepth blocks as plain
+    //     blocks (hadron coil strength, depth-block pickaxe gating not ported) ---
+    public static final DeferredBlock<Block> STONE_DEPTH = registerStoneBlock("stone_depth", MapColor.STONE, 5.0F, 10.0F);
+    public static final DeferredBlock<Block> STONE_DEPTH_NETHER = registerStoneBlock("stone_depth_nether", MapColor.STONE, 5.0F, 10.0F);
+    public static final DeferredBlock<Block> STEEL_WALL = registerMetalBlock("steel_wall", 5.0F, 15.0F);
+    public static final DeferredBlock<Block> STEEL_CORNER = registerMetalBlock("steel_corner", 15.0F, 15.0F);
+    public static final DeferredBlock<Block> STEEL_ROOF = registerMetalBlock("steel_roof", 5.0F, 15.0F);
+    public static final DeferredBlock<Block> DEPTH_BRICK = registerStoneBlock("depth_brick", MapColor.STONE, 5.0F, 10.0F);
+    public static final DeferredBlock<Block> DEPTH_TILES = registerStoneBlock("depth_tiles", MapColor.STONE, 5.0F, 10.0F);
+    public static final DeferredBlock<Block> DEPTH_NETHER_BRICK = registerStoneBlock("depth_nether_brick", MapColor.STONE, 5.0F, 10.0F);
+    public static final DeferredBlock<Block> DEPTH_NETHER_TILES = registerStoneBlock("depth_nether_tiles", MapColor.STONE, 5.0F, 10.0F);
+    public static final DeferredBlock<Block> DEPTH_DNT = registerStoneBlock("depth_dnt", MapColor.STONE, 5.0F, 60000.0F);
+    public static final DeferredBlock<Block> HADRON_PLATING = registerMetalBlock("hadron_plating", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> HADRON_PLATING_BLUE = registerMetalBlock("hadron_plating_blue", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> HADRON_PLATING_BLACK = registerMetalBlock("hadron_plating_black", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> HADRON_PLATING_YELLOW = registerMetalBlock("hadron_plating_yellow", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> HADRON_PLATING_STRIPED = registerMetalBlock("hadron_plating_striped", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> HADRON_PLATING_VOLTZ = registerMetalBlock("hadron_plating_voltz", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> HADRON_COIL_ALLOY = registerMetalBlock("hadron_coil_alloy", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> HADRON_COIL_GOLD = registerMetalBlock("hadron_coil_gold", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> HADRON_COIL_NEODYMIUM = registerMetalBlock("hadron_coil_neodymium", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> HADRON_COIL_MAGTUNG = registerMetalBlock("hadron_coil_magtung", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> HADRON_COIL_SCHRABIDIUM = registerMetalBlock("hadron_coil_schrabidium", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> HADRON_COIL_SCHRABIDATE = registerMetalBlock("hadron_coil_schrabidate", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> HADRON_COIL_STARMETAL = registerMetalBlock("hadron_coil_starmetal", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> HADRON_COIL_CHLOROPHYTE = registerMetalBlock("hadron_coil_chlorophyte", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> HADRON_COIL_MESE = registerMetalBlock("hadron_coil_mese", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> HADRON_ANALYSIS = registerMetalBlock("hadron_analysis", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> DECO_SAT_MAPPER = registerMetalBlock("deco_sat_mapper", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> DECO_SAT_RADAR = registerMetalBlock("deco_sat_radar", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> DECO_SAT_SCANNER = registerMetalBlock("deco_sat_scanner", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> DECO_SAT_LASER = registerMetalBlock("deco_sat_laser", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> DECO_SAT_FOEQ = registerMetalBlock("deco_sat_foeq", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> DECO_SAT_RESONATOR = registerMetalBlock("deco_sat_resonator", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> BOXCAR = registerMetalBlock("boxcar", 10.0F, 10.0F);
+    public static final DeferredBlock<Block> BOAT = registerMetalBlock("boat", 10.0F, 10.0F);
+
     private HbmBlocks() {
     }
 
