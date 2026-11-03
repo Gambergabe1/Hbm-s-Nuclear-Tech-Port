@@ -728,7 +728,54 @@ public final class HbmBlocks {
     public static final DeferredBlock<Block> BOXCAR = registerMetalBlock("boxcar", 10.0F, 10.0F);
     public static final DeferredBlock<Block> BOAT = registerMetalBlock("boat", 10.0F, 10.0F);
 
+    // --- Bulk-ported BlockFuel (burn time via FuelBlockItem; flammability not ported) and
+    //     BlockNTMGlass (as plain glass; render-layer/connected-texture logic not ported) ---
+    public static final DeferredBlock<Block> WASTE_PLANKS = registerFuelBlock("waste_planks", 0.5F, 2.5F, true);
+    public static final DeferredBlock<Block> BLOCK_LIGNITE = registerFuelBlock("block_lignite", 5.0F, 10.0F, false);
+    public static final DeferredBlock<Block> BLOCK_COKE = registerFuelBlock("block_coke", 5.0F, 10.0F, false);
+    public static final DeferredBlock<Block> BLOCK_COAL_INFERNAL = registerFuelBlock("block_coal_infernal", 5.0F, 10.0F, false);
+    public static final DeferredBlock<Block> BLOCK_SOLID_FUEL = registerFuelBlock("block_solid_fuel", 5.0F, 10.0F, false);
+    public static final DeferredBlock<Block> BLOCK_SOLID_FUEL_PRESTO = registerFuelBlock("block_solid_fuel_presto", 5.0F, 10.0F, false);
+    public static final DeferredBlock<Block> BLOCK_SOLID_FUEL_PRESTO_TRIPLET = registerFuelBlock("block_solid_fuel_presto_triplet", 5.0F, 10.0F, false);
+    public static final DeferredBlock<Block> BLOCK_SOLID_FUEL_BF = registerFuelBlock("block_solid_fuel_bf", 5.0F, 10.0F, false);
+    public static final DeferredBlock<Block> BLOCK_SOLID_FUEL_PRESTO_BF = registerFuelBlock("block_solid_fuel_presto_bf", 5.0F, 10.0F, false);
+    public static final DeferredBlock<Block> BLOCK_SOLID_FUEL_PRESTO_TRIPLET_BF = registerFuelBlock("block_solid_fuel_presto_triplet_bf", 5.0F, 10.0F, false);
+    public static final DeferredBlock<Block> GLASS_URANIUM = registerGlassBlock("glass_uranium", 0.3F, 1.5F, 5, false);
+    public static final DeferredBlock<Block> GLASS_TRINITITE = registerGlassBlock("glass_trinitite", 0.3F, 1.5F, 5, false);
+    public static final DeferredBlock<Block> GLASS_POLONIUM = registerGlassBlock("glass_polonium", 0.3F, 1.5F, 5, false);
+    public static final DeferredBlock<Block> GLASS_BORON = registerGlassBlock("glass_boron", 0.3F, 1.5F, 0, false);
+    public static final DeferredBlock<Block> GLASS_LEAD = registerGlassBlock("glass_lead", 0.3F, 1.5F, 0, false);
+    public static final DeferredBlock<Block> GLASS_ASH = registerGlassBlock("glass_ash", 3.0F, 20000.0F, 0, false);
+    public static final DeferredBlock<Block> GLASS_QUARTZ = registerGlassBlock("glass_quartz", 1.0F, 40.0F, 0, false);
+    public static final DeferredBlock<Block> FWATZ_TANK = registerGlassBlock("fwatz_tank", 5.0F, 2000.0F, 0, true);
+    public static final DeferredBlock<Block> HADRON_PLATING_GLASS = registerGlassBlock("hadron_plating_glass", 5.0F, 1000.0F, 0, true);
+    public static final DeferredBlock<Block> HADRON_ANALYSIS_GLASS = registerGlassBlock("hadron_analysis_glass", 5.0F, 1000.0F, 0, true);
+
     private HbmBlocks() {
+    }
+
+    private static DeferredBlock<Block> registerFuelBlock(String name, float destroyTime, float explosionResistance, boolean wood) {
+        return BLOCKS.registerSimpleBlock(
+            name,
+            BlockBehaviour.Properties.of()
+                .mapColor(wood ? MapColor.WOOD : MapColor.COLOR_BLACK)
+                .strength(destroyTime, explosionResistance)
+                .sound(wood ? SoundType.WOOD : SoundType.STONE)
+        );
+    }
+
+    private static DeferredBlock<Block> registerGlassBlock(String name, float destroyTime, float explosionResistance, int light, boolean metal) {
+        return BLOCKS.register(
+            name,
+            () -> new net.minecraft.world.level.block.GlassBlock(
+                BlockBehaviour.Properties.of()
+                    .mapColor(metal ? MapColor.METAL : MapColor.NONE)
+                    .strength(destroyTime, explosionResistance)
+                    .sound(metal ? SoundType.METAL : SoundType.GLASS)
+                    .noOcclusion()
+                    .lightLevel(state -> light)
+            )
+        );
     }
 
     private static DeferredBlock<Block> registerSimpleBlock(String name, BlockBehaviour.Properties properties) {

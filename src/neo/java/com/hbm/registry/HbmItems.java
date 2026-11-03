@@ -3189,6 +3189,27 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> BOXCAR = ITEMS.registerSimpleBlockItem("boxcar", HbmBlocks.BOXCAR);
     public static final DeferredItem<BlockItem> BOAT = ITEMS.registerSimpleBlockItem("boat", HbmBlocks.BOAT);
 
+    public static final DeferredItem<BlockItem> WASTE_PLANKS = ITEMS.register("waste_planks", () -> new com.hbm.item.FuelBlockItem(HbmBlocks.WASTE_PLANKS.get(), new Item.Properties(), 1600));
+    public static final DeferredItem<BlockItem> BLOCK_LIGNITE = ITEMS.register("block_lignite", () -> new com.hbm.item.FuelBlockItem(HbmBlocks.BLOCK_LIGNITE.get(), new Item.Properties(), 12000));
+    public static final DeferredItem<BlockItem> BLOCK_COKE = ITEMS.register("block_coke", () -> new com.hbm.item.FuelBlockItem(HbmBlocks.BLOCK_COKE.get(), new Item.Properties(), 32000));
+    public static final DeferredItem<BlockItem> BLOCK_COAL_INFERNAL = ITEMS.register("block_coal_infernal", () -> new com.hbm.item.FuelBlockItem(HbmBlocks.BLOCK_COAL_INFERNAL.get(), new Item.Properties(), 84000));
+    public static final DeferredItem<BlockItem> BLOCK_SOLID_FUEL = ITEMS.register("block_solid_fuel", () -> new com.hbm.item.FuelBlockItem(HbmBlocks.BLOCK_SOLID_FUEL.get(), new Item.Properties(), 32000));
+    public static final DeferredItem<BlockItem> BLOCK_SOLID_FUEL_PRESTO = ITEMS.register("block_solid_fuel_presto", () -> new com.hbm.item.FuelBlockItem(HbmBlocks.BLOCK_SOLID_FUEL_PRESTO.get(), new Item.Properties(), 64000));
+    public static final DeferredItem<BlockItem> BLOCK_SOLID_FUEL_PRESTO_TRIPLET = ITEMS.register("block_solid_fuel_presto_triplet", () -> new com.hbm.item.FuelBlockItem(HbmBlocks.BLOCK_SOLID_FUEL_PRESTO_TRIPLET.get(), new Item.Properties(), 192000));
+    public static final DeferredItem<BlockItem> BLOCK_SOLID_FUEL_BF = ITEMS.register("block_solid_fuel_bf", () -> new com.hbm.item.FuelBlockItem(HbmBlocks.BLOCK_SOLID_FUEL_BF.get(), new Item.Properties(), 320000));
+    public static final DeferredItem<BlockItem> BLOCK_SOLID_FUEL_PRESTO_BF = ITEMS.register("block_solid_fuel_presto_bf", () -> new com.hbm.item.FuelBlockItem(HbmBlocks.BLOCK_SOLID_FUEL_PRESTO_BF.get(), new Item.Properties(), 640000));
+    public static final DeferredItem<BlockItem> BLOCK_SOLID_FUEL_PRESTO_TRIPLET_BF = ITEMS.register("block_solid_fuel_presto_triplet_bf", () -> new com.hbm.item.FuelBlockItem(HbmBlocks.BLOCK_SOLID_FUEL_PRESTO_TRIPLET_BF.get(), new Item.Properties(), 1920000));
+    public static final DeferredItem<BlockItem> GLASS_URANIUM = ITEMS.registerSimpleBlockItem("glass_uranium", HbmBlocks.GLASS_URANIUM);
+    public static final DeferredItem<BlockItem> GLASS_TRINITITE = ITEMS.registerSimpleBlockItem("glass_trinitite", HbmBlocks.GLASS_TRINITITE);
+    public static final DeferredItem<BlockItem> GLASS_POLONIUM = ITEMS.registerSimpleBlockItem("glass_polonium", HbmBlocks.GLASS_POLONIUM);
+    public static final DeferredItem<BlockItem> GLASS_BORON = ITEMS.registerSimpleBlockItem("glass_boron", HbmBlocks.GLASS_BORON);
+    public static final DeferredItem<BlockItem> GLASS_LEAD = ITEMS.registerSimpleBlockItem("glass_lead", HbmBlocks.GLASS_LEAD);
+    public static final DeferredItem<BlockItem> GLASS_ASH = ITEMS.registerSimpleBlockItem("glass_ash", HbmBlocks.GLASS_ASH);
+    public static final DeferredItem<BlockItem> GLASS_QUARTZ = ITEMS.registerSimpleBlockItem("glass_quartz", HbmBlocks.GLASS_QUARTZ);
+    public static final DeferredItem<BlockItem> FWATZ_TANK = ITEMS.registerSimpleBlockItem("fwatz_tank", HbmBlocks.FWATZ_TANK);
+    public static final DeferredItem<BlockItem> HADRON_PLATING_GLASS = ITEMS.registerSimpleBlockItem("hadron_plating_glass", HbmBlocks.HADRON_PLATING_GLASS);
+    public static final DeferredItem<BlockItem> HADRON_ANALYSIS_GLASS = ITEMS.registerSimpleBlockItem("hadron_analysis_glass", HbmBlocks.HADRON_ANALYSIS_GLASS);
+
     private HbmItems() {
     }
 
