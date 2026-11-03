@@ -6,8 +6,8 @@ Still **no compiler available** (maven hosts remain denied by the network
 proxy), so everything below is statically audited only, never built or run.
 
 **Current coverage** (legacy `ModItems.java`/`ModBlocks.java` declarations
-matched against registered ids, by id or field name): **1,615 / 2,204 items
-(~73.3%)** and **381 / 988 blocks (~38.6%)**. The mod is still far from
+matched against registered ids, by id or field name): **1,728 / 2,204 items
+(~78.4%)** and **381 / 988 blocks (~38.6%)**. The mod is still far from
 complete; the original 1,280-1,830 hour estimate below is largely unchanged,
 because the remaining work is mostly systems (guns, missiles, machines,
 worldgen, OBJ rendering), not registry entries.
@@ -28,17 +28,17 @@ Since the last update:
   vein-mining) are not ported. The constructor shape `(Tier, Item.Properties)`
   is assumed from the sword/hoe precedent and is unverified.
 - `ItemModInsert` (13 items) confirmed already fully registered.
+- 38 more inert items: 11 `ItemRTGPellet`, 15 `ItemCatalyst`, 10 `ItemFWatzCore`,
+  12 `ItemBedrockOre`; then 33 `ItemMachineUpgrade` and 32 `ItemClip`
+  (113 items total; effects, decay, reload logic not ported).
 
 **Known gaps and risks:**
 - 7 `ItemToolAbility` items remain (`chainsaw`, `centri_stick`,
   `smashing_hammer`, and the bismuth/volcanic/chlorophyte/mese "miner"
   pickaxes): they use a custom `EnumToolType.MINER` and need new tiers plus a
   decision on which vanilla item type represents them.
-- Entirely unported legacy item classes: `ItemClip` (32), `ItemMachineUpgrade`
-  (33), `ItemEnergy` (19, needs per-item potion effects, radiation, empty
-  container return), `ItemFuel` (19), `ItemFuelRod` (15), `ItemCatalyst` (15),
-  `ItemSwordMeteorite` (14), `ItemBedrockOre` (12), `ItemRTGPellet` (11),
-  `ItemFWatzCore` (10), `ItemSyringe` (14 of 15), 7 spark-cell/memory
+- Entirely unported legacy item classes: `ItemEnergy` (19, needs per-item potion effects, radiation, empty
+  container return), `ItemFuel` (19), `ItemFuelRod` (15), `ItemSwordMeteorite` (14), `ItemSyringe` (14 of 15), 7 spark-cell/memory
   batteries (need long-capacity energy).
 - **MobEffects naming (downgraded, low risk):** the code uses `CONFUSION`,
   `DIG_SPEED`, `DAMAGE_BOOST`, etc. I suspected 1.21 renamed these, but

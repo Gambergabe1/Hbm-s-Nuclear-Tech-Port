@@ -3035,6 +3035,74 @@ public final class HbmItems {
     public static final DeferredItem<Item> ORE_BEDROCK_PERFECT = registerSimplePartItem("ore_bedrock_perfect");
     public static final DeferredItem<Item> ORE_BEDROCK_ENRICHED = registerSimplePartItem("ore_bedrock_enriched");
 
+    // --- Bulk-ported ItemMachineUpgrade / ItemClip as inert items (upgrade effects and
+    //     ammo/reload behavior not ported) ---
+    public static final DeferredItem<Item> UPGRADE_SPEED_1 = registerSimpleControlItem("upgrade_speed_1", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_SPEED_2 = registerSimpleControlItem("upgrade_speed_2", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_SPEED_3 = registerSimpleControlItem("upgrade_speed_3", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_EFFECT_1 = registerSimpleControlItem("upgrade_effect_1", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_EFFECT_2 = registerSimpleControlItem("upgrade_effect_2", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_EFFECT_3 = registerSimpleControlItem("upgrade_effect_3", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_POWER_1 = registerSimpleControlItem("upgrade_power_1", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_POWER_2 = registerSimpleControlItem("upgrade_power_2", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_POWER_3 = registerSimpleControlItem("upgrade_power_3", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_FORTUNE_1 = registerSimpleControlItem("upgrade_fortune_1", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_FORTUNE_2 = registerSimpleControlItem("upgrade_fortune_2", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_FORTUNE_3 = registerSimpleControlItem("upgrade_fortune_3", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_AFTERBURN_1 = registerSimpleControlItem("upgrade_afterburn_1", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_AFTERBURN_2 = registerSimpleControlItem("upgrade_afterburn_2", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_AFTERBURN_3 = registerSimpleControlItem("upgrade_afterburn_3", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_RADIUS = registerSimpleControlItem("upgrade_radius", properties -> properties.stacksTo(16));
+    public static final DeferredItem<Item> UPGRADE_HEALTH = registerSimpleControlItem("upgrade_health", properties -> properties.stacksTo(16));
+    public static final DeferredItem<Item> UPGRADE_OVERDRIVE_1 = registerSimpleControlItem("upgrade_overdrive_1", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_OVERDRIVE_2 = registerSimpleControlItem("upgrade_overdrive_2", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_OVERDRIVE_3 = registerSimpleControlItem("upgrade_overdrive_3", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_SMELTER = registerSimpleControlItem("upgrade_smelter", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_SHREDDER = registerSimpleControlItem("upgrade_shredder", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_CENTRIFUGE = registerSimpleControlItem("upgrade_centrifuge", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_CRYSTALLIZER = registerSimpleControlItem("upgrade_crystallizer", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_NULLIFIER = registerSimpleControlItem("upgrade_nullifier", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_GC_SPEED = registerSimpleControlItem("upgrade_gc_speed", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_SCREM = registerSimpleControlItem("upgrade_screm", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_EJECTOR_1 = registerSimpleControlItem("upgrade_ejector_1", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_EJECTOR_2 = registerSimpleControlItem("upgrade_ejector_2", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_EJECTOR_3 = registerSimpleControlItem("upgrade_ejector_3", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_STACK_1 = registerSimpleControlItem("upgrade_stack_1", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_STACK_2 = registerSimpleControlItem("upgrade_stack_2", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> UPGRADE_STACK_3 = registerSimpleControlItem("upgrade_stack_3", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> CLIP_REVOLVER_IRON = registerClipItem("clip_revolver_iron");
+    public static final DeferredItem<Item> CLIP_REVOLVER = registerClipItem("clip_revolver");
+    public static final DeferredItem<Item> CLIP_REVOLVER_GOLD = registerClipItem("clip_revolver_gold");
+    public static final DeferredItem<Item> CLIP_REVOLVER_LEAD = registerClipItem("clip_revolver_lead");
+    public static final DeferredItem<Item> CLIP_REVOLVER_SCHRABIDIUM = registerClipItem("clip_revolver_schrabidium");
+    public static final DeferredItem<Item> CLIP_REVOLVER_CURSED = registerClipItem("clip_revolver_cursed");
+    public static final DeferredItem<Item> CLIP_REVOLVER_NIGHTMARE = registerClipItem("clip_revolver_nightmare");
+    public static final DeferredItem<Item> CLIP_REVOLVER_NIGHTMARE2 = registerClipItem("clip_revolver_nightmare2");
+    public static final DeferredItem<Item> CLIP_REVOLVER_PIP = registerClipItem("clip_revolver_pip");
+    public static final DeferredItem<Item> CLIP_REVOLVER_NOPIP = registerClipItem("clip_revolver_nopip");
+    public static final DeferredItem<Item> CLIP_RPG = registerClipItem("clip_rpg");
+    public static final DeferredItem<Item> CLIP_STINGER = registerClipItem("clip_stinger");
+    public static final DeferredItem<Item> CLIP_FATMAN = registerClipItem("clip_fatman");
+    public static final DeferredItem<Item> CLIP_MIRV = registerClipItem("clip_mirv");
+    public static final DeferredItem<Item> CLIP_BF = registerClipItem("clip_bf");
+    public static final DeferredItem<Item> CLIP_MP40 = registerClipItem("clip_mp40");
+    public static final DeferredItem<Item> CLIP_UZI = registerClipItem("clip_uzi");
+    public static final DeferredItem<Item> CLIP_UBOINIK = registerClipItem("clip_uboinik");
+    public static final DeferredItem<Item> CLIP_LEVER_ACTION = registerClipItem("clip_lever_action");
+    public static final DeferredItem<Item> CLIP_BOLT_ACTION = registerClipItem("clip_bolt_action");
+    public static final DeferredItem<Item> CLIP_OSIPR = registerClipItem("clip_osipr");
+    public static final DeferredItem<Item> CLIP_IMMOLATOR = registerClipItem("clip_immolator");
+    public static final DeferredItem<Item> CLIP_CRYOLATOR = registerClipItem("clip_cryolator");
+    public static final DeferredItem<Item> CLIP_MP = registerClipItem("clip_mp");
+    public static final DeferredItem<Item> CLIP_XVL1456 = registerClipItem("clip_xvl1456");
+    public static final DeferredItem<Item> CLIP_EMP = registerClipItem("clip_emp");
+    public static final DeferredItem<Item> CLIP_JACK = registerClipItem("clip_jack");
+    public static final DeferredItem<Item> CLIP_SPARK = registerClipItem("clip_spark");
+    public static final DeferredItem<Item> CLIP_HP = registerClipItem("clip_hp");
+    public static final DeferredItem<Item> CLIP_EUTHANASIA = registerClipItem("clip_euthanasia");
+    public static final DeferredItem<Item> CLIP_DEFABRICATOR = registerClipItem("clip_defabricator");
+    public static final DeferredItem<Item> AMMO_CONTAINER = registerClipItem("ammo_container");
+
     private HbmItems() {
     }
 
@@ -3145,6 +3213,12 @@ public final class HbmItems {
 
     private static DeferredItem<Item> registerSimpleWeaponItem(String name) {
         DeferredItem<Item> item = ITEMS.registerSimpleItem(name);
+        WEAPON_TAB_DYNAMIC_ITEMS.add(item);
+        return item;
+    }
+
+    private static DeferredItem<Item> registerClipItem(String name) {
+        DeferredItem<Item> item = ITEMS.register(name, () -> new Item(new Item.Properties().stacksTo(32)));
         WEAPON_TAB_DYNAMIC_ITEMS.add(item);
         return item;
     }
