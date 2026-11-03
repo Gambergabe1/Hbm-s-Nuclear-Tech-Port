@@ -3210,6 +3210,152 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> HADRON_PLATING_GLASS = ITEMS.registerSimpleBlockItem("hadron_plating_glass", HbmBlocks.HADRON_PLATING_GLASS);
     public static final DeferredItem<BlockItem> HADRON_ANALYSIS_GLASS = ITEMS.registerSimpleBlockItem("hadron_analysis_glass", HbmBlocks.HADRON_ANALYSIS_GLASS);
 
+    // --- Bulk-ported ItemEnergy cans and ItemSyringe injectors (potion effects, healing and empty-syringe
+    //     return kept; potion-sickness, radiation contamination and use animation not ported) ---
+    public static final DeferredItem<Item> CAN_SMART = registerInstantConsumableItem(
+        "can_smart",
+        properties -> properties,
+        (level, livingEntity) -> {
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 1), livingEntity);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 2), livingEntity);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 0), livingEntity);
+            giveItemBack(livingEntity, CAN_EMPTY);
+        },
+        SoundEvents.GENERIC_DRINK
+    );
+    public static final DeferredItem<Item> CAN_CREATURE = registerInstantConsumableItem(
+        "can_creature",
+        properties -> properties,
+        (level, livingEntity) -> {
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 0), livingEntity);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 2), livingEntity);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 600, 1), livingEntity);
+            giveItemBack(livingEntity, CAN_EMPTY);
+        },
+        SoundEvents.GENERIC_DRINK
+    );
+    public static final DeferredItem<Item> CAN_REDBOMB = registerInstantConsumableItem(
+        "can_redbomb",
+        properties -> properties,
+        (level, livingEntity) -> {
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 0), livingEntity);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 600, 2), livingEntity);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.JUMP, 600, 1), livingEntity);
+            giveItemBack(livingEntity, CAN_EMPTY);
+        },
+        SoundEvents.GENERIC_DRINK
+    );
+    public static final DeferredItem<Item> CAN_MRSUGAR = registerInstantConsumableItem(
+        "can_mrsugar",
+        properties -> properties,
+        (level, livingEntity) -> {
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 0), livingEntity);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 600, 1), livingEntity);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.JUMP, 600, 2), livingEntity);
+            giveItemBack(livingEntity, CAN_EMPTY);
+        },
+        SoundEvents.GENERIC_DRINK
+    );
+    public static final DeferredItem<Item> CAN_OVERCHARGE = registerInstantConsumableItem(
+        "can_overcharge",
+        properties -> properties,
+        (level, livingEntity) -> {
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 1), livingEntity);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 2), livingEntity);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 0), livingEntity);
+            giveItemBack(livingEntity, CAN_EMPTY);
+        },
+        SoundEvents.GENERIC_DRINK
+    );
+    public static final DeferredItem<Item> CAN_LUNA = registerInstantConsumableItem(
+        "can_luna",
+        properties -> properties,
+        (level, livingEntity) -> {
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 1), livingEntity);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 2), livingEntity);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 1), livingEntity);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 600, 2), livingEntity);
+            giveItemBack(livingEntity, CAN_EMPTY);
+        },
+        SoundEvents.GENERIC_DRINK
+    );
+    public static final DeferredItem<Item> CAN_BEPIS = registerInstantConsumableItem(
+        "can_bepis",
+        properties -> properties,
+        (level, livingEntity) -> {
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 3), livingEntity);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 3), livingEntity);
+            giveItemBack(livingEntity, CAN_EMPTY);
+        },
+        SoundEvents.GENERIC_DRINK
+    );
+    public static final DeferredItem<Item> CAN_BREEN = registerInstantConsumableItem(
+        "can_breen",
+        properties -> properties,
+        (level, livingEntity) -> {
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 600, 0), livingEntity);
+            giveItemBack(livingEntity, CAN_EMPTY);
+        },
+        SoundEvents.GENERIC_DRINK
+    );
+    public static final DeferredItem<Item> SYRINGE_AWESOME = registerInstantConsumableItem(
+        "syringe_awesome",
+        properties -> properties.stacksTo(16),
+        (level, livingEntity) -> {
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 1000, 9), livingEntity);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1000, 9), livingEntity);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 1000, 0), livingEntity);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 1000, 24), livingEntity);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 1000, 9), livingEntity);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1000, 6), livingEntity);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.JUMP, 1000, 9), livingEntity);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 1000, 9), livingEntity);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 1000, 4), livingEntity);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 100, 4), livingEntity);
+            giveItemBack(livingEntity, SYRINGE_EMPTY);
+        },
+        SoundEvents.HONEY_DRINK
+    );
+    public static final DeferredItem<Item> SYRINGE_METAL_MEDX = registerInstantConsumableItem(
+        "syringe_metal_medx",
+        properties -> properties.stacksTo(16),
+        (level, livingEntity) -> {
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 4800, 2), livingEntity);
+            giveItemBack(livingEntity, SYRINGE_METAL_EMPTY);
+        },
+        SoundEvents.HONEY_DRINK
+    );
+    public static final DeferredItem<Item> SYRINGE_METAL_PSYCHO = registerInstantConsumableItem(
+        "syringe_metal_psycho",
+        properties -> properties.stacksTo(16),
+        (level, livingEntity) -> {
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 2400, 0), livingEntity);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 2400, 0), livingEntity);
+            giveItemBack(livingEntity, SYRINGE_METAL_EMPTY);
+        },
+        SoundEvents.HONEY_DRINK
+    );
+    public static final DeferredItem<Item> SYRINGE_METAL_STIMPAK = registerInstantConsumableItem(
+        "syringe_metal_stimpak",
+        properties -> properties.stacksTo(16),
+        (level, livingEntity) -> {
+            livingEntity.heal(5F);
+
+            giveItemBack(livingEntity, SYRINGE_METAL_EMPTY);
+        },
+        SoundEvents.HONEY_DRINK
+    );
+    public static final DeferredItem<Item> SYRINGE_METAL_SUPER = registerInstantConsumableItem(
+        "syringe_metal_super",
+        properties -> properties.stacksTo(16),
+        (level, livingEntity) -> {
+            livingEntity.heal(25F);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 200, 0), livingEntity);
+            giveItemBack(livingEntity, SYRINGE_METAL_EMPTY);
+        },
+        SoundEvents.HONEY_DRINK
+    );
+
     private HbmItems() {
     }
 
@@ -3409,6 +3555,15 @@ public final class HbmItems {
         DeferredItem<Item> item = ITEMS.register(name, () -> new Item(new Item.Properties().stacksTo(1)));
         MISSILE_TAB_DYNAMIC_ITEMS.add(item);
         return item;
+    }
+
+    private static void giveItemBack(net.minecraft.world.entity.LivingEntity entity, Supplier<? extends Item> item) {
+        if (entity instanceof net.minecraft.world.entity.player.Player player && !player.hasInfiniteMaterials()) {
+            net.minecraft.world.item.ItemStack returned = new net.minecraft.world.item.ItemStack(item.get());
+            if (!player.getInventory().add(returned)) {
+                player.drop(returned, false);
+            }
+        }
     }
 
     private static DeferredItem<Item> registerInstantConsumableItem(

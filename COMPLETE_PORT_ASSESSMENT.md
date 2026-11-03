@@ -6,8 +6,8 @@ Still **no compiler available** (maven hosts remain denied by the network
 proxy), so everything below is statically audited only, never built or run.
 
 **Current coverage** (legacy `ModItems.java`/`ModBlocks.java` declarations
-matched against registered ids, by id or field name): **1,776 / 2,204 items
-(~80.6%)** and **435 / 988 blocks (~44.0%)**. The mod is still far from
+matched against registered ids, by id or field name): **1,789 / 2,204 items
+(~81.2%)** and **435 / 988 blocks (~44.0%)**. The mod is still far from
 complete; the original 1,280-1,830 hour estimate below is largely unchanged,
 because the remaining work is mostly systems (guns, missiles, machines,
 worldgen, OBJ rendering), not registry entries.
@@ -38,6 +38,11 @@ Since the last update:
 - 20 more blocks: 10 `BlockFuel` (burn time kept through new `FuelBlockItem`;
   block flammability dropped) and 10 `BlockNTMGlass` (plain `GlassBlock` with
   light level; render layers and connected textures not ported).
+- 13 consumables with real effects: 8 energy `can_*` drinks and 5 syringes
+  (`awesome`, `medx`, `psycho`, `stimpak`, `super`), using the Mojang-name
+  `MobEffects` constants already used elsewhere in the port (not the 1.12
+  names in the legacy source). Empty can/syringe is returned; potion
+  sickness, radiation and drinking animation are not ported.
 - 19 `ItemFuel` items (burn time kept via new `FuelItem.getBurnTime`), 15
   `ItemFuelRod` (inert) and 14 `ItemSwordMeteorite` swords (per-sword attack
   damage kept via `SwordItem.createAttributes(tier, damage, -2.4F)`, a 1.21
@@ -48,8 +53,7 @@ Since the last update:
   `smashing_hammer`, and the bismuth/volcanic/chlorophyte/mese "miner"
   pickaxes): they use a custom `EnumToolType.MINER` and need new tiers plus a
   decision on which vanilla item type represents them.
-- Entirely unported legacy item classes: `ItemEnergy` (19, needs per-item potion effects, radiation, empty
-  container return), `ItemSyringe` (14 of 15), 7 spark-cell/memory
+- Entirely unported legacy item classes: `ItemEnergy` bottles (11, need radiation contamination and cap drops), `ItemSyringe` (9 left: antidote, poison, taint, mkunicorn, jetpack_tank, gun kits, cbt_device, euphemium_stopper), 7 spark-cell/memory
   batteries (need long-capacity energy).
 - **MobEffects naming (downgraded, low risk):** the code uses `CONFUSION`,
   `DIG_SPEED`, `DAMAGE_BOOST`, etc. I suspected 1.21 renamed these, but
