@@ -1,11 +1,17 @@
 package com.hbm.event;
 
+import com.hbm.block.rbmk.RBMKColumnBlock;
+import com.hbm.blockentity.rbmk.RBMKBoilerBlockEntity;
+import com.hbm.blockentity.rbmk.RBMKFuelRodBlockEntity;
 import com.hbm.item.BatteryItem;
 import com.hbm.registry.HbmBlockEntityTypes;
 import com.hbm.registry.HbmItems;
+import com.hbm.registry.HbmRBMKBlocks;
 
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.items.wrapper.InvWrapper;
 
 public final class HbmCapabilityEvents {
     private HbmCapabilityEvents() {
@@ -67,6 +73,25 @@ public final class HbmCapabilityEvents {
             Capabilities.FluidHandler.BLOCK,
             HbmBlockEntityTypes.FLUID_DUCT.get(),
             (blockEntity, context) -> blockEntity.getFluidCapability(context)
+        );
+        // Columns are four blocks tall but only the lowest has a block entity, so these are bound to the blocks.
+        event.registerBlock(
+            Capabilities.FluidHandler.BLOCK,
+            (level, pos, state, blockEntity, side) ->
+                RBMKColumnBlock.column(level, state, pos) instanceof RBMKBoilerBlockEntity boiler ? boiler.getFluidHandler() : null,
+            HbmRBMKBlocks.RBMK_BOILER.get()
+        );
+        event.registerBlock(
+            Capabilities.ItemHandler.BLOCK,
+            (level, pos, state, blockEntity, side) ->
+                RBMKColumnBlock.column(level, state, pos) instanceof RBMKFuelRodBlockEntity rod ? new InvWrapper(rod) {
+                    @Override
+                    public ItemStack extractItem(int slot, int amount, boolean simulate) {
+                        return rod.canExtract() ? super.extractItem(slot, amount, simulate) : ItemStack.EMPTY;
+                    }
+                } : null,
+            HbmRBMKBlocks.RBMK_ROD.get(),
+            HbmRBMKBlocks.RBMK_ROD_MOD.get()
         );
     }
 }

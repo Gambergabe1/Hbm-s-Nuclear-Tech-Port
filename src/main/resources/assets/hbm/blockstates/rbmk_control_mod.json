@@ -1,5 +1,9 @@
 {
-	"variants": {
-		"": { "model": "hbm:block/rbmk_control_mod" }
-	}
+  "multipart": [
+    {
+      "apply": {
+        "model": "hbm:block/rbmk_control_mod"
+      }
+    }
+  ]
 }

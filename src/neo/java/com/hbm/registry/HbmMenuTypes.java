@@ -11,10 +11,15 @@ import com.hbm.menu.ElectricPressMenu;
 import com.hbm.menu.FluidBarrelMenu;
 import com.hbm.menu.SafeMenu;
 import com.hbm.menu.ShredderMenu;
+import com.hbm.menu.rbmk.RBMKBoilerMenu;
+import com.hbm.menu.rbmk.RBMKConsoleMenu;
+import com.hbm.menu.rbmk.RBMKControlMenu;
+import com.hbm.menu.rbmk.RBMKFuelRodMenu;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -41,6 +46,14 @@ public final class HbmMenuTypes {
         MENU_TYPES.register("machine_shredder", () -> new MenuType<>(ShredderMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<FluidBarrelMenu>> BARREL =
         MENU_TYPES.register("barrel", () -> new MenuType<>(FluidBarrelMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<RBMKFuelRodMenu>> RBMK_ROD =
+        MENU_TYPES.register("rbmk_rod", () -> new MenuType<>(RBMKFuelRodMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<RBMKControlMenu>> RBMK_CONTROL =
+        MENU_TYPES.register("rbmk_control", () -> new MenuType<>(RBMKControlMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<RBMKBoilerMenu>> RBMK_BOILER =
+        MENU_TYPES.register("rbmk_boiler", () -> new MenuType<>(RBMKBoilerMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<RBMKConsoleMenu>> RBMK_CONSOLE =
+        MENU_TYPES.register("rbmk_console", () -> IMenuTypeExtension.create(RBMKConsoleMenu::new));
 
     private HbmMenuTypes() {
     }

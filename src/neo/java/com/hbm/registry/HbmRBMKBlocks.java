@@ -1,14 +1,27 @@
 package com.hbm.registry;
 
 import com.hbm.HbmNuclearTech;
-import com.hbm.block.rbmk.*;
-import com.hbm.blockentity.rbmk.*;
+import com.hbm.block.rbmk.RBMKColumnBlock;
+import com.hbm.block.rbmk.RBMKConsoleBlock;
+import com.hbm.block.rbmk.RBMKDebrisBlock;
+import com.hbm.blockentity.rbmk.RBMKBoilerBlockEntity;
+import com.hbm.blockentity.rbmk.RBMKColumnType;
+import com.hbm.blockentity.rbmk.RBMKConsoleBlockEntity;
+import com.hbm.blockentity.rbmk.RBMKControlRodBlockEntity;
+import com.hbm.blockentity.rbmk.RBMKFuelRodBlockEntity;
+import com.hbm.blockentity.rbmk.RBMKPassiveBlockEntity;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
@@ -17,111 +30,89 @@ import java.util.function.Supplier;
  * Registry for all RBMK reactor components.
  */
 public class HbmRBMKBlocks {
-    
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(HbmNuclearTech.MODID);
-    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(net.minecraft.core.registries.Registries.BLOCK_ENTITY_TYPE, HbmNuclearTech.MODID);
-    
-    // =====RBMK BLOCKS=====
-    
-    public static final DeferredBlock<Block> RBMK_FUEL_ROD = registerBlock(
-        "rbmk_fuel_rod",
-        () -> new RBMKFuelRodBlock(BlockBehaviour.Properties.of()
-            .mapColor(MapColor.METAL)
-            .strength(3.0F, 6.0F)
-            .sound(SoundType.METAL)
-            .requiresCorrectToolForDrops())
-    );
-    
-    public static final DeferredBlock<Block> RBMK_MODERATOR = registerBlock(
-        "rbmk_moderator",
-        () -> new RBMKModeratorBlock(BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY)
-            .strength(2.0F, 4.0F)
-            .sound(SoundType.STONE))
-    );
-    
-    public static final DeferredBlock<Block> RBMK_CONTROL_ROD = registerBlock(
-        "rbmk_control_rod",
-        () -> new RBMKControlRodBlock(BlockBehaviour.Properties.of()
-            .mapColor(MapColor.METAL)
-            .strength(3.0F, 6.0F)
-            .sound(SoundType.METAL)
-            .requiresCorrectToolForDrops())
-    );
-    
-    public static final DeferredBlock<Block> RBMK_BOILER = registerBlock(
-        "rbmk_boiler",
-        () -> new RBMKBoilerBlock(BlockBehaviour.Properties.of()
-            .mapColor(MapColor.METAL)
-            .strength(3.0F, 6.0F)
-            .sound(SoundType.METAL)
-            .requiresCorrectToolForDrops())
-    );
-    
-    public static final DeferredBlock<Block> RBMK_CONSOLE = registerBlock(
-        "rbmk_console",
-        () -> new RBMKConsoleBlock(BlockBehaviour.Properties.of()
-            .mapColor(MapColor.METAL)
-            .strength(4.0F, 8.0F)
-            .sound(SoundType.METAL)
-            .requiresCorrectToolForDrops())
-    );
-    
-    public static final DeferredBlock<Block> RBMK_REFLECTOR = registerBlock(
-        "rbmk_reflector",
-        () -> new RBMKModeratorBlock(BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_LIGHT_GRAY)
-            .strength(2.5F, 5.0F)
-            .sound(SoundType.METAL))
-    );
-    
-    public static final DeferredBlock<Block> RBMK_ABSORBER = registerBlock(
-        "rbmk_absorber",
-        () -> new RBMKControlRodBlock(BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_BROWN)
-            .strength(3.0F, 6.0F)
-            .sound(SoundType.METAL))
-    );
-    
-    // =====RBMK BLOCK ENTITIES=====
-    
-    public static final Supplier<BlockEntityType<RBMKFuelRodBlockEntity>> RBMK_FUEL_ROD_BE = BLOCK_ENTITIES.register(
-        "rbmk_fuel_rod",
-        () -> BlockEntityType.Builder.of(RBMKFuelRodBlockEntity::new, RBMK_FUEL_ROD.get()).build(null)
-    );
-    
-    public static final Supplier<BlockEntityType<RBMKModeratorBlockEntity>> RBMK_MODERATOR_BE = BLOCK_ENTITIES.register(
-        "rbmk_moderator",
-        () -> BlockEntityType.Builder.of(RBMKModeratorBlockEntity::new, RBMK_MODERATOR.get(), RBMK_REFLECTOR.get()).build(null)
-    );
-    
-    public static final Supplier<BlockEntityType<RBMKControlRodBlockEntity>> RBMK_CONTROL_ROD_BE = BLOCK_ENTITIES.register(
-        "rbmk_control_rod",
-        () -> BlockEntityType.Builder.of(RBMKControlRodBlockEntity::new, RBMK_CONTROL_ROD.get(), RBMK_ABSORBER.get()).build(null)
-    );
-    
-    public static final Supplier<BlockEntityType<RBMKBoilerBlockEntity>> RBMK_BOILER_BE = BLOCK_ENTITIES.register(
-        "rbmk_boiler",
-        () -> BlockEntityType.Builder.of(RBMKBoilerBlockEntity::new, RBMK_BOILER.get()).build(null)
-    );
-    
-    public static final Supplier<BlockEntityType<RBMKConsoleBlockEntity>> RBMK_CONSOLE_BE = BLOCK_ENTITIES.register(
-        "rbmk_console",
-        () -> BlockEntityType.Builder.of(RBMKConsoleBlockEntity::new, RBMK_CONSOLE.get()).build(null)
-    );
-    
-    // =====HELPER METHODS=====
-    
-    private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
-        DeferredBlock<T> toReturn = BLOCKS.register(name, block);
-        registerBlockItem(name, toReturn);
-        return toReturn;
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, HbmNuclearTech.MODID);
+
+    public static final DeferredBlock<RBMKColumnBlock> RBMK_BLANK = column("rbmk_blank", RBMKColumnType.BLANK, false);
+    public static final DeferredBlock<RBMKColumnBlock> RBMK_ROD = column("rbmk_rod", RBMKColumnType.FUEL, false);
+    public static final DeferredBlock<RBMKColumnBlock> RBMK_ROD_MOD = column("rbmk_rod_mod", RBMKColumnType.FUEL, true);
+    public static final DeferredBlock<RBMKColumnBlock> RBMK_CONTROL = column("rbmk_control", RBMKColumnType.CONTROL, false);
+    public static final DeferredBlock<RBMKColumnBlock> RBMK_CONTROL_MOD = column("rbmk_control_mod", RBMKColumnType.CONTROL, true);
+    public static final DeferredBlock<RBMKColumnBlock> RBMK_BOILER = column("rbmk_boiler", RBMKColumnType.BOILER, false);
+    public static final DeferredBlock<RBMKColumnBlock> RBMK_REFLECTOR = column("rbmk_reflector", RBMKColumnType.REFLECTOR, false);
+    public static final DeferredBlock<RBMKColumnBlock> RBMK_ABSORBER = column("rbmk_absorber", RBMKColumnType.ABSORBER, false);
+    public static final DeferredBlock<RBMKColumnBlock> RBMK_MODERATOR = column("rbmk_moderator", RBMKColumnType.MODERATOR, true);
+    public static final DeferredBlock<RBMKConsoleBlock> RBMK_CONSOLE = block("rbmk_console", () -> new RBMKConsoleBlock(metal(5.0F, 6.0F)));
+    public static final DeferredBlock<Block> RBMK_LOADER = block("rbmk_loader", () -> new Block(metal(50.0F, 36.0F)));
+
+    public static final DeferredBlock<RBMKDebrisBlock> PRIBRIS = debris("pribris", 360.0F, RBMKDebrisBlock.Type.COLD);
+    public static final DeferredBlock<RBMKDebrisBlock> PRIBRIS_BURNING = debris("pribris_burning", 720.0F, RBMKDebrisBlock.Type.BURNING);
+    public static final DeferredBlock<RBMKDebrisBlock> PRIBRIS_RADIATING =
+        block("pribris_radiating", () -> new RBMKDebrisBlock.Radiating(metal(50.0F, 1200.0F)));
+    public static final DeferredBlock<RBMKDebrisBlock> PRIBRIS_DIGAMMA = debris("pribris_digamma", 3600.0F, RBMKDebrisBlock.Type.DIGAMMA);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RBMKFuelRodBlockEntity>> RBMK_ROD_BE =
+        blockEntity("rbmk_rod", RBMKFuelRodBlockEntity::new, RBMK_ROD, RBMK_ROD_MOD);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RBMKControlRodBlockEntity>> RBMK_CONTROL_BE =
+        blockEntity("rbmk_control", RBMKControlRodBlockEntity::new, RBMK_CONTROL, RBMK_CONTROL_MOD);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RBMKBoilerBlockEntity>> RBMK_BOILER_BE =
+        blockEntity("rbmk_boiler", RBMKBoilerBlockEntity::new, RBMK_BOILER);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RBMKPassiveBlockEntity>> RBMK_COLUMN_BE =
+        blockEntity("rbmk_column", RBMKPassiveBlockEntity::new, RBMK_BLANK, RBMK_MODERATOR, RBMK_REFLECTOR, RBMK_ABSORBER);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RBMKConsoleBlockEntity>> RBMK_CONSOLE_BE =
+        blockEntity("rbmk_console", RBMKConsoleBlockEntity::new, RBMK_CONSOLE);
+
+    static {
+        // Ids used by earlier builds of this port.
+        alias("rbmk_fuel_rod", "rbmk_rod");
+        alias("rbmk_control_rod", "rbmk_control");
+        BLOCK_ENTITIES.addAlias(id("rbmk_moderator"), id("rbmk_column"));
     }
-    
-    private static <T extends Block> void registerBlockItem(String name, DeferredBlock<T> block) {
-        HbmRBMKItems.ITEMS.register(name, () -> new net.minecraft.world.item.BlockItem(
-            block.get(),
-            new net.minecraft.world.item.Item.Properties()
-        ));
+
+    private static DeferredBlock<RBMKColumnBlock> column(String name, RBMKColumnType type, boolean moderated) {
+        return block(name, () -> new RBMKColumnBlock(metal(15.0F, 60.0F).pushReaction(PushReaction.BLOCK), type, moderated));
+    }
+
+    private static DeferredBlock<RBMKDebrisBlock> debris(String name, float resistance, RBMKDebrisBlock.Type type) {
+        return block(name, () -> new RBMKDebrisBlock(metal(50.0F, resistance), type));
+    }
+
+    private static BlockBehaviour.Properties metal(float hardness, float resistance) {
+        return BlockBehaviour.Properties.of()
+            .mapColor(MapColor.METAL)
+            .strength(hardness, resistance)
+            .sound(SoundType.METAL)
+            .requiresCorrectToolForDrops();
+    }
+
+    private static <T extends Block> DeferredBlock<T> block(String name, Supplier<T> factory) {
+        DeferredBlock<T> block = BLOCKS.register(name, factory);
+        HbmRBMKItems.ITEMS.registerSimpleBlockItem(block);
+        return block;
+    }
+
+    @SafeVarargs
+    private static <T extends BlockEntity> DeferredHolder<BlockEntityType<?>, BlockEntityType<T>> blockEntity(
+        String name,
+        BlockEntityType.BlockEntitySupplier<T> factory,
+        DeferredBlock<? extends Block>... blocks
+    ) {
+        return BLOCK_ENTITIES.register(name, () -> {
+            Block[] valid = new Block[blocks.length];
+            for (int i = 0; i < blocks.length; i++) {
+                valid[i] = blocks[i].get();
+            }
+            return BlockEntityType.Builder.of(factory, valid).build(null);
+        });
+    }
+
+    private static void alias(String from, String to) {
+        BLOCKS.addAlias(id(from), id(to));
+        HbmRBMKItems.ITEMS.addAlias(id(from), id(to));
+        BLOCK_ENTITIES.addAlias(id(from), id(to));
+    }
+
+    private static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, path);
     }
 }

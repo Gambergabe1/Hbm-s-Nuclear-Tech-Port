@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": {
+      "tag": "c:ingots/boron"
+    },
+    "D": {
+      "item": "hbm:deco_rbmk"
+    },
+    "G": {
+      "tag": "c:glass_panes"
+    },
+    "C": {
+      "item": "hbm:circuit_analog"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "DGD",
+    "DCD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "hbm:rbmk_console"
+  }
+}

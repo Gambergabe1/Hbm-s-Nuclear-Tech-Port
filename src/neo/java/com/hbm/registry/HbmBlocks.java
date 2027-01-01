@@ -440,6 +440,9 @@ public final class HbmBlocks {
     public static final DeferredBlock<Block> BLOCK_BERYLLIUM = registerMetalBlock("block_beryllium", 5.0F, 10.0F);
     public static final DeferredBlock<Block> BLOCK_BISMUTH = registerMetalBlock("block_bismuth", 5.0F, 30.0F);
     public static final DeferredBlock<Block> BLOCK_BORON = registerMetalBlock("block_boron", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> BLOCK_GRAPHITE = registerMetalBlock("block_graphite", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> DECO_RBMK = registerMetalBlock("deco_rbmk", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> DECO_RBMK_SMOOTH = registerMetalBlock("deco_rbmk_smooth", 5.0F, 10.0F);
     public static final DeferredBlock<Block> BLOCK_CADMIUM = registerMetalBlock("block_cadmium", 5.0F, 30.0F);
     public static final DeferredBlock<Block> BLOCK_COBALT = registerMetalBlock("block_cobalt", 5.0F, 10.0F);
     public static final DeferredBlock<Block> BLOCK_COMBINE_STEEL = registerMetalBlock("block_combine_steel", 5.0F, 600.0F);

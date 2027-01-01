@@ -1,29 +1,23 @@
 {
-	"display": {
-		"icon": {
-			"item": "hbm:struct_watz_core"
-		},
-		"title": {
-			"translate": "hbm.achievement.progress_watz"
-		},
-		"description": {
-			"translate": "hbm.achievement.progress_watz.desc"
-		}
-	},
-	"parent": "hbm:progress_bismuth",
-	"criteria": {
-        "crafting_table": {
-            "trigger": "minecraft:inventory_changed",
-            "conditions": {
-                "items": [
-                    {
-                        "item": "hbm:struct_watz_core"
-                    }
-                ]
-            }
-        }
+  "display": {
+    "icon": {
+      "id": "minecraft:barrier"
     },
-    "rewards": {
-        "experience": 45
+    "title": {
+      "translate": "hbm.achievement.progress_watz"
+    },
+    "description": {
+      "translate": "hbm.achievement.progress_watz.desc"
+    },
+    "hidden": true
+  },
+  "parent": "hbm:progress_bismuth",
+  "criteria": {
+    "crafting_table": {
+      "trigger": "minecraft:impossible"
     }
+  },
+  "rewards": {
+    "experience": 45
+  }
 }

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": [
+      {
+        "tag": "c:ingots/polymer"
+      },
+      {
+        "tag": "c:ingots/bakelite"
+      }
+    ],
+    "I": {
+      "tag": "c:ingots/desh"
+    }
+  },
+  "pattern": [
+    "  I",
+    " I ",
+    "S  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "hbm:screwdriver_desh"
+  }
+}

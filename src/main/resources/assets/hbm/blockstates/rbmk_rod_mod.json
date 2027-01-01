@@ -1,5 +1,27 @@
 {
-	"variants": {
-		"": { "model": "hbm:block/rbmk_rod_mod" }
-	}
+  "multipart": [
+    {
+      "apply": {
+        "model": "hbm:block/rbmk_rod_mod"
+      }
+    },
+    {
+      "when": {
+        "part": "3",
+        "lid": "concrete"
+      },
+      "apply": {
+        "model": "hbm:block/rbmk_rod_mod_lid"
+      }
+    },
+    {
+      "when": {
+        "part": "3",
+        "lid": "glass"
+      },
+      "apply": {
+        "model": "hbm:block/rbmk_rod_mod_lid_glass"
+      }
+    }
+  ]
 }

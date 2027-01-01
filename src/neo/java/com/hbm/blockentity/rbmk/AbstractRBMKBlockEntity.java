@@ -1,402 +1,270 @@
 package com.hbm.blockentity.rbmk;
 
+import com.hbm.block.rbmk.RBMKColumnBlock;
+import com.hbm.block.rbmk.RBMKLid;
+import com.hbm.config.RBMKConfig;
+import com.hbm.registry.HbmFluids;
+import com.hbm.registry.HbmRBMKBlocks;
+import com.hbm.registry.HbmSoundEvents;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.level.Level;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.*;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
-/**
- * Base block entity for all RBMK reactor components.
- * Handles heat transfer, water/steam mechanics, and meltdown physics.
- */
+/** Heat handling and meltdown shared by all reactor columns, ported from the 1.12.2 TileEntityRBMKBase. */
 public abstract class AbstractRBMKBlockEntity extends BlockEntity {
-    
-    // RBMK column height
-    public static final int RBMK_HEIGHT = 4;
-    
-    // Heat mechanics
-    public double heat = 20.0; // Current temperature in Celsius
-    public double jumpHeight = 0.0; // For lid animation
-    public float downwardSpeed = 0.0F;
-    public boolean falling = false;
-    protected static final byte GRAVITY = 5; // blocks per s^2
-    
-    // Water/Steam mechanics (RealSim mode)
-    public int water = 0;
-    public int steam = 0;
-    public static final int MAX_WATER = 16000 * 20;
-    public static final int MAX_STEAM = 16000 * 20;
-    
-    // Cache for neighbors
-    protected AbstractRBMKBlockEntity[] heatCache = new AbstractRBMKBlockEntity[4];
-    protected static final Direction[] HEAT_DIRECTIONS = {
-        Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST
-    };
-    
-    // Meltdown tracking
-    protected static Set<AbstractRBMKBlockEntity> meltdownColumns = new HashSet<>();
-    
-    public AbstractRBMKBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+    public static final double AMBIENT_HEAT = 20.0D;
+    protected static final int TOP = RBMKColumnBlock.HEIGHT - 1;
+
+    protected double heat = AMBIENT_HEAT;
+
+    protected AbstractRBMKBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
     }
-    
-    // =====CORE MECHANICS=====
-    
-    public void serverTick(Level level, BlockPos pos, BlockState state) {
-        if (level.isClientSide) {
-            return;
-        }
-        
-        // Perform physics simulation
-        transferHeat();
-        boilWater();
-        coolPassively();
-        animateLid();
-        
-        // Check for overheating
-        if (heat > getMaxHeat() * 1.5) {
-            onOverheat();
-        }
-        
-        // Mark dirty to save
+
+    public void serverTick() {
+        moveHeat();
+        heat = Math.max(heat - RBMKConfig.passiveCooling(), AMBIENT_HEAT);
         setChanged();
     }
-    
-    /**
-     * Transfers heat between neighboring RBMK components to equalize temperature.
-     */
-    private void transferHeat() {
-        if (level == null) return;
-        
-        List<AbstractRBMKBlockEntity> neighbors = new ArrayList<>();
-        neighbors.add(this);
-        
-        double totalHeat = this.heat;
-        int totalWater = this.water;
-        int totalSteam = this.steam;
-        
-        // Check all 4 horizontal neighbors
-        for (int i = 0; i < HEAT_DIRECTIONS.length; i++) {
-            Direction dir = HEAT_DIRECTIONS[i];
-            
-            // Invalidate cache if needed
-            if (heatCache[i] != null && heatCache[i].isRemoved()) {
-                heatCache[i] = null;
+
+    public final double getHeat() {
+        return heat;
+    }
+
+    public final void setHeat(double heat) {
+        this.heat = Math.max(heat, AMBIENT_HEAT);
+        setChanged();
+    }
+
+    public double maxHeat() {
+        return 1500.0D;
+    }
+
+    public final RBMKColumnType columnType() {
+        return getBlockState().getBlock() instanceof RBMKColumnBlock column ? column.columnType() : RBMKColumnType.BLANK;
+    }
+
+    public final boolean hasLid() {
+        return !(getBlockState().getBlock() instanceof RBMKColumnBlock column) || column.hasLid(getBlockState());
+    }
+
+    /** Whether fast neutrons passing through leave as slow ones. */
+    public boolean isModerated() {
+        return getBlockState().getBlock() instanceof RBMKColumnBlock column && column.isModerated();
+    }
+
+    /** How much of the flux passing through gets out again, from 0 to 1. */
+    public double fluxPermeability() {
+        return 1.0D;
+    }
+
+    /** Values shown by the console in addition to the heat. */
+    public void writeConsoleData(CompoundTag tag) {
+    }
+
+    @Nullable
+    protected final AbstractRBMKBlockEntity columnAt(BlockPos pos) {
+        return level != null && level.isLoaded(pos) && level.getBlockEntity(pos) instanceof AbstractRBMKBlockEntity rbmk ? rbmk : null;
+    }
+
+    private void moveHeat() {
+        List<AbstractRBMKBlockEntity> members = new ArrayList<>(5);
+        members.add(this);
+        double total = heat;
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
+            AbstractRBMKBlockEntity neighbour = columnAt(worldPosition.relative(direction));
+            if (neighbour != null) {
+                members.add(neighbour);
+                total += neighbour.heat;
             }
-            
-            // Load neighbor if not cached
-            if (heatCache[i] == null) {
-                BlockEntity be = level.getBlockEntity(worldPosition.offset(dir.getNormal()));
-                if (be instanceof AbstractRBMKBlockEntity rbmk) {
-                    heatCache[i] = rbmk;
+        }
+        if (members.size() == 1) {
+            return;
+        }
+
+        double target = total / members.size();
+        double flow = RBMKConfig.columnHeatFlow();
+        for (AbstractRBMKBlockEntity member : members) {
+            member.heat += (target - member.heat) * flow;
+        }
+    }
+
+    /** Destroys every connected column. Columns further inside are flattened more. */
+    public final void meltdown() {
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return;
+        }
+
+        List<AbstractRBMKBlockEntity> columns = connectedColumns();
+        int minX = worldPosition.getX();
+        int maxX = minX;
+        int minZ = worldPosition.getZ();
+        int maxZ = minZ;
+        for (AbstractRBMKBlockEntity column : columns) {
+            minX = Math.min(minX, column.worldPosition.getX());
+            maxX = Math.max(maxX, column.worldPosition.getX());
+            minZ = Math.min(minZ, column.worldPosition.getZ());
+            maxZ = Math.max(maxZ, column.worldPosition.getZ());
+        }
+
+        boolean digamma = false;
+        List<BlockPos> corium = new ArrayList<>();
+        for (AbstractRBMKBlockEntity column : columns) {
+            if (column instanceof RBMKFuelRodBlockEntity rod && rod.hasFuel()) {
+                digamma |= rod.holdsDigammaFuel();
+                corium.add(rod.worldPosition);
+            }
+        }
+
+        int west = minX;
+        int east = maxX;
+        int north = minZ;
+        int south = maxZ;
+        RBMKColumnBlock.withoutLidDrops(() -> {
+            for (AbstractRBMKBlockEntity column : columns) {
+                BlockPos pos = column.worldPosition;
+                int edgeDistance = Math.min(
+                    Math.min(pos.getX() - west, east - pos.getX()),
+                    Math.min(pos.getZ() - north, south - pos.getZ())
+                );
+                column.onMelt(serverLevel, edgeDistance + 1);
+            }
+        });
+
+        Block irradiated = digamma ? HbmRBMKBlocks.PRIBRIS_DIGAMMA.get() : HbmRBMKBlocks.PRIBRIS_RADIATING.get();
+        for (BlockPos center : corium) {
+            for (BlockPos pos : BlockPos.betweenClosed(center.offset(-1, -1, -1), center.offset(1, 1, 1))) {
+                BlockState state = serverLevel.getBlockState(pos);
+                boolean debris = state.is(HbmRBMKBlocks.PRIBRIS.get()) || state.is(HbmRBMKBlocks.PRIBRIS_BURNING.get());
+                if (debris && serverLevel.random.nextInt(3) == 0) {
+                    serverLevel.setBlockAndUpdate(pos.immutable(), irradiated.defaultBlockState());
                 }
             }
-            
-            // Add to calculation
-            if (heatCache[i] != null) {
-                neighbors.add(heatCache[i]);
-                totalHeat += heatCache[i].heat;
-                totalWater += heatCache[i].water;
-                totalSteam += heatCache[i].steam;
+        }
+
+        double centerX = (minX + maxX) / 2.0D + 0.5D;
+        double centerZ = (minZ + maxZ) / 2.0D + 0.5D;
+        double top = worldPosition.getY() + RBMKColumnBlock.HEIGHT;
+        double spread = Math.max(maxX - minX, maxZ - minZ) / 2.0D + 1.0D;
+        serverLevel.sendParticles(ParticleTypes.EXPLOSION_EMITTER, centerX, top, centerZ, 8, spread, 1.0D, spread, 0.0D);
+        serverLevel.sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, centerX, top, centerZ, 150, spread, 3.0D, spread, 0.05D);
+        serverLevel.playSound(null, centerX, top, centerZ, HbmSoundEvents.BLOCK_RBMK_EXPLOSION, SoundSource.BLOCKS, 50.0F, 1.0F);
+    }
+
+    private List<AbstractRBMKBlockEntity> connectedColumns() {
+        List<AbstractRBMKBlockEntity> columns = new ArrayList<>();
+        Set<BlockPos> seen = new HashSet<>();
+        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+        queue.add(worldPosition);
+        seen.add(worldPosition);
+        while (!queue.isEmpty()) {
+            BlockPos pos = queue.remove();
+            AbstractRBMKBlockEntity column = columnAt(pos);
+            if (column == null) {
+                continue;
             }
-        }
-        
-        // Equalize if there are neighbors
-        if (neighbors.size() > 1) {
-            double targetHeat = totalHeat / neighbors.size();
-            double heatFlowRate = 0.1; // Default: 10% per tick
-            
-            int avgWater = totalWater / neighbors.size();
-            int remainderWater = totalWater % neighbors.size();
-            int avgSteam = totalSteam / neighbors.size();
-            int remainderSteam = totalSteam % neighbors.size();
-            
-            // Move heat toward average
-            for (AbstractRBMKBlockEntity rbmk : neighbors) {
-                double delta = targetHeat - rbmk.heat;
-                rbmk.heat += delta * heatFlowRate;
-                rbmk.water = avgWater;
-                rbmk.steam = avgSteam;
-            }
-            
-            // Add remainders to this block
-            this.water += remainderWater;
-            this.steam += remainderSteam;
-        }
-    }
-    
-    /**
-     * Boils water into steam when temperature exceeds 100°C (RealSim mode).
-     */
-    protected void boilWater() {
-        if (heat < 100.0 || water <= 0) {
-            return;
-        }
-        
-        double heatConsumption = 2.0; // Default
-        double availableHeat = (this.heat - 100.0) / heatConsumption;
-        double availableWater = this.water;
-        double availableSpace = MAX_STEAM - this.steam;
-        
-        int processed = (int) Math.floor(Math.min(availableHeat, Math.min(availableWater, availableSpace)));
-        processed = Math.min(processed, 10); // Default boiler speed
-        
-        this.water -= processed;
-        this.steam += processed;
-        this.heat -= processed * heatConsumption;
-    }
-    
-    /**
-     * Applies passive cooling to prevent infinite heat buildup.
-     */
-    protected void coolPassively() {
-        this.heat -= getPassiveCooling();
-        
-        // Clamp to ambient temperature
-        if (heat < 20.0) {
-            heat = 20.0;
-        }
-    }
-    
-    /**
-     * Animates the RBMK lid jumping when overheated.
-     */
-    protected void animateLid() {
-        double jumpTemp = 800.0; // Default jump temperature
-        
-        if (heat <= jumpTemp && !falling) {
-            return;
-        }
-        
-        if (!falling) {
-            // Linear rise
-            if (heat > jumpTemp) {
-                if (jumpHeight > 0 || level.random.nextInt((int)(25.0 * getMaxHeat() / (heat - jumpTemp + 200.0)) + 1) == 0) {
-                    double change = (heat - jumpTemp) * 0.0002;
-                    double heightLimit = (heat - jumpTemp) * 0.002;
-                    
-                    jumpHeight += change;
-                    
-                    if (jumpHeight > heightLimit) {
-                        jumpHeight = heightLimit;
-                        falling = true;
-                    }
+            columns.add(column);
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                BlockPos next = pos.relative(direction);
+                if (seen.add(next)) {
+                    queue.add(next);
                 }
             }
-        } else {
-            // Gravity fall
-            if (jumpHeight > 0) {
-                downwardSpeed += GRAVITY * 0.05F;
-                jumpHeight -= downwardSpeed;
-            } else {
-                jumpHeight = 0;
-                downwardSpeed = 0;
-                falling = false;
-                // Play lid slam sound
-                playLidSound();
+        }
+        return columns;
+    }
+
+    /** @param reduce how many blocks the column loses, counted from the top */
+    protected void onMelt(ServerLevel level, int reduce) {
+        meltToDebris(level, reduce);
+        launchLid(level);
+    }
+
+    protected final void launchLid(ServerLevel level) {
+        if (getBlockState().getValue(RBMKColumnBlock.LID) == RBMKLid.CONCRETE) {
+            launchDebris(level, RBMKColumnBlock.lidItem(RBMKLid.CONCRETE), true);
+        }
+    }
+
+    protected final void meltToDebris(ServerLevel level, int reduce) {
+        reduce = rollReduction(level.random, reduce);
+        int height = TOP + 1 - reduce;
+        for (int part = TOP; part >= 0; part--) {
+            Block block = Blocks.AIR;
+            if (part <= height) {
+                block = reduce > 1 && part == height ? HbmRBMKBlocks.PRIBRIS_BURNING.get() : HbmRBMKBlocks.PRIBRIS.get();
             }
+            level.setBlockAndUpdate(worldPosition.above(part), block.defaultBlockState());
         }
     }
-    
-    // =====ABSTRACT METHODS=====
-    
-    /**
-     * Returns the maximum heat this component can reach before melting.
-     */
-    public abstract double getMaxHeat();
-    
-    /**
-     * Returns the passive cooling rate in degrees per tick.
-     */
-    public abstract double getPassiveCooling();
-    
-    /**
-     * Returns the column type for the RBMK console.
-     */
-    public abstract RBMKColumnType getConsoleType();
-    
-    // =====LID MECHANICS=====
-    
-    public boolean hasLid() {
-        return !isLidRemovable() || getLidDirection() != null;
-    }
-    
-    public boolean isLidRemovable() {
-        return true;
-    }
-    
-    @Nullable
-    public Direction getLidDirection() {
-        return null;
-    }
-    
-    public double getLidHeight() {
-        return jumpHeight;
-    }
-    
-    protected void playLidSound() {
-        if (level != null) {
-            // TODO: Play RBMK lid slam sound
+
+    protected final void meltToCorium(ServerLevel level, int reduce) {
+        reduce = rollReduction(level.random, reduce);
+        BlockState corium = HbmFluids.CORIUM_FLUID.block().get().defaultBlockState();
+        for (int part = TOP; part >= 0; part--) {
+            level.setBlockAndUpdate(worldPosition.above(part), part <= TOP + 1 - reduce ? corium : Blocks.AIR.defaultBlockState());
         }
     }
-    
-    // =====MELTDOWN MECHANICS=====
-    
-    /**
-     * Initiates a full RBMK meltdown - the worst-case scenario.
-     */
-    public void initiateMeltdown() {
-        if (level == null || level.isClientSide) {
-            return;
-        }
-        
-        meltdownColumns.clear();
-        collectAllConnectedColumns(worldPosition.getX(), worldPosition.getY(), worldPosition.getZ());
-        
-        // Calculate bounds
-        int minX = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE;
-        int minZ = Integer.MAX_VALUE, maxZ = Integer.MIN_VALUE;
-        
-        for (AbstractRBMKBlockEntity rbmk : meltdownColumns) {
-            minX = Math.min(minX, rbmk.worldPosition.getX());
-            maxX = Math.max(maxX, rbmk.worldPosition.getX());
-            minZ = Math.min(minZ, rbmk.worldPosition.getZ());
-            maxZ = Math.max(maxZ, rbmk.worldPosition.getZ());
-        }
-        
-        // Destroy all RBMK components
-        for (AbstractRBMKBlockEntity rbmk : meltdownColumns) {
-            int distFromMinX = rbmk.worldPosition.getX() - minX;
-            int distFromMaxX = maxX - rbmk.worldPosition.getX();
-            int distFromMinZ = rbmk.worldPosition.getZ() - minZ;
-            int distFromMaxZ = maxZ - rbmk.worldPosition.getZ();
-            
-            int minDist = Math.min(distFromMinX, Math.min(distFromMaxX, 
-                           Math.min(distFromMinZ, distFromMaxZ)));
-            
-            rbmk.meltComponent(minDist + 1);
-        }
-        
-        // Spawn corium and radiation
-        spawnCorium();
-        spawnRadiation();
-        
-        // Clear tracking
-        meltdownColumns.clear();
+
+    private static int rollReduction(RandomSource random, int reduce) {
+        reduce = Mth.clamp(reduce, 1, TOP);
+        return random.nextInt(3) == 0 ? reduce + 1 : reduce;
     }
-    
-    /**
-     * Collects all connected RBMK columns for meltdown calculation.
-     */
-    private void collectAllConnectedColumns(int x, int y, int z) {
-        if (level == null) return;
-        
-        BlockEntity be = level.getBlockEntity(new BlockPos(x, y, z));
-        if (be instanceof AbstractRBMKBlockEntity rbmk) {
-            if (!meltdownColumns.contains(rbmk)) {
-                meltdownColumns.add(rbmk);
-                
-                // Recurse in all 4 directions
-                collectAllConnectedColumns(x + 1, y, z);
-                collectAllConnectedColumns(x - 1, y, z);
-                collectAllConnectedColumns(x, y, z + 1);
-                collectAllConnectedColumns(x, y, z - 1);
-            }
+
+    protected final void launchDebris(ServerLevel level, ItemLike item, int count) {
+        for (int i = 0; i < count; i++) {
+            launchDebris(level, new ItemStack(item), false);
         }
     }
-    
-    /**
-     * Melts this RBMK component during a meltdown.
-     */
-    protected void meltComponent(int distanceFromEdge) {
-        if (level == null) return;
-        
-        int height = getColumnHeight();
-        int destroyCount = Math.min(distanceFromEdge, height);
-        destroyCount = Math.max(1, destroyCount);
-        
-        // TODO: Convert to debris/corium when blocks are registered
+
+    private void launchDebris(ServerLevel level, ItemStack stack, boolean lid) {
+        RandomSource random = level.random;
+        double spread = lid ? 0.125D : 0.25D;
+        ItemEntity debris = new ItemEntity(
+            level,
+            worldPosition.getX() + 0.5D,
+            worldPosition.getY() + RBMKColumnBlock.HEIGHT + 0.5D,
+            worldPosition.getZ() + 0.5D,
+            stack,
+            random.nextGaussian() * spread,
+            (lid ? 1.0D : 0.5D) + random.nextDouble() * 1.5D,
+            random.nextGaussian() * spread
+        );
+        debris.setPickUpDelay(40);
+        level.addFreshEntity(debris);
     }
-    
-    protected void spawnCorium() {
-        // TODO: Spawn corium blocks at the base
-    }
-    
-    protected void spawnRadiation() {
-        // TODO: Spawn radiation effect
-    }
-    
-    /**
-     * Called when temperature exceeds critical threshold.
-     */
-    protected void onOverheat() {
-        if (level == null) return;
-        
-        // TODO: Spawn lava
-    }
-    
-    // =====FINDING CORE ENTITY=====
-    
-    /**
-     * Finds the core RBMK block entity for this column.
-     */
-    @Nullable
-    public AbstractRBMKBlockEntity getCoreEntity() {
-        if (level == null) return null;
-        
-        // Search downward to find the base of the column
-        for (int i = 0; i <= RBMK_HEIGHT; i++) {
-            BlockPos checkPos = new BlockPos(worldPosition.getX(), worldPosition.getY() - i, worldPosition.getZ());
-            BlockEntity be = level.getBlockEntity(checkPos);
-            
-            if (be instanceof AbstractRBMKBlockEntity rbmk && rbmk.isCoreBlock()) {
-                return rbmk;
-            }
-        }
-        
-        return this;
-    }
-    
-    /**
-     * Whether this block entity is the core (bottom) of the RBMK column.
-     */
-    public boolean isCoreBlock() {
-        return true;
-    }
-    
-    public int getColumnHeight() {
-        return RBMK_HEIGHT;
-    }
-    
-    // =====NBT=====
-    
+
     @Override
-    protected void saveAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        
-        tag.putDouble("heat", heat);
-        tag.putDouble("jumpHeight", jumpHeight);
-        tag.putInt("water", water);
-        tag.putInt("steam", steam);
-        tag.putBoolean("falling", falling);
-        tag.putFloat("downwardSpeed", downwardSpeed);
-    }
-    
-    @Override
-    protected void loadAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        
-        heat = tag.getDouble("heat");
-        jumpHeight = tag.getDouble("jumpHeight");
-        water = tag.getInt("water");
-        steam = tag.getInt("steam");
-        falling = tag.getBoolean("falling");
-        downwardSpeed = tag.getFloat("downwardSpeed");
+        heat = tag.contains("heat") ? tag.getDouble("heat") : AMBIENT_HEAT;
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.putDouble("heat", heat);
     }
 }

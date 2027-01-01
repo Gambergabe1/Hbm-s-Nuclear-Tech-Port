@@ -1,5 +1,27 @@
 {
-	"variants": {
-		"": { "model": "hbm:block/rbmk_reflector" }
-	}
+  "multipart": [
+    {
+      "apply": {
+        "model": "hbm:block/rbmk_reflector"
+      }
+    },
+    {
+      "when": {
+        "part": "3",
+        "lid": "concrete"
+      },
+      "apply": {
+        "model": "hbm:block/rbmk_reflector_lid"
+      }
+    },
+    {
+      "when": {
+        "part": "3",
+        "lid": "glass"
+      },
+      "apply": {
+        "model": "hbm:block/rbmk_reflector_lid_glass"
+      }
+    }
+  ]
 }

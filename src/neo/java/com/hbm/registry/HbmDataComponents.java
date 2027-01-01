@@ -1,7 +1,9 @@
 package com.hbm.registry;
 
 import com.hbm.HbmNuclearTech;
+import com.hbm.rbmk.RBMKFuelState;
 import com.mojang.serialization.Codec;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -18,6 +20,9 @@ public final class HbmDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Float>> ITEM_RADIATION = register("item_radiation", builder -> builder.persistent(Codec.FLOAT).networkSynchronized(ByteBufCodecs.FLOAT));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<CompoundTag>> ARMOR_MODS = register("armor_mods", builder -> builder.persistent(CompoundTag.CODEC).networkSynchronized(ByteBufCodecs.COMPOUND_TAG));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<CompoundTag>> GAS_MASK_FILTER = register("gas_mask_filter", builder -> builder.persistent(CompoundTag.CODEC).networkSynchronized(ByteBufCodecs.COMPOUND_TAG));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<RBMKFuelState>> RBMK_FUEL = register("rbmk_fuel", builder -> builder.persistent(RBMKFuelState.CODEC).networkSynchronized(RBMKFuelState.STREAM_CODEC));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> RBMK_PELLET_GRADE = register("rbmk_pellet_grade", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<BlockPos>> RBMK_LINK = register("rbmk_link", builder -> builder.persistent(BlockPos.CODEC).networkSynchronized(BlockPos.STREAM_CODEC));
 
     private static <T> DeferredHolder<DataComponentType<?>, DataComponentType<T>> register(String name, UnaryOperator<DataComponentType.Builder<T>> builder) {
         return COMPONENTS.register(name, () -> builder.apply(DataComponentType.builder()).build());

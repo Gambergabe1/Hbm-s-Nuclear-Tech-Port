@@ -1,29 +1,23 @@
 {
-	"display": {
-		"icon": {
-			"item": "hbm:machine_chemplant"
-		},
-		"title": {
-			"translate": "hbm.achievement.progress_chemplant"
-		},
-		"description": {
-			"translate": "hbm.achievement.progress_chemplant.desc"
-		}
-	},
-	"parent": "hbm:progress_soldering",
-	"criteria": {
-        "crafting_table": {
-            "trigger": "minecraft:inventory_changed",
-            "conditions": {
-                "items": [
-                    {
-                        "item": "hbm:machine_chemplant"
-                    }
-                ]
-            }
-        }
+  "display": {
+    "icon": {
+      "id": "minecraft:barrier"
     },
-    "rewards": {
-        "experience": 20
+    "title": {
+      "translate": "hbm.achievement.progress_chemplant"
+    },
+    "description": {
+      "translate": "hbm.achievement.progress_chemplant.desc"
+    },
+    "hidden": true
+  },
+  "parent": "hbm:progress_soldering",
+  "criteria": {
+    "crafting_table": {
+      "trigger": "minecraft:impossible"
     }
+  },
+  "rewards": {
+    "experience": 20
+  }
 }

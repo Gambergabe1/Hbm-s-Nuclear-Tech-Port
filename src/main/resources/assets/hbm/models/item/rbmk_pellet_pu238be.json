@@ -1,6 +1,62 @@
 {
-	"parent": "item/generated",
-	"textures": {
-		"layer0": "hbm:items/rbmk_pellet_pu238be"
-	}
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "hbm:items/rbmk_pellet_pu238be"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "hbm:grade": 0.09000000000000001
+      },
+      "model": "hbm:item/rbmk_pellet_pu238be_e1"
+    },
+    {
+      "predicate": {
+        "hbm:grade": 0.19
+      },
+      "model": "hbm:item/rbmk_pellet_pu238be_e2"
+    },
+    {
+      "predicate": {
+        "hbm:grade": 0.29
+      },
+      "model": "hbm:item/rbmk_pellet_pu238be_e3"
+    },
+    {
+      "predicate": {
+        "hbm:grade": 0.39
+      },
+      "model": "hbm:item/rbmk_pellet_pu238be_e4"
+    },
+    {
+      "predicate": {
+        "hbm:grade": 0.49
+      },
+      "model": "hbm:item/rbmk_pellet_pu238be_e0_xe"
+    },
+    {
+      "predicate": {
+        "hbm:grade": 0.59
+      },
+      "model": "hbm:item/rbmk_pellet_pu238be_e1_xe"
+    },
+    {
+      "predicate": {
+        "hbm:grade": 0.69
+      },
+      "model": "hbm:item/rbmk_pellet_pu238be_e2_xe"
+    },
+    {
+      "predicate": {
+        "hbm:grade": 0.79
+      },
+      "model": "hbm:item/rbmk_pellet_pu238be_e3_xe"
+    },
+    {
+      "predicate": {
+        "hbm:grade": 0.89
+      },
+      "model": "hbm:item/rbmk_pellet_pu238be_e4_xe"
+    }
+  ]
 }

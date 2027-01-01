@@ -153,7 +153,10 @@ public final class HbmCreativeTabs {
         "control",
         "itemGroup.tabControl",
         () -> new ItemStack(Items.REDSTONE),
-        (Consumer<CreativeModeTab.Output>) HbmItems::addDynamicControlTabItems,
+        (Consumer<CreativeModeTab.Output>) output -> {
+            HbmItems.addDynamicControlTabItems(output);
+            HbmRBMKItems.addControlTabItems(output);
+        },
         sup(Items.REDSTONE),
         sup(Items.REPEATER),
         sup(Items.BLAZE_POWDER),
@@ -424,6 +427,7 @@ public final class HbmCreativeTabs {
         "machine",
         "itemGroup.tabMachine",
         () -> new ItemStack(HbmBlocks.MACHINE_PRESS.get()),
+        (Consumer<CreativeModeTab.Output>) HbmRBMKItems::addBlockItems,
         HbmBlocks.MACHINE_PRESS,
         HbmBlocks.MACHINE_EPRESS,
         HbmBlocks.MACHINE_ELECTRIC_FURNACE,

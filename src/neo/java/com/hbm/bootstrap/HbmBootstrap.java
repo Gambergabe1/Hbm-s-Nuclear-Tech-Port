@@ -40,6 +40,8 @@ public final class HbmBootstrap {
             modEventBus.addListener(HbmClientEvents::registerMenuScreens);
             modEventBus.addListener(HbmClientEvents::registerClientExtensions);
             modEventBus.addListener(HbmClientEvents::registerItemColors);
+            modEventBus.addListener(HbmClientEvents::registerAdditionalModels);
+            modEventBus.addListener(HbmClientEvents::clientSetup);
             NeoForge.EVENT_BUS.addListener(HbmClientInput::onClientTick);
             NeoForge.EVENT_BUS.addListener(HbmClientEvents::onClientLogout);
         }

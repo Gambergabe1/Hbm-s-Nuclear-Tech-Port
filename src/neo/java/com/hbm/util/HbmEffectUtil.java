@@ -6,11 +6,16 @@ import com.hbm.armor.HbmHazardClass;
 import com.hbm.attachment.HbmAttachmentAccess;
 import com.hbm.registry.HbmMobEffects;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
@@ -38,6 +43,38 @@ public final class HbmEffectUtil {
         }
 
         HbmAttachmentAccess.living(livingEntity).increaseRads(baseRads * getRadiationMultiplier(livingEntity));
+    }
+
+    /**
+     * Irradiates and burns everything in range, weakened by distance and by the blast resistance of blocks in between.
+     *
+     * @param rads radiation at a distance of one block; creative and spectator players are exempt
+     * @param fire fire damage at a distance of one block; any solid cover stops it
+     */
+    public static void radiate(ServerLevel level, Vec3 center, double range, float rads, float fire) {
+        for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, new AABB(center, center).inflate(range))) {
+            Vec3 path = target.getEyePosition().subtract(center);
+            double distance = path.length();
+            if (distance > range || target instanceof Player player && (player.isCreative() || player.isSpectator())) {
+                continue;
+            }
+
+            Vec3 step = path.normalize();
+            float resistance = 0.0F;
+            for (int i = 1; i < distance; i++) {
+                resistance += level.getBlockState(BlockPos.containing(center.add(step.scale(i)))).getBlock().getExplosionResistance();
+            }
+            resistance = Math.max(resistance, 1.0F);
+
+            double effective = Math.max(distance, range * 0.05D);
+            applyRadiation(target, (float) (rads / (effective * effective * Math.sqrt(resistance))));
+
+            float burn = (float) (fire / (effective * effective * effective));
+            if (burn > 0.025F && resistance < 2.0F) {
+                target.hurt(level.damageSources().inFire(), burn);
+                target.igniteForSeconds(5.0F);
+            }
+        }
     }
 
     public static void applyGasExposure(LivingEntity livingEntity, HbmHazardClass hazard) {

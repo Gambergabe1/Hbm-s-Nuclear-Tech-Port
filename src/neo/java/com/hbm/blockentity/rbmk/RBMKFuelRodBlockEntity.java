@@ -1,226 +1,307 @@
 package com.hbm.blockentity.rbmk;
 
-import com.hbm.api.radiation.IRadiationSource;
+import com.hbm.block.rbmk.RBMKColumnBlock;
+import com.hbm.config.RBMKConfig;
 import com.hbm.config.RadiationConfig;
+import com.hbm.item.rbmk.RBMKFuelRodItem;
+import com.hbm.menu.rbmk.RBMKFuelRodMenu;
+import com.hbm.rbmk.NeutronType;
+import com.hbm.rbmk.RBMKFuel;
+import com.hbm.rbmk.RBMKFuelState;
+import com.hbm.registry.HbmItems;
 import com.hbm.registry.HbmRBMKBlocks;
+import com.hbm.registry.HbmRBMKItems;
+import com.hbm.util.HbmEffectUtil;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * RBMK fuel rod block entity.
- * Generates heat through nuclear fission and depletes fuel over time.
- * Emits radiation based on neutron flux and fuel amount.
+ * Burns a fuel rod with the flux it received since the last tick and sends the result to the four sides.
+ * Ported from the 1.12.2 TileEntityRBMKRod.
  */
-public class RBMKFuelRodBlockEntity extends AbstractRBMKBlockEntity implements IRadiationSource {
-    
-    // Fuel tracking
-    private double fuelAmount = 100.0; // Percentage (0-100)
-    private double depletionRate = 0.001; // Fuel consumed per tick at full power
-    
-    // Neutron flux (chain reaction intensity)
-    private double neutronFlux = 0.0;
-    private double targetNeutronFlux = 0.0;
-    
-    // Heat generation
-    private double heatGeneration = 0.0;
-    
-    public RBMKFuelRodBlockEntity(BlockPos pos, BlockState state) {
-        super(HbmRBMKBlocks.RBMK_FUEL_ROD_BE.get(), pos, state);
-    }
-    
-    @Override
-    public void serverTick(Level level, BlockPos pos, BlockState state) {
-        super.serverTick(level, pos, state);
-        
-        // Calculate neutron flux based on surrounding fuel rods
-        calculateNeutronFlux();
-        
-        // Generate heat from fission
-        generateHeat();
-        
-        // Deplete fuel
-        depleteFuel();
-        
-        // Check for criticality
-        if (neutronFlux > 1000.0) {
-            heat += neutronFlux * 0.01;
-        }
-    }
-    
-    /**
-     * Calculates neutron flux from surrounding fuel rods.
-     */
-    private void calculateNeutronFlux() {
-        int adjacentFuelRods = countAdjacentFuelRods();
-        
-        // Base flux from self
-        double selfFlux = fuelAmount > 0 ? 10.0 : 0.0;
-        
-        // Flux from neighbors
-        double neighborFlux = adjacentFuelRods * 5.0;
-        
-        // Moderator bonus
-        double moderatorBonus = countAdjacentModerators() * 2.0;
-        
-        // Control rod absorption (clamped so 2+ adjacent rods can fully suppress
-        // the reaction without driving flux negative)
-        double controlRodAbsorption = Math.min(1.0, countAdjacentControlRods() * 0.5);
+public class RBMKFuelRodBlockEntity extends AbstractRBMKBlockEntity implements Container, MenuProvider {
+    private static final int LEAK_INTERVAL = 20;
 
-        // Calculate target flux
-        targetNeutronFlux = (selfFlux + neighborFlux + moderatorBonus) * (1.0 - controlRodAbsorption);
-        
-        // Smooth flux changes
-        double fluxChangeSpeed = 0.05;
-        neutronFlux += (targetNeutronFlux - neutronFlux) * fluxChangeSpeed;
+    private ItemStack rod = ItemStack.EMPTY;
+    private double fluxFast;
+    private double fluxSlow;
+    private double fluxOut;
+    /** Radiation that escaped the reactor since it was last applied to nearby entities. */
+    private double leakedRadiation;
+
+    public RBMKFuelRodBlockEntity(BlockPos pos, BlockState state) {
+        super(HbmRBMKBlocks.RBMK_ROD_BE.get(), pos, state);
     }
-    
-    /**
-     * Generates heat based on neutron flux.
-     */
-    private void generateHeat() {
-        if (fuelAmount <= 0) {
-            heatGeneration = 0;
-            return;
-        }
-        
-        heatGeneration = neutronFlux * 0.1;
-        this.heat += heatGeneration;
-    }
-    
-    /**
-     * Depletes fuel based on neutron flux.
-     */
-    private void depleteFuel() {
-        if (fuelAmount <= 0 || neutronFlux <= 0) {
-            return;
-        }
-        
-        double depletion = depletionRate * neutronFlux * 0.01;
-        fuelAmount = Math.max(0, fuelAmount - depletion);
-    }
-    
-    /**
-     * Counts adjacent fuel rods.
-     */
-    private int countAdjacentFuelRods() {
-        if (level == null) return 0;
-        
-        int count = 0;
-        for (Direction dir : HEAT_DIRECTIONS) {
-            BlockEntity be = level.getBlockEntity(worldPosition.offset(dir.getNormal()));
-            if (be instanceof RBMKFuelRodBlockEntity) {
-                count++;
-            }
-        }
-        return count;
-    }
-    
-    /**
-     * Counts adjacent moderator blocks.
-     */
-    private int countAdjacentModerators() {
-        if (level == null) return 0;
-        
-        int count = 0;
-        for (Direction dir : HEAT_DIRECTIONS) {
-            BlockEntity be = level.getBlockEntity(worldPosition.offset(dir.getNormal()));
-            if (be instanceof RBMKModeratorBlockEntity) {
-                count++;
-            }
-        }
-        return count;
-    }
-    
-    /**
-     * Counts adjacent control rods.
-     */
-    private int countAdjacentControlRods() {
-        if (level == null) return 0;
-        
-        int count = 0;
-        for (Direction dir : HEAT_DIRECTIONS) {
-            BlockEntity be = level.getBlockEntity(worldPosition.offset(dir.getNormal()));
-            if (be instanceof RBMKControlRodBlockEntity controlRod) {
-                count += controlRod.getInsertionLevel() / 100.0;
-            }
-        }
-        return count;
-    }
-    
-    @Override
-    public double getMaxHeat() {
-        return 2500.0;
-    }
-    
-    @Override
-    public double getPassiveCooling() {
-        return 5.0;
-    }
-    
-    @Override
-    public RBMKColumnType getConsoleType() {
-        return RBMKColumnType.FUEL_ROD;
-    }
-    
-    @Override
-    public boolean isCoreBlock() {
-        return true;
-    }
-    
-    // =====GETTERS/SETTERS=====
-    
-    public double getFuelAmount() {
-        return fuelAmount;
-    }
-    
-    public double getNeutronFlux() {
-        return neutronFlux;
-    }
-    
-    public double getHeatGeneration() {
-        return heatGeneration;
-    }
-    
+
     public boolean hasFuel() {
-        return fuelAmount > 0;
+        return rod.getItem() instanceof RBMKFuelRodItem;
     }
-    
-    // =====RADIATION SOURCE IMPLEMENTATION=====
-    
-    @Override
-    public double getRadiationStrength() {
-        if (!RadiationConfig.rbmkRadiationEnabled()) {
-            return 0.0;
+
+    boolean holdsDigammaFuel() {
+        return rod.is(HbmRBMKItems.RBMK_FUEL_DRX);
+    }
+
+    public double getFluxOut() {
+        return fluxOut;
+    }
+
+    public void receiveFlux(NeutronType type, double flux) {
+        if (type == NeutronType.SLOW) {
+            fluxSlow += flux;
+        } else {
+            fluxFast += flux;
         }
-        
-        // Radiation scales with neutron flux and fuel amount
-        double baseRadiation = neutronFlux * 0.01; // Scale to reasonable levels
-        double fuelFactor = fuelAmount / 100.0;
-        
-        return baseRadiation * fuelFactor * RadiationConfig.rbmkRadiationMultiplier();
     }
-    
+
     @Override
-    public boolean isRadiationActive() {
-        return RadiationConfig.rbmkRadiationEnabled() && hasFuel() && neutronFlux > 0;
+    public void serverTick() {
+        if (!(rod.getItem() instanceof RBMKFuelRodItem item)) {
+            fluxFast = 0.0D;
+            fluxSlow = 0.0D;
+            fluxOut = 0.0D;
+            super.serverTick();
+            applyLeakedRadiation();
+            return;
+        }
+
+        RBMKFuel fuel = item.fuel();
+        RBMKFuel.BurnResult burned = fuel.burn(item.state(rod), fuel.usableFlux(fluxFast, fluxSlow));
+        RBMKFuel.HeatResult heated = fuel.provideHeat(fuel.diffuseHeat(burned.state()), heat);
+        RBMKFuelState state = heated.state();
+        RBMKFuelRodItem.setState(rod, state);
+        fluxOut = burned.outFlux();
+        heat += heated.heat();
+
+        double received = fluxFast + fluxSlow;
+        leakedRadiation += received * 0.05D * (hasLid() ? state.meltdown() * 0.01D : 1.0D);
+
+        super.serverTick();
+        // Cleared before spreading, so that what reflectors send back counts for the next tick.
+        fluxFast = 0.0D;
+        fluxSlow = 0.0D;
+
+        if (heat > maxHeat()) {
+            meltdown();
+            return;
+        }
+        if (fluxOut > 0.0D) {
+            spreadFlux(isModerated() ? NeutronType.SLOW : fuel.splitsInto());
+        }
+        applyLeakedRadiation();
     }
-    
-    @Override
-    public BlockPos getSourcePosition() {
-        return worldPosition;
+
+    private void spreadFlux(NeutronType emitted) {
+        int range = RBMKConfig.fluxRange();
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
+            NeutronType type = emitted;
+            double flux = fluxOut;
+            for (int distance = 1; distance <= range && flux > 0.0D; distance++) {
+                BlockPos pos = worldPosition.relative(direction, distance);
+                AbstractRBMKBlockEntity column = columnAt(pos);
+                if (column == null) {
+                    leakFlux(pos, flux);
+                    break;
+                }
+
+                if (!column.hasLid()) {
+                    leakedRadiation += flux * 0.05D;
+                }
+                if (column.isModerated()) {
+                    type = NeutronType.SLOW;
+                }
+                flux *= Math.clamp(column.fluxPermeability(), 0.0D, 1.0D);
+                if (flux <= 0.0D) {
+                    break;
+                }
+
+                if (column instanceof RBMKFuelRodBlockEntity other && other.hasFuel()) {
+                    other.receiveFlux(type, flux);
+                    break;
+                }
+                if (column.columnType() == RBMKColumnType.REFLECTOR) {
+                    receiveFlux(isModerated() ? NeutronType.SLOW : type, flux);
+                    break;
+                }
+                if (column.columnType() == RBMKColumnType.ABSORBER) {
+                    break;
+                }
+            }
+        }
     }
-    
-    @Override
-    public double getRadiationRange() {
-        return RadiationConfig.rbmkRadiationRange();
+
+    /** Flux leaving the reactor is harmless only where solid blocks cover the full height of the column. */
+    private void leakFlux(BlockPos pos, double flux) {
+        if (level == null || !level.isLoaded(pos)) {
+            return;
+        }
+        int open = 0;
+        for (int part = 0; part < RBMKColumnBlock.HEIGHT; part++) {
+            BlockPos checked = pos.above(part);
+            if (!level.getBlockState(checked).isSolidRender(level, checked)) {
+                open++;
+            }
+        }
+        leakedRadiation += flux * 0.05D * open / RBMKColumnBlock.HEIGHT;
     }
-    
+
+    private void applyLeakedRadiation() {
+        if (!(level instanceof ServerLevel serverLevel) || level.getGameTime() % LEAK_INTERVAL != 0L) {
+            return;
+        }
+        double rads = leakedRadiation * RadiationConfig.rbmkRadiationMultiplier();
+        leakedRadiation = 0.0D;
+        if (rads > 0.0D && RadiationConfig.rbmkRadiationEnabled()) {
+            HbmEffectUtil.radiate(
+                serverLevel,
+                worldPosition.above(RBMKColumnBlock.HEIGHT).getCenter(),
+                RadiationConfig.rbmkRadiationRange(),
+                (float) rads,
+                0.0F
+            );
+        }
+    }
+
     @Override
-    public IRadiationSource.RadiationType getRadiationType() {
-        // RBMKs emit primarily gamma radiation
-        return IRadiationSource.RadiationType.GAMMA;
+    protected void onMelt(ServerLevel level, int reduce) {
+        boolean hadFuel = hasFuel();
+        rod = ItemStack.EMPTY;
+        if (hadFuel) {
+            meltToCorium(level, reduce);
+            launchDebris(level, HbmItems.DEBRIS_FUEL, 1 + level.random.nextInt(RBMKColumnBlock.HEIGHT));
+        } else {
+            meltToDebris(level, reduce);
+        }
+        launchDebris(level, HbmItems.DEBRIS_METAL, 1);
+        launchLid(level);
+    }
+
+    @Override
+    public void writeConsoleData(CompoundTag tag) {
+        tag.putDouble("flux", fluxOut);
+        if (rod.getItem() instanceof RBMKFuelRodItem item) {
+            RBMKFuelState state = item.state(rod);
+            tag.putString("rod_name", rod.getDescriptionId());
+            tag.putDouble("enrichment", item.fuel().enrichment(state));
+            tag.putDouble("xenon", state.xenon());
+            tag.putDouble("c_heat", state.hullHeat());
+            tag.putDouble("c_core_heat", state.coreHeat());
+            tag.putDouble("c_max_heat", item.fuel().meltingPoint());
+            tag.putDouble("meltdown", state.meltdown());
+        }
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        rod = ItemStack.parseOptional(registries, tag.getCompound("rod"));
+        fluxFast = tag.getDouble("flux_fast");
+        fluxSlow = tag.getDouble("flux_slow");
+        fluxOut = tag.getDouble("flux_out");
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put("rod", rod.saveOptional(registries));
+        tag.putDouble("flux_fast", fluxFast);
+        tag.putDouble("flux_slow", fluxSlow);
+        tag.putDouble("flux_out", fluxOut);
+    }
+
+    @Override
+    public Component getDisplayName() {
+        return Component.translatable("container.rbmkRod");
+    }
+
+    @Override
+    public AbstractContainerMenu createMenu(int containerId, Inventory inventory, Player player) {
+        return new RBMKFuelRodMenu(containerId, inventory, this);
+    }
+
+    @Override
+    public int getContainerSize() {
+        return 1;
+    }
+
+    @Override
+    public int getMaxStackSize() {
+        return 1;
+    }
+
+    @Override
+    public boolean isEmpty() {
+        return rod.isEmpty();
+    }
+
+    @Override
+    public ItemStack getItem(int slot) {
+        return slot == 0 ? rod : ItemStack.EMPTY;
+    }
+
+    @Override
+    public ItemStack removeItem(int slot, int amount) {
+        if (slot != 0 || amount <= 0 || rod.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack removed = rod.split(amount);
+        setChanged();
+        return removed;
+    }
+
+    @Override
+    public ItemStack removeItemNoUpdate(int slot) {
+        if (slot != 0) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack removed = rod;
+        rod = ItemStack.EMPTY;
+        return removed;
+    }
+
+    @Override
+    public void setItem(int slot, ItemStack stack) {
+        if (slot == 0) {
+            rod = stack;
+            rod.limitSize(getMaxStackSize(stack));
+            setChanged();
+        }
+    }
+
+    @Override
+    public boolean canPlaceItem(int slot, ItemStack stack) {
+        return stack.getItem() instanceof RBMKFuelRodItem;
+    }
+
+    /** A rod whose hull has started to fail is stuck for automation. */
+    public boolean canExtract() {
+        return !(rod.getItem() instanceof RBMKFuelRodItem item) || item.state(rod).meltdown() <= 0.0D;
+    }
+
+    @Override
+    public boolean canTakeItem(Container target, int slot, ItemStack stack) {
+        return canExtract();
+    }
+
+    @Override
+    public boolean stillValid(Player player) {
+        return Container.stillValidBlockEntity(this, player, RBMKColumnBlock.HEIGHT + 4.0F);
+    }
+
+    @Override
+    public void clearContent() {
+        rod = ItemStack.EMPTY;
+        setChanged();
     }
 }

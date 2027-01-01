@@ -1,6 +1,83 @@
 {
-	"parent": "block/cube_all",
-	"textures": {
-		"all": "hbm:blocks/rbmk/rbmk_element"
-	}
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "hbm:blocks/rbmk/rbmk_side",
+    "t": "hbm:blocks/rbmk/rbmk_control_mod"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#t",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#t",
+          "cullface": "south"
+        },
+        "east": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#t",
+          "cullface": "east"
+        },
+        "west": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#t",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#t",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "texture": "#t",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
 }

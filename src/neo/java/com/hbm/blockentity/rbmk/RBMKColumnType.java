@@ -1,43 +1,22 @@
 package com.hbm.blockentity.rbmk;
 
-/**
- * Enumerates the different types of RBMK columns.
- */
+/** What a column is, and where its icon sits in the console texture. */
 public enum RBMKColumnType {
-    
-    BLANK,
-    FUEL_ROD,
-    CONTROL_ROD,
-    REFLECTOR,
-    MODERATOR,
-    ABSORBER,
-    BOILER,
-    OUTGASSER,
-    HEATER,
-    COOLER,
-    STORAGE,
-    CONSOLE,
-    INLET,
-    OUTLET;
-    
-    /**
-     * Whether this column type generates heat.
-     */
-    public boolean generatesHeat() {
-        return this == FUEL_ROD || this == HEATER;
+    BLANK(0),
+    FUEL(10),
+    CONTROL(20),
+    BOILER(40),
+    MODERATOR(50),
+    ABSORBER(60),
+    REFLECTOR(70);
+
+    private final int consoleTextureX;
+
+    RBMKColumnType(int consoleTextureX) {
+        this.consoleTextureX = consoleTextureX;
     }
-    
-    /**
-     * Whether this column type produces steam.
-     */
-    public boolean producesSteam() {
-        return this == BOILER;
-    }
-    
-    /**
-     * Whether this column type absorbs neutrons.
-     */
-    public boolean absorbsNeutrons() {
-        return this == CONTROL_ROD || this == ABSORBER;
+
+    public int consoleTextureX() {
+        return consoleTextureX;
     }
 }

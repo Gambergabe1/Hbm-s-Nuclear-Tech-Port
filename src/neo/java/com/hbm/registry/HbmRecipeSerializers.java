@@ -2,6 +2,7 @@ package com.hbm.registry;
 
 import com.hbm.HbmNuclearTech;
 import com.hbm.recipe.PressRecipe;
+import com.hbm.recipe.RBMKPelletRecipe;
 import com.hbm.recipe.ShredderRecipe;
 
 import net.minecraft.core.registries.Registries;
@@ -27,6 +28,9 @@ public final class HbmRecipeSerializers {
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, PressRecipe.Serializer> PRESSING_SERIALIZER =
         RECIPE_SERIALIZERS.register("pressing", PressRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<RBMKPelletRecipe>> RBMK_PELLET_SERIALIZER =
+        RECIPE_SERIALIZERS.register("rbmk_pellets", () -> new net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<>(RBMKPelletRecipe::new));
 
     private HbmRecipeSerializers() {
     }

@@ -8,6 +8,7 @@ import com.hbm.network.payload.KeybindStatePayload;
 import com.hbm.network.payload.LivingAttachmentPayload;
 import com.hbm.network.payload.PlayerAttachmentPayload;
 import com.hbm.network.payload.PressMachineStatePayload;
+import com.hbm.network.payload.RBMKConsolePayload;
 import com.hbm.network.payload.SurveyStatePayload;
 
 import net.minecraft.core.BlockPos;
@@ -20,6 +21,8 @@ import net.minecraft.world.level.ChunkPos;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
+
+import java.util.BitSet;
 
 public final class HbmNetwork {
     public static final String PROTOCOL_VERSION = "1";
@@ -37,6 +40,7 @@ public final class HbmNetwork {
         registrar.playToClient(SurveyStatePayload.TYPE, SurveyStatePayload.STREAM_CODEC, SurveyStatePayload::handle);
         registrar.playToServer(KeybindStatePayload.TYPE, KeybindStatePayload.STREAM_CODEC, KeybindStatePayload::handle);
         registrar.playToServer(BarrelModePayload.TYPE, BarrelModePayload.STREAM_CODEC, BarrelModePayload::handle);
+        registrar.playToServer(RBMKConsolePayload.TYPE, RBMKConsolePayload.STREAM_CODEC, RBMKConsolePayload::handle);
     }
 
     public static void syncPlayerAttachment(ServerPlayer player) {
@@ -94,6 +98,10 @@ public final class HbmNetwork {
 
     public static void cycleBarrelMode(BlockPos pos) {
         PacketDistributor.sendToServer(new BarrelModePayload(pos));
+    }
+
+    public static void sendConsoleAction(BlockPos pos, RBMKConsolePayload.Action action, int value, BitSet selection) {
+        PacketDistributor.sendToServer(new RBMKConsolePayload(pos, action, value, selection));
     }
 
     public static void sendSurveyState(ServerLevel level, int rbmkHeight) {

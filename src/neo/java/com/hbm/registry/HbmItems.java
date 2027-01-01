@@ -1571,6 +1571,9 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> BLOCK_BERYLLIUM = ITEMS.registerSimpleBlockItem("block_beryllium", HbmBlocks.BLOCK_BERYLLIUM);
     public static final DeferredItem<BlockItem> BLOCK_BISMUTH = ITEMS.registerSimpleBlockItem("block_bismuth", HbmBlocks.BLOCK_BISMUTH);
     public static final DeferredItem<BlockItem> BLOCK_BORON = ITEMS.registerSimpleBlockItem("block_boron", HbmBlocks.BLOCK_BORON);
+    public static final DeferredItem<BlockItem> BLOCK_GRAPHITE = ITEMS.registerSimpleBlockItem("block_graphite", HbmBlocks.BLOCK_GRAPHITE);
+    public static final DeferredItem<BlockItem> DECO_RBMK = ITEMS.registerSimpleBlockItem("deco_rbmk", HbmBlocks.DECO_RBMK);
+    public static final DeferredItem<BlockItem> DECO_RBMK_SMOOTH = ITEMS.registerSimpleBlockItem("deco_rbmk_smooth", HbmBlocks.DECO_RBMK_SMOOTH);
     public static final DeferredItem<BlockItem> BLOCK_CADMIUM = ITEMS.registerSimpleBlockItem("block_cadmium", HbmBlocks.BLOCK_CADMIUM);
     public static final DeferredItem<BlockItem> BLOCK_COBALT = ITEMS.registerSimpleBlockItem("block_cobalt", HbmBlocks.BLOCK_COBALT);
     public static final DeferredItem<BlockItem> BLOCK_COMBINE_STEEL = ITEMS.registerSimpleBlockItem("block_combine_steel", HbmBlocks.BLOCK_COMBINE_STEEL);

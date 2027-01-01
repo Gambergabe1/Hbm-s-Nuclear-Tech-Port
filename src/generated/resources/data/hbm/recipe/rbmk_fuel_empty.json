@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Z": {
+      "tag": "c:ingots/zirconium"
+    },
+    "R": {
+      "item": "hbm:rod_quad_empty"
+    }
+  },
+  "pattern": [
+    "ZRZ",
+    "Z Z",
+    "ZRZ"
+  ],
+  "result": {
+    "count": 1,
+    "id": "hbm:rbmk_fuel_empty"
+  }
+}

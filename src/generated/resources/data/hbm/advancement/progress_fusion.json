@@ -1,29 +1,23 @@
 {
-	"display": {
-		"icon": {
-			"item": "hbm:struct_iter_core"
-		},
-		"title": {
-			"translate": "hbm.achievement.progress_fusion"
-		},
-		"description": {
-			"translate": "hbm.achievement.progress_fusion.desc"
-		}
-	},
-	"parent": "hbm:progress_bismuth",
-	"criteria": {
-        "crafting_table": {
-            "trigger": "minecraft:inventory_changed",
-            "conditions": {
-                "items": [
-                    {
-                        "item": "hbm:struct_iter_core"
-                    }
-                ]
-            }
-        }
+  "display": {
+    "icon": {
+      "id": "minecraft:barrier"
     },
-    "rewards": {
-        "experience": 45
+    "title": {
+      "translate": "hbm.achievement.progress_fusion"
+    },
+    "description": {
+      "translate": "hbm.achievement.progress_fusion.desc"
+    },
+    "hidden": true
+  },
+  "parent": "hbm:progress_bismuth",
+  "criteria": {
+    "crafting_table": {
+      "trigger": "minecraft:impossible"
     }
+  },
+  "rewards": {
+    "experience": 45
+  }
 }

@@ -1,5 +1,7 @@
 {
-	"variants": {
-		"": { "model": "hbm:block/rbmk_loader" }
-	}
+  "variants": {
+    "": {
+      "model": "hbm:block/rbmk_loader"
+    }
+  }
 }

@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 
 import com.hbm.bootstrap.HbmBootstrap;
 import com.hbm.config.HbmCommonConfig;
+import com.hbm.config.RBMKConfig;
 import com.hbm.config.RadiationConfig;
 import com.hbm.registry.HbmRegistries;
 import com.hbm.registry.HbmRBMKBlocks;
@@ -35,5 +36,6 @@ public final class HbmNuclearTech {
         // Register radiation config
         modContainer.registerConfig(ModConfig.Type.COMMON, HbmCommonConfig.SPEC);
         modContainer.registerConfig(ModConfig.Type.SERVER, RadiationConfig.SPEC);
+        modContainer.registerConfig(ModConfig.Type.SERVER, RBMKConfig.SPEC, "hbm-rbmk-server.toml");
     }
 }

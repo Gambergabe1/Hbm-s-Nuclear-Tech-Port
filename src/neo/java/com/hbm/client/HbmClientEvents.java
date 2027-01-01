@@ -1,9 +1,11 @@
 package com.hbm.client;
 
+import com.hbm.HbmNuclearTech;
 import com.hbm.client.model.CyberCrabModel;
 import com.hbm.client.overlay.HbmGuiLayers;
 import com.hbm.client.renderer.blockentity.FluidBarrelBlockEntityRenderer;
 import com.hbm.client.renderer.blockentity.PressBlockEntityRenderer;
+import com.hbm.client.renderer.blockentity.RBMKControlRodRenderer;
 import com.hbm.client.screen.BurnerPressScreen;
 import com.hbm.client.screen.BatteryStorageScreen;
 import com.hbm.client.renderer.CyberCrabRenderer;
@@ -21,12 +23,23 @@ import com.hbm.client.screen.ElectricPressScreen;
 import com.hbm.client.screen.FluidBarrelScreen;
 import com.hbm.client.screen.SafeScreen;
 import com.hbm.client.screen.ShredderScreen;
+import com.hbm.client.screen.rbmk.RBMKBoilerScreen;
+import com.hbm.client.screen.rbmk.RBMKConsoleScreen;
+import com.hbm.client.screen.rbmk.RBMKControlScreen;
+import com.hbm.client.screen.rbmk.RBMKFuelRodScreen;
+import com.hbm.item.rbmk.RBMKPelletItem;
 import com.hbm.registry.HbmBlockEntityTypes;
 import com.hbm.registry.HbmEntityTypes;
 import com.hbm.registry.HbmMenuTypes;
+import com.hbm.registry.HbmRBMKBlocks;
+import com.hbm.registry.HbmRBMKItems;
 
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
@@ -52,6 +65,7 @@ public final class HbmClientEvents {
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_PRESS.get(), PressBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_EPRESS.get(), PressBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.BARREL.get(), FluidBarrelBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(HbmRBMKBlocks.RBMK_CONTROL_BE.get(), RBMKControlRodRenderer::new);
     }
 
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -77,6 +91,24 @@ public final class HbmClientEvents {
         event.register(HbmMenuTypes.MACHINE_BATTERY.get(), BatteryStorageScreen::new);
         event.register(HbmMenuTypes.MACHINE_SHREDDER.get(), ShredderScreen::new);
         event.register(HbmMenuTypes.BARREL.get(), FluidBarrelScreen::new);
+        event.register(HbmMenuTypes.RBMK_ROD.get(), RBMKFuelRodScreen::new);
+        event.register(HbmMenuTypes.RBMK_CONTROL.get(), RBMKControlScreen::new);
+        event.register(HbmMenuTypes.RBMK_BOILER.get(), RBMKBoilerScreen::new);
+        event.register(HbmMenuTypes.RBMK_CONSOLE.get(), RBMKConsoleScreen::new);
+    }
+
+    public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
+        event.register(RBMKControlRodRenderer.DRIVE);
+        event.register(RBMKControlRodRenderer.DRIVE_MODERATED);
+    }
+
+    public static void clientSetup(FMLClientSetupEvent event) {
+        // Selects the overlay of a fuel pellet; models test for grade / 10.
+        event.enqueueWork(() -> HbmRBMKItems.PELLETS.forEach(pellet -> ItemProperties.register(
+            pellet.get(),
+            ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "grade"),
+            (stack, level, entity, seed) -> RBMKPelletItem.grade(stack) / (float) RBMKPelletItem.GRADES
+        )));
     }
 
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
