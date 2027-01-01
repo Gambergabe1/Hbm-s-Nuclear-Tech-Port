@@ -15,6 +15,11 @@ public final class RadiationConfig {
     private static final ModConfigSpec.BooleanValue RBMK_RADIATION_ENABLED;
     private static final ModConfigSpec.DoubleValue RBMK_RADIATION_MULTIPLIER;
     private static final ModConfigSpec.DoubleValue RBMK_RADIATION_RANGE;
+    private static final ModConfigSpec.BooleanValue ITEM_HAZARDS_ENABLED;
+    private static final ModConfigSpec.BooleanValue CHUNK_RADIATION_ENABLED;
+    private static final ModConfigSpec.BooleanValue WORLD_EFFECTS_ENABLED;
+    private static final ModConfigSpec.DoubleValue FOG_THRESHOLD;
+    private static final ModConfigSpec.BooleanValue MYCELIUM_SPREADS;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -33,6 +38,21 @@ public final class RadiationConfig {
         RBMK_RADIATION_MULTIPLIER = builder.defineInRange("rbmk_radiation_multiplier", 1.0D, 0.0D, 1000.0D);
         RBMK_RADIATION_RANGE = builder.defineInRange("rbmk_radiation_range", 32.0D, 0.0D, 256.0D);
 
+        ITEM_HAZARDS_ENABLED = builder
+            .comment("Whether radioactive, hot and blinding items harm whoever carries them.")
+            .define("item_hazards_enabled", true);
+        CHUNK_RADIATION_ENABLED = builder
+            .comment("Whether contaminated blocks irradiate the chunks around them.")
+            .define("chunk_radiation_enabled", true);
+        WORLD_EFFECTS_ENABLED = builder
+            .comment("Whether radiation turns the surface of a chunk into waste.")
+            .define("world_effects_enabled", true);
+        FOG_THRESHOLD = builder
+            .comment("Chunk radiation, in RAD/s, above which the air glows.")
+            .defineInRange("fog_threshold", 100.0D, 0.0D, 1.0E9D);
+        MYCELIUM_SPREADS = builder
+            .comment("Whether glowing mycelium grows over the soil next to it.")
+            .define("mycelium_spreads", false);
         builder.pop();
         SPEC = builder.build();
     }
@@ -78,5 +98,25 @@ public final class RadiationConfig {
 
     public static double rbmkRadiationRange() {
         return RBMK_RADIATION_RANGE.get();
+    }
+
+    public static boolean itemHazardsEnabled() {
+        return ITEM_HAZARDS_ENABLED.get();
+    }
+
+    public static boolean chunkRadiationEnabled() {
+        return CHUNK_RADIATION_ENABLED.get();
+    }
+
+    public static boolean worldEffectsEnabled() {
+        return WORLD_EFFECTS_ENABLED.get();
+    }
+
+    public static float fogThreshold() {
+        return FOG_THRESHOLD.get().floatValue();
+    }
+
+    public static boolean myceliumSpreads() {
+        return MYCELIUM_SPREADS.get();
     }
 }

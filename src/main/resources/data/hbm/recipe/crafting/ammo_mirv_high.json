@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "item": "hbm:ammo_nuke_high"
+    },
+    "C": {
+      "item": "hbm:cap_aluminium"
+    },
+    "D": {
+      "item": "hbm:det_cord"
+    },
+    "S": {
+      "item": "hbm:hull_small_steel"
+    }
+  },
+  "pattern": [
+    "NNN",
+    "CDS",
+    "NNN"
+  ],
+  "result": {
+    "id": "hbm:ammo_mirv_high",
+    "count": 1
+  }
+}

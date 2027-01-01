@@ -3,15 +3,21 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "hbm:block_tritium"
+      "item": "hbm:particle_aschrab"
+    },
+    {
+      "type": "neoforge:components",
+      "items": "hbm:cell",
+      "components": {},
+      "strict": true
     }
   ],
   "result": {
     "id": "hbm:cell",
-    "count": 9,
+    "count": 1,
     "components": {
       "hbm:fluid": {
-        "id": "hbm:tritium",
+        "id": "hbm:aschrab",
         "amount": 1000
       }
     }

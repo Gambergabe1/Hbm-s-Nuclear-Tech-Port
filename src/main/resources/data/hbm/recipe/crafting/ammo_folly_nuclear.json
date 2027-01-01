@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "hbm:folly_bullet_nuclear"
+    },
+    "E": {
+      "item": "hbm:det_charge"
+    },
+    "S": {
+      "item": "hbm:folly_shell"
+    }
+  },
+  "pattern": [
+    " B ",
+    "EEE",
+    " S "
+  ],
+  "result": {
+    "id": "hbm:ammo_folly_nuclear",
+    "count": 1
+  }
+}

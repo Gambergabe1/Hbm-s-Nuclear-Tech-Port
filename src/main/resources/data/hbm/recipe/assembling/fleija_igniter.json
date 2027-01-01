@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/titanium",
+      "count": 6
+    },
+    {
+      "tag": "c:wires/schrabidium",
+      "count": 2
+    },
+    {
+      "item": "hbm:circuit_advanced",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:fleija_igniter",
+    "count": 1
+  },
+  "duration": 300
+}

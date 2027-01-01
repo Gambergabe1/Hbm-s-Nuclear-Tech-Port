@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:sphere_steel",
+      "count": 1
+    },
+    {
+      "tag": "c:shells/steel",
+      "count": 2
+    },
+    {
+      "item": "hbm:fins_big_steel",
+      "count": 1
+    },
+    {
+      "item": "hbm:circuit_controller",
+      "count": 3
+    },
+    {
+      "tag": "c:dyes/yellow",
+      "count": 6
+    }
+  ],
+  "result": {
+    "id": "hbm:nuke_man",
+    "count": 1
+  },
+  "duration": 300
+}

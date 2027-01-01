@@ -1,6 +1,7 @@
 {
-	"parent": "block/cross",
-	"textures": {
-		"cross": "hbm:blocks/mush"
-	}
+  "parent": "block/cross",
+  "textures": {
+    "cross": "hbm:blocks/mush"
+  },
+  "render_type": "minecraft:cutout"
 }

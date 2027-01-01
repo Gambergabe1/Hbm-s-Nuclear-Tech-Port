@@ -1,12 +1,25 @@
 {
-	"variants": {
-		"normal": { "model": "hbm:block/fallout_0" },
-		"meta=0": { "model": "hbm:block/fallout_0" },
-		"meta=1": { "model": "hbm:block/fallout_1" },
-		"meta=2": { "model": "hbm:block/fallout_2" },
-		"meta=3": { "model": "hbm:block/fallout_3" },
-		"meta=4": { "model": "hbm:block/fallout_4" },
-		"meta=5": { "model": "hbm:block/fallout_5" },
-		"meta=6": { "model": "hbm:block/fallout_6" }
-	}
+  "variants": {
+    "meta=0": {
+      "model": "hbm:block/fallout_0"
+    },
+    "meta=1": {
+      "model": "hbm:block/fallout_1"
+    },
+    "meta=2": {
+      "model": "hbm:block/fallout_2"
+    },
+    "meta=3": {
+      "model": "hbm:block/fallout_3"
+    },
+    "meta=4": {
+      "model": "hbm:block/fallout_4"
+    },
+    "meta=5": {
+      "model": "hbm:block/fallout_5"
+    },
+    "meta=6": {
+      "model": "hbm:block/fallout_6"
+    }
+  }
 }

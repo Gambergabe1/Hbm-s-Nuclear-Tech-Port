@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:nuke_gadget"
+    },
+    {
+      "item": "hbm:gadget_explosive8"
+    },
+    {
+      "item": "hbm:gadget_explosive8"
+    },
+    {
+      "item": "hbm:gadget_explosive8"
+    },
+    {
+      "item": "hbm:gadget_explosive8"
+    },
+    {
+      "item": "hbm:gadget_wireing"
+    },
+    {
+      "item": "hbm:gadget_core"
+    },
+    {
+      "item": "hbm:hazmat_kit"
+    }
+  ],
+  "result": {
+    "id": "hbm:gadget_kit",
+    "count": 1
+  }
+}

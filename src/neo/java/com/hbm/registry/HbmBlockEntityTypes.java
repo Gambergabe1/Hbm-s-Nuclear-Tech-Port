@@ -40,6 +40,7 @@ import com.hbm.blockentity.LargeTurbineBlockEntity;
 import com.hbm.blockentity.LeviathanTurbineBlockEntity;
 import com.hbm.blockentity.LiquefactorBlockEntity;
 import com.hbm.blockentity.MixerBlockEntity;
+import com.hbm.blockentity.NuclearBombBlockEntity;
 import com.hbm.blockentity.OilDerrickBlockEntity;
 import com.hbm.blockentity.PoweredCondenserBlockEntity;
 import com.hbm.blockentity.PumpjackBlockEntity;
@@ -250,6 +251,19 @@ public final class HbmBlockEntityTypes {
         BLOCK_ENTITY_TYPES.register("machine_mixer", () -> BlockEntityType.Builder.of(MixerBlockEntity::new, HbmBlocks.MACHINE_MIXER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FrackingTowerBlockEntity>> MACHINE_FRACKING_TOWER =
         BLOCK_ENTITY_TYPES.register("machine_fracking_tower", () -> BlockEntityType.Builder.of(FrackingTowerBlockEntity::new, HbmBlocks.MACHINE_FRACKING_TOWER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NuclearBombBlockEntity>> NUCLEAR_BOMB =
+        BLOCK_ENTITY_TYPES.register("nuclear_bomb", () -> BlockEntityType.Builder.of(
+            NuclearBombBlockEntity::new,
+            HbmBlocks.NUKE_GADGET.get(),
+            HbmBlocks.NUKE_BOY.get(),
+            HbmBlocks.NUKE_MAN.get(),
+            HbmBlocks.NUKE_MIKE.get(),
+            HbmBlocks.NUKE_TSAR.get(),
+            HbmBlocks.NUKE_FLEIJA.get(),
+            HbmBlocks.NUKE_PROTOTYPE.get(),
+            HbmBlocks.NUKE_SOLINIUM.get(),
+            HbmBlocks.NUKE_N2.get()
+        ).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ArcWelderBlockEntity>> MACHINE_ARC_WELDER =
         BLOCK_ENTITY_TYPES.register("machine_arc_welder", () -> BlockEntityType.Builder.of(ArcWelderBlockEntity::new, HbmBlocks.MACHINE_ARC_WELDER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolderingStationBlockEntity>> MACHINE_SOLDERING_STATION =

@@ -1,21 +1,23 @@
 package com.hbm.explosion;
 
-import java.util.ArrayList;
-import java.util.BitSet;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map.Entry;
+import com.hbm.radiation.Contamination;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.ArrayList;
+import java.util.BitSet;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map.Entry;
 
 public class ExplosionNukeRayBatched {
     public final HashMap<ChunkPos, BitSet> perChunk = new HashMap<>();
@@ -209,7 +211,10 @@ public class ExplosionNukeRayBatched {
         while (this.index >= 0 && System.currentTimeMillis() <= start + Math.max(1L, time)) {
             pos.set(chunkXStart + ((this.index >> 4) % 16), this.topBuildHeight - (this.index >> 8), chunkZStart + (this.index % 16));
             if (this.world.isLoaded(pos)) {
-                this.world.destroyBlock(pos, false, null);
+                if (this.world.getBlockState(pos).hasBlockEntity()) {
+                    this.world.removeBlockEntity(pos);
+                }
+                this.world.setBlock(pos, Blocks.AIR.defaultBlockState(), Contamination.UPDATE_FLAGS);
                 removedBlocks++;
             }
             this.index = this.hitArray.nextSetBit(this.index + 1);

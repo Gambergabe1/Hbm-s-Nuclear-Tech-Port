@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/steel",
+      "count": 6
+    },
+    {
+      "item": "hbm:circuit_advanced",
+      "count": 1
+    },
+    {
+      "tag": "c:wires/mingrade",
+      "count": 9
+    }
+  ],
+  "result": {
+    "id": "hbm:man_igniter",
+    "count": 1
+  },
+  "duration": 150
+}

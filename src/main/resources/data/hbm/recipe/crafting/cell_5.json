@@ -3,7 +3,10 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "hbm:particle_aschrab"
+      "item": "hbm:particle_aproton"
+    },
+    {
+      "item": "hbm:particle_aelectron"
     },
     {
       "type": "neoforge:components",
@@ -17,7 +20,7 @@
     "count": 1,
     "components": {
       "hbm:fluid": {
-        "id": "hbm:aschrab",
+        "id": "hbm:amat",
         "amount": 1000
       }
     }

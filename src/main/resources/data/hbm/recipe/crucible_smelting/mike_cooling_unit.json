@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:mike_cooling_unit"
+  },
+  "results": [
+    {
+      "material": "hbm:iron",
+      "amount": 1656
+    },
+    {
+      "material": "hbm:mingrade",
+      "amount": 576
+    },
+    {
+      "material": "hbm:tungsten",
+      "amount": 360
+    }
+  ]
+}

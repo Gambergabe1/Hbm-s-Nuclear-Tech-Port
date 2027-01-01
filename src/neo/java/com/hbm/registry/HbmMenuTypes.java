@@ -27,6 +27,7 @@ import com.hbm.menu.GasCentrifugeMenu;
 import com.hbm.menu.GasFlareMenu;
 import com.hbm.menu.LiquidConverterMenu;
 import com.hbm.menu.MixerMenu;
+import com.hbm.menu.NuclearBombMenu;
 import com.hbm.menu.OilDrillMenu;
 import com.hbm.menu.RTGFurnaceMenu;
 import com.hbm.menu.RTGMenu;
@@ -129,6 +130,8 @@ public final class HbmMenuTypes {
         MENU_TYPES.register("machine_mixer", () -> new MenuType<>(MixerMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<FrackingTowerMenu>> MACHINE_FRACKING_TOWER =
         MENU_TYPES.register("machine_fracking_tower", () -> new MenuType<>(FrackingTowerMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<NuclearBombMenu>> NUCLEAR_BOMB =
+        MENU_TYPES.register("nuclear_bomb", () -> IMenuTypeExtension.create(NuclearBombMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<ArcWelderMenu>> MACHINE_ARC_WELDER =
         MENU_TYPES.register("machine_arc_welder", () -> new MenuType<>(ArcWelderMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<SolderingStationMenu>> MACHINE_SOLDERING_STATION =

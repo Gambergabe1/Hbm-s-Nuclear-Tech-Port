@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:mike_cooling_unit"
+  },
+  "result": {
+    "id": "hbm:powder_red_copper",
+    "count": 8
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:nuke_mike"
+    },
+    {
+      "item": "hbm:det_nuke"
+    },
+    {
+      "item": "hbm:mike_core"
+    },
+    {
+      "item": "hbm:mike_deut"
+    },
+    {
+      "item": "hbm:mike_cooling_unit"
+    },
+    {
+      "item": "hbm:hazmat_red_kit"
+    }
+  ],
+  "result": {
+    "id": "hbm:mike_kit",
+    "count": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:shells/steel",
+      "count": 2
+    },
+    {
+      "item": "hbm:fins_quad_titanium",
+      "count": 1
+    },
+    {
+      "item": "hbm:circuit_controller",
+      "count": 1
+    },
+    {
+      "tag": "c:dyes/gray",
+      "count": 8
+    }
+  ],
+  "result": {
+    "id": "hbm:nuke_solinium",
+    "count": 1
+  },
+  "duration": 400
+}

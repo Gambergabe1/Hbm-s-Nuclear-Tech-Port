@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/iron",
+      "count": 8
+    },
+    {
+      "item": "hbm:coil_copper",
+      "count": 5
+    },
+    {
+      "item": "hbm:coil_tungsten",
+      "count": 5
+    },
+    {
+      "item": "hbm:motor",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:mike_cooling_unit",
+    "count": 1
+  },
+  "duration": 200
+}

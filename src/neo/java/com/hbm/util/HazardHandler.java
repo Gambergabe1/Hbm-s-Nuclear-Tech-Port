@@ -1,22 +1,43 @@
 package com.hbm.util;
 
+import com.hbm.HbmNuclearTech;
 import com.hbm.attachment.HbmAttachmentAccess;
 import com.hbm.attachment.HbmLivingData;
 import com.hbm.config.RadiationConfig;
+import com.hbm.radiation.ChunkRadiation;
+import com.hbm.registry.HbmDamageTypes;
 import com.hbm.registry.HbmDataComponents;
-import com.hbm.registry.HbmMobEffects;
+import com.hbm.registry.HbmDataMaps;
+import com.google.common.collect.Iterables;
 
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public final class HazardHandler {
+    private static final TagKey<Item> SHIELDS_EYES =
+        TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "shields_eyes"));
+    private static final float MIN_MUTATION_RADS = 100.0F;
+
     private HazardHandler() {
     }
 
@@ -27,31 +48,14 @@ public final class HazardHandler {
 
         HbmLivingData data = HbmAttachmentAccess.living(living);
 
-        // Inventory Radiation
         if (living.tickCount % 20 == 0) {
-            float totalInventoryRad = 0;
-            for (ItemStack stack : living.getAllSlots()) {
-                if (!stack.isEmpty()) {
-                    Float itemRad = stack.get(HbmDataComponents.ITEM_RADIATION);
-                    if (itemRad != null) {
-                        totalInventoryRad += itemRad * stack.getCount();
-                    }
-                }
+            if (RadiationConfig.itemHazardsEnabled()) {
+                applyItemHazards(living);
             }
-
-            if (living instanceof Player player) {
-                for (ItemStack stack : player.getInventory().items) {
-                    if (!stack.isEmpty()) {
-                        Float itemRad = stack.get(HbmDataComponents.ITEM_RADIATION);
-                        if (itemRad != null) {
-                            totalInventoryRad += itemRad * stack.getCount();
-                        }
-                    }
-                }
-            }
-
-            if (totalInventoryRad > 0) {
-                HbmEffectUtil.applyRadiation(living, totalInventoryRad);
+            HbmEffectUtil.applyRadiation(living, ChunkRadiation.at(living.level(), living.blockPosition()));
+            data.updateEnvironmentRads();
+            if (living instanceof Mob mob && mutate(mob, data.getRads())) {
+                return;
             }
         }
 
@@ -102,8 +106,81 @@ public final class HazardHandler {
         }
         if (rads > RadiationConfig.damageThreshold()) {
             if (living.tickCount % 20 == 0) {
-                living.hurt(living.damageSources().generic(), RadiationConfig.damagePerSecond());
+                living.hurt(living.damageSources().source(HbmDamageTypes.RADIATION), RadiationConfig.damagePerSecond());
             }
         }
+    }
+
+    private static void applyItemHazards(LivingEntity living) {
+        Iterable<ItemStack> stacks = living instanceof Player player
+            ? Iterables.concat(player.getInventory().items, player.getInventory().armor, player.getInventory().offhand)
+            : living.getAllSlots();
+        float radiation = 0.0F;
+        float heat = 0.0F;
+        boolean blinding = false;
+        for (ItemStack stack : stacks) {
+            if (!stack.isEmpty()) {
+                HbmDataMaps.Hazards hazards = HbmDataMaps.hazards(stack);
+                radiation += (hazards.radiation() + stack.getOrDefault(HbmDataComponents.ITEM_RADIATION, 0.0F)) * stack.getCount();
+                heat = Math.max(heat, hazards.heat());
+                blinding |= hazards.blinding();
+            }
+        }
+        HbmEffectUtil.applyRadiation(living, radiation);
+        if (living instanceof Player player && (player.isCreative() || player.isSpectator())) {
+            return;
+        }
+        if (heat > 0.0F && !living.isInWaterRainOrBubble()) {
+            living.igniteForSeconds(heat);
+        }
+        if (blinding && !living.getItemBySlot(EquipmentSlot.HEAD).is(SHIELDS_EYES)) {
+            living.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 50, 0));
+        }
+    }
+
+    /** Creepers start to glow, cows grow mushrooms. */
+    private static boolean mutate(Mob mob, float rads) {
+        if (rads < MIN_MUTATION_RADS) {
+            return false;
+        }
+        HbmDataMaps.Mutation mutation = HbmDataMaps.mutation(mob.getType());
+        if (mutation == null || rads < mutation.rads() || !(mutation.into().create(mob.level()) instanceof Mob)) {
+            return false;
+        }
+        if (mob.getRandom().nextFloat() >= mutation.chance()) {
+            mob.hurt(mob.damageSources().source(HbmDamageTypes.RADIATION), 100.0F);
+            return true;
+        }
+        @SuppressWarnings("unchecked")
+        EntityType<? extends Mob> into = (EntityType<? extends Mob>) mutation.into();
+        return mob.convertTo(into, true) != null;
+    }
+
+    public static void addTooltip(ItemTooltipEvent event) {
+        ItemStack stack = event.getItemStack();
+        HbmDataMaps.Hazards hazards = HbmDataMaps.hazards(stack);
+        float radiation = hazards.radiation() + stack.getOrDefault(HbmDataComponents.ITEM_RADIATION, 0.0F);
+        if (radiation > 0.0F) {
+            event.getToolTip().add(trait("trait.radioactive", ChatFormatting.GREEN));
+            event.getToolTip().add(Component.literal(" " + format(radiation) + " ").append(Component.translatable("desc.rads")).withStyle(ChatFormatting.YELLOW));
+            if (stack.getCount() > 1) {
+                event.getToolTip().add(Component.literal(" ").append(Component.translatable("desc.stack"))
+                    .append(" " + format(radiation * stack.getCount()) + " ").append(Component.translatable("desc.rads")).withStyle(ChatFormatting.YELLOW));
+            }
+        }
+        if (hazards.heat() > 0.0F) {
+            event.getToolTip().add(trait("trait.hot", ChatFormatting.GOLD));
+        }
+        if (hazards.blinding()) {
+            event.getToolTip().add(trait("trait.blinding", ChatFormatting.DARK_AQUA));
+        }
+    }
+
+    private static Component trait(String key, ChatFormatting color) {
+        return Component.literal("[").append(Component.translatable(key)).append("]").withStyle(color);
+    }
+
+    private static String format(float rads) {
+        return new DecimalFormat("#,##0.###", DecimalFormatSymbols.getInstance(Locale.ROOT)).format(rads);
     }
 }

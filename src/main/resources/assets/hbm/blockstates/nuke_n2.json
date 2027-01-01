@@ -1,8 +1,7 @@
 {
-	"variants": {
-		"facing=north": { "model": "hbm:block/nuke_n2" },
-     	   	"facing=south": { "model": "hbm:block/nuke_n2", "y": 180 },
-      	  	"facing=west":  { "model": "hbm:block/nuke_n2", "y": 270 },
-      		"facing=east":  { "model": "hbm:block/nuke_n2", "y": 90 }
-	}
+  "variants": {
+    "": {
+      "model": "hbm:block/nuke_n2"
+    }
+  }
 }

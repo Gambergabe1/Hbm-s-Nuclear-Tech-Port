@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "item": "hbm:wire_tungsten"
+    },
+    "P": {
+      "tag": "c:ingots/reiium"
+    },
+    "C": {
+      "item": "hbm:circuit_chip_quantum"
+    },
+    "G": {
+      "tag": "c:ingots/caesium"
+    },
+    "S": {
+      "item": "hbm:plate_desh"
+    },
+    "B": {
+      "tag": "c:ingots/iodine131"
+    }
+  },
+  "pattern": [
+    "GPP",
+    "WCS",
+    "WBB"
+  ],
+  "result": {
+    "id": "hbm:digamma_diagnostic",
+    "count": 1
+  }
+}

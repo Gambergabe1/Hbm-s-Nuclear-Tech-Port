@@ -1,0 +1,38 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:n2_charge",
+      "count": 5
+    },
+    {
+      "item": "hbm:hull_big_steel",
+      "count": 2
+    },
+    {
+      "item": "hbm:hull_small_steel",
+      "count": 1
+    },
+    {
+      "item": "hbm:wire_copper",
+      "count": 6
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 20
+    },
+    {
+      "tag": "c:plates/titanium",
+      "count": 12
+    },
+    {
+      "item": "hbm:circuit_controller",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:warhead_n2",
+    "count": 1
+  },
+  "duration": 300
+}

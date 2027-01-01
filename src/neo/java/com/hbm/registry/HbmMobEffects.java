@@ -3,6 +3,7 @@ package com.hbm.registry;
 import com.hbm.HbmNuclearTech;
 import com.hbm.effect.PotionSicknessMobEffect;
 import com.hbm.effect.RadawayMobEffect;
+import com.hbm.effect.RadiationMobEffect;
 import com.hbm.effect.SimpleMobEffect;
 
 import net.minecraft.core.registries.Registries;
@@ -22,6 +23,10 @@ public final class HbmMobEffects {
     public static final DeferredHolder<MobEffect, RadawayMobEffect> RADAWAY = MOB_EFFECTS.register(
         "radaway",
         () -> new RadawayMobEffect(0xFFE400)
+    );
+    public static final DeferredHolder<MobEffect, RadiationMobEffect> RADIATION = MOB_EFFECTS.register(
+        "radiation",
+        () -> new RadiationMobEffect(0x84C128)
     );
     public static final DeferredHolder<MobEffect, MobEffect> STABILITY = MOB_EFFECTS.register(
         "stability",

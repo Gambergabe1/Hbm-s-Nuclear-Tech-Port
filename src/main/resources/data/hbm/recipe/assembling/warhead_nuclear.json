@@ -1,0 +1,34 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:boy_shielding",
+      "count": 1
+    },
+    {
+      "item": "hbm:boy_target",
+      "count": 1
+    },
+    {
+      "item": "hbm:boy_bullet",
+      "count": 1
+    },
+    {
+      "item": "hbm:boy_propellant",
+      "count": 1
+    },
+    {
+      "tag": "c:cast_plates/titanium",
+      "count": 12
+    },
+    {
+      "item": "hbm:circuit_controller",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:warhead_nuclear",
+    "count": 1
+  },
+  "duration": 300
+}

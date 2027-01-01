@@ -146,6 +146,21 @@ Which fluids fit a canister, gas tank or cell is set by the fluid tags
 Blast furnace fuels are the NeoForge data map `hbm:blast_furnace_fuels` (item to
 burn time in ticks), so a data pack can change them.
 
+## Radiation, bombs and kits
+
+What an item does to whoever carries it is the data map `hbm:hazards`:
+`{ "values": { "minecraft:emerald": { "radiation": 5, "heat": 3, "blinding": true } } }`.
+Radiation is in RAD/s per item, heat in seconds of fire; all three are optional.
+
+What radiation turns a creature into is the entity type data map
+`hbm:radiation_mutations`: `{ "into": "minecraft:mooshroom", "rads": 500, "chance": 1 }`.
+
+Tags: `#hbm:radiation_immune` (entity types), `#hbm:shields_eyes` (helmets that
+protect from blinding items) and `#hbm:supports_waste_plants` (blocks).
+
+Bombs and their parts are made with `hbm:assembling` recipes. Which part goes in
+which slot is fixed. Kits hold what the loot tables `hbm:kits/<kit>` list.
+
 The electric furnace uses vanilla smelting recipes, which KubeJS already covers.
 
 ## Testing it

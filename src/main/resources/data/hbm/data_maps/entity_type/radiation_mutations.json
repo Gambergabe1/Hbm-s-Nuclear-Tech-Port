@@ -1,0 +1,21 @@
+{
+  "values": {
+    "minecraft:creeper": {
+      "into": "hbm:entity_nuclear_creeper",
+      "rads": 200.0,
+      "chance": 0.3333
+    },
+    "minecraft:cow": {
+      "into": "minecraft:mooshroom",
+      "rads": 500.0
+    },
+    "minecraft:villager": {
+      "into": "minecraft:zombie_villager",
+      "rads": 600.0
+    },
+    "minecraft:horse": {
+      "into": "minecraft:zombie_horse",
+      "rads": 800.0
+    }
+  }
+}

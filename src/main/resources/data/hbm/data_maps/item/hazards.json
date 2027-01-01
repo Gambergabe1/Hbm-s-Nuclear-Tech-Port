@@ -1,0 +1,1739 @@
+{
+  "values": {
+    "hbm:ancient_scrap": {
+      "radiation": 150.0
+    },
+    "hbm:anvil_ferrouranium": {
+      "radiation": 1.75
+    },
+    "hbm:anvil_schrabidate": {
+      "radiation": 30.0
+    },
+    "hbm:apple_schrabidium": {
+      "radiation": 12.0,
+      "blinding": true
+    },
+    "hbm:apple_schrabidium1": {
+      "radiation": 120.0,
+      "blinding": true
+    },
+    "hbm:apple_schrabidium2": {
+      "radiation": 1200.0,
+      "blinding": true
+    },
+    "hbm:arc_electrode_burnt": {
+      "heat": 2.0
+    },
+    "hbm:assembly_lead": {
+      "radiation": 0.1
+    },
+    "hbm:assembly_schrabidium": {
+      "radiation": 2.5
+    },
+    "hbm:baleonitite_0": {
+      "radiation": 50.0
+    },
+    "hbm:baleonitite_1": {
+      "radiation": 100.0
+    },
+    "hbm:baleonitite_2": {
+      "radiation": 200.0
+    },
+    "hbm:baleonitite_3": {
+      "radiation": 400.0,
+      "heat": 5.0
+    },
+    "hbm:baleonitite_4": {
+      "radiation": 800.0,
+      "heat": 5.0
+    },
+    "hbm:baleonitite_core": {
+      "radiation": 5000.0,
+      "heat": 5.0
+    },
+    "hbm:baleonitite_slaked": {
+      "radiation": 25.0
+    },
+    "hbm:billet_ac227": {
+      "radiation": 15.0
+    },
+    "hbm:billet_am241": {
+      "radiation": 4.25
+    },
+    "hbm:billet_am242": {
+      "radiation": 4.75
+    },
+    "hbm:billet_am_mix": {
+      "radiation": 4.5
+    },
+    "hbm:billet_americium_fuel": {
+      "radiation": 2.375
+    },
+    "hbm:billet_au198": {
+      "radiation": 250.0,
+      "heat": 5.0
+    },
+    "hbm:billet_balefire_gold": {
+      "radiation": 250.0,
+      "heat": 7.0
+    },
+    "hbm:billet_co60": {
+      "radiation": 15.0,
+      "heat": 1.0
+    },
+    "hbm:billet_flashlead": {
+      "radiation": 6250.0,
+      "heat": 7.0
+    },
+    "hbm:billet_gh336": {
+      "radiation": 2.5
+    },
+    "hbm:billet_hes": {
+      "radiation": 4.4,
+      "blinding": true
+    },
+    "hbm:billet_les": {
+      "radiation": 1.26,
+      "blinding": true
+    },
+    "hbm:billet_mox_fuel": {
+      "radiation": 1.25
+    },
+    "hbm:billet_neptunium": {
+      "radiation": 1.25,
+      "heat": 1.0
+    },
+    "hbm:billet_neptunium_fuel": {
+      "radiation": 0.75,
+      "heat": 1.0
+    },
+    "hbm:billet_nuclear_waste": {
+      "radiation": 225.0
+    },
+    "hbm:billet_pb209": {
+      "radiation": 5000.0,
+      "heat": 7.0,
+      "blinding": true
+    },
+    "hbm:billet_plutonium": {
+      "radiation": 3.75
+    },
+    "hbm:billet_plutonium_fuel": {
+      "radiation": 2.125
+    },
+    "hbm:billet_po210be": {
+      "radiation": 112.5
+    },
+    "hbm:billet_polonium": {
+      "radiation": 37.5,
+      "heat": 3.0
+    },
+    "hbm:billet_pu238": {
+      "radiation": 5.0,
+      "heat": 3.0
+    },
+    "hbm:billet_pu238be": {
+      "radiation": 15.0
+    },
+    "hbm:billet_pu239": {
+      "radiation": 2.5
+    },
+    "hbm:billet_pu240": {
+      "radiation": 3.75
+    },
+    "hbm:billet_pu241": {
+      "radiation": 12.5
+    },
+    "hbm:billet_pu_mix": {
+      "radiation": 3.125
+    },
+    "hbm:billet_ra226": {
+      "radiation": 3.75
+    },
+    "hbm:billet_ra226be": {
+      "radiation": 11.25
+    },
+    "hbm:billet_schrabidium": {
+      "radiation": 7.5,
+      "blinding": true
+    },
+    "hbm:billet_schrabidium_fuel": {
+      "radiation": 2.625,
+      "blinding": true
+    },
+    "hbm:billet_solinium": {
+      "radiation": 8.75,
+      "blinding": true
+    },
+    "hbm:billet_sr90": {
+      "radiation": 7.5,
+      "heat": 1.0
+    },
+    "hbm:billet_technetium": {
+      "radiation": 1.375
+    },
+    "hbm:billet_th232": {
+      "radiation": 0.05
+    },
+    "hbm:billet_thorium_fuel": {
+      "radiation": 0.875
+    },
+    "hbm:billet_u233": {
+      "radiation": 2.5
+    },
+    "hbm:billet_u235": {
+      "radiation": 0.5
+    },
+    "hbm:billet_u238": {
+      "radiation": 0.125
+    },
+    "hbm:billet_unobtainium": {
+      "radiation": 5000.0
+    },
+    "hbm:billet_uranium": {
+      "radiation": 0.175
+    },
+    "hbm:billet_uranium_fuel": {
+      "radiation": 0.25
+    },
+    "hbm:billet_zfb_am_mix": {
+      "radiation": 2.25
+    },
+    "hbm:billet_zfb_bismuth": {
+      "radiation": 0.175
+    },
+    "hbm:billet_zfb_pu241": {
+      "radiation": 6.25
+    },
+    "hbm:blades_schrabidium": {
+      "radiation": 75.0,
+      "blinding": true
+    },
+    "hbm:block_au198": {
+      "radiation": 5000.0,
+      "heat": 5.0
+    },
+    "hbm:block_coal_infernal": {
+      "heat": 4.0
+    },
+    "hbm:block_corium": {
+      "radiation": 10000.0
+    },
+    "hbm:block_corium_cobble": {
+      "radiation": 1000.0
+    },
+    "hbm:block_euphemium_cluster": {
+      "radiation": 50.0,
+      "blinding": true
+    },
+    "hbm:block_fallout": {
+      "radiation": 300.0
+    },
+    "hbm:block_magnetized_tungsten": {
+      "radiation": 7.5
+    },
+    "hbm:block_meteor_molten": {
+      "heat": 4.0
+    },
+    "hbm:block_mox_fuel": {
+      "radiation": 25.0
+    },
+    "hbm:block_neptunium": {
+      "radiation": 25.0,
+      "heat": 1.0
+    },
+    "hbm:block_plutonium": {
+      "radiation": 75.0
+    },
+    "hbm:block_plutonium_fuel": {
+      "radiation": 42.5
+    },
+    "hbm:block_polonium": {
+      "radiation": 750.0,
+      "heat": 3.0
+    },
+    "hbm:block_pu238": {
+      "radiation": 100.0,
+      "heat": 3.0
+    },
+    "hbm:block_pu239": {
+      "radiation": 50.0
+    },
+    "hbm:block_pu240": {
+      "radiation": 75.0
+    },
+    "hbm:block_pu_mix": {
+      "radiation": 62.5
+    },
+    "hbm:block_ra226": {
+      "radiation": 75.0
+    },
+    "hbm:block_radspice": {
+      "radiation": 200000.0,
+      "heat": 15.0,
+      "blinding": true
+    },
+    "hbm:block_red_phosphorus": {
+      "heat": 2.0
+    },
+    "hbm:block_schrabidate": {
+      "radiation": 30.0,
+      "blinding": true
+    },
+    "hbm:block_schrabidium": {
+      "radiation": 150.0,
+      "blinding": true
+    },
+    "hbm:block_schrabidium_cluster": {
+      "radiation": 70.0,
+      "blinding": true
+    },
+    "hbm:block_schrabidium_fuel": {
+      "radiation": 52.5,
+      "blinding": true
+    },
+    "hbm:block_schraranium": {
+      "radiation": 15.0,
+      "blinding": true
+    },
+    "hbm:block_solid_fuel_bf": {
+      "radiation": 10000.0
+    },
+    "hbm:block_solid_fuel_presto_bf": {
+      "radiation": 20000.0
+    },
+    "hbm:block_solid_fuel_presto_triplet_bf": {
+      "radiation": 60000.0
+    },
+    "hbm:block_solinium": {
+      "radiation": 175.0,
+      "blinding": true
+    },
+    "hbm:block_thorium": {
+      "radiation": 1.0
+    },
+    "hbm:block_thorium_fuel": {
+      "radiation": 17.5
+    },
+    "hbm:block_trinitite": {
+      "radiation": 1.0
+    },
+    "hbm:block_tritium": {
+      "radiation": 4.5
+    },
+    "hbm:block_u233": {
+      "radiation": 50.0
+    },
+    "hbm:block_u235": {
+      "radiation": 10.0
+    },
+    "hbm:block_u238": {
+      "radiation": 2.5
+    },
+    "hbm:block_uranium": {
+      "radiation": 3.5
+    },
+    "hbm:block_uranium_fuel": {
+      "radiation": 5.0
+    },
+    "hbm:block_white_phosphorus": {
+      "heat": 5.0
+    },
+    "hbm:block_yellowcake": {
+      "radiation": 12.6
+    },
+    "hbm:bomb_waffle": {
+      "radiation": 5.0
+    },
+    "hbm:boy_bullet": {
+      "radiation": 1.0
+    },
+    "hbm:boy_target": {
+      "radiation": 2.0
+    },
+    "hbm:brick_jungle_ooze": {
+      "radiation": 10.0
+    },
+    "hbm:coal_infernal": {
+      "heat": 4.0
+    },
+    "hbm:cotton_candy": {
+      "radiation": 0.25
+    },
+    "hbm:crystal_phosphorus": {
+      "heat": 2.0
+    },
+    "hbm:crystal_plutonium": {
+      "radiation": 75.0
+    },
+    "hbm:crystal_schrabidium": {
+      "radiation": 150.0,
+      "blinding": true
+    },
+    "hbm:crystal_schraranium": {
+      "radiation": 15.0,
+      "blinding": true
+    },
+    "hbm:crystal_thorium": {
+      "radiation": 1.0
+    },
+    "hbm:crystal_trixite": {
+      "radiation": 250.0
+    },
+    "hbm:crystal_uranium": {
+      "radiation": 3.5
+    },
+    "hbm:debris_fuel": {
+      "radiation": 150000.0,
+      "heat": 5.0
+    },
+    "hbm:debris_graphite": {
+      "radiation": 700.0,
+      "heat": 5.0
+    },
+    "hbm:debris_metal": {
+      "radiation": 50.0
+    },
+    "hbm:demon_core_closed": {
+      "radiation": 10000000.0,
+      "blinding": true
+    },
+    "hbm:drillbit_ferro": {
+      "radiation": 4.2
+    },
+    "hbm:drillbit_ferro_diamond": {
+      "radiation": 4.2
+    },
+    "hbm:drillbit_tcalloy": {
+      "radiation": 1.4
+    },
+    "hbm:drillbit_tcalloy_diamond": {
+      "radiation": 1.4
+    },
+    "hbm:egg_balefire": {
+      "radiation": 300000.0
+    },
+    "hbm:egg_balefire_shard": {
+      "radiation": 30000.0
+    },
+    "hbm:falloutitem": {
+      "radiation": 30.0
+    },
+    "hbm:fleija_core": {
+      "radiation": 10.0
+    },
+    "hbm:fleija_propellant": {
+      "radiation": 15.0,
+      "blinding": true
+    },
+    "hbm:gadget_core": {
+      "radiation": 5.0
+    },
+    "hbm:glass_polonium": {
+      "radiation": 7.5
+    },
+    "hbm:glass_trinitite": {
+      "radiation": 1.0
+    },
+    "hbm:glass_uranium": {
+      "radiation": 0.035
+    },
+    "hbm:gun_revolver_lead_ammo": {
+      "radiation": 0.1
+    },
+    "hbm:gun_revolver_schrabidium": {
+      "radiation": 301.5,
+      "blinding": true
+    },
+    "hbm:gun_revolver_schrabidium_ammo": {
+      "radiation": 2.5
+    },
+    "hbm:hadron_coil_magtung": {
+      "radiation": 1.5
+    },
+    "hbm:hadron_coil_schrabidate": {
+      "radiation": 36.0
+    },
+    "hbm:hadron_coil_schrabidium": {
+      "radiation": 31.5
+    },
+    "hbm:heavy_component_tcalloy": {
+      "radiation": 53.76
+    },
+    "hbm:ingot_ac227": {
+      "radiation": 30.0
+    },
+    "hbm:ingot_am241": {
+      "radiation": 8.5
+    },
+    "hbm:ingot_am242": {
+      "radiation": 9.5
+    },
+    "hbm:ingot_am_mix": {
+      "radiation": 9.0
+    },
+    "hbm:ingot_americium_fuel": {
+      "radiation": 4.75
+    },
+    "hbm:ingot_au198": {
+      "radiation": 500.0,
+      "heat": 5.0
+    },
+    "hbm:ingot_caesium": {
+      "heat": 3.0
+    },
+    "hbm:ingot_co60": {
+      "radiation": 30.0,
+      "heat": 1.0
+    },
+    "hbm:ingot_ferrouranium": {
+      "radiation": 0.175
+    },
+    "hbm:ingot_gh336": {
+      "radiation": 5.0
+    },
+    "hbm:ingot_hes": {
+      "radiation": 8.8,
+      "blinding": true
+    },
+    "hbm:ingot_i131": {
+      "radiation": 150.0,
+      "heat": 1.0
+    },
+    "hbm:ingot_les": {
+      "radiation": 2.52,
+      "blinding": true
+    },
+    "hbm:ingot_magnetized_tungsten": {
+      "radiation": 0.75
+    },
+    "hbm:ingot_mox_fuel": {
+      "radiation": 2.5
+    },
+    "hbm:ingot_mud": {
+      "radiation": 15.0
+    },
+    "hbm:ingot_neptunium": {
+      "radiation": 2.5,
+      "heat": 1.0
+    },
+    "hbm:ingot_neptunium_fuel": {
+      "radiation": 1.5,
+      "heat": 1.0
+    },
+    "hbm:ingot_pb209": {
+      "radiation": 10000.0,
+      "heat": 7.0,
+      "blinding": true
+    },
+    "hbm:ingot_phosphorus": {
+      "heat": 5.0
+    },
+    "hbm:ingot_plutonium": {
+      "radiation": 7.5
+    },
+    "hbm:ingot_plutonium_fuel": {
+      "radiation": 4.25
+    },
+    "hbm:ingot_polonium": {
+      "radiation": 75.0,
+      "heat": 3.0
+    },
+    "hbm:ingot_pu238": {
+      "radiation": 10.0,
+      "heat": 3.0
+    },
+    "hbm:ingot_pu239": {
+      "radiation": 5.0
+    },
+    "hbm:ingot_pu240": {
+      "radiation": 7.5
+    },
+    "hbm:ingot_pu241": {
+      "radiation": 25.0
+    },
+    "hbm:ingot_pu_mix": {
+      "radiation": 6.25
+    },
+    "hbm:ingot_ra226": {
+      "radiation": 7.5
+    },
+    "hbm:ingot_radspice": {
+      "radiation": 20000.0,
+      "heat": 15.0,
+      "blinding": true
+    },
+    "hbm:ingot_schrabidate": {
+      "radiation": 3.0,
+      "blinding": true
+    },
+    "hbm:ingot_schrabidium": {
+      "radiation": 15.0,
+      "blinding": true
+    },
+    "hbm:ingot_schrabidium_fuel": {
+      "radiation": 5.25,
+      "blinding": true
+    },
+    "hbm:ingot_schraranium": {
+      "radiation": 1.5,
+      "blinding": true
+    },
+    "hbm:ingot_solinium": {
+      "radiation": 17.5,
+      "blinding": true
+    },
+    "hbm:ingot_sr90": {
+      "radiation": 15.0,
+      "heat": 1.0
+    },
+    "hbm:ingot_tcalloy": {
+      "radiation": 0.07
+    },
+    "hbm:ingot_technetium": {
+      "radiation": 2.75
+    },
+    "hbm:ingot_tennessine": {
+      "radiation": 120.0
+    },
+    "hbm:ingot_th232": {
+      "radiation": 0.1
+    },
+    "hbm:ingot_thorium_fuel": {
+      "radiation": 1.75
+    },
+    "hbm:ingot_u233": {
+      "radiation": 5.0
+    },
+    "hbm:ingot_u235": {
+      "radiation": 1.0
+    },
+    "hbm:ingot_u238": {
+      "radiation": 0.25
+    },
+    "hbm:ingot_uranium": {
+      "radiation": 0.35
+    },
+    "hbm:ingot_uranium_fuel": {
+      "radiation": 0.5
+    },
+    "hbm:insert_du": {
+      "radiation": 2.5
+    },
+    "hbm:insert_ferrouranium": {
+      "radiation": 0.7
+    },
+    "hbm:insert_ghiorsium": {
+      "radiation": 20.0
+    },
+    "hbm:insert_polonium": {
+      "radiation": 100.0
+    },
+    "hbm:levitation_unit": {
+      "radiation": 3.0
+    },
+    "hbm:man_core": {
+      "radiation": 5.0
+    },
+    "hbm:mike_core": {
+      "radiation": 0.25
+    },
+    "hbm:mush": {
+      "radiation": 1.0
+    },
+    "hbm:mush_block": {
+      "radiation": 4.0
+    },
+    "hbm:mush_block_stem": {
+      "radiation": 4.0
+    },
+    "hbm:nuclear_waste": {
+      "radiation": 1350.0
+    },
+    "hbm:nuclear_waste_tiny": {
+      "radiation": 135.0
+    },
+    "hbm:nuclear_waste_vitrified": {
+      "radiation": 450.0
+    },
+    "hbm:nuclear_waste_vitrified_tiny": {
+      "radiation": 45.0
+    },
+    "hbm:nugget_ac227": {
+      "radiation": 3.0
+    },
+    "hbm:nugget_am241": {
+      "radiation": 0.85
+    },
+    "hbm:nugget_am242": {
+      "radiation": 0.95
+    },
+    "hbm:nugget_am_mix": {
+      "radiation": 0.9
+    },
+    "hbm:nugget_americium_fuel": {
+      "radiation": 0.475
+    },
+    "hbm:nugget_au198": {
+      "radiation": 50.0,
+      "heat": 5.0
+    },
+    "hbm:nugget_co60": {
+      "radiation": 3.0,
+      "heat": 1.0
+    },
+    "hbm:nugget_gh336": {
+      "radiation": 0.5
+    },
+    "hbm:nugget_hes": {
+      "radiation": 0.88,
+      "blinding": true
+    },
+    "hbm:nugget_les": {
+      "radiation": 0.252,
+      "blinding": true
+    },
+    "hbm:nugget_mox_fuel": {
+      "radiation": 0.25
+    },
+    "hbm:nugget_neptunium": {
+      "radiation": 0.25,
+      "heat": 1.0
+    },
+    "hbm:nugget_neptunium_fuel": {
+      "radiation": 0.15,
+      "heat": 1.0
+    },
+    "hbm:nugget_pb209": {
+      "radiation": 1000.0,
+      "heat": 7.0,
+      "blinding": true
+    },
+    "hbm:nugget_plutonium": {
+      "radiation": 0.75
+    },
+    "hbm:nugget_plutonium_fuel": {
+      "radiation": 0.425
+    },
+    "hbm:nugget_polonium": {
+      "radiation": 7.5,
+      "heat": 3.0
+    },
+    "hbm:nugget_pu238": {
+      "radiation": 1.0,
+      "heat": 3.0
+    },
+    "hbm:nugget_pu239": {
+      "radiation": 0.5
+    },
+    "hbm:nugget_pu240": {
+      "radiation": 0.75
+    },
+    "hbm:nugget_pu241": {
+      "radiation": 2.5
+    },
+    "hbm:nugget_pu_mix": {
+      "radiation": 0.625
+    },
+    "hbm:nugget_ra226": {
+      "radiation": 0.75
+    },
+    "hbm:nugget_radspice": {
+      "radiation": 2000.0,
+      "heat": 15.0,
+      "blinding": true
+    },
+    "hbm:nugget_schrabidium": {
+      "radiation": 1.5,
+      "blinding": true
+    },
+    "hbm:nugget_schrabidium_fuel": {
+      "radiation": 0.525,
+      "blinding": true
+    },
+    "hbm:nugget_solinium": {
+      "radiation": 1.75,
+      "blinding": true
+    },
+    "hbm:nugget_sr90": {
+      "radiation": 1.5,
+      "heat": 1.0
+    },
+    "hbm:nugget_technetium": {
+      "radiation": 0.275
+    },
+    "hbm:nugget_th232": {
+      "radiation": 0.01
+    },
+    "hbm:nugget_thorium_fuel": {
+      "radiation": 0.175
+    },
+    "hbm:nugget_u233": {
+      "radiation": 0.5
+    },
+    "hbm:nugget_u235": {
+      "radiation": 0.1
+    },
+    "hbm:nugget_u238": {
+      "radiation": 0.025
+    },
+    "hbm:nugget_unobtainium_greater": {
+      "radiation": 1000.0
+    },
+    "hbm:nugget_uranium": {
+      "radiation": 0.035
+    },
+    "hbm:nugget_uranium_fuel": {
+      "radiation": 0.05
+    },
+    "hbm:ore_gneiss_schrabidium": {
+      "radiation": 0.75,
+      "blinding": true
+    },
+    "hbm:ore_gneiss_uranium": {
+      "radiation": 0.0175
+    },
+    "hbm:ore_gneiss_uranium_scorched": {
+      "radiation": 0.0175
+    },
+    "hbm:ore_meteor_thorium": {
+      "radiation": 0.005
+    },
+    "hbm:ore_meteor_uranium": {
+      "radiation": 0.0175
+    },
+    "hbm:ore_nether_plutonium": {
+      "radiation": 0.375
+    },
+    "hbm:ore_nether_schrabidium": {
+      "radiation": 0.75,
+      "blinding": true
+    },
+    "hbm:ore_nether_uranium": {
+      "radiation": 0.0175
+    },
+    "hbm:ore_nether_uranium_scorched": {
+      "radiation": 0.0175
+    },
+    "hbm:ore_schrabidium": {
+      "radiation": 0.75,
+      "blinding": true
+    },
+    "hbm:ore_thorium": {
+      "radiation": 0.005
+    },
+    "hbm:ore_tikite": {
+      "radiation": 1.25
+    },
+    "hbm:ore_uranium": {
+      "radiation": 0.0175
+    },
+    "hbm:ore_uranium_scorched": {
+      "radiation": 0.0175
+    },
+    "hbm:part_plutonium": {
+      "radiation": 5.625
+    },
+    "hbm:pellet_charged": {
+      "radiation": 420.0
+    },
+    "hbm:pellet_rtg": {
+      "radiation": 15.0,
+      "heat": 5.0
+    },
+    "hbm:pellet_rtg_actinium": {
+      "radiation": 45.0,
+      "heat": 5.0
+    },
+    "hbm:pellet_rtg_americium": {
+      "radiation": 12.75,
+      "heat": 10.0
+    },
+    "hbm:pellet_rtg_balefire": {
+      "radiation": 900000.0,
+      "heat": 20.0
+    },
+    "hbm:pellet_rtg_cobalt": {
+      "radiation": 45.0,
+      "heat": 5.0
+    },
+    "hbm:pellet_rtg_depleted_bismuth": {
+      "radiation": 1.0
+    },
+    "hbm:pellet_rtg_depleted_lead": {
+      "radiation": 0.5
+    },
+    "hbm:pellet_rtg_depleted_mercury": {
+      "radiation": 4.25
+    },
+    "hbm:pellet_rtg_depleted_neptunium": {
+      "radiation": 3.75,
+      "heat": 5.0
+    },
+    "hbm:pellet_rtg_depleted_zirconium": {
+      "radiation": 2.0
+    },
+    "hbm:pellet_rtg_gold": {
+      "radiation": 750.0,
+      "heat": 15.0
+    },
+    "hbm:pellet_rtg_lead": {
+      "radiation": 15000.0,
+      "heat": 15.0,
+      "blinding": true
+    },
+    "hbm:pellet_rtg_polonium": {
+      "radiation": 112.5,
+      "heat": 15.0
+    },
+    "hbm:pellet_rtg_radium": {
+      "radiation": 11.25
+    },
+    "hbm:pellet_rtg_strontium": {
+      "radiation": 22.5,
+      "heat": 5.0
+    },
+    "hbm:pellet_rtg_weak": {
+      "radiation": 0.375
+    },
+    "hbm:plate_cast_schrabidium": {
+      "radiation": 45.0,
+      "blinding": true
+    },
+    "hbm:plate_cast_tcalloy": {
+      "radiation": 0.21
+    },
+    "hbm:plate_schrabidium": {
+      "radiation": 15.0,
+      "blinding": true
+    },
+    "hbm:plate_welded_tcalloy": {
+      "radiation": 0.42
+    },
+    "hbm:powder_ac227": {
+      "radiation": 90.0
+    },
+    "hbm:powder_ac227_tiny": {
+      "radiation": 9.0
+    },
+    "hbm:powder_at209": {
+      "radiation": 22500.0,
+      "heat": 20.0
+    },
+    "hbm:powder_at209_tiny": {
+      "radiation": 2250.0,
+      "heat": 20.0
+    },
+    "hbm:powder_au198": {
+      "radiation": 1500.0,
+      "heat": 5.0
+    },
+    "hbm:powder_au198_tiny": {
+      "radiation": 150.0,
+      "heat": 5.0
+    },
+    "hbm:powder_balefire": {
+      "radiation": 900000.0,
+      "heat": 6.0
+    },
+    "hbm:powder_caesium": {
+      "heat": 3.0
+    },
+    "hbm:powder_co60": {
+      "radiation": 90.0,
+      "heat": 1.0
+    },
+    "hbm:powder_co60_tiny": {
+      "radiation": 9.0,
+      "heat": 1.0
+    },
+    "hbm:powder_cs137": {
+      "radiation": 60.0,
+      "heat": 3.0
+    },
+    "hbm:powder_cs137_tiny": {
+      "radiation": 6.0,
+      "heat": 3.0
+    },
+    "hbm:powder_fire": {
+      "heat": 2.0
+    },
+    "hbm:powder_i131": {
+      "radiation": 450.0,
+      "heat": 1.0
+    },
+    "hbm:powder_i131_tiny": {
+      "radiation": 45.0,
+      "heat": 1.0
+    },
+    "hbm:powder_magnetized_tungsten": {
+      "radiation": 2.25
+    },
+    "hbm:powder_neptunium": {
+      "radiation": 7.5,
+      "heat": 1.0
+    },
+    "hbm:powder_pb209": {
+      "radiation": 30000.0,
+      "heat": 7.0,
+      "blinding": true
+    },
+    "hbm:powder_pb209_tiny": {
+      "radiation": 3000.0,
+      "heat": 7.0,
+      "blinding": true
+    },
+    "hbm:powder_plutonium": {
+      "radiation": 22.5
+    },
+    "hbm:powder_polonium": {
+      "radiation": 225.0,
+      "heat": 3.0
+    },
+    "hbm:powder_ra226": {
+      "radiation": 22.5
+    },
+    "hbm:powder_radspice": {
+      "radiation": 60000.0,
+      "heat": 15.0,
+      "blinding": true
+    },
+    "hbm:powder_radspice_tiny": {
+      "radiation": 6000.0,
+      "heat": 15.0,
+      "blinding": true
+    },
+    "hbm:powder_schrabidate": {
+      "radiation": 9.0,
+      "blinding": true
+    },
+    "hbm:powder_schrabidium": {
+      "radiation": 45.0,
+      "blinding": true
+    },
+    "hbm:powder_sr90": {
+      "radiation": 45.0,
+      "heat": 1.0
+    },
+    "hbm:powder_sr90_tiny": {
+      "radiation": 4.5,
+      "heat": 1.0
+    },
+    "hbm:powder_tcalloy": {
+      "radiation": 0.21
+    },
+    "hbm:powder_tennessine": {
+      "radiation": 360.0
+    },
+    "hbm:powder_thorium": {
+      "radiation": 0.3
+    },
+    "hbm:powder_uranium": {
+      "radiation": 1.05
+    },
+    "hbm:powder_xe135": {
+      "radiation": 3750.0
+    },
+    "hbm:powder_xe135_tiny": {
+      "radiation": 375.0
+    },
+    "hbm:powder_yellowcake": {
+      "radiation": 1.26
+    },
+    "hbm:rbmk_fuel_balefire": {
+      "radiation": 1200000.0
+    },
+    "hbm:rbmk_fuel_balefire_gold": {
+      "radiation": 2000.0
+    },
+    "hbm:rbmk_fuel_drx": {
+      "radiation": 1440000.0
+    },
+    "hbm:rbmk_fuel_flashlead": {
+      "radiation": 50000.0
+    },
+    "hbm:rbmk_fuel_hea241": {
+      "radiation": 34.0
+    },
+    "hbm:rbmk_fuel_hea242": {
+      "radiation": 38.0
+    },
+    "hbm:rbmk_fuel_heaus": {
+      "radiation": 0.1
+    },
+    "hbm:rbmk_fuel_hen": {
+      "radiation": 10.0
+    },
+    "hbm:rbmk_fuel_hep": {
+      "radiation": 20.0
+    },
+    "hbm:rbmk_fuel_hep241": {
+      "radiation": 100.0
+    },
+    "hbm:rbmk_fuel_hes": {
+      "radiation": 35.2
+    },
+    "hbm:rbmk_fuel_heu233": {
+      "radiation": 20.0
+    },
+    "hbm:rbmk_fuel_heu235": {
+      "radiation": 4.0
+    },
+    "hbm:rbmk_fuel_lea": {
+      "radiation": 19.0
+    },
+    "hbm:rbmk_fuel_leaus": {
+      "radiation": 0.1
+    },
+    "hbm:rbmk_fuel_lep": {
+      "radiation": 17.0
+    },
+    "hbm:rbmk_fuel_les": {
+      "radiation": 10.08
+    },
+    "hbm:rbmk_fuel_mea": {
+      "radiation": 36.0
+    },
+    "hbm:rbmk_fuel_men": {
+      "radiation": 6.0
+    },
+    "hbm:rbmk_fuel_mep": {
+      "radiation": 25.0
+    },
+    "hbm:rbmk_fuel_mes": {
+      "radiation": 21.0
+    },
+    "hbm:rbmk_fuel_meu": {
+      "radiation": 2.0
+    },
+    "hbm:rbmk_fuel_mox": {
+      "radiation": 10.0
+    },
+    "hbm:rbmk_fuel_po210be": {
+      "radiation": 900.0
+    },
+    "hbm:rbmk_fuel_pu238be": {
+      "radiation": 120.0
+    },
+    "hbm:rbmk_fuel_ra226be": {
+      "radiation": 90.0
+    },
+    "hbm:rbmk_fuel_thmeu": {
+      "radiation": 7.0
+    },
+    "hbm:rbmk_fuel_ueu": {
+      "radiation": 1.4
+    },
+    "hbm:rbmk_fuel_unobtainium": {
+      "radiation": 40000.0
+    },
+    "hbm:rbmk_fuel_zfb_am_mix": {
+      "radiation": 18.0
+    },
+    "hbm:rbmk_fuel_zfb_bismuth": {
+      "radiation": 1.4
+    },
+    "hbm:rbmk_fuel_zfb_pu241": {
+      "radiation": 50.0
+    },
+    "hbm:rbmk_pellet_balefire": {
+      "radiation": 150000.0
+    },
+    "hbm:rbmk_pellet_balefire_gold": {
+      "radiation": 250.0
+    },
+    "hbm:rbmk_pellet_drx": {
+      "radiation": 180000.0
+    },
+    "hbm:rbmk_pellet_flashlead": {
+      "radiation": 6250.0
+    },
+    "hbm:rbmk_pellet_hea241": {
+      "radiation": 4.25
+    },
+    "hbm:rbmk_pellet_hea242": {
+      "radiation": 4.75
+    },
+    "hbm:rbmk_pellet_heaus": {
+      "radiation": 0.1
+    },
+    "hbm:rbmk_pellet_hen": {
+      "radiation": 1.25
+    },
+    "hbm:rbmk_pellet_hep239": {
+      "radiation": 2.5
+    },
+    "hbm:rbmk_pellet_hep241": {
+      "radiation": 12.5
+    },
+    "hbm:rbmk_pellet_hes": {
+      "radiation": 4.4
+    },
+    "hbm:rbmk_pellet_heu233": {
+      "radiation": 2.5
+    },
+    "hbm:rbmk_pellet_heu235": {
+      "radiation": 0.5
+    },
+    "hbm:rbmk_pellet_lea": {
+      "radiation": 2.375
+    },
+    "hbm:rbmk_pellet_leaus": {
+      "radiation": 0.1
+    },
+    "hbm:rbmk_pellet_lep": {
+      "radiation": 2.125
+    },
+    "hbm:rbmk_pellet_les": {
+      "radiation": 1.26
+    },
+    "hbm:rbmk_pellet_mea": {
+      "radiation": 4.5
+    },
+    "hbm:rbmk_pellet_men": {
+      "radiation": 0.75
+    },
+    "hbm:rbmk_pellet_mep": {
+      "radiation": 3.125
+    },
+    "hbm:rbmk_pellet_mes": {
+      "radiation": 2.625
+    },
+    "hbm:rbmk_pellet_meu": {
+      "radiation": 0.25
+    },
+    "hbm:rbmk_pellet_mox": {
+      "radiation": 1.25
+    },
+    "hbm:rbmk_pellet_po210be": {
+      "radiation": 112.5
+    },
+    "hbm:rbmk_pellet_pu238be": {
+      "radiation": 15.0
+    },
+    "hbm:rbmk_pellet_ra226be": {
+      "radiation": 11.25
+    },
+    "hbm:rbmk_pellet_thmeu": {
+      "radiation": 0.875
+    },
+    "hbm:rbmk_pellet_ueu": {
+      "radiation": 0.175
+    },
+    "hbm:rbmk_pellet_unobtainium": {
+      "radiation": 5000.0
+    },
+    "hbm:rbmk_pellet_zfb_am_mix": {
+      "radiation": 2.25
+    },
+    "hbm:rbmk_pellet_zfb_bismuth": {
+      "radiation": 0.175
+    },
+    "hbm:rbmk_pellet_zfb_pu241": {
+      "radiation": 6.25
+    },
+    "hbm:rod_ac227": {
+      "radiation": 15.0
+    },
+    "hbm:rod_balefire": {
+      "radiation": 150000.0
+    },
+    "hbm:rod_balefire_blazing": {
+      "radiation": 300000.0,
+      "heat": 5.0
+    },
+    "hbm:rod_co60": {
+      "radiation": 15.0
+    },
+    "hbm:rod_dual_ac227": {
+      "radiation": 30.0
+    },
+    "hbm:rod_dual_balefire": {
+      "radiation": 300000.0
+    },
+    "hbm:rod_dual_balefire_blazing": {
+      "radiation": 600000.0,
+      "heat": 5.0
+    },
+    "hbm:rod_dual_co60": {
+      "radiation": 30.0
+    },
+    "hbm:rod_dual_mox_fuel": {
+      "radiation": 2.5
+    },
+    "hbm:rod_dual_mox_fuel_depleted": {
+      "radiation": 30.0,
+      "heat": 10.0
+    },
+    "hbm:rod_dual_neptunium": {
+      "radiation": 2.5
+    },
+    "hbm:rod_dual_plutonium": {
+      "radiation": 7.5
+    },
+    "hbm:rod_dual_plutonium_fuel": {
+      "radiation": 4.25
+    },
+    "hbm:rod_dual_plutonium_fuel_depleted": {
+      "radiation": 51.0,
+      "heat": 10.0
+    },
+    "hbm:rod_dual_polonium": {
+      "radiation": 75.0
+    },
+    "hbm:rod_dual_pu238": {
+      "radiation": 10.0
+    },
+    "hbm:rod_dual_pu239": {
+      "radiation": 5.0
+    },
+    "hbm:rod_dual_pu240": {
+      "radiation": 7.5
+    },
+    "hbm:rod_dual_ra226": {
+      "radiation": 7.5
+    },
+    "hbm:rod_dual_rgp": {
+      "radiation": 6.25
+    },
+    "hbm:rod_dual_schrabidium": {
+      "radiation": 15.0,
+      "blinding": true
+    },
+    "hbm:rod_dual_schrabidium_fuel": {
+      "radiation": 5.25,
+      "blinding": true
+    },
+    "hbm:rod_dual_schrabidium_fuel_depleted": {
+      "radiation": 63.0,
+      "heat": 10.0,
+      "blinding": true
+    },
+    "hbm:rod_dual_solinium": {
+      "radiation": 17.5,
+      "blinding": true
+    },
+    "hbm:rod_dual_th232": {
+      "radiation": 0.1
+    },
+    "hbm:rod_dual_thorium_fuel": {
+      "radiation": 1.75
+    },
+    "hbm:rod_dual_thorium_fuel_depleted": {
+      "radiation": 21.0,
+      "heat": 10.0
+    },
+    "hbm:rod_dual_tritium": {
+      "radiation": 1.0
+    },
+    "hbm:rod_dual_u233": {
+      "radiation": 5.0
+    },
+    "hbm:rod_dual_u235": {
+      "radiation": 1.0
+    },
+    "hbm:rod_dual_u238": {
+      "radiation": 0.25
+    },
+    "hbm:rod_dual_uranium": {
+      "radiation": 0.35
+    },
+    "hbm:rod_dual_uranium_fuel": {
+      "radiation": 0.5
+    },
+    "hbm:rod_dual_uranium_fuel_depleted": {
+      "radiation": 6.0,
+      "heat": 10.0
+    },
+    "hbm:rod_dual_waste": {
+      "radiation": 450.0
+    },
+    "hbm:rod_mox_fuel": {
+      "radiation": 1.25
+    },
+    "hbm:rod_mox_fuel_depleted": {
+      "radiation": 15.0,
+      "heat": 10.0
+    },
+    "hbm:rod_neptunium": {
+      "radiation": 1.25
+    },
+    "hbm:rod_plutonium": {
+      "radiation": 3.75
+    },
+    "hbm:rod_plutonium_fuel": {
+      "radiation": 2.125
+    },
+    "hbm:rod_plutonium_fuel_depleted": {
+      "radiation": 25.5,
+      "heat": 10.0
+    },
+    "hbm:rod_polonium": {
+      "radiation": 37.5
+    },
+    "hbm:rod_pu238": {
+      "radiation": 5.0
+    },
+    "hbm:rod_pu239": {
+      "radiation": 2.5
+    },
+    "hbm:rod_pu240": {
+      "radiation": 3.75
+    },
+    "hbm:rod_quad_ac227": {
+      "radiation": 60.0
+    },
+    "hbm:rod_quad_balefire": {
+      "radiation": 600000.0
+    },
+    "hbm:rod_quad_balefire_blazing": {
+      "radiation": 1200000.0,
+      "heat": 5.0
+    },
+    "hbm:rod_quad_co60": {
+      "radiation": 60.0
+    },
+    "hbm:rod_quad_mox_fuel": {
+      "radiation": 5.0
+    },
+    "hbm:rod_quad_mox_fuel_depleted": {
+      "radiation": 60.0,
+      "heat": 10.0
+    },
+    "hbm:rod_quad_neptunium": {
+      "radiation": 5.0
+    },
+    "hbm:rod_quad_plutonium": {
+      "radiation": 15.0
+    },
+    "hbm:rod_quad_plutonium_fuel": {
+      "radiation": 8.5
+    },
+    "hbm:rod_quad_plutonium_fuel_depleted": {
+      "radiation": 102.0,
+      "heat": 10.0
+    },
+    "hbm:rod_quad_polonium": {
+      "radiation": 150.0
+    },
+    "hbm:rod_quad_pu238": {
+      "radiation": 20.0
+    },
+    "hbm:rod_quad_pu239": {
+      "radiation": 10.0
+    },
+    "hbm:rod_quad_pu240": {
+      "radiation": 15.0
+    },
+    "hbm:rod_quad_ra226": {
+      "radiation": 15.0
+    },
+    "hbm:rod_quad_rgp": {
+      "radiation": 12.5
+    },
+    "hbm:rod_quad_schrabidium": {
+      "radiation": 30.0,
+      "blinding": true
+    },
+    "hbm:rod_quad_schrabidium_fuel": {
+      "radiation": 10.5,
+      "blinding": true
+    },
+    "hbm:rod_quad_schrabidium_fuel_depleted": {
+      "radiation": 126.0,
+      "heat": 10.0,
+      "blinding": true
+    },
+    "hbm:rod_quad_solinium": {
+      "radiation": 35.0,
+      "blinding": true
+    },
+    "hbm:rod_quad_th232": {
+      "radiation": 0.2
+    },
+    "hbm:rod_quad_thorium_fuel": {
+      "radiation": 3.5
+    },
+    "hbm:rod_quad_thorium_fuel_depleted": {
+      "radiation": 42.0,
+      "heat": 10.0
+    },
+    "hbm:rod_quad_tritium": {
+      "radiation": 2.0
+    },
+    "hbm:rod_quad_u233": {
+      "radiation": 10.0
+    },
+    "hbm:rod_quad_u235": {
+      "radiation": 2.0
+    },
+    "hbm:rod_quad_u238": {
+      "radiation": 0.5
+    },
+    "hbm:rod_quad_uranium": {
+      "radiation": 0.7
+    },
+    "hbm:rod_quad_uranium_fuel": {
+      "radiation": 1.0
+    },
+    "hbm:rod_quad_uranium_fuel_depleted": {
+      "radiation": 12.0,
+      "heat": 10.0
+    },
+    "hbm:rod_quad_waste": {
+      "radiation": 900.0
+    },
+    "hbm:rod_ra226": {
+      "radiation": 3.75
+    },
+    "hbm:rod_rgp": {
+      "radiation": 3.125
+    },
+    "hbm:rod_schrabidium": {
+      "radiation": 7.5,
+      "blinding": true
+    },
+    "hbm:rod_schrabidium_fuel": {
+      "radiation": 2.625,
+      "blinding": true
+    },
+    "hbm:rod_schrabidium_fuel_depleted": {
+      "radiation": 31.5,
+      "heat": 10.0,
+      "blinding": true
+    },
+    "hbm:rod_solinium": {
+      "radiation": 8.75,
+      "blinding": true
+    },
+    "hbm:rod_th232": {
+      "radiation": 0.05
+    },
+    "hbm:rod_thorium_fuel": {
+      "radiation": 0.875
+    },
+    "hbm:rod_thorium_fuel_depleted": {
+      "radiation": 10.5,
+      "heat": 10.0
+    },
+    "hbm:rod_tritium": {
+      "radiation": 0.5
+    },
+    "hbm:rod_u233": {
+      "radiation": 2.5
+    },
+    "hbm:rod_u235": {
+      "radiation": 0.5
+    },
+    "hbm:rod_u238": {
+      "radiation": 0.125
+    },
+    "hbm:rod_uranium": {
+      "radiation": 0.175
+    },
+    "hbm:rod_uranium_fuel": {
+      "radiation": 0.25
+    },
+    "hbm:rod_uranium_fuel_depleted": {
+      "radiation": 3.0,
+      "heat": 10.0
+    },
+    "hbm:rod_waste": {
+      "radiation": 225.0
+    },
+    "hbm:sand_gold198": {
+      "radiation": 15000.0,
+      "heat": 10.0
+    },
+    "hbm:sand_polonium": {
+      "radiation": 7.5,
+      "heat": 10.0
+    },
+    "hbm:sand_uranium": {
+      "radiation": 0.035
+    },
+    "hbm:schnitzel_vegan": {
+      "radiation": 600.0
+    },
+    "hbm:schrabidium_boots": {
+      "radiation": 60.0,
+      "blinding": true
+    },
+    "hbm:schrabidium_hammer": {
+      "radiation": 5250.0,
+      "blinding": true
+    },
+    "hbm:schrabidium_helmet": {
+      "radiation": 75.0,
+      "blinding": true
+    },
+    "hbm:schrabidium_legs": {
+      "radiation": 105.0,
+      "blinding": true
+    },
+    "hbm:schrabidium_plate": {
+      "radiation": 120.0,
+      "blinding": true
+    },
+    "hbm:schrabidium_sword": {
+      "radiation": 150.0,
+      "blinding": true
+    },
+    "hbm:sellafield_0": {
+      "radiation": 5.0
+    },
+    "hbm:sellafield_1": {
+      "radiation": 10.0
+    },
+    "hbm:sellafield_2": {
+      "radiation": 20.0
+    },
+    "hbm:sellafield_3": {
+      "radiation": 40.0,
+      "heat": 5.0
+    },
+    "hbm:sellafield_4": {
+      "radiation": 80.0,
+      "heat": 5.0
+    },
+    "hbm:sellafield_core": {
+      "radiation": 500.0,
+      "heat": 5.0
+    },
+    "hbm:sellafield_slaked": {
+      "radiation": 2.5
+    },
+    "hbm:solid_fuel_bf": {
+      "radiation": 1000.0
+    },
+    "hbm:solid_fuel_presto_bf": {
+      "radiation": 2000.0
+    },
+    "hbm:solid_fuel_presto_triplet_bf": {
+      "radiation": 6000.0
+    },
+    "hbm:solinium_core": {
+      "radiation": 652.5,
+      "blinding": true
+    },
+    "hbm:stamp_schrabidium_circuit": {
+      "radiation": 45.0,
+      "blinding": true
+    },
+    "hbm:stamp_schrabidium_flat": {
+      "radiation": 45.0,
+      "blinding": true
+    },
+    "hbm:stamp_schrabidium_plate": {
+      "radiation": 45.0,
+      "blinding": true
+    },
+    "hbm:stamp_schrabidium_wire": {
+      "radiation": 45.0,
+      "blinding": true
+    },
+    "hbm:thermo_unit_exo": {
+      "heat": 10.0
+    },
+    "hbm:trinitite": {
+      "radiation": 0.1
+    },
+    "hbm:waste_dirt": {
+      "radiation": 1.0
+    },
+    "hbm:waste_earth": {
+      "radiation": 4.0
+    },
+    "hbm:waste_grass_tall": {
+      "radiation": 2.5
+    },
+    "hbm:waste_gravel": {
+      "radiation": 2.5
+    },
+    "hbm:waste_ice": {
+      "radiation": 20.0
+    },
+    "hbm:waste_leaves": {
+      "radiation": 0.15
+    },
+    "hbm:waste_mox": {
+      "radiation": 17.5
+    },
+    "hbm:waste_mox_hot": {
+      "radiation": 17.5,
+      "heat": 5.0
+    },
+    "hbm:waste_mycelium": {
+      "radiation": 7.5
+    },
+    "hbm:waste_plutonium": {
+      "radiation": 20.0
+    },
+    "hbm:waste_plutonium_hot": {
+      "radiation": 20.0,
+      "heat": 5.0
+    },
+    "hbm:waste_sand": {
+      "radiation": 5.0
+    },
+    "hbm:waste_sand_red": {
+      "radiation": 5.0
+    },
+    "hbm:waste_sandstone": {
+      "radiation": 2.5
+    },
+    "hbm:waste_sandstone_red": {
+      "radiation": 2.5
+    },
+    "hbm:waste_schrabidium": {
+      "radiation": 40.0,
+      "blinding": true
+    },
+    "hbm:waste_schrabidium_hot": {
+      "radiation": 40.0,
+      "heat": 5.0,
+      "blinding": true
+    },
+    "hbm:waste_snow": {
+      "radiation": 0.15
+    },
+    "hbm:waste_snow_block": {
+      "radiation": 1.5
+    },
+    "hbm:waste_terracotta": {
+      "radiation": 2.5
+    },
+    "hbm:waste_thorium": {
+      "radiation": 10.0
+    },
+    "hbm:waste_thorium_hot": {
+      "radiation": 10.0,
+      "heat": 5.0
+    },
+    "hbm:waste_trinitite": {
+      "radiation": 10.0
+    },
+    "hbm:waste_trinitite_red": {
+      "radiation": 10.0
+    },
+    "hbm:waste_uranium": {
+      "radiation": 15.0
+    },
+    "hbm:waste_uranium_hot": {
+      "radiation": 15.0,
+      "heat": 5.0
+    },
+    "hbm:wire_dense_schrabidate": {
+      "radiation": 3.0,
+      "blinding": true
+    },
+    "hbm:wire_dense_schrabidium": {
+      "radiation": 15.0,
+      "blinding": true
+    },
+    "hbm:wire_schrabidium": {
+      "radiation": 1.5,
+      "blinding": true
+    }
+  }
+}

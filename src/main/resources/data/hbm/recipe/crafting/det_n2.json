@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:cast_plates/steel"
+    },
+    "D": {
+      "item": "hbm:n2_charge"
+    },
+    "T": {
+      "item": "hbm:circuit_basic"
+    }
+  },
+  "pattern": [
+    "PDT",
+    "DDD",
+    "PDP"
+  ],
+  "result": {
+    "id": "hbm:det_n2",
+    "count": 1
+  }
+}

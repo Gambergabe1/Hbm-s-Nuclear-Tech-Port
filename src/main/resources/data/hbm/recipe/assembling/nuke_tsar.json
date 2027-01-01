@@ -1,0 +1,34 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:sphere_steel",
+      "count": 1
+    },
+    {
+      "tag": "c:shells/titanium",
+      "count": 6
+    },
+    {
+      "tag": "c:shells/steel",
+      "count": 2
+    },
+    {
+      "item": "hbm:fins_tri_steel",
+      "count": 1
+    },
+    {
+      "item": "hbm:circuit_controller_advanced",
+      "count": 16
+    },
+    {
+      "tag": "c:dyes/black",
+      "count": 8
+    }
+  ],
+  "result": {
+    "id": "hbm:nuke_tsar",
+    "count": 1
+  },
+  "duration": 600
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:cast_plates/desh"
+    },
+    "D": {
+      "item": "hbm:det_charge"
+    },
+    "C": {
+      "item": "hbm:man_core"
+    },
+    "F": {
+      "item": "hbm:circuit_controller"
+    }
+  },
+  "pattern": [
+    "PFP",
+    "DCD",
+    "PFP"
+  ],
+  "result": {
+    "id": "hbm:det_nuke",
+    "count": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/titanium",
+      "count": 4
+    },
+    {
+      "tag": "c:wires/advanced_alloy",
+      "count": 2
+    },
+    {
+      "item": "hbm:circuit_advanced",
+      "count": 1
+    },
+    {
+      "item": "hbm:coil_gold",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:solinium_igniter",
+    "count": 1
+  },
+  "duration": 400
+}

@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:shells/steel",
+      "count": 2
+    },
+    {
+      "item": "hbm:fins_small_steel",
+      "count": 1
+    },
+    {
+      "item": "hbm:circuit_controller",
+      "count": 2
+    },
+    {
+      "tag": "c:dyes/blue",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:nuke_boy",
+    "count": 1
+  },
+  "duration": 300
+}

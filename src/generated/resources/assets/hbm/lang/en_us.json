@@ -8896,5 +8896,8 @@
     "item.hbm.wire_steel":  "Steel Wire",
     "info.hbm.template_blank":  "Blank - make one with the template folder",
     "block.hbm.anvil.tier":  "Tier: %s",
-    "item.hbm.ingot_steel_dusted.forged":  "Forged %s time(s)"
+    "item.hbm.ingot_steel_dusted.forged":  "Forged %s time(s)",
+    "block.hbm.waste_leaves":  "Waste Leaves",
+    "effect.hbm.radiation":  "Contaminated",
+    "desc.hbm.kit":  "Right-click to open"
 }

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "hbm:falloutitem"
+    }
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "hbm:fallout",
+    "count": 2
+  }
+}

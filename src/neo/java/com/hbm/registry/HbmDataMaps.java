@@ -4,11 +4,13 @@ import com.hbm.HbmNuclearTech;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
@@ -104,6 +106,47 @@ public final class HbmDataMaps {
         .synced(Mold.CODEC, true)
         .build();
 
+    /**
+     * What an item does to whoever carries it.
+     *
+     * @param radiation in RAD/s for a single item
+     * @param heat      for how many seconds it sets the carrier on fire, unless they are wet
+     * @param blinding  whether looking at it blinds
+     */
+    public record Hazards(float radiation, float heat, boolean blinding) {
+        public static final Hazards NONE = new Hazards(0.0F, 0.0F, false);
+        private static final Codec<Hazards> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            ExtraCodecs.POSITIVE_FLOAT.optionalFieldOf("radiation", 0.0F).forGetter(Hazards::radiation),
+            ExtraCodecs.POSITIVE_FLOAT.optionalFieldOf("heat", 0.0F).forGetter(Hazards::heat),
+            Codec.BOOL.optionalFieldOf("blinding", false).forGetter(Hazards::blinding)
+        ).apply(instance, Hazards::new));
+    }
+
+    /** {@code data/hbm/data_maps/item/hazards.json}. */
+    public static final DataMapType<Item, Hazards> HAZARDS = DataMapType
+        .builder(ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "hazards"), Registries.ITEM, Hazards.CODEC)
+        .synced(Hazards.CODEC, true)
+        .build();
+
+    /**
+     * What becomes of a creature that has taken too much radiation.
+     *
+     * @param rads   how much it has to take
+     * @param chance how likely it is to survive as something else instead of dying
+     */
+    public record Mutation(EntityType<?> into, float rads, float chance) {
+        private static final Codec<Mutation> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            BuiltInRegistries.ENTITY_TYPE.byNameCodec().fieldOf("into").forGetter(Mutation::into),
+            ExtraCodecs.POSITIVE_FLOAT.fieldOf("rads").forGetter(Mutation::rads),
+            Codec.floatRange(0.0F, 1.0F).optionalFieldOf("chance", 1.0F).forGetter(Mutation::chance)
+        ).apply(instance, Mutation::new));
+    }
+
+    /** {@code data/hbm/data_maps/entity_type/radiation_mutations.json}. */
+    public static final DataMapType<EntityType<?>, Mutation> RADIATION_MUTATIONS = DataMapType
+        .builder(ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "radiation_mutations"), Registries.ENTITY_TYPE, Mutation.CODEC)
+        .build();
+
     private HbmDataMaps() {
     }
 
@@ -113,6 +156,8 @@ public final class HbmDataMaps {
         event.register(COMBUSTION_FUELS);
         event.register(FIREBOX_FUELS);
         event.register(MOLDS);
+        event.register(HAZARDS);
+        event.register(RADIATION_MUTATIONS);
     }
 
     public static int flareFuel(FluidStack fluid) {
@@ -145,5 +190,16 @@ public final class HbmDataMaps {
     public static int blastFurnaceFuel(ItemStack stack) {
         Integer ticks = stack.getItemHolder().getData(BLAST_FURNACE_FUELS);
         return ticks == null ? 0 : ticks;
+    }
+
+    public static Hazards hazards(ItemStack stack) {
+        Hazards hazards = stack.getItemHolder().getData(HAZARDS);
+        return hazards == null ? Hazards.NONE : hazards;
+    }
+
+    /** Null if radiation simply kills the creature. */
+    @Nullable
+    public static Mutation mutation(EntityType<?> type) {
+        return type.builtInRegistryHolder().getData(RADIATION_MUTATIONS);
     }
 }

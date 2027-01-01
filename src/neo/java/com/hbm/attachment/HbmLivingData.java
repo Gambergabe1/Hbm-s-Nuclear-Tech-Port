@@ -1,8 +1,5 @@
 package com.hbm.attachment;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import com.hbm.network.HbmNetwork;
 
 import net.minecraft.core.HolderLookup;
@@ -14,10 +11,14 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.attachment.IAttachmentHolder;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public final class HbmLivingData extends EntityAttachmentData {
     private float rads;
     private float neutrons;
     private float environmentRads;
+    private float recordedExposure;
     private float radiationBuffer;
     private float digamma;
     private int asbestos;
@@ -40,6 +41,17 @@ public final class HbmLivingData extends EntityAttachmentData {
             this.rads = clamped;
             syncIfServer();
         }
+    }
+
+    /** Remembers how much radiation hits the entity, before its protection, for {@link #updateEnvironmentRads}. */
+    public void recordExposure(float rads) {
+        recordedExposure += rads;
+    }
+
+    /** Call once a second. */
+    public void updateEnvironmentRads() {
+        setEnvironmentRads(recordedExposure);
+        recordedExposure = 0.0F;
     }
 
     public void increaseRads(float rads) {

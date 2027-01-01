@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:sphere_steel",
+      "count": 1
+    },
+    {
+      "tag": "c:shells/aluminium",
+      "count": 4
+    },
+    {
+      "item": "hbm:circuit_controller_advanced",
+      "count": 8
+    },
+    {
+      "tag": "c:dyes/light_gray",
+      "count": 16
+    }
+  ],
+  "result": {
+    "id": "hbm:nuke_mike",
+    "count": 1
+  },
+  "duration": 300
+}

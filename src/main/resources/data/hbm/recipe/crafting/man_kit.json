@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:nuke_man"
+    },
+    {
+      "item": "hbm:det_nuke"
+    },
+    {
+      "item": "hbm:man_igniter"
+    },
+    {
+      "item": "hbm:hazmat_kit"
+    }
+  ],
+  "result": {
+    "id": "hbm:man_kit",
+    "count": 1
+  }
+}

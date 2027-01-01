@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:detonator"
+    },
+    {
+      "item": "hbm:circuit_advanced"
+    },
+    {
+      "tag": "c:ingots/rubber"
+    },
+    {
+      "tag": "c:dense_wires/gold"
+    }
+  ],
+  "result": {
+    "id": "hbm:detonator_laser",
+    "count": 1
+  }
+}

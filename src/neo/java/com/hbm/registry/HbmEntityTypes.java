@@ -1,6 +1,11 @@
 package com.hbm.registry;
 
 import com.hbm.HbmNuclearTech;
+import com.hbm.entity.effect.BuriedFalloutEntity;
+import com.hbm.entity.effect.EnergySphereEntity;
+import com.hbm.entity.effect.FalloutEntity;
+import com.hbm.entity.effect.MushroomCloudEntity;
+import com.hbm.entity.effect.NuclearExplosionEntity;
 import com.hbm.entity.mob.CyberCrabEntity;
 import com.hbm.entity.mob.GlowingOneEntity;
 import com.hbm.entity.mob.NuclearCreeperEntity;
@@ -91,6 +96,51 @@ public final class HbmEntityTypes {
             .clientTrackingRange(8)
             .updateInterval(2)
             .build("entity_chopper_mine")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<NuclearExplosionEntity>> NUCLEAR_EXPLOSION = ENTITY_TYPES.register(
+        "nuclear_explosion",
+        () -> EntityType.Builder.<NuclearExplosionEntity>of(NuclearExplosionEntity::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .clientTrackingRange(0)
+            .updateInterval(1000)
+            .fireImmune()
+            .build("nuclear_explosion")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<BuriedFalloutEntity>> BURIED_FALLOUT = ENTITY_TYPES.register(
+        "buried_fallout",
+        () -> EntityType.Builder.<BuriedFalloutEntity>of(BuriedFalloutEntity::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .clientTrackingRange(0)
+            .updateInterval(1000)
+            .fireImmune()
+            .build("buried_fallout")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<FalloutEntity>> FALLOUT = ENTITY_TYPES.register(
+        "fallout",
+        () -> EntityType.Builder.<FalloutEntity>of(FalloutEntity::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .clientTrackingRange(64)
+            .updateInterval(20)
+            .fireImmune()
+            .build("fallout")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<EnergySphereEntity>> ENERGY_SPHERE = ENTITY_TYPES.register(
+        "energy_sphere",
+        () -> EntityType.Builder.<EnergySphereEntity>of(EnergySphereEntity::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .clientTrackingRange(64)
+            .updateInterval(20)
+            .fireImmune()
+            .build("energy_sphere")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<MushroomCloudEntity>> MUSHROOM_CLOUD = ENTITY_TYPES.register(
+        "mushroom_cloud",
+        () -> EntityType.Builder.<MushroomCloudEntity>of(MushroomCloudEntity::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .clientTrackingRange(64)
+            .updateInterval(20)
+            .fireImmune()
+            .build("mushroom_cloud")
     );
 
     private HbmEntityTypes() {

@@ -1,0 +1,14 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:nuggets/uranium235",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "hbm:boy_bullet",
+    "count": 1
+  },
+  "duration": 100
+}

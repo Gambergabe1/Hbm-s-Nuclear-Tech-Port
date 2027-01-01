@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:nuke_tsar"
+    },
+    {
+      "item": "hbm:det_nuke"
+    },
+    {
+      "item": "hbm:mike_core"
+    },
+    {
+      "item": "hbm:mike_deut"
+    },
+    {
+      "item": "hbm:mike_core"
+    },
+    {
+      "item": "hbm:mike_deut"
+    },
+    {
+      "item": "hbm:hazmat_grey_kit"
+    }
+  ],
+  "result": {
+    "id": "hbm:tsar_kit",
+    "count": 1
+  }
+}

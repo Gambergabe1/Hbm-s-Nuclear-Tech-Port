@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft:zombie",
+    "minecraft:husk",
+    "minecraft:drowned",
+    "minecraft:zombie_villager",
+    "minecraft:zombified_piglin",
+    "minecraft:skeleton",
+    "minecraft:mooshroom",
+    "minecraft:zombie_horse",
+    "minecraft:skeleton_horse",
+    "minecraft:ocelot",
+    "minecraft:cat",
+    "minecraft:armor_stand",
+    "minecraft:iron_golem"
+  ]
+}

@@ -1,6 +1,7 @@
 {
-	"variants": {
-		"normal": { "model": "hbm:block/dummy_port_turbofan" },
-		"inventory": { "model": "hbm:block/dummy_port_turbofan" }
-	}
+  "variants": {
+    "inventory": {
+      "model": "hbm:block/dummy_port_turbofan"
+    }
+  }
 }

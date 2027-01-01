@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": {
+      "tag": "c:plates/steel"
+    },
+    "N": {
+      "tag": "c:dusts/saltpeter"
+    },
+    "G": {
+      "tag": "hbm:dusts/any_propellant"
+    }
+  },
+  "pattern": [
+    "TNT",
+    "NGN",
+    "TNT"
+  ],
+  "result": {
+    "id": "hbm:det_cord",
+    "count": 8
+  }
+}

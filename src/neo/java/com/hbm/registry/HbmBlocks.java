@@ -31,6 +31,7 @@ import com.hbm.block.EnergyCableDetectorBlock;
 import com.hbm.block.EnergyCableDiodeBlock;
 import com.hbm.block.EnergyCableGaugeBlock;
 import com.hbm.block.EnergyCableSwitchBlock;
+import com.hbm.block.ExplosiveBlock;
 import com.hbm.block.FluidBarrelBlock;
 import com.hbm.block.FluidDuctBlock;
 import com.hbm.block.FluidTankBlock;
@@ -40,6 +41,7 @@ import com.hbm.block.FractionTowerBlock;
 import com.hbm.block.GasBlock;
 import com.hbm.block.GasCentrifugeBlock;
 import com.hbm.block.GasFlareBlock;
+import com.hbm.block.GeigerCounterBlock;
 import com.hbm.block.GeothermalGeneratorBlock;
 import com.hbm.block.GrateBlock;
 import com.hbm.block.HeatBoilerBlock;
@@ -52,6 +54,7 @@ import com.hbm.block.LargeTurbineBlock;
 import com.hbm.block.LeviathanTurbineBlock;
 import com.hbm.block.LiquefactorBlock;
 import com.hbm.block.MixerBlock;
+import com.hbm.block.NuclearBombBlock;
 import com.hbm.block.OilDerrickBlock;
 import com.hbm.block.PoweredCondenserBlock;
 import com.hbm.block.PumpjackBlock;
@@ -78,6 +81,18 @@ import com.hbm.block.heater.HeatExchangerBlock;
 import com.hbm.block.heater.HeatingOvenBlock;
 import com.hbm.block.heater.OilburnerBlock;
 import com.hbm.block.heater.RadioThermalHeaterBlock;
+import com.hbm.block.waste.AshLayerBlock;
+import com.hbm.block.waste.Exposure;
+import com.hbm.block.waste.FrozenGrassBlock;
+import com.hbm.block.waste.GlowingMushroomBlock;
+import com.hbm.block.waste.RadioactiveBlock;
+import com.hbm.block.waste.SellafiteBlock;
+import com.hbm.block.waste.WasteBlock;
+import com.hbm.block.waste.WasteGrassBlock;
+import com.hbm.block.waste.WasteLeavesBlock;
+import com.hbm.block.waste.WasteSandBlock;
+import com.hbm.block.waste.WasteSoilBlock;
+import com.hbm.bomb.NuclearBomb;
 
 import net.minecraft.core.Direction;
 import net.minecraft.util.ColorRGBA;
@@ -99,6 +114,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 public final class HbmBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(HbmNuclearTech.MODID);
@@ -1171,47 +1187,47 @@ public final class HbmBlocks {
     public static final DeferredBlock<Block> REINFORCED_LIGHT = registerStoneBlock("reinforced_light", MapColor.STONE, 15.0F, 300.0F, SoundType.STONE);
     public static final DeferredBlock<Block> BLOCK_NITER_REINFORCED = registerStoneBlock("block_niter_reinforced", MapColor.METAL, 15.0F, 6000.0F, SoundType.METAL);
     public static final DeferredBlock<Block> HAZMAT = registerStoneBlock("hazmat", MapColor.COLOR_LIGHT_GRAY, 15.0F, 100.0F, SoundType.WOOL);
-    public static final DeferredBlock<Block> BLOCK_METEOR_MOLTEN = registerStoneBlock("block_meteor_molten", MapColor.STONE, 15.0F, 15.0F, SoundType.STONE);
-    public static final DeferredBlock<Block> BRICK_JUNGLE_LAVA = registerStoneBlock("brick_jungle_lava", MapColor.STONE, 15.0F, 900.0F, SoundType.STONE);
-    public static final DeferredBlock<Block> BRICK_JUNGLE_OOZE = registerStoneBlock("brick_jungle_ooze", MapColor.STONE, 15.0F, 900.0F, SoundType.STONE);
-    public static final DeferredBlock<Block> BRICK_JUNGLE_MYSTIC = registerStoneBlock("brick_jungle_mystic", MapColor.STONE, 15.0F, 900.0F, SoundType.STONE);
-    public static final DeferredBlock<Block> BLOCK_THORIUM = registerStoneBlock("block_thorium", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> BLOCK_THORIUM_FUEL = registerStoneBlock("block_thorium_fuel", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> BLOCK_NEPTUNIUM = registerStoneBlock("block_neptunium", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> BLOCK_POLONIUM = registerStoneBlock("block_polonium", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> BLOCK_MOX_FUEL = registerStoneBlock("block_mox_fuel", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> BLOCK_PLUTONIUM = registerStoneBlock("block_plutonium", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> BLOCK_PU238 = registerStoneBlock("block_pu238", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> BLOCK_PU239 = registerStoneBlock("block_pu239", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> BLOCK_PU240 = registerStoneBlock("block_pu240", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> BLOCK_PU_MIX = registerStoneBlock("block_pu_mix", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> BLOCK_PLUTONIUM_FUEL = registerStoneBlock("block_plutonium_fuel", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> BLOCK_URANIUM = registerStoneBlock("block_uranium", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> BLOCK_U233 = registerStoneBlock("block_u233", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> BLOCK_U235 = registerStoneBlock("block_u235", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> BLOCK_U238 = registerStoneBlock("block_u238", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> BLOCK_URANIUM_FUEL = registerStoneBlock("block_uranium_fuel", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> BLOCK_TRINITITE = registerStoneBlock("block_trinitite", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> BLOCK_SCHRARANIUM = registerStoneBlock("block_schraranium", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> BLOCK_SCHRABIDIUM = registerStoneBlock("block_schrabidium", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> BLOCK_SCHRABIDATE = registerStoneBlock("block_schrabidate", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> BLOCK_SOLINIUM = registerStoneBlock("block_solinium", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> BLOCK_SCHRABIDIUM_FUEL = registerStoneBlock("block_schrabidium_fuel", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> BLOCK_AU198 = registerStoneBlock("block_au198", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> BLOCK_MAGNETIZED_TUNGSTEN = registerStoneBlock("block_magnetized_tungsten", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> FROZEN_PLANKS = registerStoneBlock("frozen_planks", MapColor.WOOD, 0.5F, 0.5F, SoundType.WOOD);
-    public static final DeferredBlock<Block> FROZEN_DIRT = registerStoneBlock("frozen_dirt", MapColor.DIRT, 0.5F, 0.5F, SoundType.GRAVEL);
-    public static final DeferredBlock<Block> BLOCK_RA226 = registerStoneBlock("block_ra226", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> BLOCK_RADSPICE = registerStoneBlock("block_radspice", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
-    public static final DeferredBlock<Block> BALEONITITE_SLAKED = registerStoneBlock("baleonitite_slaked", MapColor.STONE, 5.0F, 6F, SoundType.STONE);
-    public static final DeferredBlock<Block> BALEONITITE_0 = registerStoneBlock("baleonitite_0", MapColor.STONE, 5.0F, 6F, SoundType.STONE);
-    public static final DeferredBlock<Block> BALEONITITE_1 = registerStoneBlock("baleonitite_1", MapColor.STONE, 5.0F, 6F, SoundType.STONE);
-    public static final DeferredBlock<Block> BALEONITITE_2 = registerStoneBlock("baleonitite_2", MapColor.STONE, 5.0F, 6F, SoundType.STONE);
-    public static final DeferredBlock<Block> BALEONITITE_3 = registerStoneBlock("baleonitite_3", MapColor.STONE, 5.0F, 7F, SoundType.STONE);
-    public static final DeferredBlock<Block> BALEONITITE_4 = registerStoneBlock("baleonitite_4", MapColor.STONE, 5.0F, 8F, SoundType.STONE);
-    public static final DeferredBlock<Block> BALEONITITE_CORE = registerStoneBlock("baleonitite_core", MapColor.STONE, 10.0F, 9F, SoundType.STONE);
-    public static final DeferredBlock<Block> BLOCK_WHITE_PHOSPHORUS = registerStoneBlock("block_white_phosphorus", MapColor.STONE, 5.0F, 5.0F, SoundType.STONE);
-    public static final DeferredBlock<Block> BLOCK_CORIUM = registerStoneBlock("block_corium", MapColor.METAL, 100.0F, 100.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BLOCK_METEOR_MOLTEN = registerRadioactiveBlock("block_meteor_molten", MapColor.STONE, 15.0F, 15.0F, SoundType.STONE);
+    public static final DeferredBlock<Block> BRICK_JUNGLE_LAVA = registerRadioactiveBlock("brick_jungle_lava", MapColor.STONE, 15.0F, 900.0F, SoundType.STONE);
+    public static final DeferredBlock<Block> BRICK_JUNGLE_OOZE = registerRadioactiveBlock("brick_jungle_ooze", MapColor.STONE, 15.0F, 900.0F, SoundType.STONE);
+    public static final DeferredBlock<Block> BRICK_JUNGLE_MYSTIC = registerRadioactiveBlock("brick_jungle_mystic", MapColor.STONE, 15.0F, 900.0F, SoundType.STONE);
+    public static final DeferredBlock<Block> BLOCK_THORIUM = registerRadioactiveBlock("block_thorium", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BLOCK_THORIUM_FUEL = registerRadioactiveBlock("block_thorium_fuel", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BLOCK_NEPTUNIUM = registerRadioactiveBlock("block_neptunium", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BLOCK_POLONIUM = registerRadioactiveBlock("block_polonium", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BLOCK_MOX_FUEL = registerRadioactiveBlock("block_mox_fuel", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BLOCK_PLUTONIUM = registerRadioactiveBlock("block_plutonium", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BLOCK_PU238 = registerRadioactiveBlock("block_pu238", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BLOCK_PU239 = registerRadioactiveBlock("block_pu239", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BLOCK_PU240 = registerRadioactiveBlock("block_pu240", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BLOCK_PU_MIX = registerRadioactiveBlock("block_pu_mix", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BLOCK_PLUTONIUM_FUEL = registerRadioactiveBlock("block_plutonium_fuel", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BLOCK_URANIUM = registerRadioactiveBlock("block_uranium", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BLOCK_U233 = registerRadioactiveBlock("block_u233", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BLOCK_U235 = registerRadioactiveBlock("block_u235", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BLOCK_U238 = registerRadioactiveBlock("block_u238", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BLOCK_URANIUM_FUEL = registerRadioactiveBlock("block_uranium_fuel", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BLOCK_TRINITITE = registerRadioactiveBlock("block_trinitite", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BLOCK_SCHRARANIUM = registerRadioactiveBlock("block_schraranium", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BLOCK_SCHRABIDIUM = registerRadioactiveBlock("block_schrabidium", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BLOCK_SCHRABIDATE = registerRadioactiveBlock("block_schrabidate", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BLOCK_SOLINIUM = registerRadioactiveBlock("block_solinium", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BLOCK_SCHRABIDIUM_FUEL = registerRadioactiveBlock("block_schrabidium_fuel", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BLOCK_AU198 = registerRadioactiveBlock("block_au198", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BLOCK_MAGNETIZED_TUNGSTEN = registerRadioactiveBlock("block_magnetized_tungsten", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> FROZEN_PLANKS = registerRadioactiveBlock("frozen_planks", MapColor.WOOD, 0.5F, 0.5F, SoundType.WOOD);
+    public static final DeferredBlock<Block> FROZEN_DIRT = registerRadioactiveBlock("frozen_dirt", MapColor.DIRT, 0.5F, 0.5F, SoundType.GRAVEL);
+    public static final DeferredBlock<Block> BLOCK_RA226 = registerRadioactiveBlock("block_ra226", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BLOCK_RADSPICE = registerRadioactiveBlock("block_radspice", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
+    public static final DeferredBlock<Block> BALEONITITE_SLAKED = registerRadioactiveBlock("baleonitite_slaked", MapColor.STONE, 5.0F, 6F, SoundType.STONE);
+    public static final DeferredBlock<Block> BALEONITITE_0 = registerRadioactiveBlock("baleonitite_0", MapColor.STONE, 5.0F, 6F, SoundType.STONE);
+    public static final DeferredBlock<Block> BALEONITITE_1 = registerRadioactiveBlock("baleonitite_1", MapColor.STONE, 5.0F, 6F, SoundType.STONE);
+    public static final DeferredBlock<Block> BALEONITITE_2 = registerRadioactiveBlock("baleonitite_2", MapColor.STONE, 5.0F, 6F, SoundType.STONE);
+    public static final DeferredBlock<Block> BALEONITITE_3 = registerRadioactiveBlock("baleonitite_3", MapColor.STONE, 5.0F, 7F, SoundType.STONE);
+    public static final DeferredBlock<Block> BALEONITITE_4 = registerRadioactiveBlock("baleonitite_4", MapColor.STONE, 5.0F, 8F, SoundType.STONE);
+    public static final DeferredBlock<Block> BALEONITITE_CORE = registerRadioactiveBlock("baleonitite_core", MapColor.STONE, 10.0F, 9F, SoundType.STONE);
+    public static final DeferredBlock<Block> BLOCK_WHITE_PHOSPHORUS = registerRadioactiveBlock("block_white_phosphorus", MapColor.STONE, 5.0F, 5.0F, SoundType.STONE);
+    public static final DeferredBlock<Block> BLOCK_CORIUM = registerRadioactiveBlock("block_corium", MapColor.METAL, 100.0F, 100.0F, SoundType.METAL);
 
     // --- Bulk-ported ore blocks (BlockNTMOre; world generation not wired up yet - see migration notes) ---
     public static final DeferredBlock<Block> BASALT_FLUORITE = registerOreBlock("basalt_fluorite", 2);
@@ -1366,6 +1382,91 @@ public final class HbmBlocks {
     public static final DeferredBlock<Block> SAND_DIRTY = registerFallingBlock("sand_dirty", MapColor.SAND, 0.5F, 0.5F, SoundType.SAND, false);
     public static final DeferredBlock<Block> SAND_DIRTY_RED = registerFallingBlock("sand_dirty_red", MapColor.SAND, 0.5F, 0.5F, SoundType.SAND, false);
     public static final DeferredBlock<Block> BLOCK_FALLOUT = registerFallingBlock("block_fallout", MapColor.SAND, 0.2F, 0.2F, SoundType.GRAVEL, false);
+    public static final DeferredBlock<NuclearBombBlock> NUKE_GADGET = registerBomb("nuke_gadget", () -> NuclearBomb.GADGET);
+    public static final DeferredBlock<NuclearBombBlock> NUKE_BOY = registerBomb("nuke_boy", () -> NuclearBomb.LITTLE_BOY);
+    public static final DeferredBlock<NuclearBombBlock> NUKE_MAN = registerBomb("nuke_man", () -> NuclearBomb.FAT_MAN);
+    public static final DeferredBlock<NuclearBombBlock> NUKE_MIKE = registerBomb("nuke_mike", () -> NuclearBomb.IVY_MIKE);
+    public static final DeferredBlock<NuclearBombBlock> NUKE_TSAR = registerBomb("nuke_tsar", () -> NuclearBomb.TSAR_BOMBA);
+    public static final DeferredBlock<NuclearBombBlock> NUKE_FLEIJA = registerBomb("nuke_fleija", () -> NuclearBomb.FLEIJA);
+    public static final DeferredBlock<NuclearBombBlock> NUKE_PROTOTYPE = registerBomb("nuke_prototype", () -> NuclearBomb.PROTOTYPE);
+    public static final DeferredBlock<NuclearBombBlock> NUKE_SOLINIUM = registerBomb("nuke_solinium", () -> NuclearBomb.BLUE_RINSE);
+    public static final DeferredBlock<NuclearBombBlock> NUKE_N2 = registerBomb("nuke_n2", () -> NuclearBomb.N2_MINE);
+    public static final DeferredBlock<ExplosiveBlock> DET_CORD = registerExplosive("det_cord", ExplosiveBlock.Charge.CORD);
+    public static final DeferredBlock<ExplosiveBlock> DET_CHARGE = registerExplosive("det_charge", ExplosiveBlock.Charge.LARGE);
+    public static final DeferredBlock<ExplosiveBlock> DET_N2 = registerExplosive("det_n2", ExplosiveBlock.Charge.N2);
+    public static final DeferredBlock<ExplosiveBlock> DET_NUKE = registerExplosive("det_nuke", ExplosiveBlock.Charge.NUCLEAR);
+    public static final DeferredBlock<GeigerCounterBlock> GEIGER = BLOCKS.register(
+        "geiger",
+        () -> new GeigerCounterBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(15.0F, 0.25F).sound(SoundType.METAL).noOcclusion())
+    );
+    public static final DeferredBlock<Block> WASTE_EARTH = registerWasteSoil("waste_earth", MapColor.COLOR_BROWN, 0, new Exposure(15, 5), false);
+    public static final DeferredBlock<Block> WASTE_DIRT = registerWasteSoil("waste_dirt", MapColor.DIRT, 0, new Exposure(20, 10), false);
+    public static final DeferredBlock<Block> WASTE_MYCELIUM = registerWasteSoil("waste_mycelium", MapColor.COLOR_GREEN, 4, new Exposure(30, 30), true);
+    public static final DeferredBlock<Block> WASTE_GRAVEL = registerWasteSand("waste_gravel", MapColor.STONE, 1.0F, SoundType.GRAVEL, new Exposure(120, 3));
+    public static final DeferredBlock<Block> WASTE_SAND = registerWasteSand("waste_sand", MapColor.SAND, 1.0F, SoundType.SAND, new Exposure(15, 5));
+    public static final DeferredBlock<Block> WASTE_SAND_RED = registerWasteSand("waste_sand_red", MapColor.COLOR_ORANGE, 1.0F, SoundType.SAND, new Exposure(20, 4));
+    public static final DeferredBlock<Block> WASTE_TRINITITE = registerWasteSand("waste_trinitite", MapColor.COLOR_GREEN, 2.5F, SoundType.SAND, new Exposure(1, 50));
+    public static final DeferredBlock<Block> WASTE_TRINITITE_RED = registerWasteSand("waste_trinitite_red", MapColor.COLOR_GREEN, 2.5F, SoundType.SAND, new Exposure(1, 50));
+    public static final DeferredBlock<Block> WASTE_SANDSTONE = registerWasteRock("waste_sandstone", MapColor.SAND, 3.0F, 6.0F, SoundType.STONE);
+    public static final DeferredBlock<Block> WASTE_SANDSTONE_RED = registerWasteRock("waste_sandstone_red", MapColor.COLOR_ORANGE, 3.0F, 6.0F, SoundType.STONE);
+    public static final DeferredBlock<Block> WASTE_TERRACOTTA = registerWasteRock("waste_terracotta", MapColor.TERRACOTTA_BROWN, 4.0F, 8.0F, SoundType.STONE);
+    public static final DeferredBlock<Block> WASTE_SNOW_BLOCK = registerWasteRock("waste_snow_block", MapColor.SNOW, 0.2F, 0.2F, SoundType.SNOW);
+    public static final DeferredBlock<Block> WASTE_ICE = BLOCKS.register(
+        "waste_ice",
+        () -> new RadioactiveBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.ICE).strength(0.2F).friction(0.98F).sound(SoundType.GLASS).noOcclusion().isValidSpawn(WasteBlock.spawnRule())
+        )
+    );
+    public static final DeferredBlock<RotatedPillarBlock> WASTE_LOG = BLOCKS.register(
+        "waste_log",
+        () -> new RotatedPillarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(5.0F, 2.5F).sound(SoundType.WOOD))
+    );
+    public static final DeferredBlock<Block> WASTE_LEAVES = BLOCKS.register(
+        "waste_leaves",
+        () -> new WasteLeavesBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(0.3F).sound(SoundType.GRASS).noOcclusion().ignitedByLava()
+                .isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos) -> false).pushReaction(PushReaction.DESTROY)
+        )
+    );
+    public static final DeferredBlock<WasteGrassBlock> WASTE_GRASS_TALL = BLOCKS.register(
+        "waste_grass_tall",
+        () -> new WasteGrassBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).noCollission().instabreak().sound(SoundType.GRASS).replaceable()
+                .offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)
+        )
+    );
+    public static final DeferredBlock<AshLayerBlock> FALLOUT = registerAshLayer("fallout", MapColor.COLOR_GRAY);
+    public static final DeferredBlock<AshLayerBlock> WASTE_SNOW = registerAshLayer("waste_snow", MapColor.SNOW);
+    public static final DeferredBlock<FrozenGrassBlock> FROZEN_GRASS = BLOCKS.register(
+        "frozen_grass",
+        () -> new FrozenGrassBlock(BlockBehaviour.Properties.of().mapColor(MapColor.ICE).strength(0.5F, 2.5F).sound(SoundType.GLASS))
+    );
+    public static final DeferredBlock<RotatedPillarBlock> FROZEN_LOG = BLOCKS.register(
+        "frozen_log",
+        () -> new RotatedPillarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.ICE).strength(0.5F, 2.5F).sound(SoundType.GLASS))
+    );
+    public static final DeferredBlock<GlowingMushroomBlock> MUSH = BLOCKS.register(
+        "mush",
+        () -> new GlowingMushroomBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).noCollission().instabreak().randomTicks().sound(SoundType.GRASS)
+                .lightLevel(state -> 7).pushReaction(PushReaction.DESTROY)
+        )
+    );
+    public static final DeferredBlock<Block> MUSH_BLOCK = BLOCKS.registerSimpleBlock(
+        "mush_block",
+        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.2F).sound(SoundType.GRASS).lightLevel(state -> 15)
+    );
+    public static final DeferredBlock<Block> MUSH_BLOCK_STEM = BLOCKS.registerSimpleBlock(
+        "mush_block_stem",
+        BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(0.3F).sound(SoundType.GRASS).lightLevel(state -> 3)
+    );
+    public static final DeferredBlock<SellafiteBlock> SELLAFIELD_SLAKED = registerSellafite("sellafield_slaked", MapColor.COLOR_GRAY, 5.0F, 6.0F);
+    public static final DeferredBlock<SellafiteBlock> SELLAFIELD_0 = registerSellafite("sellafield_0", MapColor.COLOR_GREEN, 5.0F, 6.0F);
+    public static final DeferredBlock<SellafiteBlock> SELLAFIELD_1 = registerSellafite("sellafield_1", MapColor.COLOR_GREEN, 5.0F, 6.0F);
+    public static final DeferredBlock<SellafiteBlock> SELLAFIELD_2 = registerSellafite("sellafield_2", MapColor.COLOR_GREEN, 5.0F, 6.0F);
+    public static final DeferredBlock<SellafiteBlock> SELLAFIELD_3 = registerSellafite("sellafield_3", MapColor.COLOR_LIGHT_GREEN, 5.0F, 7.0F);
+    public static final DeferredBlock<SellafiteBlock> SELLAFIELD_4 = registerSellafite("sellafield_4", MapColor.COLOR_LIGHT_GREEN, 5.0F, 8.0F);
+    public static final DeferredBlock<SellafiteBlock> SELLAFIELD_CORE = registerSellafite("sellafield_core", MapColor.COLOR_LIGHT_GREEN, 10.0F, 9.0F);
     public static final DeferredBlock<Block> BLOCK_YELLOWCAKE = registerFallingBlock("block_yellowcake", MapColor.SAND, 5.0F, 600.0F, SoundType.SAND, false);
     public static final DeferredBlock<Block> BLOCK_RED_PHOSPHORUS = registerFallingBlock("block_red_phosphorus", MapColor.SAND, 5.0F, 10.0F, SoundType.SAND, false);
     public static final DeferredBlock<Block> ASH_DIGAMMA = registerFallingBlock("ash_digamma", MapColor.SAND, 0.5F, 150.0F, SoundType.SAND, false);
@@ -1416,6 +1517,85 @@ public final class HbmBlocks {
                 .mapColor(wood ? MapColor.WOOD : MapColor.COLOR_BLACK)
                 .strength(destroyTime, explosionResistance)
                 .sound(wood ? SoundType.WOOD : SoundType.STONE)
+        );
+    }
+
+    private static DeferredBlock<ExplosiveBlock> registerExplosive(String name, ExplosiveBlock.Charge charge) {
+        return BLOCKS.register(name, () -> new ExplosiveBlock(charge, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(0.1F, 0.0F).sound(SoundType.METAL)));
+    }
+
+    /** The bombs refer to items, which do not exist before the blocks do. */
+    private static DeferredBlock<NuclearBombBlock> registerBomb(String name, Supplier<NuclearBomb> bomb) {
+        return BLOCKS.register(
+            name,
+            () -> new NuclearBombBlock(bomb.get(), BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0F, 6000.0F).sound(SoundType.METAL).noOcclusion())
+        );
+    }
+
+    private static DeferredBlock<Block> registerWasteSoil(String name, MapColor mapColor, int light, Exposure exposure, boolean mycelium) {
+        return BLOCKS.register(
+            name,
+            () -> new WasteSoilBlock(
+                BlockBehaviour.Properties.of().mapColor(mapColor).strength(0.5F, 1.0F).sound(SoundType.GRAVEL).lightLevel(state -> light).isValidSpawn(WasteBlock.spawnRule()),
+                exposure,
+                mycelium
+            )
+        );
+    }
+
+    private static DeferredBlock<Block> registerWasteSand(String name, MapColor mapColor, float explosionResistance, SoundType soundType, Exposure exposure) {
+        return BLOCKS.register(
+            name,
+            () -> new WasteSandBlock(
+                BlockBehaviour.Properties.of().mapColor(mapColor).strength(0.5F, explosionResistance).sound(soundType).isValidSpawn(WasteBlock.spawnRule()),
+                exposure
+            )
+        );
+    }
+
+    private static DeferredBlock<Block> registerWasteRock(String name, MapColor mapColor, float destroyTime, float explosionResistance, SoundType soundType) {
+        return BLOCKS.register(
+            name,
+            () -> new WasteBlock(
+                BlockBehaviour.Properties.of().mapColor(mapColor).requiresCorrectToolForDrops().strength(destroyTime, explosionResistance).sound(soundType),
+                Exposure.NONE,
+                true
+            )
+        );
+    }
+
+    private static DeferredBlock<AshLayerBlock> registerAshLayer(String name, MapColor mapColor) {
+        return BLOCKS.register(
+            name,
+            () -> new AshLayerBlock(
+                BlockBehaviour.Properties.of().mapColor(mapColor).strength(0.1F).sound(SoundType.SNOW).replaceable().isValidSpawn(WasteBlock.spawnRule())
+                    .pushReaction(PushReaction.DESTROY)
+            )
+        );
+    }
+
+    private static DeferredBlock<SellafiteBlock> registerSellafite(String name, MapColor mapColor, float destroyTime, float explosionResistance) {
+        return BLOCKS.register(
+            name,
+            () -> new SellafiteBlock(
+                BlockBehaviour.Properties.of().mapColor(mapColor).requiresCorrectToolForDrops().strength(destroyTime, explosionResistance).sound(SoundType.STONE)
+            )
+        );
+    }
+
+    /** Like {@link #registerStoneBlock}, but the block contaminates its surroundings. */
+    private static DeferredBlock<Block> registerRadioactiveBlock(
+        String name,
+        MapColor mapColor,
+        float destroyTime,
+        float explosionResistance,
+        SoundType soundType
+    ) {
+        return BLOCKS.register(
+            name,
+            () -> new RadioactiveBlock(
+                BlockBehaviour.Properties.of().mapColor(mapColor).requiresCorrectToolForDrops().strength(destroyTime, explosionResistance).sound(soundType)
+            )
         );
     }
 

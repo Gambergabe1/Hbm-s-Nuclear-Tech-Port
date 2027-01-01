@@ -1,0 +1,45 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:cast_plates/titanium",
+      "count": 12
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 12
+    },
+    {
+      "item": "hbm:man_core",
+      "count": 1
+    },
+    {
+      "item": "hbm:ball_tatb",
+      "count": 8
+    },
+    {
+      "tag": "c:ingots/lithium",
+      "count": 8
+    },
+    {
+      "type": "neoforge:components",
+      "items": "hbm:cell",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:deuterium",
+          "amount": 1000
+        }
+      },
+      "count": 8
+    },
+    {
+      "item": "hbm:circuit_controller_advanced",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:warhead_mirv",
+    "count": 1
+  },
+  "duration": 500
+}

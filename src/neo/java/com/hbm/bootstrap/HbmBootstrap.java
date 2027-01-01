@@ -39,6 +39,7 @@ public final class HbmBootstrap {
         NeoForge.EVENT_BUS.addListener(HbmArmorEvents::onLivingDeath);
         NeoForge.EVENT_BUS.addListener(HbmArmorEvents::onItemEaten);
         NeoForge.EVENT_BUS.addListener(com.hbm.util.HazardHandler::onLivingTick);
+        NeoForge.EVENT_BUS.addListener(com.hbm.radiation.ChunkRadiation::onLevelTick);
         if (FMLEnvironment.dist.isClient()) {
             modEventBus.addListener(HbmClientEvents::registerEntityRenderers);
             modEventBus.addListener(HbmClientEvents::registerLayerDefinitions);
@@ -55,6 +56,7 @@ public final class HbmBootstrap {
             NeoForge.EVENT_BUS.addListener(HbmClientInput::onClientTick);
             NeoForge.EVENT_BUS.addListener(HbmClientEvents::onClientLogout);
             NeoForge.EVENT_BUS.addListener(HbmClientEvents::onRecipesUpdated);
+            NeoForge.EVENT_BUS.addListener(com.hbm.util.HazardHandler::addTooltip);
             NeoForge.EVENT_BUS.addListener(HbmClientEvents::addSmeltingTooltip);
         }
 

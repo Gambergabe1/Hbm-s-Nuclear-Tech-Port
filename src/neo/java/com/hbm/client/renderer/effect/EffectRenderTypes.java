@@ -1,0 +1,53 @@
+package com.hbm.client.renderer.effect;
+
+import com.hbm.HbmNuclearTech;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.VertexFormat;
+
+import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.renderer.RenderStateShard;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.resources.ResourceLocation;
+
+/** For explosions, which shine through fog and ignore the light around them. */
+final class EffectRenderTypes extends RenderStateShard {
+    private static final int BUFFER_SIZE = 1 << 20;
+    private static final ShaderStateShard SHADER = new ShaderStateShard(GameRenderer::getPositionTexColorShader);
+
+    static final RenderType CLOUDLET = create("hbm_cloudlet", "textures/particle/particle_base.png", TRANSLUCENT_TRANSPARENCY);
+    static final RenderType FLARE = create("hbm_flare", "textures/particle/flare.png", LIGHTNING_TRANSPARENCY);
+    static final RenderType ASH = create("hbm_ash", "textures/entity/fallout.png", TRANSLUCENT_TRANSPARENCY);
+    static final RenderType SCHRABIDIUM_SPHERE = createSphere("hbm_schrabidium_sphere", "textures/models/explosion/blastfleija.png");
+    static final RenderType SOLINIUM_SPHERE = createSphere("hbm_solinium_sphere", "textures/models/explosion/blastsolinium.png");
+
+    private EffectRenderTypes() {
+        super("", () -> {
+        }, () -> {
+        });
+    }
+
+    private static TextureStateShard texture(String path) {
+        return new TextureStateShard(ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, path), false, false);
+    }
+
+    /** Sort the quads yourself, nearest last. */
+    private static RenderType create(String name, String texture, TransparencyStateShard transparency) {
+        return RenderType.create(name, DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS, BUFFER_SIZE, false, false,
+            RenderType.CompositeState.builder()
+                .setShaderState(SHADER)
+                .setTextureState(texture(texture))
+                .setTransparencyState(transparency)
+                .setCullState(NO_CULL)
+                .setWriteMaskState(COLOR_WRITE)
+                .createCompositeState(false));
+    }
+
+    private static RenderType createSphere(String name, String texture) {
+        return RenderType.create(name, DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS, BUFFER_SIZE, false, false,
+            RenderType.CompositeState.builder()
+                .setShaderState(SHADER)
+                .setTextureState(texture(texture))
+                .setCullState(NO_CULL)
+                .createCompositeState(false));
+    }
+}

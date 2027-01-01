@@ -1,6 +1,7 @@
 {
-	"parent": "block/leaves",
-	"textures": {
-		"all": "hbm:blocks/waste_leaves_acacia"
-	}
+  "parent": "block/leaves",
+  "textures": {
+    "all": "hbm:blocks/waste_leaves_acacia"
+  },
+  "render_type": "minecraft:cutout_mipped"
 }

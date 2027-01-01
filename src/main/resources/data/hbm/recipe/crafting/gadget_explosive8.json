@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "hbm:gadget_explosive"
+    },
+    "P": {
+      "tag": "c:plates/aluminium"
+    }
+  },
+  "pattern": [
+    "EEE",
+    "EPE",
+    "EEE"
+  ],
+  "result": {
+    "id": "hbm:gadget_explosive8",
+    "count": 1
+  }
+}

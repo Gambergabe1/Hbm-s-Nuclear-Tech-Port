@@ -1,0 +1,29 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/iron",
+      "count": 12
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 16
+    },
+    {
+      "type": "neoforge:components",
+      "items": "hbm:cell",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:deuterium",
+          "amount": 1000
+        }
+      },
+      "count": 10
+    }
+  ],
+  "result": {
+    "id": "hbm:mike_deut",
+    "count": 1
+  },
+  "duration": 250
+}

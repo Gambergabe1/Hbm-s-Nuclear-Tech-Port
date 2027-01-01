@@ -1,15 +1,24 @@
 package com.hbm.util;
 
+import com.hbm.HbmNuclearTech;
 import com.hbm.api.entity.IRadiationImmune;
 import com.hbm.armor.HbmArmorUtil;
 import com.hbm.armor.HbmHazardClass;
 import com.hbm.attachment.HbmAttachmentAccess;
+import com.hbm.attachment.HbmLivingData;
+import com.hbm.entity.effect.AbstractExplosionEntity;
+import com.hbm.registry.HbmDamageTypes;
 import com.hbm.registry.HbmMobEffects;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -20,6 +29,12 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 
 public final class HbmEffectUtil {
+    public static final TagKey<EntityType<?>> RADIATION_IMMUNE =
+        TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "radiation_immune"));
+    /** How fast a shock wave travels, in blocks per tick. */
+    public static final double SHOCK_SPEED = 2.0D;
+    private static final float MAX_BLAST_RESISTANCE = 10000.0F;
+    private static final double MAX_BLAST_PUSH = 4.0D;
     private static final int MAX_LUNG_DAMAGE = 60 * 60 * 20;
 
     private HbmEffectUtil() {
@@ -37,12 +52,25 @@ public final class HbmEffectUtil {
         return livingEntity.hasEffect(HbmMobEffects.POTION_SICKNESS);
     }
 
+    /** Zombies, golems and the like. */
+    public static boolean isRadiationImmune(LivingEntity livingEntity) {
+        return livingEntity instanceof IRadiationImmune || livingEntity.getType().is(RADIATION_IMMUNE);
+    }
+
+    /** Players in creative or spectator mode notice the radiation, but it does not harm them. */
     public static void applyRadiation(LivingEntity livingEntity, float baseRads) {
-        if (baseRads <= 0.0F || livingEntity instanceof IRadiationImmune) {
+        if (baseRads <= 0.0F || isRadiationImmune(livingEntity)) {
             return;
         }
+        HbmLivingData data = HbmAttachmentAccess.living(livingEntity);
+        data.recordExposure(baseRads);
+        if (!isInvulnerable(livingEntity)) {
+            data.increaseRads(baseRads * getRadiationMultiplier(livingEntity));
+        }
+    }
 
-        HbmAttachmentAccess.living(livingEntity).increaseRads(baseRads * getRadiationMultiplier(livingEntity));
+    private static boolean isInvulnerable(Entity entity) {
+        return entity instanceof Player player && (player.isCreative() || player.isSpectator());
     }
 
     /**
@@ -52,29 +80,58 @@ public final class HbmEffectUtil {
      * @param fire fire damage at a distance of one block; any solid cover stops it
      */
     public static void radiate(ServerLevel level, Vec3 center, double range, float rads, float fire) {
-        for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, new AABB(center, center).inflate(range))) {
+        radiate(level, center, range, rads, fire, 0.0F, 0.0D);
+    }
+
+    /**
+     * Like {@link #radiate(ServerLevel, Vec3, double, float, float)}, with a shock wave on top.
+     *
+     * @param blast blast damage at a distance of one block
+     * @param front how far the shock wave has come; it hurts what it has just reached and pushes everything behind
+     */
+    public static void radiate(ServerLevel level, Vec3 center, double range, float rads, float fire, float blast, double front) {
+        for (Entity target : level.getEntities((Entity) null, new AABB(center, center).inflate(range), HbmEffectUtil::isExposed)) {
             Vec3 path = target.getEyePosition().subtract(center);
             double distance = path.length();
-            if (distance > range || target instanceof Player player && (player.isCreative() || player.isSpectator())) {
+            if (distance > range) {
                 continue;
             }
-
-            Vec3 step = path.normalize();
-            float resistance = 0.0F;
-            for (int i = 1; i < distance; i++) {
-                resistance += level.getBlockState(BlockPos.containing(center.add(step.scale(i)))).getBlock().getExplosionResistance();
-            }
-            resistance = Math.max(resistance, 1.0F);
-
+            Vec3 direction = path.normalize();
+            float resistance = resistanceBetween(level, center, direction, distance);
             double effective = Math.max(distance, range * 0.05D);
-            applyRadiation(target, (float) (rads / (effective * effective * Math.sqrt(resistance))));
-
+            if (rads > 0.0F && target instanceof LivingEntity living) {
+                applyRadiation(living, (float) (rads / (effective * effective * Math.sqrt(resistance))));
+            }
             float burn = (float) (fire / (effective * effective * effective));
             if (burn > 0.025F && resistance < 2.0F) {
                 target.hurt(level.damageSources().inFire(), burn);
                 target.igniteForSeconds(5.0F);
             }
+            if (blast > 0.0F && distance < front && resistance < MAX_BLAST_RESISTANCE) {
+                float damage = (float) (blast / (effective * effective * resistance));
+                if (damage > 0.025F && distance > front - 2.0D * SHOCK_SPEED) {
+                    target.hurt(level.damageSources().source(rads > 0.0F ? HbmDamageTypes.NUCLEAR_BLAST : HbmDamageTypes.BLAST), damage);
+                }
+                target.setDeltaMovement(target.getDeltaMovement().add(direction.scale(Math.min(MAX_BLAST_PUSH, 0.0075D * damage))));
+                target.hurtMarked = true;
+            }
         }
+    }
+
+    private static boolean isExposed(Entity entity) {
+        return !(entity instanceof AbstractExplosionEntity) && entity.isAlive() && !isInvulnerable(entity);
+    }
+
+    private static float resistanceBetween(ServerLevel level, Vec3 start, Vec3 direction, double distance) {
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        float resistance = 0.0F;
+        for (int i = 1; i < distance && resistance < MAX_BLAST_RESISTANCE; i++) {
+            pos.set(start.x + direction.x * i, start.y + direction.y * i, start.z + direction.z * i);
+            if (level.isLoaded(pos)) {
+                resistance += level.getBlockState(pos).getBlock().getExplosionResistance();
+            }
+        }
+        return Math.max(resistance, 1.0F);
     }
 
     public static void applyGasExposure(LivingEntity livingEntity, HbmHazardClass hazard) {

@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:boy_target"
+  },
+  "results": [
+    {
+      "material": "hbm:uranium238",
+      "amount": 56
+    }
+  ]
+}

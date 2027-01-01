@@ -1,26 +1,28 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "ingredients": [
-    {
-      "item": "hbm:particle_aproton"
-    },
-    {
-      "item": "hbm:particle_aelectron"
-    },
-    {
+  "key": {
+    "D": {
       "type": "neoforge:components",
       "items": "hbm:cell",
       "components": {},
       "strict": true
+    },
+    "T": {
+      "item": "hbm:mike_deut"
     }
+  },
+  "pattern": [
+    "DDD",
+    "DTD",
+    "DDD"
   ],
   "result": {
     "id": "hbm:cell",
-    "count": 1,
+    "count": 8,
     "components": {
       "hbm:fluid": {
-        "id": "hbm:amat",
+        "id": "hbm:deuterium",
         "amount": 1000
       }
     }

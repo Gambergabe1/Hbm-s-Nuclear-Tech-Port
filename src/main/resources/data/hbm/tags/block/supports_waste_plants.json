@@ -1,0 +1,11 @@
+{
+  "values": [
+    "hbm:waste_earth",
+    "hbm:waste_dirt",
+    "hbm:waste_mycelium",
+    "hbm:waste_sand",
+    "hbm:waste_sand_red",
+    "hbm:waste_gravel",
+    "hbm:waste_terracotta"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "hbm:fluid_barrel_full",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:kerosene",
+          "amount": 16000
+        }
+      },
+      "count": 16
+    },
+    {
+      "item": "hbm:thruster_medium",
+      "count": 4
+    },
+    {
+      "item": "hbm:thruster_large",
+      "count": 1
+    },
+    {
+      "item": "hbm:hull_big_titanium",
+      "count": 6
+    },
+    {
+      "item": "hbm:hull_big_steel",
+      "count": 2
+    },
+    {
+      "item": "hbm:hull_small_aluminium",
+      "count": 12
+    },
+    {
+      "tag": "c:plates/titanium",
+      "count": 24
+    },
+    {
+      "tag": "hbm:ingots/any_rubber",
+      "count": 64
+    },
+    {
+      "tag": "hbm:ingots/any_rubber",
+      "count": 64
+    },
+    {
+      "item": "hbm:det_cord",
+      "count": 8
+    },
+    {
+      "item": "hbm:circuit_advanced",
+      "count": 12
+    },
+    {
+      "item": "hbm:circuit_chip_bismoid",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "hbm:missile_carrier",
+    "count": 1
+  },
+  "duration": 4800
+}

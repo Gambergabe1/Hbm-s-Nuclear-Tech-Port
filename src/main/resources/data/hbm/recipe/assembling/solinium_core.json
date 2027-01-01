@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/solinium",
+      "count": 3
+    },
+    {
+      "tag": "c:nuggets/euphemium",
+      "count": 4
+    },
+    {
+      "item": "hbm:ingot_tennessine",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:solinium_core",
+    "count": 1
+  },
+  "duration": 400
+}

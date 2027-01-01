@@ -20,6 +20,18 @@
     "hbm:sand_polonium",
     "hbm:sand_quartz",
     "hbm:sand_gold",
-    "hbm:sand_gold198"
+    "hbm:sand_gold198",
+    "hbm:waste_earth",
+    "hbm:waste_dirt",
+    "hbm:waste_mycelium",
+    "hbm:waste_gravel",
+    "hbm:waste_sand",
+    "hbm:waste_sand_red",
+    "hbm:waste_trinitite",
+    "hbm:waste_trinitite_red",
+    "hbm:waste_snow_block",
+    "hbm:waste_snow",
+    "hbm:fallout",
+    "hbm:frozen_grass"
   ]
 }

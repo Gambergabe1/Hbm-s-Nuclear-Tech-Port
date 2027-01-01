@@ -1,6 +1,7 @@
 {
-	"parent": "block/leaves",
-	"textures": {
-		"all": "hbm:blocks/waste_leaves_jungle"
-	}
+  "parent": "block/leaves",
+  "textures": {
+    "all": "hbm:blocks/waste_leaves_jungle"
+  },
+  "render_type": "minecraft:cutout_mipped"
 }

@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:boy_shielding"
+  },
+  "results": [
+    {
+      "material": "hbm:tung_car",
+      "amount": 864
+    },
+    {
+      "material": "hbm:steel",
+      "amount": 288
+    }
+  ]
+}

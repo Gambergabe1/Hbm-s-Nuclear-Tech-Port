@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:nuggets/uranium235",
+      "count": 8
+    },
+    {
+      "tag": "c:nuggets/neptunium",
+      "count": 2
+    },
+    {
+      "tag": "c:nuggets/beryllium",
+      "count": 4
+    },
+    {
+      "item": "hbm:coil_copper",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:fleija_core",
+    "count": 1
+  },
+  "duration": 500
+}

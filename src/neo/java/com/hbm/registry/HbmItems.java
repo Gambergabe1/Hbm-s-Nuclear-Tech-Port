@@ -7,11 +7,14 @@ import com.hbm.attachment.HbmAttachmentAccess;
 import com.hbm.item.ArmorModItem;
 import com.hbm.item.BatteryArmorModItem;
 import com.hbm.item.BatteryItem;
+import com.hbm.item.BombPartItem;
 import com.hbm.item.BottledDrinkItem;
 import com.hbm.item.CharmArmorModItem;
 import com.hbm.item.CladdingArmorModItem;
 import com.hbm.item.CraftingRemainderItem;
 import com.hbm.item.CraftingRemainderLoreItem;
+import com.hbm.item.DetonatorItem;
+import com.hbm.item.DigammaDiagnosticItem;
 import com.hbm.item.DurableTooltipItem;
 import com.hbm.item.FluidContainerItem;
 import com.hbm.item.GasMaskArmorItem;
@@ -23,6 +26,8 @@ import com.hbm.item.HealthArmorModItem;
 import com.hbm.item.HotItem;
 import com.hbm.item.InsertArmorModItem;
 import com.hbm.item.InstantMedicalItem;
+import com.hbm.item.KitItem;
+import com.hbm.item.LaserDetonatorItem;
 import com.hbm.item.LodestoneArmorModItem;
 import com.hbm.item.LoreItem;
 import com.hbm.item.MedalArmorModItem;
@@ -30,10 +35,12 @@ import com.hbm.item.MedicalPillItem;
 import com.hbm.item.ModularArmorItem;
 import com.hbm.item.MoldItem;
 import com.hbm.item.PadsArmorModItem;
+import com.hbm.item.RadiationMeterItem;
 import com.hbm.item.ReviveArmorModItem;
 import com.hbm.item.ScrapsItem;
 import com.hbm.item.ServoArmorModItem;
 import com.hbm.item.SurveyLensArmorModItem;
+import com.hbm.item.SurveyScannerItem;
 import com.hbm.item.TooltipArmorModItem;
 import com.hbm.item.machine.AssemblyTemplateItem;
 import com.hbm.item.machine.ChemistryTemplateItem;
@@ -68,6 +75,7 @@ import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -689,6 +697,81 @@ public final class HbmItems {
     public static final DeferredItem<Item> ROD_QUAD_POLONIUM = registerRemainderLoreControlItem("rod_quad_polonium", ROD_QUAD_EMPTY, 1);
     public static final DeferredItem<Item> ROD_LEAD = registerRemainderControlItem("rod_lead", ROD_EMPTY, 1);
     public static final DeferredItem<Item> ROD_DUAL_LEAD = registerRemainderControlItem("rod_dual_lead", ROD_DUAL_EMPTY, 1);
+    public static final DeferredItem<Item> GADGET_WIREING = registerBombPart("gadget_wireing", 1, HbmBlocks.NUKE_GADGET);
+    public static final DeferredItem<Item> GADGET_CORE = registerBombPart("gadget_core", 1, HbmBlocks.NUKE_GADGET);
+    public static final DeferredItem<Item> GADGET_EXPLOSIVE8 = registerBombPart("gadget_explosive8", 1, HbmBlocks.NUKE_GADGET, HbmBlocks.NUKE_MAN);
+    public static final DeferredItem<Item> BOY_SHIELDING = registerBombPart("boy_shielding", 1, HbmBlocks.NUKE_BOY);
+    public static final DeferredItem<Item> BOY_TARGET = registerBombPart("boy_target", 1, HbmBlocks.NUKE_BOY);
+    public static final DeferredItem<Item> BOY_BULLET = registerBombPart("boy_bullet", 1, HbmBlocks.NUKE_BOY);
+    public static final DeferredItem<Item> BOY_PROPELLANT = registerBombPart("boy_propellant", 1, HbmBlocks.NUKE_BOY);
+    public static final DeferredItem<Item> BOY_IGNITER = registerBombPart("boy_igniter", 1, HbmBlocks.NUKE_BOY);
+    public static final DeferredItem<Item> MAN_IGNITER = registerBombPart("man_igniter", 1, HbmBlocks.NUKE_MAN);
+    public static final DeferredItem<Item> MAN_CORE = registerBombPart("man_core", 1, HbmBlocks.NUKE_MAN, HbmBlocks.NUKE_MIKE, HbmBlocks.NUKE_TSAR);
+    public static final DeferredItem<Item> MAN_EXPLOSIVE8 = registerBombPart("man_explosive8", 1, HbmBlocks.NUKE_MIKE, HbmBlocks.NUKE_TSAR);
+    public static final DeferredItem<Item> MIKE_CORE = registerBombPart("mike_core", 1, HbmBlocks.NUKE_MIKE, HbmBlocks.NUKE_TSAR);
+    public static final DeferredItem<Item> MIKE_COOLING_UNIT = registerBombPart("mike_cooling_unit", 1, HbmBlocks.NUKE_MIKE);
+    public static final DeferredItem<Item> FLEIJA_IGNITER = registerBombPart("fleija_igniter", 1, HbmBlocks.NUKE_FLEIJA);
+    public static final DeferredItem<Item> FLEIJA_PROPELLANT = registerBombPart("fleija_propellant", 1, HbmBlocks.NUKE_FLEIJA);
+    public static final DeferredItem<Item> FLEIJA_CORE = registerBombPart("fleija_core", 1, HbmBlocks.NUKE_FLEIJA);
+    public static final DeferredItem<Item> SOLINIUM_IGNITER = registerBombPart("solinium_igniter", 1, HbmBlocks.NUKE_SOLINIUM);
+    public static final DeferredItem<Item> SOLINIUM_PROPELLANT = registerBombPart("solinium_propellant", 1, HbmBlocks.NUKE_SOLINIUM);
+    public static final DeferredItem<Item> SOLINIUM_CORE = registerBombPart("solinium_core", 1, HbmBlocks.NUKE_SOLINIUM);
+    public static final DeferredItem<Item> N2_CHARGE = registerBombPart("n2_charge", 12, HbmBlocks.NUKE_N2);
+    public static final DeferredItem<Item> MIKE_DEUT = registerNukeItem(
+        "mike_deut",
+        () -> new BombPartItem(new Item.Properties().stacksTo(1).craftRemainder(TANK_STEEL.get()), HbmBlocks.NUKE_MIKE, HbmBlocks.NUKE_TSAR)
+    );
+    public static final DeferredItem<Item> DETONATOR = registerNukeItem("detonator", () -> new DetonatorItem(new Item.Properties().stacksTo(1), false));
+    public static final DeferredItem<Item> DETONATOR_MULTI = registerNukeItem("detonator_multi", () -> new DetonatorItem(new Item.Properties().stacksTo(1), true));
+    public static final DeferredItem<Item> DETONATOR_LASER = registerNukeItem("detonator_laser", () -> new LaserDetonatorItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> DOSIMETER = registerMeter("dosimeter", properties -> new RadiationMeterItem(properties, false));
+    public static final DeferredItem<Item> GEIGER_COUNTER = registerMeter("geiger_counter", properties -> new RadiationMeterItem(properties, true));
+    public static final DeferredItem<Item> DIGAMMA_DIAGNOSTIC = registerMeter("digamma_diagnostic", DigammaDiagnosticItem::new);
+    public static final DeferredItem<Item> SURVEY_SCANNER = registerMeter("survey_scanner", SurveyScannerItem::new);
+    public static final DeferredItem<BlockItem> NUKE_GADGET = ITEMS.registerSimpleBlockItem("nuke_gadget", HbmBlocks.NUKE_GADGET);
+    public static final DeferredItem<BlockItem> NUKE_BOY = ITEMS.registerSimpleBlockItem("nuke_boy", HbmBlocks.NUKE_BOY);
+    public static final DeferredItem<BlockItem> NUKE_MAN = ITEMS.registerSimpleBlockItem("nuke_man", HbmBlocks.NUKE_MAN);
+    public static final DeferredItem<BlockItem> NUKE_MIKE = ITEMS.registerSimpleBlockItem("nuke_mike", HbmBlocks.NUKE_MIKE);
+    public static final DeferredItem<BlockItem> NUKE_TSAR = ITEMS.registerSimpleBlockItem("nuke_tsar", HbmBlocks.NUKE_TSAR);
+    public static final DeferredItem<BlockItem> NUKE_FLEIJA = ITEMS.registerSimpleBlockItem("nuke_fleija", HbmBlocks.NUKE_FLEIJA);
+    public static final DeferredItem<BlockItem> NUKE_PROTOTYPE = ITEMS.registerSimpleBlockItem("nuke_prototype", HbmBlocks.NUKE_PROTOTYPE);
+    public static final DeferredItem<BlockItem> NUKE_SOLINIUM = ITEMS.registerSimpleBlockItem("nuke_solinium", HbmBlocks.NUKE_SOLINIUM);
+    public static final DeferredItem<BlockItem> NUKE_N2 = ITEMS.registerSimpleBlockItem("nuke_n2", HbmBlocks.NUKE_N2);
+    public static final DeferredItem<BlockItem> DET_CORD = ITEMS.registerSimpleBlockItem("det_cord", HbmBlocks.DET_CORD);
+    public static final DeferredItem<BlockItem> DET_CHARGE = ITEMS.registerSimpleBlockItem("det_charge", HbmBlocks.DET_CHARGE);
+    public static final DeferredItem<BlockItem> DET_N2 = ITEMS.registerSimpleBlockItem("det_n2", HbmBlocks.DET_N2);
+    public static final DeferredItem<BlockItem> DET_NUKE = ITEMS.registerSimpleBlockItem("det_nuke", HbmBlocks.DET_NUKE);
+    public static final DeferredItem<BlockItem> GEIGER = ITEMS.registerSimpleBlockItem("geiger", HbmBlocks.GEIGER);
+    public static final DeferredItem<BlockItem> WASTE_EARTH = ITEMS.registerSimpleBlockItem("waste_earth", HbmBlocks.WASTE_EARTH);
+    public static final DeferredItem<BlockItem> WASTE_DIRT = ITEMS.registerSimpleBlockItem("waste_dirt", HbmBlocks.WASTE_DIRT);
+    public static final DeferredItem<BlockItem> WASTE_MYCELIUM = ITEMS.registerSimpleBlockItem("waste_mycelium", HbmBlocks.WASTE_MYCELIUM);
+    public static final DeferredItem<BlockItem> WASTE_GRAVEL = ITEMS.registerSimpleBlockItem("waste_gravel", HbmBlocks.WASTE_GRAVEL);
+    public static final DeferredItem<BlockItem> WASTE_SAND = ITEMS.registerSimpleBlockItem("waste_sand", HbmBlocks.WASTE_SAND);
+    public static final DeferredItem<BlockItem> WASTE_SAND_RED = ITEMS.registerSimpleBlockItem("waste_sand_red", HbmBlocks.WASTE_SAND_RED);
+    public static final DeferredItem<BlockItem> WASTE_TRINITITE = ITEMS.registerSimpleBlockItem("waste_trinitite", HbmBlocks.WASTE_TRINITITE);
+    public static final DeferredItem<BlockItem> WASTE_TRINITITE_RED = ITEMS.registerSimpleBlockItem("waste_trinitite_red", HbmBlocks.WASTE_TRINITITE_RED);
+    public static final DeferredItem<BlockItem> WASTE_SANDSTONE = ITEMS.registerSimpleBlockItem("waste_sandstone", HbmBlocks.WASTE_SANDSTONE);
+    public static final DeferredItem<BlockItem> WASTE_SANDSTONE_RED = ITEMS.registerSimpleBlockItem("waste_sandstone_red", HbmBlocks.WASTE_SANDSTONE_RED);
+    public static final DeferredItem<BlockItem> WASTE_TERRACOTTA = ITEMS.registerSimpleBlockItem("waste_terracotta", HbmBlocks.WASTE_TERRACOTTA);
+    public static final DeferredItem<BlockItem> WASTE_SNOW_BLOCK = ITEMS.registerSimpleBlockItem("waste_snow_block", HbmBlocks.WASTE_SNOW_BLOCK);
+    public static final DeferredItem<BlockItem> WASTE_ICE = ITEMS.registerSimpleBlockItem("waste_ice", HbmBlocks.WASTE_ICE);
+    public static final DeferredItem<BlockItem> WASTE_LOG = ITEMS.registerSimpleBlockItem("waste_log", HbmBlocks.WASTE_LOG);
+    public static final DeferredItem<BlockItem> WASTE_LEAVES = ITEMS.registerSimpleBlockItem("waste_leaves", HbmBlocks.WASTE_LEAVES);
+    public static final DeferredItem<BlockItem> WASTE_GRASS_TALL = ITEMS.registerSimpleBlockItem("waste_grass_tall", HbmBlocks.WASTE_GRASS_TALL);
+    public static final DeferredItem<BlockItem> FALLOUT_LAYER = ITEMS.registerSimpleBlockItem("fallout", HbmBlocks.FALLOUT);
+    public static final DeferredItem<BlockItem> WASTE_SNOW = ITEMS.registerSimpleBlockItem("waste_snow", HbmBlocks.WASTE_SNOW);
+    public static final DeferredItem<BlockItem> FROZEN_GRASS = ITEMS.registerSimpleBlockItem("frozen_grass", HbmBlocks.FROZEN_GRASS);
+    public static final DeferredItem<BlockItem> FROZEN_LOG = ITEMS.registerSimpleBlockItem("frozen_log", HbmBlocks.FROZEN_LOG);
+    public static final DeferredItem<BlockItem> MUSH = ITEMS.registerSimpleBlockItem("mush", HbmBlocks.MUSH);
+    public static final DeferredItem<BlockItem> MUSH_BLOCK = ITEMS.registerSimpleBlockItem("mush_block", HbmBlocks.MUSH_BLOCK);
+    public static final DeferredItem<BlockItem> MUSH_BLOCK_STEM = ITEMS.registerSimpleBlockItem("mush_block_stem", HbmBlocks.MUSH_BLOCK_STEM);
+    public static final DeferredItem<BlockItem> SELLAFIELD_SLAKED = ITEMS.registerSimpleBlockItem("sellafield_slaked", HbmBlocks.SELLAFIELD_SLAKED);
+    public static final DeferredItem<BlockItem> SELLAFIELD_0 = ITEMS.registerSimpleBlockItem("sellafield_0", HbmBlocks.SELLAFIELD_0);
+    public static final DeferredItem<BlockItem> SELLAFIELD_1 = ITEMS.registerSimpleBlockItem("sellafield_1", HbmBlocks.SELLAFIELD_1);
+    public static final DeferredItem<BlockItem> SELLAFIELD_2 = ITEMS.registerSimpleBlockItem("sellafield_2", HbmBlocks.SELLAFIELD_2);
+    public static final DeferredItem<BlockItem> SELLAFIELD_3 = ITEMS.registerSimpleBlockItem("sellafield_3", HbmBlocks.SELLAFIELD_3);
+    public static final DeferredItem<BlockItem> SELLAFIELD_4 = ITEMS.registerSimpleBlockItem("sellafield_4", HbmBlocks.SELLAFIELD_4);
+    public static final DeferredItem<BlockItem> SELLAFIELD_CORE = ITEMS.registerSimpleBlockItem("sellafield_core", HbmBlocks.SELLAFIELD_CORE);
     public static final DeferredItem<Item> ROD_QUAD_LEAD = registerRemainderControlItem("rod_quad_lead", ROD_QUAD_EMPTY, 1);
     public static final DeferredItem<Item> ROD_SCHRABIDIUM = registerRemainderLoreControlItem("rod_schrabidium", ROD_EMPTY, 1);
     public static final DeferredItem<Item> ROD_DUAL_SCHRABIDIUM = registerRemainderLoreControlItem("rod_dual_schrabidium", ROD_DUAL_EMPTY, 1);
@@ -2546,25 +2629,25 @@ public final class HbmItems {
     // --- Bulk-ported starter kit items (ItemStarterKit; 'give kit contents' behavior not carried over) ---
     public static final DeferredItem<Item> STEALTH_BOY = registerSimpleConsumableItem("stealth_boy", properties -> properties.stacksTo(1));
     public static final DeferredItem<Item> EUPHEMIUM_KIT = ITEMS.register("euphemium_kit", () -> new Item(new Item.Properties().stacksTo(1)));
-    public static final DeferredItem<Item> GRENADE_KIT = registerSimpleWeaponItem("grenade_kit");
-    public static final DeferredItem<Item> GADGET_KIT = registerSimpleNukeItem("gadget_kit");
-    public static final DeferredItem<Item> BOY_KIT = registerSimpleNukeItem("boy_kit");
-    public static final DeferredItem<Item> MAN_KIT = registerSimpleNukeItem("man_kit");
-    public static final DeferredItem<Item> MIKE_KIT = registerSimpleNukeItem("mike_kit");
-    public static final DeferredItem<Item> TSAR_KIT = registerSimpleNukeItem("tsar_kit");
-    public static final DeferredItem<Item> PROTOTYPE_KIT = registerSimpleNukeItem("prototype_kit");
-    public static final DeferredItem<Item> FLEIJA_KIT = registerSimpleNukeItem("fleija_kit");
-    public static final DeferredItem<Item> SOLINIUM_KIT = registerSimpleNukeItem("solinium_kit");
+    public static final DeferredItem<Item> GRENADE_KIT = registerKit("grenade_kit", WEAPON_TAB_DYNAMIC_ITEMS);
+    public static final DeferredItem<Item> GADGET_KIT = registerKit("gadget_kit", NUKE_TAB_DYNAMIC_ITEMS);
+    public static final DeferredItem<Item> BOY_KIT = registerKit("boy_kit", NUKE_TAB_DYNAMIC_ITEMS);
+    public static final DeferredItem<Item> MAN_KIT = registerKit("man_kit", NUKE_TAB_DYNAMIC_ITEMS);
+    public static final DeferredItem<Item> MIKE_KIT = registerKit("mike_kit", NUKE_TAB_DYNAMIC_ITEMS);
+    public static final DeferredItem<Item> TSAR_KIT = registerKit("tsar_kit", NUKE_TAB_DYNAMIC_ITEMS);
+    public static final DeferredItem<Item> PROTOTYPE_KIT = registerKit("prototype_kit", NUKE_TAB_DYNAMIC_ITEMS);
+    public static final DeferredItem<Item> FLEIJA_KIT = registerKit("fleija_kit", NUKE_TAB_DYNAMIC_ITEMS);
+    public static final DeferredItem<Item> SOLINIUM_KIT = registerKit("solinium_kit", NUKE_TAB_DYNAMIC_ITEMS);
     public static final DeferredItem<Item> BALEFIRE_KIT = registerSimpleNukeItem("balefire_kit");
     public static final DeferredItem<Item> MULTI_KIT = registerSimpleNukeItem("multi_kit");
     public static final DeferredItem<Item> CUSTOM_KIT = registerSimpleNukeItem("custom_kit");
     public static final DeferredItem<Item> MISSILE_KIT = registerSimpleMissileItem("missile_kit");
     public static final DeferredItem<Item> T45_KIT = registerSimpleConsumableItem("t45_kit", properties -> properties.stacksTo(1));
-    public static final DeferredItem<Item> HAZMAT_KIT = registerSimpleConsumableItem("hazmat_kit", properties -> properties.stacksTo(1));
-    public static final DeferredItem<Item> HAZMAT_RED_KIT = registerSimpleConsumableItem("hazmat_red_kit", properties -> properties.stacksTo(1));
-    public static final DeferredItem<Item> HAZMAT_GREY_KIT = registerSimpleConsumableItem("hazmat_grey_kit", properties -> properties.stacksTo(1));
-    public static final DeferredItem<Item> NUKE_STARTER_KIT = registerSimpleConsumableItem("nuke_starter_kit", properties -> properties.stacksTo(1));
-    public static final DeferredItem<Item> NUKE_ADVANCED_KIT = registerSimpleConsumableItem("nuke_advanced_kit", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> HAZMAT_KIT = registerKit("hazmat_kit", CONSUMABLE_TAB_DYNAMIC_ITEMS);
+    public static final DeferredItem<Item> HAZMAT_RED_KIT = registerKit("hazmat_red_kit", CONSUMABLE_TAB_DYNAMIC_ITEMS);
+    public static final DeferredItem<Item> HAZMAT_GREY_KIT = registerKit("hazmat_grey_kit", CONSUMABLE_TAB_DYNAMIC_ITEMS);
+    public static final DeferredItem<Item> NUKE_STARTER_KIT = registerKit("nuke_starter_kit", CONSUMABLE_TAB_DYNAMIC_ITEMS);
+    public static final DeferredItem<Item> NUKE_ADVANCED_KIT = registerKit("nuke_advanced_kit", CONSUMABLE_TAB_DYNAMIC_ITEMS);
     public static final DeferredItem<Item> LETTER = registerSimpleConsumableItem("letter", properties -> properties.stacksTo(1));
 
     // --- Bulk-ported multitool passive items (ItemMultitoolPassive; hidden-from-creative like their legacy setCreativeTab(null)) ---
@@ -3791,6 +3874,29 @@ public final class HbmItems {
 
     private static void registerMold(String name, String shape, int count) {
         CONTROL_TAB_DYNAMIC_ITEMS.add(ITEMS.registerItem(name, properties -> new MoldItem(properties, shape, count), new Item.Properties().stacksTo(1)));
+    }
+
+    private static DeferredItem<Item> registerKit(String name, List<Supplier<? extends Item>> tab) {
+        DeferredItem<Item> item = ITEMS.register(name, () -> new KitItem(new Item.Properties().stacksTo(1)));
+        tab.add(item);
+        return item;
+    }
+
+    private static DeferredItem<Item> registerNukeItem(String name, Supplier<Item> factory) {
+        DeferredItem<Item> item = ITEMS.register(name, factory);
+        NUKE_TAB_DYNAMIC_ITEMS.add(item);
+        return item;
+    }
+
+    @SafeVarargs
+    private static DeferredItem<Item> registerBombPart(String name, int stackSize, Supplier<? extends Block>... bombs) {
+        return registerNukeItem(name, () -> new BombPartItem(new Item.Properties().stacksTo(stackSize), bombs));
+    }
+
+    private static DeferredItem<Item> registerMeter(String name, Function<Item.Properties, Item> factory) {
+        DeferredItem<Item> item = ITEMS.register(name, () -> factory.apply(new Item.Properties().stacksTo(1)));
+        CONSUMABLE_TAB_DYNAMIC_ITEMS.add(item);
+        return item;
     }
 
     private static DeferredItem<Item> registerHotItem(String name, int heat) {

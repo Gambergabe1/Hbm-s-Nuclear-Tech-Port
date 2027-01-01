@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "hbm:pink_planks",
-    "hbm:waste_planks"
+    "hbm:waste_planks",
+    "hbm:waste_log",
+    "hbm:frozen_log",
+    "hbm:mush_block",
+    "hbm:mush_block_stem"
   ]
 }

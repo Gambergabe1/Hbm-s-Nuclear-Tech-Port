@@ -1,21 +1,23 @@
 package com.hbm.registry;
 
-import net.minecraft.resources.ResourceLocation;
 import com.hbm.HbmNuclearTech;
 import com.hbm.foundry.Metal;
 import com.hbm.rbmk.RBMKFuelState;
 import com.mojang.serialization.Codec;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Unit;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.List;
 import java.util.function.UnaryOperator;
 
 public final class HbmDataComponents {
@@ -28,6 +30,10 @@ public final class HbmDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<RBMKFuelState>> RBMK_FUEL = register("rbmk_fuel", builder -> builder.persistent(RBMKFuelState.CODEC).networkSynchronized(RBMKFuelState.STREAM_CODEC));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> RBMK_PELLET_GRADE = register("rbmk_pellet_grade", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<BlockPos>> RBMK_LINK = register("rbmk_link", builder -> builder.persistent(BlockPos.CODEC).networkSynchronized(BlockPos.STREAM_CODEC));
+    /** The blocks that a detonator sets off. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<BlockPos>>> DETONATOR_TARGETS = register("detonator_targets", builder -> builder.persistent(BlockPos.CODEC.listOf()).networkSynchronized(BlockPos.STREAM_CODEC.apply(ByteBufCodecs.list())));
+    /** Whether a survey scanner looks for buildings instead of ores. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> SCANS_STRUCTURES = register("scans_structures", builder -> builder.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
     /** Ticks until a hot piece of metal is cold. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> HEAT = register("heat", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
     /** When a pellet started to decay, in ticks of real time. */

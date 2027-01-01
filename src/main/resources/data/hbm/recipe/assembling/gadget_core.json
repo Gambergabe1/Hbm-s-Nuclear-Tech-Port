@@ -1,0 +1,18 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:nuggets/plutonium239",
+      "count": 7
+    },
+    {
+      "tag": "c:nuggets/uranium238",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "hbm:gadget_core",
+    "count": 1
+  },
+  "duration": 200
+}

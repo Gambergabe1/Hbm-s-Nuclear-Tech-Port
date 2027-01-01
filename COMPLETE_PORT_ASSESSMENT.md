@@ -13,22 +13,46 @@ This replaces the 2026-11-03 section, which was written without a compiler.
 - There are no automated tests in the repository. Checked by scripted runs on a
   live server and client: shredder, both presses, electric furnace, assembler,
   chemical plant, both centrifuges, soldering station, blast furnace, foundry,
-  arc welder, anvils, heaters, steam power, generators, a generator fed by pipe and wired to a battery, template folder, the oil machines and fluid containers below, and the RBMK reactor with
+  arc welder, anvils, heaters, steam power, generators, a generator fed by pipe and wired to a battery, template folder, the oil machines and fluid containers below, the nuclear bombs and radiation, and the RBMK reactor with
   its GUIs. Armor, mobs, larger cable and pipe networks and most other GUIs have **not**
   been exercised in game.
 
-**Coverage:** 1,896 / 2,322 legacy item declarations (81.7%) and 545 / 990
-block declarations (55.1%) have a registered counterpart. **Registered does not
+**Coverage:** 1,924 / 2,322 legacy item declarations (82.9%) and 589 / 990
+block declarations (59.5%) have a registered counterpart. **Registered does not
 mean working:** most bulk-ported items are inert, and the large systems (guns,
 missiles, most machines, worldgen structures) are still missing.
 
-**Survival progression:** 1,269 of 2,591 mod items can now be obtained in
+**Survival progression:** 1,319 of 2,663 mod items can now be obtained in
 survival, up from 205 at the start of this session, according to a script that
-follows ores, drops and recipes. It is a static check, not a playthrough. 867
+follows ores, drops and recipes. It is a static check, not a playthrough. 883
 items have a recipe but are still out of reach. Silicon, microchips, the gas
 centrifuge and enriched uranium can now be made. What holds back most of the
 rest is schrabidium, neptunium and the other products of reactors and
 particle machines.
+- **Nuclear bombs:** The Gadget, Little Boy, Fat Man, Ivy Mike, Tsar Bomba,
+  F.L.E.I.J.A., The Prototype, The Blue Rinse and the N² Mine, with their parts,
+  menus and recipes, plus det cord and the explosive, N² and nuclear charges.
+  They go off by redstone or by the three detonators (single, multi, laser).
+  - In scripted runs Little Boy dug its crater at full server speed, with flash,
+    shockwave, mushroom cloud, falling ash, sellafite and contaminated land. The
+    Blue Rinse cleaned that land up again; F.L.E.I.J.A. and the N² charge left
+    their craters. The other bombs were placed and opened but not set off.
+  - In survival F.L.E.I.J.A. and The Blue Rinse need schrabidium, neptunium,
+    solinium or tennessine, which cannot be made yet.
+  - Radii, fallout and time per tick are in `hbm-bombs-server.toml`.
+  - Not ported: balefire bomb, custom nuke, naval mine, multi-purpose bomb,
+    mines, defuser, dead man's detonators, mining charge.
+- **Radiation:** contaminated blocks irradiate their chunk, which spreads, decays,
+  kills grass and harms creatures. 520 items are radioactive, hot or blinding to
+  carry, with the original's values. Creepers, cows, villagers and horses mutate.
+  44 new blocks in all, among them contaminated soil, sand, snow, ice, logs and
+  leaves, fallout and sellafite. Not ported: toxic, explosive, cryogenic, asbestos and coal dust hazards.
+- **Geiger counter** (item and block, readable by a comparator), dosimeter,
+  digamma diagnostic and survey scanner. Their sounds have not been heard: the
+  test machine has no audio.
+- **Kits:** 14 starter and bomb kits can be opened; they did nothing before. What
+  they hold are loot tables. Contents that are not ported are left out.
+- Status effects have icons now.
 - **Steam power:** large boiler (sits on a heater), steam turbine, industrial
   and Leviathan turbines, steam condenser and its powered version, both cooling
   towers and the 256-bucket tank. In a scripted run a heated boiler turned water
@@ -40,8 +64,7 @@ particle machines.
   and energy, as in the original, in a data map. The geothermal generator needs
   corium or volcanic lava next to it; the geysers it also used are not ported.
   The actinium and polonium cells have recipes, but their pellets cannot be made
-  in survival yet. Not ported: turbofan, decay generator and radiation generator
-  (chunk radiation is missing).
+  in survival yet. Not ported: turbofan, decay generator and radiation generator.
 - **Cables and pipes** now reach out to what they are connected to, have a
   matching outline, and pipes take the color of what flowed through them last.
   They were plain cubes before. The coated and sealed cable blocks are new, which
@@ -98,7 +121,7 @@ particle machines.
   those had never been ported. Not included: heavy components and two drill
   bits, whose output in the original does not fit in an item slot.
 - **Assembler:** 4x4x2 multiblock with power and item ports, templates, speed
-  and power upgrades, chest input and output, and the animated model. 174
+  and power upgrades, chest input and output, and the animated model. 226
   recipes. Machine sounds have not been heard: the test machine has no audio.
 - **Blast furnace** with its chimney extension (three times the speed) and 20
   alloy recipes. Fuels are a data map, `hbm:blast_furnace_fuels`.
@@ -176,7 +199,6 @@ facing for 11 decoration blocks.
 
 **Known gaps:**
 - Ability effects on tools and swords (vein mining, on-hit effects) are missing.
-- Radioactive blocks do not emit radiation.
 - Placeholder looks: satellites, `boxcar` and
   `boat` need their 3D models. Six guns have no icon and three ammo items have
   no model.
