@@ -52,6 +52,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -3559,7 +3560,7 @@ public final class HbmItems {
 
     private static void giveItemBack(net.minecraft.world.entity.LivingEntity entity, Supplier<? extends Item> item) {
         if (entity instanceof net.minecraft.world.entity.player.Player player && !player.hasInfiniteMaterials()) {
-            net.minecraft.world.item.ItemStack returned = new net.minecraft.world.item.ItemStack(item.get());
+            ItemStack returned = new ItemStack(item.get());
             if (!player.getInventory().add(returned)) {
                 player.drop(returned, false);
             }

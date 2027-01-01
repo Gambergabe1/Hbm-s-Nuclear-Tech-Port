@@ -767,7 +767,7 @@ public final class HbmBlocks {
     private static DeferredBlock<Block> registerGlassBlock(String name, float destroyTime, float explosionResistance, int light, boolean metal) {
         return BLOCKS.register(
             name,
-            () -> new net.minecraft.world.level.block.GlassBlock(
+            () -> new net.minecraft.world.level.block.TransparentBlock(
                 BlockBehaviour.Properties.of()
                     .mapColor(metal ? MapColor.METAL : MapColor.NONE)
                     .strength(destroyTime, explosionResistance)

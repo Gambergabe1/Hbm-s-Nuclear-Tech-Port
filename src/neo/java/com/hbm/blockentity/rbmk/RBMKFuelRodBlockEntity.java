@@ -192,7 +192,7 @@ public class RBMKFuelRodBlockEntity extends AbstractRBMKBlockEntity implements I
     
     @Override
     public double getRadiationStrength() {
-        if (!RadiationConfig.rbmkRadiationEnabled) {
+        if (!RadiationConfig.rbmkRadiationEnabled()) {
             return 0.0;
         }
         
@@ -200,12 +200,12 @@ public class RBMKFuelRodBlockEntity extends AbstractRBMKBlockEntity implements I
         double baseRadiation = neutronFlux * 0.01; // Scale to reasonable levels
         double fuelFactor = fuelAmount / 100.0;
         
-        return baseRadiation * fuelFactor * RadiationConfig.rbmkRadiationMultiplier;
+        return baseRadiation * fuelFactor * RadiationConfig.rbmkRadiationMultiplier();
     }
     
     @Override
     public boolean isRadiationActive() {
-        return RadiationConfig.rbmkRadiationEnabled && hasFuel() && neutronFlux > 0;
+        return RadiationConfig.rbmkRadiationEnabled() && hasFuel() && neutronFlux > 0;
     }
     
     @Override
@@ -215,7 +215,7 @@ public class RBMKFuelRodBlockEntity extends AbstractRBMKBlockEntity implements I
     
     @Override
     public double getRadiationRange() {
-        return RadiationConfig.rbmkRadiationRange;
+        return RadiationConfig.rbmkRadiationRange();
     }
     
     @Override
