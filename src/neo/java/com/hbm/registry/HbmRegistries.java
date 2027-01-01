@@ -15,6 +15,7 @@ public final class HbmRegistries {
         HbmAttachmentTypes.ATTACHMENT_TYPES.register(modEventBus);
         HbmArmorMaterials.ARMOR_MATERIALS.register(modEventBus);
         HbmMobEffects.MOB_EFFECTS.register(modEventBus);
+        HbmSoundEvents.SOUND_EVENTS.register(modEventBus);
         HbmBlocks.BLOCKS.register(modEventBus);
         HbmItems.ITEMS.register(modEventBus);
         HbmBlockEntityTypes.BLOCK_ENTITY_TYPES.register(modEventBus);

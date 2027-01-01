@@ -1,6 +1,6 @@
 {
-	"parent": "block/cube_all",
-	"textures": {
-		"all": "hbm:blocks/rbmk/rbmk_element"
-	}
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "hbm:blocks/rbmk/rbmk_console"
+  }
 }

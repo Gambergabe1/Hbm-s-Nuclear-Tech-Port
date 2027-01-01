@@ -50,6 +50,12 @@ runs {
     }
 
     client {
+
+        if (project.hasProperty('quickplay_world')) {
+
+            arguments.addAll '--quickPlaySingleplayer', project.property('quickplay_world').toString()
+
+        }
         systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
     }
 

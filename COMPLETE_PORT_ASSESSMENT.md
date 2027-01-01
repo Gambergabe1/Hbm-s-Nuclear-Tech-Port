@@ -1,69 +1,61 @@
 # HBM Nuclear Tech - Complete Port Assessment
 
-## Session update (2026-11-03)
+## Session update (2027-01-01)
 
-Still **no compiler available** (maven hosts remain denied by the network
-proxy), so everything below is statically audited only, never built or run.
+This replaces the 2026-11-03 section, which was written without a compiler.
 
-**Current coverage** (legacy `ModItems.java`/`ModBlocks.java` declarations
-matched against registered ids, by id or field name): **1,789 / 2,204 items
-(~81.2%)** and **435 / 988 blocks (~44.0%)**. The mod is still far from
-complete; the original 1,280-1,830 hour estimate below is largely unchanged,
-because the remaining work is mostly systems (guns, missiles, machines,
-worldgen, OBJ rendering), not registry entries.
+**Build and run status (checked by running it):**
+- `./gradlew build` succeeds and produces `build/libs/hbm-1.0.0-1.21.1.jar`.
+- The dedicated server starts with no HBM registry, recipe, loot table or tag
+  errors, both with and without KubeJS.
+- The client starts, loads a world and renders the ported blocks (checked with
+  an in-game screenshot of 453 blocks).
+- There are no automated tests in the repository. Machines, GUIs, armor, mobs
+  and the RBMK simulation have **not** been exercised in game.
 
-Since the last update:
-- **Compile bug fixed:** `HbmItems.SCHRABIDIUM_SHIELD` referenced
-  `HbmToolTiers.SCHRABIDIUM`, which did not exist. Added it (10000 uses,
-  speed 50, damage 100, enchantability 200, repaired by schrabidium ingot)
-  plus a `MESE_GAVEL` tier (unbreakable, speed 50, damage 0, repaired by PAA
-  plate). A scan confirmed no other `HbmToolTiers.*` reference is dangling.
-- **10 `ItemSwordAbility` items** registered as tiered `SwordItem`s
-  (titanium/steel/alloy/desh/cobalt/cobalt_decorated/starmetal/cmb/
-  schrabidium swords, `mese_gavel`). On-hit `WeaponAbility` effects are not
-  ported.
-- **27 `ItemToolAbility` items** registered as vanilla `PickaxeItem`/
-  `AxeItem`/`ShovelItem` via new `registerPickaxeItem`/`registerAxeItem`/
-  `registerShovelItem` helpers. `ToolAbility` break effects (e.g. recursive
-  vein-mining) are not ported. The constructor shape `(Tier, Item.Properties)`
-  is assumed from the sword/hoe precedent and is unverified.
-- `ItemModInsert` (13 items) confirmed already fully registered.
-- 38 more inert items: 11 `ItemRTGPellet`, 15 `ItemCatalyst`, 10 `ItemFWatzCore`,
-  12 `ItemBedrockOre`; then 33 `ItemMachineUpgrade` and 32 `ItemClip`
-  (113 items total; effects, decay, reload logic not ported).
-- 34 blocks (with block items and self-drop loot tables): 7 `DecoBlock`,
-  16 `BlockHadronPlating/Coil` (coil strength value dropped), 11 `BlockDepth`
-  (depth-pickaxe gating dropped; plain stone-strength placeholders). Skipped
-  `steel_beam`/`steel_scaffold` (no models) and `BlockDepthOre` (custom drops).
-- 20 more blocks: 10 `BlockFuel` (burn time kept through new `FuelBlockItem`;
-  block flammability dropped) and 10 `BlockNTMGlass` (plain `GlassBlock` with
-  light level; render layers and connected textures not ported).
-- 13 consumables with real effects: 8 energy `can_*` drinks and 5 syringes
-  (`awesome`, `medx`, `psycho`, `stimpak`, `super`), using the Mojang-name
-  `MobEffects` constants already used elsewhere in the port (not the 1.12
-  names in the legacy source). Empty can/syringe is returned; potion
-  sickness, radiation and drinking animation are not ported.
-- 19 `ItemFuel` items (burn time kept via new `FuelItem.getBurnTime`), 15
-  `ItemFuelRod` (inert) and 14 `ItemSwordMeteorite` swords (per-sword attack
-  damage kept via `SwordItem.createAttributes(tier, damage, -2.4F)`, a 1.21
-  API call that is unverified here; new `METEORITE` tier).
+**Coverage:** 1,808 / 2,322 legacy item declarations (77.9%) and 455 / 990
+block declarations (46.0%) have a registered counterpart. Earlier updates said
+81.2% of 2,204 items; that count missed 118 declarations. On the same basis it
+was 1,789 / 2,322 (77.0%). **Registered does not mean working:** most
+bulk-ported items are inert, and the large systems (guns, missiles, most
+machines, worldgen, 3D rendering) are still missing.
 
-**Known gaps and risks:**
-- 7 `ItemToolAbility` items remain (`chainsaw`, `centri_stick`,
-  `smashing_hammer`, and the bismuth/volcanic/chlorophyte/mese "miner"
-  pickaxes): they use a custom `EnumToolType.MINER` and need new tiers plus a
-  decision on which vanilla item type represents them.
-- Entirely unported legacy item classes: `ItemEnergy` bottles (11, need radiation contamination and cap drops), `ItemSyringe` (9 left: antidote, poison, taint, mkunicorn, jetpack_tank, gun kits, cbt_device, euphemium_stopper), 7 spark-cell/memory
-  batteries (need long-capacity energy).
-- **MobEffects naming (downgraded, low risk):** the code uses `CONFUSION`,
-  `DIG_SPEED`, `DAMAGE_BOOST`, etc. I suspected 1.21 renamed these, but
-  those names entered in commit `c4b33fa4`, the same commit that added the
-  datagen output in `src/generated` (which requires a successful build), so
-  they very likely compile on 1.21.1. I could not confirm offline; do not
-  mass-rename without checking against the real mappings.
-- Pre-existing: 45 mixed-format blockstates, OBJ-model items/blocks (no
-  `neoforge:obj` loader), KubeJS recipe schemas, and the unverified
-  `kubejs_version` in `gradle.properties`.
+**Bugs found by running the mod, now fixed:**
+- Dedicated servers crashed at startup: packet classes loaded client-only code.
+- Nearly all hand-migrated blocks (430) had no model, and no HBM texture
+  outside `textures/block` and `textures/item` was loaded: blockstates used
+  1.12 model paths and there was no block atlas definition.
+- Item tags were in `tags/items` (1.21 reads `tags/item`), so every HBM item
+  tag was empty, including `#hbm:press_stamps`.
+- No custom sound worked: one uppercase path invalidated all of `sounds.json`.
+  All 260 events are now lowercase and registered in `HbmSoundEvents`. Only
+  the syringes play one so far.
+- 183 blocks required a tool but no tool could harvest them. Harvest tags now
+  follow the legacy harvest levels.
+- Tools and swords had no attack damage or speed. Items with explicit legacy
+  values use them; other melee weapons use 3 + tier bonus.
+- `block_zirconium` and the six barrels had no item, which also broke their
+  recipes and creative tabs. 186 other block items were in no creative tab.
+- Barrels were invisible; glass, ladders and steel walls rendered opaque.
+
+**Added:** 7 tools (chainsaw and the "miner" tools), 20 falling blocks, 10
+bottled drinks (need a bottle opener, return cap and bottle), 2 syringes, and
+facing for 11 decoration blocks.
+
+**Known gaps:**
+- Ability effects on tools and swords (vein mining, on-hit effects) are missing.
+- Radioactive blocks do not emit radiation.
+- Placeholder looks: RBMK columns are plain cubes; satellites, `boxcar` and
+  `boat` need their 3D models. Six guns have no icon and three ammo items have
+  no model.
+- Not registered: `chocolate_milk`, 7 special `ItemSyringe` items, 7
+  long-capacity batteries, `BlockDepthOre`, pipes, doors, anvils.
+
+Corrections to the 2026-11-03 section: the inert RTG/catalyst/FWatz/bedrock-ore
+batch was 48 items, not 38; the 34-block batch was 11 `DecoBlock` and 7
+`BlockDepth`, not the reverse. The `MobEffects` names it worried about are valid.
+
+The sections below predate this update. Where they disagree, this one is right.
 
 ## Session update (2026-09-25)
 

@@ -1,1 +1,9 @@
-{"loader": "neoforge:obj", "model": "hbm:models/barrel.obj", "textures": { "barrel": "hbm:blocks/barrel_antimatter" }}
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:obj",
+  "model": "hbm:models/block/barrel_antimatter.obj",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "hbm:blocks/barrel_antimatter_flipped"
+  }
+}

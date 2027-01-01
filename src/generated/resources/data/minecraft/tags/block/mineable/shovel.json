@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:block_scrap",
+    "hbm:block_electrical_scrap",
+    "hbm:ore_oil_sand",
+    "hbm:gravel_obsidian",
+    "hbm:gravel_diamond",
+    "hbm:dirt_dead",
+    "hbm:dirt_oily",
+    "hbm:sand_dirty",
+    "hbm:sand_dirty_red",
+    "hbm:block_fallout",
+    "hbm:block_yellowcake",
+    "hbm:block_red_phosphorus",
+    "hbm:ash_digamma",
+    "hbm:sand_boron",
+    "hbm:sand_lead",
+    "hbm:sand_uranium",
+    "hbm:sand_polonium",
+    "hbm:sand_quartz",
+    "hbm:sand_gold",
+    "hbm:sand_gold198"
+  ]
+}

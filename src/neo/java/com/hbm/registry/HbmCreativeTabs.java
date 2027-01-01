@@ -1,5 +1,9 @@
 package com.hbm.registry;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
@@ -7,7 +11,9 @@ import com.hbm.HbmNuclearTech;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
@@ -17,6 +23,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class HbmCreativeTabs {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
         DeferredRegister.create(Registries.CREATIVE_MODE_TAB, HbmNuclearTech.MODID);
+
+    private static final List<Supplier<? extends ItemLike>> EXPLICITLY_LISTED = new ArrayList<>();
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> PARTS = registerTab(
         "parts",
@@ -165,6 +173,7 @@ public final class HbmCreativeTabs {
         "resource",
         "itemGroup.tabResource",
         () -> new ItemStack(HbmBlocks.ORE_TITANIUM.get()),
+        (Consumer<CreativeModeTab.Output>) output -> addUnlistedBlockItems(output, true),
         HbmBlocks.STONE_GNEISS,
         HbmBlocks.STONE_CRACKED,
         HbmBlocks.BASALT,
@@ -228,6 +237,7 @@ public final class HbmCreativeTabs {
         "blocks",
         "itemGroup.tabBlocks",
         () -> new ItemStack(HbmBlocks.CONCRETE_HAZARD.get()),
+        (Consumer<CreativeModeTab.Output>) output -> addUnlistedBlockItems(output, false),
         HbmBlocks.ASPHALT,
         HbmBlocks.BLOCK_SLAG,
         HbmBlocks.METEOR_POLISHED,
@@ -529,6 +539,7 @@ public final class HbmCreativeTabs {
         Consumer<CreativeModeTab.Output> dynamicItems,
         Supplier<? extends ItemLike>... displayItems
     ) {
+        EXPLICITLY_LISTED.addAll(List.of(displayItems));
         return CREATIVE_MODE_TABS.register(id, () -> CreativeModeTab.builder()
             .title(Component.translatable(translationKey))
             .icon(icon)
@@ -541,6 +552,18 @@ public final class HbmCreativeTabs {
                 }
             })
             .build());
+    }
+
+    /** Adds every block item that no tab lists by hand: ores to the resource tab, the rest to the blocks tab. */
+    private static void addUnlistedBlockItems(CreativeModeTab.Output output, boolean ores) {
+        Set<Item> listed = new HashSet<>();
+        EXPLICITLY_LISTED.forEach(supplier -> listed.add(supplier.get().asItem()));
+        HbmItems.ITEMS.getEntries().forEach(holder -> {
+            Item item = holder.get();
+            if (item instanceof BlockItem && !listed.contains(item) && holder.getId().getPath().startsWith("ore_") == ores) {
+                output.accept(item);
+            }
+        });
     }
 
     @SuppressWarnings("unchecked")

@@ -1,5 +1,8 @@
 package com.hbm.registry;
 
+import java.util.function.Function;
+
+import com.hbm.block.HorizontalDecoBlock;
 import com.hbm.HbmNuclearTech;
 import com.hbm.block.BatteryStorageBlock;
 import com.hbm.block.BurnerPressBlock;
@@ -21,6 +24,11 @@ import com.hbm.block.SteelCrateBlock;
 import com.hbm.block.TransformerChargerBlock;
 import com.hbm.armor.HbmHazardClass;
 
+import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.ColoredFallingBlock;
+import net.minecraft.util.ColorRGBA;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;
@@ -695,9 +703,9 @@ public final class HbmBlocks {
     //     blocks (hadron coil strength, depth-block pickaxe gating not ported) ---
     public static final DeferredBlock<Block> STONE_DEPTH = registerStoneBlock("stone_depth", MapColor.STONE, 5.0F, 10.0F);
     public static final DeferredBlock<Block> STONE_DEPTH_NETHER = registerStoneBlock("stone_depth_nether", MapColor.STONE, 5.0F, 10.0F);
-    public static final DeferredBlock<Block> STEEL_WALL = registerMetalBlock("steel_wall", 5.0F, 15.0F);
-    public static final DeferredBlock<Block> STEEL_CORNER = registerMetalBlock("steel_corner", 15.0F, 15.0F);
-    public static final DeferredBlock<Block> STEEL_ROOF = registerMetalBlock("steel_roof", 5.0F, 15.0F);
+    public static final DeferredBlock<Block> STEEL_WALL = registerHorizontalDecoBlock("steel_wall", 5.0F, 15.0F, HorizontalDecoBlock::wallShape);
+    public static final DeferredBlock<Block> STEEL_CORNER = registerHorizontalDecoBlock("steel_corner", 15.0F, 15.0F, direction -> Shapes.block());
+    public static final DeferredBlock<Block> STEEL_ROOF = registerHorizontalDecoBlock("steel_roof", 5.0F, 15.0F, HorizontalDecoBlock::roofShape);
     public static final DeferredBlock<Block> DEPTH_BRICK = registerStoneBlock("depth_brick", MapColor.STONE, 5.0F, 10.0F);
     public static final DeferredBlock<Block> DEPTH_TILES = registerStoneBlock("depth_tiles", MapColor.STONE, 5.0F, 10.0F);
     public static final DeferredBlock<Block> DEPTH_NETHER_BRICK = registerStoneBlock("depth_nether_brick", MapColor.STONE, 5.0F, 10.0F);
@@ -719,14 +727,14 @@ public final class HbmBlocks {
     public static final DeferredBlock<Block> HADRON_COIL_CHLOROPHYTE = registerMetalBlock("hadron_coil_chlorophyte", 5.0F, 10.0F);
     public static final DeferredBlock<Block> HADRON_COIL_MESE = registerMetalBlock("hadron_coil_mese", 5.0F, 10.0F);
     public static final DeferredBlock<Block> HADRON_ANALYSIS = registerMetalBlock("hadron_analysis", 5.0F, 10.0F);
-    public static final DeferredBlock<Block> DECO_SAT_MAPPER = registerMetalBlock("deco_sat_mapper", 5.0F, 10.0F);
-    public static final DeferredBlock<Block> DECO_SAT_RADAR = registerMetalBlock("deco_sat_radar", 5.0F, 10.0F);
-    public static final DeferredBlock<Block> DECO_SAT_SCANNER = registerMetalBlock("deco_sat_scanner", 5.0F, 10.0F);
-    public static final DeferredBlock<Block> DECO_SAT_LASER = registerMetalBlock("deco_sat_laser", 5.0F, 10.0F);
-    public static final DeferredBlock<Block> DECO_SAT_FOEQ = registerMetalBlock("deco_sat_foeq", 5.0F, 10.0F);
-    public static final DeferredBlock<Block> DECO_SAT_RESONATOR = registerMetalBlock("deco_sat_resonator", 5.0F, 10.0F);
-    public static final DeferredBlock<Block> BOXCAR = registerMetalBlock("boxcar", 10.0F, 10.0F);
-    public static final DeferredBlock<Block> BOAT = registerMetalBlock("boat", 10.0F, 10.0F);
+    public static final DeferredBlock<Block> DECO_SAT_MAPPER = registerHorizontalDecoBlock("deco_sat_mapper", 5.0F, 10.0F, direction -> Shapes.block());
+    public static final DeferredBlock<Block> DECO_SAT_RADAR = registerHorizontalDecoBlock("deco_sat_radar", 5.0F, 10.0F, direction -> Shapes.block());
+    public static final DeferredBlock<Block> DECO_SAT_SCANNER = registerHorizontalDecoBlock("deco_sat_scanner", 5.0F, 10.0F, direction -> Shapes.block());
+    public static final DeferredBlock<Block> DECO_SAT_LASER = registerHorizontalDecoBlock("deco_sat_laser", 5.0F, 10.0F, direction -> Shapes.block());
+    public static final DeferredBlock<Block> DECO_SAT_FOEQ = registerHorizontalDecoBlock("deco_sat_foeq", 5.0F, 10.0F, direction -> Shapes.block());
+    public static final DeferredBlock<Block> DECO_SAT_RESONATOR = registerHorizontalDecoBlock("deco_sat_resonator", 5.0F, 10.0F, direction -> Shapes.block());
+    public static final DeferredBlock<Block> BOXCAR = registerHorizontalDecoBlock("boxcar", 10.0F, 10.0F, direction -> Shapes.block());
+    public static final DeferredBlock<Block> BOAT = registerHorizontalDecoBlock("boat", 10.0F, 10.0F, direction -> Shapes.block());
 
     // --- Bulk-ported BlockFuel (burn time via FuelBlockItem; flammability not ported) and
     //     BlockNTMGlass (as plain glass; render-layer/connected-texture logic not ported) ---
@@ -751,6 +759,28 @@ public final class HbmBlocks {
     public static final DeferredBlock<Block> HADRON_PLATING_GLASS = registerGlassBlock("hadron_plating_glass", 5.0F, 1000.0F, 0, true);
     public static final DeferredBlock<Block> HADRON_ANALYSIS_GLASS = registerGlassBlock("hadron_analysis_glass", 5.0F, 1000.0F, 0, true);
 
+    // --- BlockFallingBase / BlockHazardFalling. The hazard variants do not emit radiation yet. ---
+    public static final DeferredBlock<Block> BLOCK_SCRAP = registerFallingBlock("block_scrap", MapColor.DIRT, 2.5F, 5.0F, SoundType.GRAVEL, false);
+    public static final DeferredBlock<Block> BLOCK_ELECTRICAL_SCRAP = registerFallingBlock("block_electrical_scrap", MapColor.METAL, 2.5F, 5.0F, SoundType.METAL, true);
+    public static final DeferredBlock<Block> ORE_OIL_SAND = registerFallingBlock("ore_oil_sand", MapColor.SAND, 0.5F, 1.0F, SoundType.SAND, false);
+    public static final DeferredBlock<Block> GRAVEL_OBSIDIAN = registerFallingBlock("gravel_obsidian", MapColor.METAL, 5.0F, 600.0F, SoundType.GRAVEL, true);
+    public static final DeferredBlock<Block> GRAVEL_DIAMOND = registerFallingBlock("gravel_diamond", MapColor.DIRT, 0.6F, 0.6F, SoundType.GRAVEL, false);
+    public static final DeferredBlock<Block> DIRT_DEAD = registerFallingBlock("dirt_dead", MapColor.DIRT, 0.5F, 0.5F, SoundType.GRAVEL, false);
+    public static final DeferredBlock<Block> DIRT_OILY = registerFallingBlock("dirt_oily", MapColor.DIRT, 0.5F, 0.5F, SoundType.GRAVEL, false);
+    public static final DeferredBlock<Block> SAND_DIRTY = registerFallingBlock("sand_dirty", MapColor.SAND, 0.5F, 0.5F, SoundType.SAND, false);
+    public static final DeferredBlock<Block> SAND_DIRTY_RED = registerFallingBlock("sand_dirty_red", MapColor.SAND, 0.5F, 0.5F, SoundType.SAND, false);
+    public static final DeferredBlock<Block> BLOCK_FALLOUT = registerFallingBlock("block_fallout", MapColor.SAND, 0.2F, 0.2F, SoundType.GRAVEL, false);
+    public static final DeferredBlock<Block> BLOCK_YELLOWCAKE = registerFallingBlock("block_yellowcake", MapColor.SAND, 5.0F, 600.0F, SoundType.SAND, false);
+    public static final DeferredBlock<Block> BLOCK_RED_PHOSPHORUS = registerFallingBlock("block_red_phosphorus", MapColor.SAND, 5.0F, 10.0F, SoundType.SAND, false);
+    public static final DeferredBlock<Block> ASH_DIGAMMA = registerFallingBlock("ash_digamma", MapColor.SAND, 0.5F, 150.0F, SoundType.SAND, false);
+    public static final DeferredBlock<Block> SAND_BORON = registerFallingBlock("sand_boron", MapColor.SAND, 0.5F, 0.5F, SoundType.SAND, false);
+    public static final DeferredBlock<Block> SAND_LEAD = registerFallingBlock("sand_lead", MapColor.SAND, 0.5F, 0.5F, SoundType.SAND, false);
+    public static final DeferredBlock<Block> SAND_URANIUM = registerFallingBlock("sand_uranium", MapColor.SAND, 0.5F, 0.5F, SoundType.SAND, false);
+    public static final DeferredBlock<Block> SAND_POLONIUM = registerFallingBlock("sand_polonium", MapColor.SAND, 0.5F, 0.5F, SoundType.SAND, false);
+    public static final DeferredBlock<Block> SAND_QUARTZ = registerFallingBlock("sand_quartz", MapColor.SAND, 0.5F, 0.5F, SoundType.SAND, false);
+    public static final DeferredBlock<Block> SAND_GOLD = registerFallingBlock("sand_gold", MapColor.SAND, 0.5F, 0.5F, SoundType.SAND, false);
+    public static final DeferredBlock<Block> SAND_GOLD198 = registerFallingBlock("sand_gold198", MapColor.SAND, 0.5F, 0.5F, SoundType.SAND, false);
+
     private HbmBlocks() {
     }
 
@@ -762,6 +792,46 @@ public final class HbmBlocks {
                 .strength(destroyTime, explosionResistance)
                 .sound(wood ? SoundType.WOOD : SoundType.STONE)
         );
+    }
+
+    private static DeferredBlock<Block> registerHorizontalDecoBlock(
+        String name,
+        float destroyTime,
+        float explosionResistance,
+        Function<Direction, VoxelShape> shape
+    ) {
+        return BLOCKS.register(
+            name,
+            () -> new HorizontalDecoBlock(
+                BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .requiresCorrectToolForDrops()
+                    .strength(destroyTime, explosionResistance)
+                    .sound(SoundType.METAL)
+                    .noOcclusion(),
+                shape
+            )
+        );
+    }
+
+    private static DeferredBlock<Block> registerFallingBlock(
+        String name,
+        MapColor mapColor,
+        float destroyTime,
+        float explosionResistance,
+        SoundType soundType,
+        boolean requiresTool
+    ) {
+        return BLOCKS.register(name, () -> {
+            BlockBehaviour.Properties properties = BlockBehaviour.Properties.of()
+                .mapColor(mapColor)
+                .strength(destroyTime, explosionResistance)
+                .sound(soundType);
+            return new ColoredFallingBlock(
+                new ColorRGBA(mapColor.col | 0xFF000000),
+                requiresTool ? properties.requiresCorrectToolForDrops() : properties
+            );
+        });
     }
 
     private static DeferredBlock<Block> registerGlassBlock(String name, float destroyTime, float explosionResistance, int light, boolean metal) {

@@ -1,4 +1,4 @@
-﻿{
+{
     "entity.entity_thermo_cat_tamed.name":  "Thermonuclear Cat",
     "entity.entity_thermo_cat.name":  "Wild Thermonuclear Cat",
     "item.gas_sensor.name":  "Gas Detector",
@@ -8773,6 +8773,8 @@
     "block.hbm.watz_end":  "Watz Reactor Stability Element",
     "block.hbm.watz_hatch":  "Watz Reactor Access Hatch",
     "block.hbm.watz_pump":  "Watz Pressure Pump",
-    "block.hbm.yellow_barrel":  "Radioactive Barrel"
+    "block.hbm.yellow_barrel":  "Radioactive Barrel",
+  "block.hbm.gas_chlorine": "Chlorine Gas",
+  "block.hbm.rbmk_control_rod": "RBMK Control Rods",
+  "block.hbm.rbmk_fuel_rod": "RBMK Fuel Channel"
 }
-

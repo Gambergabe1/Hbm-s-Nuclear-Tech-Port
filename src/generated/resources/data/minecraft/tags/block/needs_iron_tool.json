@@ -66,6 +66,17 @@
     "hbm:ore_cobalt",
     "hbm:ore_titanium",
     "hbm:ore_tungsten",
-    "hbm:ore_lead"
+    "hbm:ore_lead",
+    "hbm:block_meteor_cobble",
+    "hbm:ore_gneiss_asbestos",
+    "hbm:ore_gneiss_gold",
+    "hbm:ore_malachite",
+    "hbm:ore_meteor_lead",
+    "hbm:ore_meteor_thorium",
+    "hbm:ore_meteor_tungsten",
+    "hbm:ore_meteor_uranium",
+    "hbm:ore_nether_tungsten",
+    "hbm:ore_rare",
+    "hbm:ore_thorium"
   ]
 }

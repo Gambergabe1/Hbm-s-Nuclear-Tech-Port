@@ -1,5 +1,6 @@
 package com.hbm.registry;
 
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Function;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -7,6 +8,7 @@ import java.util.List;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
+import com.hbm.item.BottledDrinkItem;
 import com.hbm.armor.ArmorModSlot;
 import com.hbm.HbmNuclearTech;
 import com.hbm.armor.HbmHazardClass;
@@ -3234,6 +3236,7 @@ public final class HbmItems {
             livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 2), livingEntity);
             livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 0), livingEntity);
             giveItemBack(livingEntity, CAN_EMPTY);
+            giveItemBack(livingEntity, RING_PULL);
         },
         SoundEvents.GENERIC_DRINK
     );
@@ -3245,6 +3248,7 @@ public final class HbmItems {
             livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 2), livingEntity);
             livingEntity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 600, 1), livingEntity);
             giveItemBack(livingEntity, CAN_EMPTY);
+            giveItemBack(livingEntity, RING_PULL);
         },
         SoundEvents.GENERIC_DRINK
     );
@@ -3256,6 +3260,7 @@ public final class HbmItems {
             livingEntity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 600, 2), livingEntity);
             livingEntity.addEffect(new MobEffectInstance(MobEffects.JUMP, 600, 1), livingEntity);
             giveItemBack(livingEntity, CAN_EMPTY);
+            giveItemBack(livingEntity, RING_PULL);
         },
         SoundEvents.GENERIC_DRINK
     );
@@ -3267,6 +3272,7 @@ public final class HbmItems {
             livingEntity.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 600, 1), livingEntity);
             livingEntity.addEffect(new MobEffectInstance(MobEffects.JUMP, 600, 2), livingEntity);
             giveItemBack(livingEntity, CAN_EMPTY);
+            giveItemBack(livingEntity, RING_PULL);
         },
         SoundEvents.GENERIC_DRINK
     );
@@ -3278,6 +3284,7 @@ public final class HbmItems {
             livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 2), livingEntity);
             livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 0), livingEntity);
             giveItemBack(livingEntity, CAN_EMPTY);
+            giveItemBack(livingEntity, RING_PULL);
         },
         SoundEvents.GENERIC_DRINK
     );
@@ -3290,6 +3297,7 @@ public final class HbmItems {
             livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 1), livingEntity);
             livingEntity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 600, 2), livingEntity);
             giveItemBack(livingEntity, CAN_EMPTY);
+            giveItemBack(livingEntity, RING_PULL);
         },
         SoundEvents.GENERIC_DRINK
     );
@@ -3300,6 +3308,7 @@ public final class HbmItems {
             livingEntity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 3), livingEntity);
             livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 3), livingEntity);
             giveItemBack(livingEntity, CAN_EMPTY);
+            giveItemBack(livingEntity, RING_PULL);
         },
         SoundEvents.GENERIC_DRINK
     );
@@ -3309,6 +3318,7 @@ public final class HbmItems {
         (level, livingEntity) -> {
             livingEntity.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 600, 0), livingEntity);
             giveItemBack(livingEntity, CAN_EMPTY);
+            giveItemBack(livingEntity, RING_PULL);
         },
         SoundEvents.GENERIC_DRINK
     );
@@ -3328,7 +3338,7 @@ public final class HbmItems {
             livingEntity.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 100, 4), livingEntity);
             giveItemBack(livingEntity, SYRINGE_EMPTY);
         },
-        SoundEvents.HONEY_DRINK
+        HbmSoundEvents.ITEM_SYRINGE
     );
     public static final DeferredItem<Item> SYRINGE_METAL_MEDX = registerInstantConsumableItem(
         "syringe_metal_medx",
@@ -3337,7 +3347,7 @@ public final class HbmItems {
             livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 4800, 2), livingEntity);
             giveItemBack(livingEntity, SYRINGE_METAL_EMPTY);
         },
-        SoundEvents.HONEY_DRINK
+        HbmSoundEvents.ITEM_SYRINGE
     );
     public static final DeferredItem<Item> SYRINGE_METAL_PSYCHO = registerInstantConsumableItem(
         "syringe_metal_psycho",
@@ -3347,7 +3357,7 @@ public final class HbmItems {
             livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 2400, 0), livingEntity);
             giveItemBack(livingEntity, SYRINGE_METAL_EMPTY);
         },
-        SoundEvents.HONEY_DRINK
+        HbmSoundEvents.ITEM_SYRINGE
     );
     public static final DeferredItem<Item> SYRINGE_METAL_STIMPAK = registerInstantConsumableItem(
         "syringe_metal_stimpak",
@@ -3357,7 +3367,7 @@ public final class HbmItems {
 
             giveItemBack(livingEntity, SYRINGE_METAL_EMPTY);
         },
-        SoundEvents.HONEY_DRINK
+        HbmSoundEvents.ITEM_SYRINGE
     );
     public static final DeferredItem<Item> SYRINGE_METAL_SUPER = registerInstantConsumableItem(
         "syringe_metal_super",
@@ -3367,7 +3377,7 @@ public final class HbmItems {
             livingEntity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 200, 0), livingEntity);
             giveItemBack(livingEntity, SYRINGE_METAL_EMPTY);
         },
-        SoundEvents.HONEY_DRINK
+        HbmSoundEvents.ITEM_SYRINGE
     );
 
     // --- Remaining ItemToolAbility tools. "Miner" tools dig everything a pickaxe or shovel can. ---
@@ -3380,6 +3390,117 @@ public final class HbmItems {
     public static final DeferredItem<Item> MESE_PICKAXE = registerMinerItem("mese_pickaxe", HbmToolTiers.MESE_GAVEL, 35.0D, 0.0D);
 
     public static final DeferredItem<BlockItem> BLOCK_ZIRCONIUM = ITEMS.registerSimpleBlockItem("block_zirconium", HbmBlocks.BLOCK_ZIRCONIUM);
+
+    public static final DeferredItem<BlockItem> BLOCK_SCRAP = ITEMS.registerSimpleBlockItem("block_scrap", HbmBlocks.BLOCK_SCRAP);
+    public static final DeferredItem<BlockItem> BLOCK_ELECTRICAL_SCRAP = ITEMS.registerSimpleBlockItem("block_electrical_scrap", HbmBlocks.BLOCK_ELECTRICAL_SCRAP);
+    public static final DeferredItem<BlockItem> ORE_OIL_SAND = ITEMS.registerSimpleBlockItem("ore_oil_sand", HbmBlocks.ORE_OIL_SAND);
+    public static final DeferredItem<BlockItem> GRAVEL_OBSIDIAN = ITEMS.registerSimpleBlockItem("gravel_obsidian", HbmBlocks.GRAVEL_OBSIDIAN);
+    public static final DeferredItem<BlockItem> GRAVEL_DIAMOND = ITEMS.registerSimpleBlockItem("gravel_diamond", HbmBlocks.GRAVEL_DIAMOND);
+    public static final DeferredItem<BlockItem> DIRT_DEAD = ITEMS.registerSimpleBlockItem("dirt_dead", HbmBlocks.DIRT_DEAD);
+    public static final DeferredItem<BlockItem> DIRT_OILY = ITEMS.registerSimpleBlockItem("dirt_oily", HbmBlocks.DIRT_OILY);
+    public static final DeferredItem<BlockItem> SAND_DIRTY = ITEMS.registerSimpleBlockItem("sand_dirty", HbmBlocks.SAND_DIRTY);
+    public static final DeferredItem<BlockItem> SAND_DIRTY_RED = ITEMS.registerSimpleBlockItem("sand_dirty_red", HbmBlocks.SAND_DIRTY_RED);
+    public static final DeferredItem<BlockItem> BLOCK_FALLOUT = ITEMS.registerSimpleBlockItem("block_fallout", HbmBlocks.BLOCK_FALLOUT);
+    public static final DeferredItem<BlockItem> BLOCK_YELLOWCAKE = ITEMS.registerSimpleBlockItem("block_yellowcake", HbmBlocks.BLOCK_YELLOWCAKE);
+    public static final DeferredItem<BlockItem> BLOCK_RED_PHOSPHORUS = ITEMS.registerSimpleBlockItem("block_red_phosphorus", HbmBlocks.BLOCK_RED_PHOSPHORUS);
+    public static final DeferredItem<BlockItem> ASH_DIGAMMA = ITEMS.registerSimpleBlockItem("ash_digamma", HbmBlocks.ASH_DIGAMMA);
+    public static final DeferredItem<BlockItem> SAND_BORON = ITEMS.registerSimpleBlockItem("sand_boron", HbmBlocks.SAND_BORON);
+    public static final DeferredItem<BlockItem> SAND_LEAD = ITEMS.registerSimpleBlockItem("sand_lead", HbmBlocks.SAND_LEAD);
+    public static final DeferredItem<BlockItem> SAND_URANIUM = ITEMS.registerSimpleBlockItem("sand_uranium", HbmBlocks.SAND_URANIUM);
+    public static final DeferredItem<BlockItem> SAND_POLONIUM = ITEMS.registerSimpleBlockItem("sand_polonium", HbmBlocks.SAND_POLONIUM);
+    public static final DeferredItem<BlockItem> SAND_QUARTZ = ITEMS.registerSimpleBlockItem("sand_quartz", HbmBlocks.SAND_QUARTZ);
+    public static final DeferredItem<BlockItem> SAND_GOLD = ITEMS.registerSimpleBlockItem("sand_gold", HbmBlocks.SAND_GOLD);
+    public static final DeferredItem<BlockItem> SAND_GOLD198 = ITEMS.registerSimpleBlockItem("sand_gold198", HbmBlocks.SAND_GOLD198);
+    public static final DeferredItem<BlockItem> BARREL_PLASTIC = ITEMS.registerSimpleBlockItem("barrel_plastic", HbmBlocks.BARREL_PLASTIC);
+    public static final DeferredItem<BlockItem> BARREL_CORRODED = ITEMS.registerSimpleBlockItem("barrel_corroded", HbmBlocks.BARREL_CORRODED);
+    public static final DeferredItem<BlockItem> BARREL_IRON = ITEMS.registerSimpleBlockItem("barrel_iron", HbmBlocks.BARREL_IRON);
+    public static final DeferredItem<BlockItem> BARREL_STEEL = ITEMS.registerSimpleBlockItem("barrel_steel", HbmBlocks.BARREL_STEEL);
+    public static final DeferredItem<BlockItem> BARREL_TCALLOY = ITEMS.registerSimpleBlockItem("barrel_tcalloy", HbmBlocks.BARREL_TCALLOY);
+    public static final DeferredItem<BlockItem> BARREL_ANTIMATTER = ITEMS.registerSimpleBlockItem("barrel_antimatter", HbmBlocks.BARREL_ANTIMATTER);
+
+    // --- ItemEnergy bottles ---
+    public static final DeferredItem<Item> BOTTLE_NUKA = registerBottledDrinkItem(
+        "bottle_nuka", 4.0F, 5.0F, BOTTLE_EMPTY, CAP_NUKA,
+        () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 1),
+        () -> new MobEffectInstance(MobEffects.DIG_SPEED, 600, 1)
+    );
+    public static final DeferredItem<Item> BOTTLE_CHERRY = registerBottledDrinkItem(
+        "bottle_cherry", 6.0F, 5.0F, BOTTLE_EMPTY, CAP_NUKA,
+        () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 0),
+        () -> new MobEffectInstance(MobEffects.JUMP, 600, 2)
+    );
+    public static final DeferredItem<Item> BOTTLE_QUANTUM = registerBottledDrinkItem(
+        "bottle_quantum", 10.0F, 15.0F, BOTTLE_EMPTY, CAP_QUANTUM,
+        () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 1),
+        () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 2),
+        () -> new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 1)
+    );
+    public static final DeferredItem<Item> BOTTLE_SPARKLE = registerBottledDrinkItem(
+        "bottle_sparkle", 10.0F, 5.0F, BOTTLE_EMPTY, CAP_SPARKLE,
+        () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 2400, 1),
+        () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 2400, 2),
+        () -> new MobEffectInstance(MobEffects.DAMAGE_BOOST, 2400, 2),
+        () -> new MobEffectInstance(MobEffects.DIG_SPEED, 2400, 1)
+    );
+    public static final DeferredItem<Item> BOTTLE_RAD = registerBottledDrinkItem(
+        "bottle_rad", 10.0F, 15.0F, BOTTLE_EMPTY, CAP_RAD,
+        () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 2400, 1),
+        () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 2400, 2),
+        () -> new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 2400, 0),
+        () -> new MobEffectInstance(MobEffects.DAMAGE_BOOST, 2400, 4),
+        () -> new MobEffectInstance(MobEffects.DIG_SPEED, 2400, 1)
+    );
+    public static final DeferredItem<Item> BOTTLE2_KORL = registerBottledDrinkItem(
+        "bottle2_korl", 6.0F, 0.0F, BOTTLE2_EMPTY, CAP_KORL,
+        () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 1),
+        () -> new MobEffectInstance(MobEffects.DIG_SPEED, 600, 2),
+        () -> new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 2)
+    );
+    public static final DeferredItem<Item> BOTTLE2_FRITZ = registerBottledDrinkItem(
+        "bottle2_fritz", 6.0F, 0.0F, BOTTLE2_EMPTY, CAP_FRITZ,
+        () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 1),
+        () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 2),
+        () -> new MobEffectInstance(MobEffects.JUMP, 600, 2)
+    );
+    public static final DeferredItem<Item> BOTTLE2_KORL_SPECIAL = registerBottledDrinkItem(
+        "bottle2_korl_special", 16.0F, 0.0F, BOTTLE2_EMPTY, CAP_KORL,
+        () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 2400, 1),
+        () -> new MobEffectInstance(MobEffects.DIG_SPEED, 2400, 2),
+        () -> new MobEffectInstance(MobEffects.DAMAGE_BOOST, 2400, 2)
+    );
+    public static final DeferredItem<Item> BOTTLE2_FRITZ_SPECIAL = registerBottledDrinkItem(
+        "bottle2_fritz_special", 16.0F, 0.0F, BOTTLE2_EMPTY, CAP_FRITZ,
+        () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 2400, 1),
+        () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 2400, 2),
+        () -> new MobEffectInstance(MobEffects.JUMP, 2400, 2)
+    );
+    public static final DeferredItem<Item> BOTTLE2_SUNSET = registerBottledDrinkItem(
+        "bottle2_sunset", 6.0F, 0.0F, BOTTLE2_EMPTY, () -> ThreadLocalRandom.current().nextInt(10) == 0 ? CAP_STAR.get() : CAP_SUNSET.get(),
+        () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 1),
+        () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1200, 2),
+        () -> new MobEffectInstance(MobEffects.DAMAGE_BOOST, 1200, 2),
+        () -> new MobEffectInstance(MobEffects.DIG_SPEED, 1200, 2)
+    );
+    public static final DeferredItem<Item> SYRINGE_ANTIDOTE = registerInstantConsumableItem(
+        "syringe_antidote",
+        properties -> properties.stacksTo(16),
+        (level, livingEntity) -> {
+            livingEntity.removeAllEffects();
+            HbmEffectUtil.applyPotionSickness(livingEntity, 5);
+            giveItemBack(livingEntity, SYRINGE_EMPTY);
+        },
+        HbmSoundEvents.ITEM_SYRINGE
+    );
+    public static final DeferredItem<Item> SYRINGE_POISON = registerInstantConsumableItem(
+        "syringe_poison",
+        properties -> properties.stacksTo(16),
+        (level, livingEntity) -> {
+            giveItemBack(livingEntity, SYRINGE_EMPTY);
+            // Legacy "euthanized" damage bypassed armor; generic damage does as well.
+            livingEntity.hurt(level.damageSources().generic(), 30.0F);
+        },
+        HbmSoundEvents.ITEM_SYRINGE
+    );
 
     private HbmItems() {
     }
@@ -3606,6 +3727,23 @@ public final class HbmItems {
     private static DeferredItem<Item> registerSimpleMissileItem(String name) {
         DeferredItem<Item> item = ITEMS.register(name, () -> new Item(new Item.Properties().stacksTo(1)));
         MISSILE_TAB_DYNAMIC_ITEMS.add(item);
+        return item;
+    }
+
+    @SafeVarargs
+    private static DeferredItem<Item> registerBottledDrinkItem(
+        String name,
+        float heal,
+        float rads,
+        Supplier<? extends Item> emptyBottle,
+        Supplier<? extends Item> cap,
+        Supplier<MobEffectInstance>... effects
+    ) {
+        DeferredItem<Item> item = ITEMS.register(
+            name,
+            () -> new BottledDrinkItem(new Item.Properties(), heal, rads, emptyBottle, cap, List.of(effects))
+        );
+        CONSUMABLE_TAB_DYNAMIC_ITEMS.add(item);
         return item;
     }
 
