@@ -1,6 +1,10 @@
 {
   "type": "hbm:oil_bubble",
   "config": {
-    "radius": 4
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 7,
+      "max_inclusive": 15
+    }
   }
 }

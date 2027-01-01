@@ -1,0 +1,17 @@
+{
+  "type": "hbm:cracking",
+  "fluid": {
+    "fluid": "hbm:smear",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:naphtha",
+      "amount": 60
+    },
+    {
+      "id": "hbm:petroleum",
+      "amount": 40
+    }
+  ]
+}

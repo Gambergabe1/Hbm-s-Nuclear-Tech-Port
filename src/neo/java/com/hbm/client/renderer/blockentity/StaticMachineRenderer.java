@@ -8,14 +8,18 @@ import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
-/** Draws a machine that is one block wide and four blocks tall and has no moving parts. */
-public final class ColumnMachineRenderer<T extends BlockEntity> implements BlockEntityRenderer<T> {
+/** Draws a machine without moving parts. */
+public final class StaticMachineRenderer<T extends BlockEntity> implements BlockEntityRenderer<T> {
     private final MachinePart body;
+    private final float northRotation;
 
-    public ColumnMachineRenderer(String model, String texture) {
+    /** @param northRotation how far the model is turned when the machine faces north */
+    public StaticMachineRenderer(String model, String texture, float northRotation) {
         body = new MachinePart(model, texture);
+        this.northRotation = northRotation;
     }
 
     @Override
@@ -26,7 +30,7 @@ public final class ColumnMachineRenderer<T extends BlockEntity> implements Block
         int light = LevelRenderer.getLightColor(machine.getLevel(), machine.getBlockPos().above(2));
         poseStack.pushPose();
         poseStack.translate(0.5D, 0.0D, 0.5D);
-        poseStack.mulPose(Axis.YP.rotationDegrees(switch (machine.getBlockState().getValue(AbstractMultiblockMachineBlock.FACING)) {
+        poseStack.mulPose(Axis.YP.rotationDegrees(northRotation + switch (machine.getBlockState().getValue(AbstractMultiblockMachineBlock.FACING)) {
             case WEST -> 90.0F;
             case SOUTH -> 180.0F;
             case EAST -> 270.0F;
@@ -38,7 +42,8 @@ public final class ColumnMachineRenderer<T extends BlockEntity> implements Block
 
     @Override
     public AABB getRenderBoundingBox(T machine) {
-        return new AABB(machine.getBlockPos()).expandTowards(0.0D, 3.0D, 0.0D);
+        BlockState state = machine.getBlockState();
+        return state.getBlock() instanceof AbstractMultiblockMachineBlock block ? block.boundsInWorld(state, machine.getBlockPos()).inflate(1.0D) : new AABB(machine.getBlockPos());
     }
 
     @Override

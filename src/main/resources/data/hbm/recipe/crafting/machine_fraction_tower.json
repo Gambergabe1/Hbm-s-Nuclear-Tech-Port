@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:welded_plates/steel"
+    },
+    "G": {
+      "item": "hbm:steel_grate"
+    }
+  },
+  "pattern": [
+    "S",
+    "G",
+    "S"
+  ],
+  "result": {
+    "id": "hbm:machine_fraction_tower",
+    "count": 1
+  }
+}

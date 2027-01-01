@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import org.jetbrains.annotations.Nullable;
 
@@ -37,6 +38,16 @@ public abstract class AbstractMultiblockMachineBlock extends AbstractMachineBloc
 
     /** The blocks the machine fills when it faces north, relative to the origin. */
     protected abstract BoundingBox bounds();
+
+    /** Whether the machine fills this block of its box. */
+    protected boolean fills(Vec3i offset) {
+        return true;
+    }
+
+    /** The block that appears where the player clicks; large machines stretch away from there. */
+    protected Vec3i anchor() {
+        return Vec3i.ZERO;
+    }
 
     /** Has to cover one value for each block in {@link #bounds()}. */
     protected abstract IntegerProperty partProperty();
@@ -88,7 +99,20 @@ public abstract class AbstractMultiblockMachineBlock extends AbstractMachineBloc
 
     private Iterable<BlockPos> offsets() {
         BoundingBox box = bounds();
-        return BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ());
+        return () -> BlockPos.betweenClosedStream(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())
+            .map(BlockPos::immutable)
+            .filter(this::fills)
+            .iterator();
+    }
+
+    /** The space around the whole machine. */
+    public final AABB boundsInWorld(BlockState state, BlockPos origin) {
+        BoundingBox box = bounds();
+        Direction facing = state.getValue(FACING);
+        return AABB.encapsulatingFullBlocks(
+            origin.offset(rotate(new Vec3i(box.minX(), box.minY(), box.minZ()), facing)),
+            origin.offset(rotate(new Vec3i(box.maxX(), box.maxY(), box.maxZ()), facing))
+        );
     }
 
     @Override
@@ -105,10 +129,11 @@ public abstract class AbstractMultiblockMachineBlock extends AbstractMachineBloc
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         Level level = context.getLevel();
         Direction facing = facingForPlacement(context);
-        BlockState state = defaultBlockState().setValue(FACING, facing);
+        BlockState state = defaultBlockState().setValue(FACING, facing).setValue(partProperty(), partAt(anchor()));
+        BlockPos origin = originOf(state, context.getClickedPos());
         CollisionContext collision = context.getPlayer() == null ? CollisionContext.empty() : CollisionContext.of(context.getPlayer());
         for (BlockPos offset : offsets()) {
-            BlockPos pos = context.getClickedPos().offset(rotate(offset, facing));
+            BlockPos pos = origin.offset(rotate(offset, facing));
             if (level.isOutsideBuildHeight(pos)
                 || !level.getWorldBorder().isWithinBounds(pos)
                 || !level.getBlockState(pos).canBeReplaced(context)
@@ -125,11 +150,13 @@ public abstract class AbstractMultiblockMachineBlock extends AbstractMachineBloc
         placeOtherParts(level, pos, state);
     }
 
-    /** Fills the rest of the box around an origin block that is already in the world. */
-    public final void placeOtherParts(Level level, BlockPos origin, BlockState state) {
+    /** Adds the rest of a machine that has one block in the world already. */
+    public final void placeOtherParts(Level level, BlockPos placed, BlockState state) {
+        BlockPos origin = originOf(state, placed);
         for (BlockPos offset : offsets()) {
-            if (!offset.equals(Vec3i.ZERO)) {
-                level.setBlock(origin.offset(rotate(offset, state.getValue(FACING))), state.setValue(partProperty(), partAt(offset)), UPDATE_ALL);
+            BlockPos pos = origin.offset(rotate(offset, state.getValue(FACING)));
+            if (!pos.equals(placed)) {
+                level.setBlock(pos, state.setValue(partProperty(), partAt(offset)), UPDATE_ALL);
             }
         }
     }

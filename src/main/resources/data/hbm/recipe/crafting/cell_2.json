@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_quad_tritium"
+    },
+    {
+      "type": "neoforge:components",
+      "items": "hbm:cell",
+      "components": {},
+      "strict": true
+    },
+    {
+      "type": "neoforge:components",
+      "items": "hbm:cell",
+      "components": {},
+      "strict": true
+    },
+    {
+      "type": "neoforge:components",
+      "items": "hbm:cell",
+      "components": {},
+      "strict": true
+    },
+    {
+      "type": "neoforge:components",
+      "items": "hbm:cell",
+      "components": {},
+      "strict": true
+    }
+  ],
+  "result": {
+    "id": "hbm:cell",
+    "count": 4,
+    "components": {
+      "hbm:fluid": {
+        "id": "hbm:tritium",
+        "amount": 1000
+      }
+    }
+  }
+}

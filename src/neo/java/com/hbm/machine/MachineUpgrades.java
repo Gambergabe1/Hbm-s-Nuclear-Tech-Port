@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import java.util.List;
 import java.util.function.Supplier;
 
-/** Upgrades whose levels add up, as the centrifuges use them. */
+/** Upgrades whose levels add up, as most machines use them. */
 public enum MachineUpgrades {
     SPEED(List.of(HbmItems.UPGRADE_SPEED_1, HbmItems.UPGRADE_SPEED_2, HbmItems.UPGRADE_SPEED_3)) {
         @Override
@@ -17,7 +17,8 @@ public enum MachineUpgrades {
         }
     },
     POWER(List.of(HbmItems.UPGRADE_POWER_1, HbmItems.UPGRADE_POWER_2, HbmItems.UPGRADE_POWER_3)),
-    OVERDRIVE(List.of(HbmItems.UPGRADE_OVERDRIVE_1, HbmItems.UPGRADE_OVERDRIVE_2, HbmItems.UPGRADE_OVERDRIVE_3));
+    OVERDRIVE(List.of(HbmItems.UPGRADE_OVERDRIVE_1, HbmItems.UPGRADE_OVERDRIVE_2, HbmItems.UPGRADE_OVERDRIVE_3)),
+    EFFECT(List.of(HbmItems.UPGRADE_EFFECT_1, HbmItems.UPGRADE_EFFECT_2, HbmItems.UPGRADE_EFFECT_3));
 
     private final List<? extends Supplier<Item>> tiers;
 
@@ -43,12 +44,11 @@ public enum MachineUpgrades {
         return Math.min(level, max);
     }
 
+    public boolean matches(ItemStack stack) {
+        return levelOf(stack) > 0;
+    }
+
     public static boolean isUpgrade(ItemStack stack) {
-        for (MachineUpgrades upgrade : values()) {
-            if (upgrade.levelOf(stack) > 0) {
-                return true;
-            }
-        }
-        return false;
+        return SPEED.matches(stack) || POWER.matches(stack) || OVERDRIVE.matches(stack);
     }
 }

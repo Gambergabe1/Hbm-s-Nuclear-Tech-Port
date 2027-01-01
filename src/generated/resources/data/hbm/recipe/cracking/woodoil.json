@@ -1,0 +1,17 @@
+{
+  "type": "hbm:cracking",
+  "fluid": {
+    "fluid": "hbm:woodoil",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:heatingoil",
+      "amount": 40
+    },
+    {
+      "id": "hbm:aromatics",
+      "amount": 10
+    }
+  ]
+}

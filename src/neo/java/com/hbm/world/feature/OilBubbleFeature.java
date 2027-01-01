@@ -3,8 +3,8 @@ package com.hbm.world.feature;
 import com.hbm.registry.HbmBlocks;
 import com.hbm.world.feature.config.OilBubbleConfig;
 import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
@@ -23,7 +23,7 @@ public class OilBubbleFeature extends Feature<OilBubbleConfig> {
         int x = centerPos.getX();
         int y = centerPos.getY();
         int z = centerPos.getZ();
-        int radius = config.radius();
+        int radius = config.radius().sample(context.random());
         int r2 = radius * radius;
         int r22 = r2 / 2;
         boolean placed = false;
@@ -41,8 +41,8 @@ public class OilBubbleFeature extends Feature<OilBubbleConfig> {
                     if(ZZ < r22) {
                         pos.set(X, Y, Z);
                         BlockState stateAtPos = world.getBlockState(pos);
-                        if(stateAtPos.is(Blocks.STONE)) {
-                            world.setBlock(pos, HbmBlocks.STONE_CRACKED.get().defaultBlockState(), 3);
+                        if(stateAtPos.is(BlockTags.STONE_ORE_REPLACEABLES) || stateAtPos.is(BlockTags.DEEPSLATE_ORE_REPLACEABLES)) {
+                            world.setBlock(pos, HbmBlocks.ORE_OIL.get().defaultBlockState(), 3);
                             placed = true;
                         }
                     }

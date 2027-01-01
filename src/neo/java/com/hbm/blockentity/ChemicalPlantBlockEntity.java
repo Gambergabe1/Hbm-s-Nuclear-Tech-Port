@@ -4,6 +4,7 @@ import com.hbm.api.fluid.HbmFluidTank;
 import com.hbm.api.fluid.MachineFluidHandler;
 import com.hbm.block.AbstractMultiblockMachineBlock;
 import com.hbm.item.machine.ChemistryTemplateItem;
+import com.hbm.machine.MachinePort;
 import com.hbm.menu.ChemicalPlantMenu;
 import com.hbm.menu.slot.FluidContainerSlot;
 import com.hbm.recipe.ChemistryRecipe;
@@ -54,15 +55,12 @@ public final class ChemicalPlantBlockEntity extends AbstractTemplateMachineBlock
 
     private static final int PUMP_INTERVAL = 10;
     /** Blocks that touch the ports, as offsets for a machine that faces north. */
-    private static final List<Port> PORTS = List.of(
-        new Port(new Vec3i(0, 0, -3), true),
-        new Port(new Vec3i(1, 0, -3), true),
-        new Port(new Vec3i(0, 0, 2), false),
-        new Port(new Vec3i(1, 0, 2), false)
+    private static final List<MachinePort> PORTS = List.of(
+        new MachinePort(0, 0, -3, Direction.NORTH),
+        new MachinePort(1, 0, -3, Direction.NORTH),
+        new MachinePort(0, 0, 2, Direction.SOUTH),
+        new MachinePort(1, 0, 2, Direction.SOUTH)
     );
-
-    private record Port(Vec3i offset, boolean front) {
-    }
 
     private final List<HbmFluidTank> inputTanks = IntStream.range(0, ChemistryRecipe.MAX_FLUIDS)
         .mapToObj(i -> new HbmFluidTank(TANK_CAPACITY, fluid -> accepts(i, fluid)).setChangeListener(this::setChanged))
@@ -145,17 +143,7 @@ public final class ChemicalPlantBlockEntity extends AbstractTemplateMachineBlock
     private void pumpProducts() {
         Direction facing = getBlockState().getValue(AbstractMultiblockMachineBlock.FACING);
         for (HbmFluidTank tank : outputTanks) {
-            for (Port port : PORTS) {
-                if (tank.isEmpty()) {
-                    break;
-                }
-                BlockPos pos = worldPosition.offset(AbstractMultiblockMachineBlock.rotate(port.offset, facing));
-                Direction outward = port.front ? facing : facing.getOpposite();
-                IFluidHandler target = level.isLoaded(pos) ? level.getCapability(Capabilities.FluidHandler.BLOCK, pos, outward.getOpposite()) : null;
-                if (target != null) {
-                    FluidUtil.tryFluidTransfer(target, tank, tank.getFluidAmount(), true);
-                }
-            }
+            MachinePort.pushFluid(level, worldPosition, facing, PORTS, tank);
         }
     }
 
@@ -296,14 +284,14 @@ public final class ChemicalPlantBlockEntity extends AbstractTemplateMachineBlock
     }
 
     @Override
-    protected void saveJobData(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void saveTankData(CompoundTag tag, HolderLookup.Provider registries) {
         for (int i = 0; i < tanks.size(); i++) {
             tag.put("tank" + i, tanks.get(i).save(registries, new CompoundTag()));
         }
     }
 
     @Override
-    protected void loadJobData(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void loadTankData(CompoundTag tag, HolderLookup.Provider registries) {
         for (int i = 0; i < tanks.size(); i++) {
             tanks.get(i).load(registries, tag.getCompound("tank" + i));
         }

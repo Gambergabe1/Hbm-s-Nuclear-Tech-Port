@@ -16,7 +16,7 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-public final class CentrifugeMenu extends AbstractJobMachineMenu {
+public final class CentrifugeMenu extends AbstractPoweredMachineMenu {
     public CentrifugeMenu(int containerId, Inventory playerInventory) {
         this(containerId, playerInventory, new SimpleContainer(CentrifugeBlockEntity.SLOT_COUNT), new SimpleContainerData(CentrifugeBlockEntity.DATA_COUNT));
     }

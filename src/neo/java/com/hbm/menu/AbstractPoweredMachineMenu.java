@@ -1,6 +1,6 @@
 package com.hbm.menu;
 
-import com.hbm.blockentity.AbstractJobMachineBlockEntity;
+import com.hbm.blockentity.AbstractPoweredMachineBlockEntity;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.Container;
@@ -13,13 +13,15 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 
+import java.util.List;
 import java.util.function.Supplier;
 
-/** Reads the values that {@link AbstractJobMachineBlockEntity} sends. */
-public abstract class AbstractJobMachineMenu extends AbstractMachineMenu {
-    private final Supplier<? extends Block> block;
+/** Reads the values that {@link AbstractPoweredMachineBlockEntity} sends. */
+public abstract class AbstractPoweredMachineMenu extends AbstractMachineMenu {
+    private final List<Supplier<? extends Block>> blocks;
 
-    protected AbstractJobMachineMenu(
+    @SafeVarargs
+    protected AbstractPoweredMachineMenu(
         MenuType<?> type,
         int containerId,
         Inventory playerInventory,
@@ -27,15 +29,15 @@ public abstract class AbstractJobMachineMenu extends AbstractMachineMenu {
         int slotCount,
         ContainerData data,
         int tanks,
-        Supplier<? extends Block> block
+        Supplier<? extends Block>... blocks
     ) {
-        super(type, containerId, playerInventory, container, slotCount, data, AbstractJobMachineBlockEntity.dataCount(tanks));
-        this.block = block;
+        super(type, containerId, playerInventory, container, slotCount, data, AbstractPoweredMachineBlockEntity.dataCount(tanks));
+        this.blocks = List.of(blocks);
     }
 
     @Override
     public final boolean stillValid(Player player) {
-        return isMachineStillValid(player, block.get());
+        return blocks.stream().anyMatch(block -> isMachineStillValid(player, block.get()));
     }
 
     public final int getPower() {
@@ -47,7 +49,7 @@ public abstract class AbstractJobMachineMenu extends AbstractMachineMenu {
     }
 
     public final int getOption() {
-        return getDataValue(7);
+        return getDataValue(7) & 0xFFFF;
     }
 
     public final int getProgressScaled(int pixels) {
@@ -55,14 +57,23 @@ public abstract class AbstractJobMachineMenu extends AbstractMachineMenu {
     }
 
     public final FluidStack getFluid(int tank) {
-        int index = AbstractJobMachineBlockEntity.DATA_COUNT + 2 * tank;
+        int index = AbstractPoweredMachineBlockEntity.DATA_COUNT + 3 * tank;
         var fluid = BuiltInRegistries.FLUID.byId(getDataValue(index));
-        int amount = getDataValue(index + 1);
+        int amount = getDataValue(index + 1) & 0xFFFF | getDataValue(index + 2) << 16;
         return amount <= 0 || fluid == Fluids.EMPTY ? FluidStack.EMPTY : new FluidStack(fluid, amount);
     }
 
+    /** Moves the stack to the first slots of the machine that take it. */
+    protected final boolean moveToFittingSlot(ItemStack stack) {
+        boolean moved = false;
+        for (int slot = 0; slot < container.getContainerSize() && !stack.isEmpty(); slot++) {
+            moved |= slots.get(slot).mayPlace(stack) && moveToSingleSlot(stack, slot);
+        }
+        return moved;
+    }
+
     protected final boolean moveToBatterySlot(ItemStack stack) {
-        return slots.get(AbstractJobMachineBlockEntity.SLOT_BATTERY).mayPlace(stack)
-            && moveToSingleSlot(stack, AbstractJobMachineBlockEntity.SLOT_BATTERY);
+        return slots.get(AbstractPoweredMachineBlockEntity.SLOT_BATTERY).mayPlace(stack)
+            && moveToSingleSlot(stack, AbstractPoweredMachineBlockEntity.SLOT_BATTERY);
     }
 }

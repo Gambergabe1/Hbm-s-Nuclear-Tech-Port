@@ -1,0 +1,13 @@
+{
+  "type": "hbm:cracking",
+  "fluid": {
+    "fluid": "hbm:kerosene",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:petroleum",
+      "amount": 60
+    }
+  ]
+}

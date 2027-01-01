@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": {
+      "item": "hbm:hull_small_steel"
+    },
+    "B": {
+      "item": "hbm:blades_steel"
+    },
+    "P": {
+      "item": "hbm:piston_selenium"
+    },
+    "C": {
+      "type": "neoforge:components",
+      "items": "hbm:canister_fuel",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:biofuel",
+          "amount": 1000
+        }
+      }
+    }
+  },
+  "pattern": [
+    "  H",
+    "BBP",
+    "  C"
+  ],
+  "result": {
+    "id": "hbm:chainsaw",
+    "count": 1
+  }
+}

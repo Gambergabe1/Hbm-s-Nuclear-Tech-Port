@@ -227,13 +227,13 @@ public final class SolderingStationBlockEntity extends AbstractJobMachineBlockEn
     }
 
     @Override
-    protected void saveJobData(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void saveTankData(CompoundTag tag, HolderLookup.Provider registries) {
         tag.put("tank", tank.save(registries, new CompoundTag()));
         tag.putBoolean("fluid_recipes_only", fluidRecipesOnly);
     }
 
     @Override
-    protected void loadJobData(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void loadTankData(CompoundTag tag, HolderLookup.Provider registries) {
         tank.load(registries, tag.getCompound("tank"));
         fluidRecipesOnly = tag.getBoolean("fluid_recipes_only");
         product = ItemStack.parseOptional(registries, tag.getCompound("product"));

@@ -1,0 +1,13 @@
+{
+  "type": "hbm:boiling",
+  "fluid": {
+    "fluid": "hbm:oil",
+    "amount": 1
+  },
+  "result": {
+    "id": "hbm:hotoil",
+    "amount": 1
+  },
+  "temperature": 350,
+  "power": 1200
+}

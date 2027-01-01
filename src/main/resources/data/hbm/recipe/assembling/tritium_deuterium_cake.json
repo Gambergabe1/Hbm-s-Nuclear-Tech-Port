@@ -1,0 +1,36 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "hbm:cell",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:deuterium",
+          "amount": 1000
+        }
+      },
+      "count": 6
+    },
+    {
+      "type": "neoforge:components",
+      "items": "hbm:cell",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:tritium",
+          "amount": 1000
+        }
+      },
+      "count": 2
+    },
+    {
+      "item": "hbm:lithium",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:tritium_deuterium_cake",
+    "count": 1
+  },
+  "duration": 150
+}

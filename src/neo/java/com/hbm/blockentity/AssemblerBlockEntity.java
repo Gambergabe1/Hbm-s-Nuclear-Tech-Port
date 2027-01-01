@@ -105,7 +105,7 @@ public final class AssemblerBlockEntity extends AbstractTemplateMachineBlockEnti
     }
 
     @Override
-    protected void loadJobData(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void loadTankData(CompoundTag tag, HolderLookup.Provider registries) {
         product = ItemStack.parseOptional(registries, tag.getCompound("product"));
     }
 }

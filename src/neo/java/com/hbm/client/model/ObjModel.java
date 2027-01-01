@@ -9,6 +9,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -19,9 +20,12 @@ import java.util.Map;
 
 /** A Wavefront model drawn by a block entity renderer with a texture of its own, outside the block atlas. */
 public final class ObjModel {
-    private static final Map<ResourceLocation, ObjModel> CACHE = new HashMap<>();
+    private static final Map<Key, ObjModel> CACHE = new HashMap<>();
     /** Position, texture coordinates and normal. */
     private static final int STRIDE = 8;
+
+    private record Key(ResourceLocation location, @Nullable String part) {
+    }
 
     private final float[] vertices;
 
@@ -31,7 +35,12 @@ public final class ObjModel {
 
     /** Loads {@code assets/hbm/models/<name>.obj} on first use. */
     public static ObjModel get(ResourceLocation location) {
-        return CACHE.computeIfAbsent(location, ObjModel::load);
+        return get(location, null);
+    }
+
+    /** Loads only the object with the given name. */
+    public static ObjModel get(ResourceLocation location, @Nullable String part) {
+        return CACHE.computeIfAbsent(new Key(location, part), ObjModel::load);
     }
 
     public static ResourceLocation location(String name) {
@@ -66,27 +75,33 @@ public final class ObjModel {
             .setNormal(pose, vertices[i + 5], vertices[i + 6], vertices[i + 7]);
     }
 
-    private static ObjModel load(ResourceLocation location) {
+    private static ObjModel load(Key key) {
+        ResourceLocation location = key.location;
         try (BufferedReader reader = Minecraft.getInstance().getResourceManager().openAsReader(location)) {
-            return new ObjModel(parse(reader));
+            return new ObjModel(parse(reader, key.part));
         } catch (IOException | RuntimeException exception) {
             HbmNuclearTech.LOGGER.error("Could not load model {}", location, exception);
             return new ObjModel(new float[0]);
         }
     }
 
-    private static float[] parse(BufferedReader reader) throws IOException {
+    private static float[] parse(BufferedReader reader, @Nullable String part) throws IOException {
         List<float[]> positions = new ArrayList<>();
         List<float[]> textures = new ArrayList<>();
         List<float[]> normals = new ArrayList<>();
         List<float[]> corners = new ArrayList<>();
+        boolean included = part == null;
         for (String line = reader.readLine(); line != null; line = reader.readLine()) {
             String[] parts = line.trim().split("\\s+");
             switch (parts[0]) {
                 case "v" -> positions.add(numbers(parts, 3));
                 case "vt" -> textures.add(numbers(parts, 2));
                 case "vn" -> normals.add(numbers(parts, 3));
+                case "o" -> included = part == null || parts[1].equals(part);
                 case "f" -> {
+                    if (!included) {
+                        continue;
+                    }
                     float[][] face = new float[parts.length - 1][];
                     for (int i = 0; i < face.length; i++) {
                         face[i] = corner(parts[i + 1].split("/"), positions, textures, normals);

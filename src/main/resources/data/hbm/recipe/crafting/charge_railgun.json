@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "D": {
+      "type": "neoforge:components",
+      "items": "hbm:fluid_tank_full",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:deuterium",
+          "amount": 1000
+        }
+      }
+    }
+  },
+  "pattern": [
+    "PDP",
+    "DDD",
+    "PDP"
+  ],
+  "result": {
+    "id": "hbm:charge_railgun",
+    "count": 1
+  }
+}

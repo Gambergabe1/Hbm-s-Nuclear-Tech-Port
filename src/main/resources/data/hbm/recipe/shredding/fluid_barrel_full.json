@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:fluid_barrel_full"
+  },
+  "result": {
+    "id": "hbm:powder_steel",
+    "count": 3
+  }
+}

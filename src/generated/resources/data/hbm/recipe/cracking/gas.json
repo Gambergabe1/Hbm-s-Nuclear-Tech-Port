@@ -1,0 +1,17 @@
+{
+  "type": "hbm:cracking",
+  "fluid": {
+    "fluid": "hbm:gas",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:petroleum",
+      "amount": 30
+    },
+    {
+      "id": "hbm:unsaturateds",
+      "amount": 20
+    }
+  ]
+}

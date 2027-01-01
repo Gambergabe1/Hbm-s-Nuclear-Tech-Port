@@ -1,0 +1,13 @@
+{
+  "type": "hbm:boiling",
+  "fluid": {
+    "fluid": "hbm:coolant",
+    "amount": 1
+  },
+  "result": {
+    "id": "hbm:hotcoolant",
+    "amount": 1
+  },
+  "temperature": 400,
+  "power": 2000
+}

@@ -1,0 +1,17 @@
+{
+  "type": "hbm:fractioning",
+  "fluid": {
+    "fluid": "hbm:naphtha",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:heatingoil",
+      "amount": 40
+    },
+    {
+      "id": "hbm:diesel",
+      "amount": 60
+    }
+  ]
+}

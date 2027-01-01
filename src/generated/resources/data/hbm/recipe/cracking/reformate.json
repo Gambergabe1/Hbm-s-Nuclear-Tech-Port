@@ -1,0 +1,17 @@
+{
+  "type": "hbm:cracking",
+  "fluid": {
+    "fluid": "hbm:reformate",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:unsaturateds",
+      "amount": 40
+    },
+    {
+      "id": "hbm:reformgas",
+      "amount": 60
+    }
+  ]
+}

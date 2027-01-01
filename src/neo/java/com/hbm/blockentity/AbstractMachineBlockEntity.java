@@ -10,11 +10,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.fluids.FluidActionResult;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 
-import java.util.function.Function;
 
 public abstract class AbstractMachineBlockEntity extends BaseContainerBlockEntity {
     protected final int slotCount;
@@ -141,31 +142,53 @@ public abstract class AbstractMachineBlockEntity extends BaseContainerBlockEntit
         return false;
     }
 
-    /** Pours one container from the input slot into the tank and moves the empty container to the output slot. */
+    /** Pours a container from the input slot into the tank and moves it to the output slot once it is empty. */
     protected final boolean emptyContainerSlot(int inputSlot, int outputSlot, IFluidHandler tank) {
-        ItemStack container = items.get(inputSlot).copyWithCount(1);
-        return !container.isEmpty() && moveFluid(inputSlot, outputSlot, simulate ->
-            FluidUtil.tryEmptyContainer(container, tank, Integer.MAX_VALUE, null, !simulate));
+        return moveFluid(inputSlot, outputSlot, tank, false);
     }
 
-    /** Fills one container from the input slot with the tank's fluid and moves it to the output slot. */
+    /** Fills a container from the input slot with the tank's fluid and moves it to the output slot once it is full. */
     protected final boolean fillContainerSlot(int inputSlot, int outputSlot, IFluidHandler tank) {
-        ItemStack container = items.get(inputSlot).copyWithCount(1);
-        return !container.isEmpty() && moveFluid(inputSlot, outputSlot, simulate ->
-            FluidUtil.tryFillContainer(container, tank, Integer.MAX_VALUE, null, !simulate));
+        return moveFluid(inputSlot, outputSlot, tank, true);
     }
 
-    private boolean moveFluid(int inputSlot, int outputSlot, Function<Boolean, FluidActionResult> transfer) {
-        FluidActionResult simulated = transfer.apply(true);
-        if (!simulated.isSuccess() || !simulated.getResult().isEmpty() && !canMergeResultIntoSlot(outputSlot, simulated.getResult())) {
+    /** Containers that are stacked have to be filled or emptied in one go, as half full ones do not stack. */
+    private boolean moveFluid(int inputSlot, int outputSlot, IFluidHandler tank, boolean fill) {
+        ItemStack input = items.get(inputSlot);
+        IFluidHandlerItem container = input.copyWithCount(1).getCapability(Capabilities.FluidHandler.ITEM);
+        if (container == null) {
             return false;
         }
-        FluidActionResult executed = transfer.apply(false);
-        if (!executed.isSuccess()) {
+        FluidStack moved = fill
+            ? FluidUtil.tryFluidTransfer(container, tank, Integer.MAX_VALUE, false)
+            : FluidUtil.tryFluidTransfer(tank, container, Integer.MAX_VALUE, false);
+        if (moved.isEmpty()) {
             return false;
         }
-        items.get(inputSlot).shrink(1);
-        mergeResultIntoSlot(outputSlot, executed.getResult());
+        // The container is a copy, so nothing is lost if the result does not fit.
+        boolean done;
+        if (fill) {
+            container.fill(moved, IFluidHandler.FluidAction.EXECUTE);
+            done = container.fill(moved.copyWithAmount(Integer.MAX_VALUE), IFluidHandler.FluidAction.SIMULATE) == 0;
+        } else {
+            container.drain(moved, IFluidHandler.FluidAction.EXECUTE);
+            done = container.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE).isEmpty();
+        }
+        ItemStack result = container.getContainer();
+        if (done ? !result.isEmpty() && !canMergeResultIntoSlot(outputSlot, result) : input.getCount() > 1) {
+            return false;
+        }
+        if (fill) {
+            tank.drain(moved, IFluidHandler.FluidAction.EXECUTE);
+        } else {
+            tank.fill(moved, IFluidHandler.FluidAction.EXECUTE);
+        }
+        if (done) {
+            input.shrink(1);
+            mergeResultIntoSlot(outputSlot, result);
+        } else {
+            items.set(inputSlot, result);
+        }
         return true;
     }
 }

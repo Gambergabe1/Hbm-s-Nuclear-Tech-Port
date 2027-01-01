@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:ingots/desh"
+    },
+    "P": {
+      "tag": "c:welded_plates/copper"
+    },
+    "T": {
+      "item": "hbm:tank_steel"
+    },
+    "F": {
+      "item": "hbm:machine_electric_furnace_off"
+    }
+  },
+  "pattern": [
+    "SPS",
+    "TFT",
+    "SPS"
+  ],
+  "result": {
+    "id": "hbm:machine_boiler_electric_off",
+    "count": 1
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "hbm:plate_polymer"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "C": {
+      "type": "neoforge:components",
+      "items": "hbm:fluid_barrel_full",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:mud_fluid",
+          "amount": 16000
+        }
+      }
+    }
+  },
+  "pattern": [
+    "IPI",
+    "ICI",
+    "IPI"
+  ],
+  "result": {
+    "id": "hbm:ammo_dart",
+    "count": 16
+  }
+}

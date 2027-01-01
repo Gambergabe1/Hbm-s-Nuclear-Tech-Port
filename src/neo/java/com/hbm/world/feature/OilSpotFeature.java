@@ -30,6 +30,10 @@ public class OilSpotFeature extends Feature<OilSpotConfig> {
         for (int i = 0; i < config.count(); i++) {
             int rX = x + (int) Math.round(random.nextGaussian() * config.width());
             int rZ = z + (int) Math.round(random.nextGaussian() * config.width());
+            // Features may only reach into the chunks next to their own.
+            if (Math.abs((rX >> 4) - (x >> 4)) > 1 || Math.abs((rZ >> 4) - (z >> 4)) > 1) {
+                continue;
+            }
             int rY = world.getHeight(Heightmap.Types.WORLD_SURFACE_WG, rX, rZ) - 1;
             if (rY < world.getMinBuildHeight()) {
                 continue;

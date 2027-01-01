@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:missile_assembly"
+    },
+    {
+      "item": "hbm:ducttape"
+    },
+    {
+      "type": "neoforge:components",
+      "items": "hbm:cell",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:sas3",
+          "amount": 1000
+        }
+      }
+    },
+    {
+      "tag": "c:ingots/pvc"
+    }
+  ],
+  "result": {
+    "id": "hbm:missile_schrabidium",
+    "count": 1
+  }
+}

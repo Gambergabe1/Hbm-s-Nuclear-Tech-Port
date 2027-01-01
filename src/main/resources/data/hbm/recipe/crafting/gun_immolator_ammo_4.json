@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "F": {
+      "item": "hbm:canister_napalm"
+    }
+  },
+  "pattern": [
+    " F ",
+    "SFS",
+    " F "
+  ],
+  "result": {
+    "id": "hbm:gun_immolator_ammo",
+    "count": 24
+  }
+}

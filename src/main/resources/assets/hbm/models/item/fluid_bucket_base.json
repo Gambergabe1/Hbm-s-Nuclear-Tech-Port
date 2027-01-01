@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "neoforge:item/default",
   "loader": "neoforge:fluid_container",
   "fluid": "minecraft:water",
   "flip_gas": true,

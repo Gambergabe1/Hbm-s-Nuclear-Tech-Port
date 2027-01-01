@@ -9,6 +9,7 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -24,6 +25,8 @@ public final class HbmDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<RBMKFuelState>> RBMK_FUEL = register("rbmk_fuel", builder -> builder.persistent(RBMKFuelState.CODEC).networkSynchronized(RBMKFuelState.STREAM_CODEC));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> RBMK_PELLET_GRADE = register("rbmk_pellet_grade", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<BlockPos>> RBMK_LINK = register("rbmk_link", builder -> builder.persistent(BlockPos.CODEC).networkSynchronized(BlockPos.STREAM_CODEC));
+    /** What a fluid container holds. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<SimpleFluidContent>> FLUID = register("fluid", builder -> builder.persistent(SimpleFluidContent.CODEC).networkSynchronized(SimpleFluidContent.STREAM_CODEC));
     /** The recipe an assembly template stands for. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ResourceLocation>> ASSEMBLY_RECIPE = register("assembly_recipe", builder -> builder.persistent(ResourceLocation.CODEC).networkSynchronized(ResourceLocation.STREAM_CODEC));
 

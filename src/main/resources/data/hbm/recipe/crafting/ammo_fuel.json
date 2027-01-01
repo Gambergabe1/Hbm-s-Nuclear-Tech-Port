@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "B": {
+      "item": "hbm:bolt_steel"
+    },
+    "D": {
+      "type": "neoforge:components",
+      "items": "hbm:canister_fuel",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:diesel",
+          "amount": 1000
+        }
+      }
+    }
+  },
+  "pattern": [
+    " P ",
+    "BDB",
+    " P "
+  ],
+  "result": {
+    "id": "hbm:ammo_fuel",
+    "count": 1
+  }
+}

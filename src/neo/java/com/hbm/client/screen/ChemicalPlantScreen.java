@@ -10,7 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
-public final class ChemicalPlantScreen extends AbstractJobMachineScreen<ChemicalPlantMenu> {
+public final class ChemicalPlantScreen extends AbstractPoweredMachineScreen<ChemicalPlantMenu> {
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "textures/gui/gui_chemplant.png");
     private static final int[] TANK_X = {8, 26, 134, 152};
     private static final int TANK_Y = 18;

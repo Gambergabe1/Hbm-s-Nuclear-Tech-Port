@@ -1,0 +1,100 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "hbm:cell",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:tritium",
+          "amount": 1000
+        }
+      }
+    },
+    {
+      "type": "neoforge:components",
+      "items": "hbm:cell",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:tritium",
+          "amount": 1000
+        }
+      }
+    },
+    {
+      "type": "neoforge:components",
+      "items": "hbm:cell",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:tritium",
+          "amount": 1000
+        }
+      }
+    },
+    {
+      "type": "neoforge:components",
+      "items": "hbm:cell",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:tritium",
+          "amount": 1000
+        }
+      }
+    },
+    {
+      "type": "neoforge:components",
+      "items": "hbm:cell",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:tritium",
+          "amount": 1000
+        }
+      }
+    },
+    {
+      "type": "neoforge:components",
+      "items": "hbm:cell",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:tritium",
+          "amount": 1000
+        }
+      }
+    },
+    {
+      "type": "neoforge:components",
+      "items": "hbm:cell",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:tritium",
+          "amount": 1000
+        }
+      }
+    },
+    {
+      "type": "neoforge:components",
+      "items": "hbm:cell",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:tritium",
+          "amount": 1000
+        }
+      }
+    },
+    {
+      "type": "neoforge:components",
+      "items": "hbm:cell",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:tritium",
+          "amount": 1000
+        }
+      }
+    }
+  ],
+  "result": {
+    "id": "hbm:block_tritium",
+    "count": 1
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "hbm:refining",
+  "fluid": {
+    "fluid": "hbm:toxic_fluid",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:colloid",
+      "amount": 40
+    },
+    {
+      "id": "hbm:wastefluid",
+      "amount": 25
+    },
+    {
+      "id": "hbm:wastegas",
+      "amount": 20
+    },
+    {
+      "id": "hbm:corium_fluid",
+      "amount": 1
+    }
+  ],
+  "byproduct": {
+    "id": "hbm:nuclear_waste_tiny",
+    "count": 1
+  }
+}

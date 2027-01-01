@@ -1,0 +1,17 @@
+{
+  "type": "hbm:fractioning",
+  "fluid": {
+    "fluid": "hbm:coaloil",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:coalgas",
+      "amount": 30
+    },
+    {
+      "id": "hbm:oil",
+      "amount": 70
+    }
+  ]
+}

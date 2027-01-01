@@ -1,0 +1,17 @@
+{
+  "type": "hbm:fractioning",
+  "fluid": {
+    "fluid": "hbm:lightoil_vacuum",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:kerosene",
+      "amount": 70
+    },
+    {
+      "id": "hbm:reformgas",
+      "amount": 30
+    }
+  ]
+}

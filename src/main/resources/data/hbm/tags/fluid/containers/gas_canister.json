@@ -1,0 +1,11 @@
+{
+  "values": [
+    "hbm:gas",
+    "hbm:petroleum",
+    "hbm:biogas",
+    "hbm:hydrogen",
+    "hbm:deuterium",
+    "hbm:tritium",
+    "hbm:oxygen"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "hbm:cracking",
+  "fluid": {
+    "fluid": "hbm:bitumen",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:oil",
+      "amount": 80
+    },
+    {
+      "id": "hbm:aromatics",
+      "amount": 20
+    }
+  ]
+}

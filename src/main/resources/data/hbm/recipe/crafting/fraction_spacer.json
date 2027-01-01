@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": {
+      "item": "hbm:hull_big_steel"
+    },
+    "B": {
+      "item": "minecraft:iron_bars"
+    }
+  },
+  "pattern": [
+    "BHB"
+  ],
+  "result": {
+    "id": "hbm:fraction_spacer",
+    "count": 1
+  }
+}

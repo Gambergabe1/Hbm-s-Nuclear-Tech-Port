@@ -1,0 +1,17 @@
+{
+  "type": "hbm:cracking",
+  "fluid": {
+    "fluid": "hbm:xylene",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:aromatics",
+      "amount": 80
+    },
+    {
+      "id": "hbm:petroleum",
+      "amount": 20
+    }
+  ]
+}

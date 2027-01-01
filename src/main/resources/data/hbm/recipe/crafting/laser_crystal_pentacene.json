@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Q": {
+      "item": "hbm:glass_quartz"
+    },
+    "A": {
+      "tag": "c:dusts/advanced_alloy"
+    },
+    "S": {
+      "tag": "c:ingots/cerium"
+    },
+    "E": {
+      "type": "neoforge:components",
+      "items": "hbm:fluid_tank_full",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:aromatics",
+          "amount": 1000
+        }
+      }
+    }
+  },
+  "pattern": [
+    "QSQ",
+    "AEA",
+    "QSQ"
+  ],
+  "result": {
+    "id": "hbm:laser_crystal_pentacene",
+    "count": 1
+  }
+}

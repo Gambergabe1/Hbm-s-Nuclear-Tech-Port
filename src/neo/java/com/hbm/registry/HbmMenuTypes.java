@@ -1,5 +1,9 @@
 package com.hbm.registry;
 
+import com.hbm.menu.BoilerMenu;
+import com.hbm.menu.GasFlareMenu;
+import com.hbm.menu.OilDrillMenu;
+import com.hbm.menu.RefineryMenu;
 import com.hbm.menu.BlastFurnaceMenu;
 import com.hbm.menu.AssemblerMenu;
 import com.hbm.menu.CentrifugeMenu;
@@ -72,6 +76,16 @@ public final class HbmMenuTypes {
         MENU_TYPES.register("machine_gascent", () -> new MenuType<>(GasCentrifugeMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<SolderingStationMenu>> MACHINE_SOLDERING_STATION =
         MENU_TYPES.register("machine_soldering_station", () -> new MenuType<>(SolderingStationMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<OilDrillMenu>> OIL_DRILL =
+        MENU_TYPES.register("oil_drill", () -> new MenuType<>(OilDrillMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<RefineryMenu>> MACHINE_REFINERY =
+        MENU_TYPES.register("machine_refinery", () -> new MenuType<>(RefineryMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<GasFlareMenu>> MACHINE_FLARE =
+        MENU_TYPES.register("machine_flare", () -> new MenuType<>(GasFlareMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<BoilerMenu>> MACHINE_BOILER =
+        MENU_TYPES.register("machine_boiler", () -> new MenuType<>((containerId, inventory) -> new BoilerMenu(BoilerMenu.Kind.FUEL, containerId, inventory), FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<BoilerMenu>> MACHINE_BOILER_ELECTRIC =
+        MENU_TYPES.register("machine_boiler_electric", () -> new MenuType<>((containerId, inventory) -> new BoilerMenu(BoilerMenu.Kind.ELECTRIC, containerId, inventory), FeatureFlags.DEFAULT_FLAGS));
 
     private HbmMenuTypes() {
     }

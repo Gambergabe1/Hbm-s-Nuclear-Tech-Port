@@ -1,0 +1,37 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/steel",
+      "count": 8
+    },
+    {
+      "tag": "c:ingots/dura_steel",
+      "count": 4
+    },
+    {
+      "tag": "c:plates/copper",
+      "count": 24
+    },
+    {
+      "tag": "c:dense_wires/gold",
+      "count": 16
+    },
+    {
+      "type": "neoforge:components",
+      "items": "hbm:fluid_tank_full",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:xenon",
+          "amount": 1000
+        }
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:entanglement_kit",
+    "count": 1
+  },
+  "duration": 200
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": {
+      "tag": "c:plates/steel"
+    },
+    "2": {
+      "tag": "c:plates/aluminium"
+    }
+  },
+  "pattern": [
+    "121",
+    "1 1",
+    "121"
+  ],
+  "result": {
+    "id": "hbm:fluid_barrel_full",
+    "count": 2
+  }
+}

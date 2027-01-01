@@ -1,0 +1,34 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:welded_plates/steel",
+      "count": 3
+    },
+    {
+      "tag": "c:plates/copper",
+      "count": 16
+    },
+    {
+      "tag": "c:shells/steel",
+      "count": 6
+    },
+    {
+      "tag": "c:pipes/steel",
+      "count": 12
+    },
+    {
+      "item": "hbm:plate_polymer",
+      "count": 8
+    },
+    {
+      "item": "hbm:circuit_analog",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_refinery",
+    "count": 1
+  },
+  "duration": 350
+}

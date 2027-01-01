@@ -1,0 +1,53 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/saturnite",
+      "count": 24
+    },
+    {
+      "item": "hbm:motor_desh",
+      "count": 2
+    },
+    {
+      "item": "hbm:drill_titanium",
+      "count": 2
+    },
+    {
+      "item": "hbm:circuit_advanced",
+      "count": 12
+    },
+    {
+      "type": "neoforge:components",
+      "items": "hbm:canister_fuel",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:kerosene",
+          "amount": 1000
+        }
+      },
+      "count": 1
+    },
+    {
+      "item": "hbm:thruster_small",
+      "count": 1
+    },
+    {
+      "item": "hbm:photo_panel",
+      "count": 12
+    },
+    {
+      "item": "hbm:centrifuge_element",
+      "count": 4
+    },
+    {
+      "item": "hbm:machine_lithium_battery",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:sat_miner",
+    "count": 1
+  },
+  "duration": 600
+}

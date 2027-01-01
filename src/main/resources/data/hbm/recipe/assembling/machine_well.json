@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:steel_scaffold",
+      "count": 20
+    },
+    {
+      "item": "hbm:tank_steel",
+      "count": 2
+    },
+    {
+      "item": "hbm:motor",
+      "count": 1
+    },
+    {
+      "item": "hbm:pipes_steel",
+      "count": 1
+    },
+    {
+      "item": "hbm:drill_titanium",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_well",
+    "count": 1
+  },
+  "duration": 200
+}

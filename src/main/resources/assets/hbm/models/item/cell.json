@@ -1,6 +1,10 @@
 {
-	"parent": "item/generated",
-	"textures": {
-		"layer0": "hbm:items/cell_empty"
-	}
+  "parent": "neoforge:item/default",
+  "loader": "neoforge:fluid_container",
+  "fluid": "minecraft:empty",
+  "apply_fluid_luminosity": false,
+  "textures": {
+    "base": "hbm:items/cell_empty",
+    "fluid": "hbm:items/cell_mask"
+  }
 }

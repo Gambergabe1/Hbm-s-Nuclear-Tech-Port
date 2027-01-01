@@ -17,7 +17,7 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-public final class AssemblerMenu extends AbstractJobMachineMenu {
+public final class AssemblerMenu extends AbstractPoweredMachineMenu {
     public AssemblerMenu(int containerId, Inventory playerInventory) {
         this(containerId, playerInventory, new SimpleContainer(AssemblerBlockEntity.SLOT_COUNT), new SimpleContainerData(AssemblerBlockEntity.DATA_COUNT));
     }

@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
-public final class GasCentrifugeScreen extends AbstractJobMachineScreen<GasCentrifugeMenu> {
+public final class GasCentrifugeScreen extends AbstractPoweredMachineScreen<GasCentrifugeMenu> {
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "textures/gui/centrifuge_gas.png");
 
     public GasCentrifugeScreen(GasCentrifugeMenu menu, Inventory playerInventory, Component title) {

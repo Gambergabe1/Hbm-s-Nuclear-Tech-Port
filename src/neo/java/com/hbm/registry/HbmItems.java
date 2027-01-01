@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
+import com.hbm.item.FluidContainerItem;
 import com.hbm.item.machine.TemplateFolderItem;
 import com.hbm.item.machine.AssemblyTemplateItem;
 import com.hbm.item.machine.ChemistryTemplateItem;
@@ -1523,6 +1524,16 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> MACHINE_CENTRIFUGE = ITEMS.registerSimpleBlockItem("machine_centrifuge", HbmBlocks.MACHINE_CENTRIFUGE);
     public static final DeferredItem<BlockItem> MACHINE_GASCENT = ITEMS.registerSimpleBlockItem("machine_gascent", HbmBlocks.MACHINE_GASCENT);
     public static final DeferredItem<BlockItem> MACHINE_SOLDERING_STATION = ITEMS.registerSimpleBlockItem("machine_soldering_station", HbmBlocks.MACHINE_SOLDERING_STATION);
+    public static final DeferredItem<BlockItem> MACHINE_WELL = ITEMS.registerSimpleBlockItem("machine_well", HbmBlocks.MACHINE_WELL);
+    public static final DeferredItem<BlockItem> MACHINE_PUMPJACK = ITEMS.registerSimpleBlockItem("machine_pumpjack", HbmBlocks.MACHINE_PUMPJACK);
+    public static final DeferredItem<BlockItem> MACHINE_REFINERY = ITEMS.registerSimpleBlockItem("machine_refinery", HbmBlocks.MACHINE_REFINERY);
+    public static final DeferredItem<BlockItem> MACHINE_FRACTION_TOWER = ITEMS.registerSimpleBlockItem("machine_fraction_tower", HbmBlocks.MACHINE_FRACTION_TOWER);
+    public static final DeferredItem<BlockItem> FRACTION_SPACER = ITEMS.registerSimpleBlockItem("fraction_spacer", HbmBlocks.FRACTION_SPACER);
+    public static final DeferredItem<BlockItem> MACHINE_CATALYTIC_CRACKER = ITEMS.registerSimpleBlockItem("machine_catalytic_cracker", HbmBlocks.MACHINE_CATALYTIC_CRACKER);
+    public static final DeferredItem<BlockItem> MACHINE_FLARE = ITEMS.registerSimpleBlockItem("machine_flare", HbmBlocks.MACHINE_FLARE);
+    public static final DeferredItem<BlockItem> MACHINE_BOILER = ITEMS.registerSimpleBlockItem("machine_boiler_off", HbmBlocks.MACHINE_BOILER);
+    public static final DeferredItem<BlockItem> MACHINE_BOILER_ELECTRIC = ITEMS.registerSimpleBlockItem("machine_boiler_electric_off", HbmBlocks.MACHINE_BOILER_ELECTRIC);
+    public static final DeferredItem<BlockItem> OIL_PIPE = ITEMS.registerSimpleBlockItem("oil_pipe", HbmBlocks.OIL_PIPE);
     public static final DeferredItem<ChemistryTemplateItem> CHEMISTRY_TEMPLATE = ITEMS.register("chemistry_template", () -> new ChemistryTemplateItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<TemplateFolderItem> TEMPLATE_FOLDER = ITEMS.register("template_folder", () -> new TemplateFolderItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<BlockItem> MACHINE_SHREDDER = ITEMS.registerSimpleBlockItem("machine_shredder", HbmBlocks.MACHINE_SHREDDER);
@@ -1830,6 +1841,13 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> BLOCK_CORIUM = ITEMS.registerSimpleBlockItem("block_corium", HbmBlocks.BLOCK_CORIUM);
 
     // --- Bulk-ported simple items (ItemBase/ItemCustomLore equivalents) ---
+    /** The containers for fluids; {@link #fluidContainers()} has all of them. */
+    public static final DeferredItem<FluidContainerItem> CANISTER_GENERIC = registerFluidContainer("canister_fuel", 1_000, "containers/canister", false);
+    public static final DeferredItem<FluidContainerItem> GAS_CANISTER = registerFluidContainer("gas_empty", 4_000, "containers/gas_canister", false);
+    public static final DeferredItem<FluidContainerItem> CELL = registerFluidContainer("cell", 1_000, "containers/cell", true);
+    public static final DeferredItem<FluidContainerItem> FLUID_TANK_FULL = registerFluidContainer("fluid_tank_full", 1_000, null, false);
+    public static final DeferredItem<FluidContainerItem> FLUID_TANK_LEAD_FULL = registerFluidContainer("fluid_tank_lead_full", 1_000, null, false);
+    public static final DeferredItem<FluidContainerItem> FLUID_BARREL_FULL = registerFluidContainer("fluid_barrel_full", 16_000, null, false);
     public static final DeferredItem<Item> CANISTER_NAPALM = registerSimpleControlItem("canister_napalm");
     public static final DeferredItem<Item> IGNITER = registerSimpleNukeItem("igniter");
     public static final DeferredItem<Item> GUN_SUPER_SHOTGUN = registerSimpleWeaponItem("gun_super_shotgun");
@@ -3906,6 +3924,14 @@ public final class HbmItems {
         DeferredItem<Item> item = registerLoreItem(name);
         PARTS_TAB_DYNAMIC_ITEMS.add(item);
         return item;
+    }
+
+    private static DeferredItem<FluidContainerItem> registerFluidContainer(String name, int capacity, String fluidTag, boolean returnedByCrafting) {
+        return ITEMS.registerItem(name, properties -> new FluidContainerItem(properties, capacity, fluidTag, returnedByCrafting));
+    }
+
+    public static List<FluidContainerItem> fluidContainers() {
+        return List.of(CANISTER_GENERIC.get(), GAS_CANISTER.get(), CELL.get(), FLUID_TANK_FULL.get(), FLUID_TANK_LEAD_FULL.get(), FLUID_BARREL_FULL.get());
     }
 
     private static DeferredItem<Item> registerLoreControlItem(String name, UnaryOperator<Item.Properties> propertiesFactory) {

@@ -1,0 +1,17 @@
+{
+  "type": "hbm:fractioning",
+  "fluid": {
+    "fluid": "hbm:smear",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:heatingoil",
+      "amount": 60
+    },
+    {
+      "id": "hbm:lubricant",
+      "amount": 40
+    }
+  ]
+}

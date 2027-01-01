@@ -1,5 +1,14 @@
 package com.hbm.registry;
 
+import com.hbm.blockentity.BoilerBlockEntity;
+import com.hbm.blockentity.CatalyticCrackerBlockEntity;
+import com.hbm.blockentity.ElectricBoilerBlockEntity;
+import com.hbm.blockentity.FractionSpacerBlockEntity;
+import com.hbm.blockentity.FractionTowerBlockEntity;
+import com.hbm.blockentity.GasFlareBlockEntity;
+import com.hbm.blockentity.OilDerrickBlockEntity;
+import com.hbm.blockentity.PumpjackBlockEntity;
+import com.hbm.blockentity.RefineryBlockEntity;
 import com.hbm.blockentity.BlastFurnaceBlockEntity;
 import com.hbm.blockentity.AssemblerBlockEntity;
 import com.hbm.blockentity.CentrifugeBlockEntity;
@@ -149,6 +158,51 @@ public final class HbmBlockEntityTypes {
         BLOCK_ENTITY_TYPES.register(
             "machine_soldering_station",
             () -> BlockEntityType.Builder.of(SolderingStationBlockEntity::new, HbmBlocks.MACHINE_SOLDERING_STATION.get()).build(null)
+        );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OilDerrickBlockEntity>> MACHINE_WELL =
+        BLOCK_ENTITY_TYPES.register(
+            "machine_well",
+            () -> BlockEntityType.Builder.of(OilDerrickBlockEntity::new, HbmBlocks.MACHINE_WELL.get()).build(null)
+        );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PumpjackBlockEntity>> MACHINE_PUMPJACK =
+        BLOCK_ENTITY_TYPES.register(
+            "machine_pumpjack",
+            () -> BlockEntityType.Builder.of(PumpjackBlockEntity::new, HbmBlocks.MACHINE_PUMPJACK.get()).build(null)
+        );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RefineryBlockEntity>> MACHINE_REFINERY =
+        BLOCK_ENTITY_TYPES.register(
+            "machine_refinery",
+            () -> BlockEntityType.Builder.of(RefineryBlockEntity::new, HbmBlocks.MACHINE_REFINERY.get()).build(null)
+        );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FractionTowerBlockEntity>> MACHINE_FRACTION_TOWER =
+        BLOCK_ENTITY_TYPES.register(
+            "machine_fraction_tower",
+            () -> BlockEntityType.Builder.of(FractionTowerBlockEntity::new, HbmBlocks.MACHINE_FRACTION_TOWER.get()).build(null)
+        );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FractionSpacerBlockEntity>> FRACTION_SPACER =
+        BLOCK_ENTITY_TYPES.register(
+            "fraction_spacer",
+            () -> BlockEntityType.Builder.of(FractionSpacerBlockEntity::new, HbmBlocks.FRACTION_SPACER.get()).build(null)
+        );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CatalyticCrackerBlockEntity>> MACHINE_CATALYTIC_CRACKER =
+        BLOCK_ENTITY_TYPES.register(
+            "machine_catalytic_cracker",
+            () -> BlockEntityType.Builder.of(CatalyticCrackerBlockEntity::new, HbmBlocks.MACHINE_CATALYTIC_CRACKER.get()).build(null)
+        );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GasFlareBlockEntity>> MACHINE_FLARE =
+        BLOCK_ENTITY_TYPES.register(
+            "machine_flare",
+            () -> BlockEntityType.Builder.of(GasFlareBlockEntity::new, HbmBlocks.MACHINE_FLARE.get()).build(null)
+        );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BoilerBlockEntity>> MACHINE_BOILER =
+        BLOCK_ENTITY_TYPES.register(
+            "machine_boiler_off",
+            () -> BlockEntityType.Builder.of(BoilerBlockEntity::new, HbmBlocks.MACHINE_BOILER.get()).build(null)
+        );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ElectricBoilerBlockEntity>> MACHINE_BOILER_ELECTRIC =
+        BLOCK_ENTITY_TYPES.register(
+            "machine_boiler_electric_off",
+            () -> BlockEntityType.Builder.of(ElectricBoilerBlockEntity::new, HbmBlocks.MACHINE_BOILER_ELECTRIC.get()).build(null)
         );
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidBarrelBlockEntity>> BARREL =
         BLOCK_ENTITY_TYPES.register(

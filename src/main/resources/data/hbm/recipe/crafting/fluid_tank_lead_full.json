@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "tag": "c:plates/lead"
+    },
+    "U": {
+      "tag": "c:billets/uranium238"
+    },
+    "T": {
+      "type": "neoforge:components",
+      "items": "hbm:fluid_tank_full",
+      "components": {},
+      "strict": true
+    }
+  },
+  "pattern": [
+    "LUL",
+    "LTL",
+    "LUL"
+  ],
+  "result": {
+    "id": "hbm:fluid_tank_lead_full",
+    "count": 2
+  }
+}

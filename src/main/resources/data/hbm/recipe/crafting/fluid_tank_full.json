@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": {
+      "tag": "c:plates/aluminium"
+    },
+    "2": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "121",
+    "1 1",
+    "121"
+  ],
+  "result": {
+    "id": "hbm:fluid_tank_full",
+    "count": 8
+  }
+}

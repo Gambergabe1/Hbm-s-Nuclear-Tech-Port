@@ -3,6 +3,8 @@ package com.hbm.client.overlay;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.hbm.api.block.LookInfo;
+import com.hbm.block.AbstractMultiblockMachineBlock;
 import com.hbm.HbmNuclearTech;
 import com.hbm.block.FluidBarrelBlock;
 import com.hbm.client.state.HbmClientState;
@@ -107,6 +109,14 @@ public final class HbmGuiLayers {
     }
 
     private static PanelData createBlockPanel(BlockPos pos, BlockState state) {
+        if (state.getBlock() instanceof AbstractMultiblockMachineBlock machine
+            && machine.machineAt(Minecraft.getInstance().level, state, pos) instanceof LookInfo info) {
+            return new PanelData(
+                machine.getName().getString(), 0xFFFFFF55,
+                info.getLookInfo().stream().map(line -> new PanelLine(line.getString(), PANEL_TEXT)).toList()
+            );
+        }
+
         if (state.getBlock() instanceof FluidBarrelBlock barrelBlock) {
             FluidStack fluid = HbmClientState.getBarrelState(pos);
             List<PanelLine> lines = new ArrayList<>();

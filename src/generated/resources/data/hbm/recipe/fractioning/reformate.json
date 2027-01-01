@@ -1,0 +1,17 @@
+{
+  "type": "hbm:fractioning",
+  "fluid": {
+    "fluid": "hbm:reformate",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:aromatics",
+      "amount": 40
+    },
+    {
+      "id": "hbm:xylene",
+      "amount": 60
+    }
+  ]
+}

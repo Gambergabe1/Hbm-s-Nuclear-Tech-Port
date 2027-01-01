@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:fraction_spacer"
+  },
+  "result": {
+    "id": "hbm:powder_steel",
+    "count": 6
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "hbm:fractioning",
+  "fluid": {
+    "fluid": "hbm:lightoil",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:diesel",
+      "amount": 40
+    },
+    {
+      "id": "hbm:kerosene",
+      "amount": 60
+    }
+  ]
+}

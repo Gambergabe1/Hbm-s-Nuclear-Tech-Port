@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "P": {
+      "tag": "c:welded_plates/copper"
+    },
+    "T": {
+      "item": "hbm:tank_steel"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    }
+  },
+  "pattern": [
+    "SPS",
+    "TFT",
+    "SPS"
+  ],
+  "result": {
+    "id": "hbm:machine_boiler_off",
+    "count": 1
+  }
+}

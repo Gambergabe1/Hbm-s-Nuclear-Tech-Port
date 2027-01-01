@@ -1,0 +1,20 @@
+{
+  "values": [
+    "hbm:diesel",
+    "hbm:oil",
+    "hbm:petroil",
+    "hbm:fracksol",
+    "hbm:kerosene",
+    "hbm:nitan",
+    "hbm:biofuel",
+    "hbm:lubricant",
+    "hbm:reclaimed",
+    "hbm:heavyoil",
+    "hbm:bitumen",
+    "hbm:smear",
+    "hbm:heatingoil",
+    "hbm:naphtha",
+    "hbm:lightoil",
+    "hbm:gasoline"
+  ]
+}

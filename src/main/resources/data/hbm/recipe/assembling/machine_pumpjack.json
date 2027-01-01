@@ -1,0 +1,38 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:steel_scaffold",
+      "count": 8
+    },
+    {
+      "tag": "c:welded_plates/steel",
+      "count": 8
+    },
+    {
+      "item": "hbm:pipes_steel",
+      "count": 4
+    },
+    {
+      "item": "hbm:tank_steel",
+      "count": 4
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 32
+    },
+    {
+      "item": "hbm:drill_titanium",
+      "count": 1
+    },
+    {
+      "item": "hbm:motor_desh",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_pumpjack",
+    "count": 1
+  },
+  "duration": 400
+}

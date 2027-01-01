@@ -1,0 +1,17 @@
+{
+  "type": "hbm:fractioning",
+  "fluid": {
+    "fluid": "hbm:heavyoil",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:bitumen",
+      "amount": 30
+    },
+    {
+      "id": "hbm:smear",
+      "amount": 70
+    }
+  ]
+}

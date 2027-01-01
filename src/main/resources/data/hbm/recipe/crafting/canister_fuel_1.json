@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": {
+      "type": "neoforge:components",
+      "items": "hbm:canister_fuel",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:reclaimed",
+          "amount": 1000
+        }
+      }
+    },
+    "L": {
+      "type": "neoforge:components",
+      "items": "hbm:canister_fuel",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:lubricant",
+          "amount": 1000
+        }
+      }
+    }
+  },
+  "pattern": [
+    "RRR",
+    "RLR",
+    "RRR"
+  ],
+  "result": {
+    "id": "hbm:canister_fuel",
+    "count": 9,
+    "components": {
+      "hbm:fluid": {
+        "id": "hbm:petroil",
+        "amount": 1000
+      }
+    }
+  }
+}

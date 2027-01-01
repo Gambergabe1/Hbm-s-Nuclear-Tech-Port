@@ -1,0 +1,53 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/rubber",
+      "count": 12
+    },
+    {
+      "tag": "c:shells/titanium",
+      "count": 3
+    },
+    {
+      "item": "hbm:thruster_large",
+      "count": 1
+    },
+    {
+      "item": "hbm:low_density_element",
+      "count": 8
+    },
+    {
+      "item": "hbm:plate_desh",
+      "count": 4
+    },
+    {
+      "type": "neoforge:components",
+      "items": "hbm:fluid_barrel_full",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:kerosene_reform",
+          "amount": 16000
+        }
+      },
+      "count": 1
+    },
+    {
+      "item": "hbm:photo_panel",
+      "count": 24
+    },
+    {
+      "item": "hbm:circuit_basic",
+      "count": 12
+    },
+    {
+      "item": "hbm:machine_lithium_battery",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:sat_base",
+    "count": 1
+  },
+  "duration": 500
+}

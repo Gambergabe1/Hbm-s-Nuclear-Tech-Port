@@ -1,0 +1,29 @@
+{
+  "type": "hbm:refining",
+  "fluid": {
+    "fluid": "hbm:hotoil_ds",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:heavyoil",
+      "amount": 30
+    },
+    {
+      "id": "hbm:naphtha_ds",
+      "amount": 35
+    },
+    {
+      "id": "hbm:lightoil_ds",
+      "amount": 20
+    },
+    {
+      "id": "hbm:unsaturateds",
+      "amount": 15
+    }
+  ],
+  "byproduct": {
+    "id": "hbm:oil_tar_paraffin",
+    "count": 1
+  }
+}

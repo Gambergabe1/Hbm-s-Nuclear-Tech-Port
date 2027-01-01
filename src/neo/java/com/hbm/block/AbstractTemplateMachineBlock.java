@@ -4,7 +4,7 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** A 4x4 machine; cables and pipes connect to the two middle blocks on the front and back, at the bottom. */
-public abstract class AbstractTemplateMachineBlock extends AbstractJobMachineBlock {
+public abstract class AbstractTemplateMachineBlock extends AbstractPoweredMachineBlock {
     protected AbstractTemplateMachineBlock(Properties properties) {
         super(properties);
     }

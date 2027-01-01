@@ -1,0 +1,29 @@
+{
+  "type": "hbm:refining",
+  "fluid": {
+    "fluid": "hbm:hotoil",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:heavyoil",
+      "amount": 50
+    },
+    {
+      "id": "hbm:naphtha",
+      "amount": 25
+    },
+    {
+      "id": "hbm:lightoil",
+      "amount": 15
+    },
+    {
+      "id": "hbm:petroleum",
+      "amount": 10
+    }
+  ],
+  "byproduct": {
+    "id": "hbm:sulfur",
+    "count": 1
+  }
+}

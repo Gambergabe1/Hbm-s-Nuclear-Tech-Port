@@ -1,0 +1,17 @@
+{
+  "type": "hbm:cracking",
+  "fluid": {
+    "fluid": "hbm:oil",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:crackoil",
+      "amount": 80
+    },
+    {
+      "id": "hbm:petroleum",
+      "amount": 20
+    }
+  ]
+}

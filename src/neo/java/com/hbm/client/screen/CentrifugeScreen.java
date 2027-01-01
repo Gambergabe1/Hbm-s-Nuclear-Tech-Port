@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
-public final class CentrifugeScreen extends AbstractJobMachineScreen<CentrifugeMenu> {
+public final class CentrifugeScreen extends AbstractPoweredMachineScreen<CentrifugeMenu> {
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "textures/gui/gui_centrifuge.png");
     private static final int TUBES = 4;
     private static final int TUBE_HEIGHT = 36;

@@ -1,0 +1,17 @@
+{
+  "type": "hbm:fractioning",
+  "fluid": {
+    "fluid": "hbm:naphtha_ds",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:xylene",
+      "amount": 60
+    },
+    {
+      "id": "hbm:diesel_reform",
+      "amount": 40
+    }
+  ]
+}

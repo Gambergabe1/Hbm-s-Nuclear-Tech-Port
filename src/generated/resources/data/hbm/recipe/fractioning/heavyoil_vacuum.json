@@ -1,0 +1,17 @@
+{
+  "type": "hbm:fractioning",
+  "fluid": {
+    "fluid": "hbm:heavyoil_vacuum",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:smear",
+      "amount": 40
+    },
+    {
+      "id": "hbm:heatingoil_vacuum",
+      "amount": 60
+    }
+  ]
+}

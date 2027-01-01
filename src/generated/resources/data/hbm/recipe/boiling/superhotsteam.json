@@ -1,0 +1,13 @@
+{
+  "type": "hbm:boiling",
+  "fluid": {
+    "fluid": "hbm:superhotsteam",
+    "amount": 10
+  },
+  "result": {
+    "id": "hbm:ultrahotsteam",
+    "amount": 1
+  },
+  "temperature": 600,
+  "power": 480
+}

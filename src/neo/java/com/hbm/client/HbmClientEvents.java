@@ -2,11 +2,16 @@ package com.hbm.client;
 
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
+import com.hbm.client.renderer.blockentity.PumpjackRenderer;
+import com.hbm.client.screen.BoilerScreen;
+import com.hbm.client.screen.GasFlareScreen;
+import com.hbm.client.screen.OilDrillScreen;
+import com.hbm.client.screen.RefineryScreen;
 import com.hbm.client.screen.BlastFurnaceScreen;
 import com.hbm.client.model.ObjModel;
 import com.hbm.client.renderer.blockentity.AssemblerRenderer;
 import com.hbm.client.renderer.blockentity.ChemicalPlantRenderer;
-import com.hbm.client.renderer.blockentity.ColumnMachineRenderer;
+import com.hbm.client.renderer.blockentity.StaticMachineRenderer;
 import com.hbm.client.renderer.blockentity.SolderingStationRenderer;
 import com.hbm.client.screen.AssemblerScreen;
 import com.hbm.client.screen.CentrifugeScreen;
@@ -28,6 +33,7 @@ import com.hbm.client.renderer.TaintedCreeperRenderer;
 import com.hbm.client.state.HbmClientState;
 import com.hbm.registry.HbmFluidItems;
 import com.hbm.registry.HbmFluids;
+import com.hbm.registry.HbmItems;
 import com.hbm.client.screen.CrateDeshScreen;
 import com.hbm.client.screen.CrateIronScreen;
 import com.hbm.client.screen.CrateSteelScreen;
@@ -80,9 +86,16 @@ public final class HbmClientEvents {
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.BARREL.get(), FluidBarrelBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_ASSEMBLER.get(), AssemblerRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_CHEMPLANT.get(), ChemicalPlantRenderer::new);
-        event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_CENTRIFUGE.get(), context -> new ColumnMachineRenderer<>("centrifuge", "centrifuge_new"));
-        event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_GASCENT.get(), context -> new ColumnMachineRenderer<>("centrifuge_gas", "centrifuge_gas"));
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_CENTRIFUGE.get(), context -> new StaticMachineRenderer<>("centrifuge", "centrifuge_new", 0.0F));
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_GASCENT.get(), context -> new StaticMachineRenderer<>("centrifuge_gas", "centrifuge_gas", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_SOLDERING_STATION.get(), SolderingStationRenderer::new);
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_PUMPJACK.get(), PumpjackRenderer::new);
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_WELL.get(), context -> new StaticMachineRenderer<>("derrick", "derrick", 180.0F));
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_REFINERY.get(), context -> new StaticMachineRenderer<>("refinery", "refinery", 180.0F));
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_FLARE.get(), context -> new StaticMachineRenderer<>("machines/flare_stack", "flare_stack", 180.0F));
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_FRACTION_TOWER.get(), context -> new StaticMachineRenderer<>("machines/fraction_tower", "fraction_tower", 0.0F));
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.FRACTION_SPACER.get(), context -> new StaticMachineRenderer<>("machines/fraction_spacer", "fraction_spacer", 0.0F));
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_CATALYTIC_CRACKER.get(), context -> new StaticMachineRenderer<>("machines/cracking_tower", "cracking_tower", 90.0F));
         event.registerBlockEntityRenderer(HbmRBMKBlocks.RBMK_CONTROL_BE.get(), RBMKControlRodRenderer::new);
     }
 
@@ -114,6 +127,11 @@ public final class HbmClientEvents {
         event.register(HbmMenuTypes.MACHINE_CENTRIFUGE.get(), CentrifugeScreen::new);
         event.register(HbmMenuTypes.MACHINE_GASCENT.get(), GasCentrifugeScreen::new);
         event.register(HbmMenuTypes.MACHINE_SOLDERING_STATION.get(), SolderingStationScreen::new);
+        event.register(HbmMenuTypes.OIL_DRILL.get(), OilDrillScreen::new);
+        event.register(HbmMenuTypes.MACHINE_REFINERY.get(), RefineryScreen::new);
+        event.register(HbmMenuTypes.MACHINE_FLARE.get(), GasFlareScreen::new);
+        event.register(HbmMenuTypes.MACHINE_BOILER.get(), BoilerScreen::new);
+        event.register(HbmMenuTypes.MACHINE_BOILER_ELECTRIC.get(), BoilerScreen::new);
         event.register(HbmMenuTypes.BARREL.get(), FluidBarrelScreen::new);
         event.register(HbmMenuTypes.RBMK_ROD.get(), RBMKFuelRodScreen::new);
         event.register(HbmMenuTypes.RBMK_CONTROL.get(), RBMKControlScreen::new);
@@ -147,6 +165,8 @@ public final class HbmClientEvents {
         if (HbmFluidItems.bucketItems().length > 0) {
             event.register(new DynamicFluidContainerModel.Colors(), HbmFluidItems.bucketItems());
         }
+        event.register(new DynamicFluidContainerModel.Colors(), HbmItems.CELL, HbmItems.FLUID_TANK_FULL, HbmItems.FLUID_TANK_LEAD_FULL, HbmItems.FLUID_BARREL_FULL);
+        event.register(FluidColors::containerColor, HbmItems.CANISTER_GENERIC, HbmItems.GAS_CANISTER);
     }
 
     public static void onClientLogout(ClientPlayerNetworkEvent.LoggingOut event) {

@@ -1,0 +1,13 @@
+{
+  "type": "hbm:boiling",
+  "fluid": {
+    "fluid": "hbm:steam",
+    "amount": 10
+  },
+  "result": {
+    "id": "hbm:hotsteam",
+    "amount": 1
+  },
+  "temperature": 300,
+  "power": 60
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:particle_aschrab"
+    },
+    {
+      "type": "neoforge:components",
+      "items": "hbm:cell",
+      "components": {},
+      "strict": true
+    }
+  ],
+  "result": {
+    "id": "hbm:cell",
+    "count": 1,
+    "components": {
+      "hbm:fluid": {
+        "id": "hbm:aschrab",
+        "amount": 1000
+      }
+    }
+  }
+}

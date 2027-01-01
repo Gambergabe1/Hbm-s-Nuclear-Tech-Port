@@ -1,0 +1,28 @@
+{
+	"keys": [
+		{
+			"name": "result",
+			"role": "output",
+			"type": "fluid_stack"
+		},
+		{
+			"name": "fluid",
+			"role": "input",
+			"type": "flat_sized_fluid_ingredient"
+		},
+		{
+			"name": "temperature",
+			"role": "other",
+			"type": "positive_int"
+		},
+		{
+			"name": "power",
+			"role": "other",
+			"type": "positive_int",
+			"optional": 400
+		}
+	],
+	"unique": [
+		"fluid"
+	]
+}

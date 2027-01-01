@@ -13,23 +13,41 @@ This replaces the 2026-11-03 section, which was written without a compiler.
 - There are no automated tests in the repository. Checked by scripted runs on a
   live server and client: shredder, both presses, electric furnace, assembler,
   chemical plant, both centrifuges, soldering station, blast furnace, template
-  folder, and the RBMK reactor with its GUIs. Armor, mobs, batteries, cables and most other
-  GUIs have **not** been exercised in game.
+  folder, the oil machines and fluid containers below, and the RBMK reactor with
+  its GUIs. Armor, mobs, cables, fluid ducts and most other GUIs have **not**
+  been exercised in game.
 
-**Coverage:** 1,881 / 2,322 legacy item declarations (81.0%) and 478 / 990
-block declarations (48.3%) have a registered counterpart. Earlier updates said
+**Coverage:** 1,885 / 2,322 legacy item declarations (81.2%) and 488 / 990
+block declarations (49.3%) have a registered counterpart. Earlier updates said
 81.2% of 2,204 items; that count missed 118 declarations. On the same basis it
 was 1,789 / 2,322 (77.0%). **Registered does not mean working:** most
 bulk-ported items are inert, and the large systems (guns, missiles, most
 machines, worldgen, 3D rendering) are still missing.
 
-**Survival progression:** 669 of 2,467 mod items can now be obtained in
+**Survival progression:** 841 of 2,482 mod items can now be obtained in
 survival, up from 205 at the start of this session, according to a script that
-follows ores, drops and recipes. It is a static check, not a playthrough. 1,091
-items have a recipe but are still out of reach. **The next blocker is oil:** the
-centrifuges need plastic, and plastic needs petroleum from the refinery chain,
-which is not ported. Until then the centrifuges and everything behind them
-(uranium enrichment included) can only be had in creative mode.
+follows ores, drops and recipes. It is a static check, not a playthrough. 1,194
+items have a recipe but are still out of reach. Plastic, the chemical plant and
+the centrifuge can now be made. **The next blocker is silicon**, which the
+original makes in the foundry. Without it there are no microchips, so no gas
+centrifuge, and uranium enrichment stays creative-only.
+- **Oil and refining:** oil derrick, pumpjack, refinery (5 recipes), fraction
+  tower with its separator (15), catalytic cracking tower (11), flare stack,
+  boiler and electric boiler (9). The cracking tower still needs lanthanium,
+  which needs the unported crystallizer.
+  - Machines have no fluid identifier slot. They follow the fluid pumped into
+    them; the identifier item is not ported.
+  - Oil deposits now generate as ore in stone and deepslate. In a test world,
+    400 chunks held about 16 deposits. Before, the feature was there but placed
+    no oil ore. Existing chunks do not change.
+  - Not ported: RTG boiler, fracking tower, coker and the other late oil
+    machines, and oil sand deposits.
+  - Machine sounds are untested, as is connecting fluid ducts to these machines.
+- **Fluid containers:** canisters, gas tanks, cells, universal and lead fluid
+  tanks and portable barrels hold any fluid they are allowed to, and machines
+  fill and drain them, as they do all HBM buckets. Not ported: the explosion of
+  dropped antimatter cells, the infinite barrel, and the liquid oxygen, pink and
+  red barrels.
 - **Chemical plant:** 4x4x3 multiblock with two input and two output tanks,
   templates, upgrades, container slots, chest input and output, and products
   pumped into neighbouring pipes and tanks. 66 recipes.
@@ -88,6 +106,10 @@ the rest keep their shapes with new shading and colour. Ores are now a mineral
 layer over the real base block, so they follow resource packs.
 
 **Bugs found by running the mod, now fixed:**
+- HBM's fluid buckets were invisible in the inventory and in hand, and no
+  machine or tank could empty or fill them.
+- Surface oil spots were placed outside the area a chunk may change, which
+  logged errors and lost blocks.
 - All 94 advancements were in the 1.12 format: none was visible, and the 66
   with item criteria were granted (with XP) for picking up anything. 33 of them
   need items that are not ported, so they are hidden and unobtainable for now.

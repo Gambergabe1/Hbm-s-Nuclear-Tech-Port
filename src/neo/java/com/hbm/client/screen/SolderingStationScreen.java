@@ -12,7 +12,7 @@ import net.minecraft.world.entity.player.Inventory;
 
 import java.util.List;
 
-public final class SolderingStationScreen extends AbstractJobMachineScreen<SolderingStationMenu> {
+public final class SolderingStationScreen extends AbstractPoweredMachineScreen<SolderingStationMenu> {
     private static final ResourceLocation TEXTURE =
         ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "textures/gui/processing/gui_soldering_station.png");
 

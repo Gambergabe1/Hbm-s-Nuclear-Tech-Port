@@ -19,7 +19,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidUtil;
 
-public final class ChemicalPlantMenu extends AbstractJobMachineMenu {
+public final class ChemicalPlantMenu extends AbstractPoweredMachineMenu {
     public ChemicalPlantMenu(int containerId, Inventory playerInventory) {
         this(
             containerId, playerInventory, new SimpleContainer(ChemicalPlantBlockEntity.SLOT_COUNT),

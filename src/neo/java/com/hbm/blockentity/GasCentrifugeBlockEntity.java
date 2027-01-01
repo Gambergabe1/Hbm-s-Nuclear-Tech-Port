@@ -154,12 +154,12 @@ public final class GasCentrifugeBlockEntity extends AbstractJobMachineBlockEntit
     }
 
     @Override
-    protected void saveJobData(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void saveTankData(CompoundTag tag, HolderLookup.Provider registries) {
         tag.put("tank", tank.save(registries, new CompoundTag()));
     }
 
     @Override
-    protected void loadJobData(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void loadTankData(CompoundTag tag, HolderLookup.Provider registries) {
         tank.load(registries, tag.getCompound("tank"));
     }
 }

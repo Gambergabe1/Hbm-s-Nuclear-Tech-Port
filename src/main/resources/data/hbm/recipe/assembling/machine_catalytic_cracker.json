@@ -1,0 +1,34 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:steel_scaffold",
+      "count": 16
+    },
+    {
+      "tag": "c:shells/steel",
+      "count": 6
+    },
+    {
+      "tag": "hbm:ingots/any_plastic",
+      "count": 4
+    },
+    {
+      "tag": "c:ingots/niobium",
+      "count": 2
+    },
+    {
+      "tag": "c:ingots/lanthanium",
+      "count": 1
+    },
+    {
+      "item": "hbm:catalyst_clay",
+      "count": 12
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_catalytic_cracker",
+    "count": 1
+  },
+  "duration": 300
+}

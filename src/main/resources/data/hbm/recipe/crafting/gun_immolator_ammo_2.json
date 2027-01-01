@@ -6,7 +6,14 @@
       "tag": "c:plates/steel"
     },
     "F": {
-      "item": "hbm:canister_napalm"
+      "type": "neoforge:components",
+      "items": "hbm:canister_fuel",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:diesel",
+          "amount": 1000
+        }
+      }
     }
   },
   "pattern": [
@@ -16,6 +23,6 @@
   ],
   "result": {
     "id": "hbm:gun_immolator_ammo",
-    "count": 24
+    "count": 16
   }
 }

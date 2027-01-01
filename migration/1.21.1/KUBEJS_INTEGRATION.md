@@ -7,7 +7,7 @@ KubeJS is optional. HBM has no compile-time dependency on it and runs without it
 Checked on a dedicated server with KubeJS 2101.7.2-build.382:
 
 - KubeJS loads alongside HBM.
-- Scripts can add recipes to all eight HBM recipe types, and the recipes are present
+- Scripts can add recipes to all twelve HBM recipe types, and the recipes are present
   in the recipe manager afterwards:
 
   ```js
@@ -23,6 +23,11 @@ Checked on a dedicated server with KubeJS 2101.7.2-build.382:
     event.recipes.hbm.gas_centrifuging(['minecraft:diamond', 'minecraft:dirt'], Fluid.of('hbm:uf6', 100)).weights([1, 3])
     event.recipes.hbm.soldering('minecraft:comparator').components(['2x minecraft:redstone']).board(['minecraft:stone'])
       .fluid(Fluid.of('minecraft:water', 300)).duration(50).power(60)
+    // refinery, cracking tower, fraction tower, boilers
+    event.recipes.hbm.refining([Fluid.of('minecraft:lava', 60), Fluid.of('hbm:oil', 40)], Fluid.of('minecraft:water', 100)).byproduct('minecraft:diamond')
+    event.recipes.hbm.cracking([Fluid.of('hbm:diesel', 50)], Fluid.of('minecraft:lava', 100))
+    event.recipes.hbm.fractioning([Fluid.of('hbm:oil', 50)], Fluid.of('minecraft:water', 100))
+    event.recipes.hbm.boiling(Fluid.of('hbm:steam', 100), Fluid.of('hbm:lubricant', 1), 200)
   })
   ```
 
@@ -48,6 +53,21 @@ HBM recipe type needs one more JSON file there.
 - `soldering`: `.components` (up to 3), `.board` (up to 2), `.solder` (1) and
   `.fluid` are all optional, but at least one item is needed. `.duration(ticks)`
   defaults to 200 and `.power(energy per tick)` to 100.
+
+- `refining`: one fluid into 1 to 4 fluids, with an optional `.byproduct(item)`
+  that appears once every 50 runs.
+- `cracking`: one fluid into 1 or 2 fluids. The steam the tower uses is fixed.
+- `fractioning`: one fluid into 1 or 2 fluids.
+- `boiling`: result, fluid, temperature in °C. `.power(energy per tick)` is what
+  the electric boiler uses and defaults to 400.
+
+The fluid is the key of these four types: a second recipe for the same fluid
+does not run, so remove the HBM one first.
+
+What the flare stack burns is the data map `hbm:flare_fuels` (fluid to energy).
+Which fluids fit a canister, gas tank or cell is set by the fluid tags
+`#hbm:containers/canister`, `#hbm:containers/gas_canister` and
+`#hbm:containers/cell`.
 
 Blast furnace fuels are the NeoForge data map `hbm:blast_furnace_fuels` (item to
 burn time in ticks), so a data pack can change them.

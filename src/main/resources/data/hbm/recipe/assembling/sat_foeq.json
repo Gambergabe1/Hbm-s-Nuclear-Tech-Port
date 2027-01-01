@@ -1,0 +1,53 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:shells/titanium",
+      "count": 3
+    },
+    {
+      "item": "hbm:plate_desh",
+      "count": 8
+    },
+    {
+      "type": "neoforge:components",
+      "items": "hbm:gas_empty",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:hydrogen",
+          "amount": 4000
+        }
+      },
+      "count": 1
+    },
+    {
+      "item": "hbm:photo_panel",
+      "count": 16
+    },
+    {
+      "item": "hbm:thruster_nuclear",
+      "count": 1
+    },
+    {
+      "item": "hbm:ingot_uranium_fuel",
+      "count": 6
+    },
+    {
+      "item": "hbm:circuit_basic",
+      "count": 24
+    },
+    {
+      "item": "hbm:magnetron",
+      "count": 3
+    },
+    {
+      "item": "hbm:machine_lithium_battery",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:sat_foeq",
+    "count": 1
+  },
+  "duration": 1200
+}

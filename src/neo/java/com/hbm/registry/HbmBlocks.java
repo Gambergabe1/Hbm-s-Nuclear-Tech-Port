@@ -2,6 +2,14 @@ package com.hbm.registry;
 
 import java.util.function.Function;
 
+import com.hbm.block.BoilerBlock;
+import com.hbm.block.CatalyticCrackerBlock;
+import com.hbm.block.FractionSpacerBlock;
+import com.hbm.block.FractionTowerBlock;
+import com.hbm.block.GasFlareBlock;
+import com.hbm.block.OilDerrickBlock;
+import com.hbm.block.PumpjackBlock;
+import com.hbm.block.RefineryBlock;
 import com.hbm.block.GrateBlock;
 import com.hbm.block.BlastFurnaceExtensionBlock;
 import com.hbm.block.BlastFurnaceBlock;
@@ -507,6 +515,105 @@ public final class HbmBlocks {
                 .strength(5.0F, 30.0F)
                 .sound(SoundType.METAL)
         )
+    );
+    public static final DeferredBlock<OilDerrickBlock> MACHINE_WELL = BLOCKS.register(
+        "machine_well",
+        () -> new OilDerrickBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<PumpjackBlock> MACHINE_PUMPJACK = BLOCKS.register(
+        "machine_pumpjack",
+        () -> new PumpjackBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<RefineryBlock> MACHINE_REFINERY = BLOCKS.register(
+        "machine_refinery",
+        () -> new RefineryBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<FractionTowerBlock> MACHINE_FRACTION_TOWER = BLOCKS.register(
+        "machine_fraction_tower",
+        () -> new FractionTowerBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<FractionSpacerBlock> FRACTION_SPACER = BLOCKS.register(
+        "fraction_spacer",
+        () -> new FractionSpacerBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<CatalyticCrackerBlock> MACHINE_CATALYTIC_CRACKER = BLOCKS.register(
+        "machine_catalytic_cracker",
+        () -> new CatalyticCrackerBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<GasFlareBlock> MACHINE_FLARE = BLOCKS.register(
+        "machine_flare",
+        () -> new GasFlareBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<BoilerBlock> MACHINE_BOILER = BLOCKS.register(
+        "machine_boiler_off",
+        () -> new BoilerBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+                .lightLevel(state -> state.getValue(BoilerBlock.LIT) ? 15 : 0),
+            false
+        )
+    );
+    public static final DeferredBlock<BoilerBlock> MACHINE_BOILER_ELECTRIC = BLOCKS.register(
+        "machine_boiler_electric_off",
+        () -> new BoilerBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+                .lightLevel(state -> state.getValue(BoilerBlock.LIT) ? 15 : 0),
+            true
+        )
+    );
+    /** What the oil drills leave behind. */
+    public static final DeferredBlock<Block> OIL_PIPE = BLOCKS.register(
+        "oil_pipe",
+        () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0F, 10.0F).sound(SoundType.METAL).noLootTable())
     );
     public static final DeferredBlock<ShredderBlock> MACHINE_SHREDDER = BLOCKS.register(
         "machine_shredder",

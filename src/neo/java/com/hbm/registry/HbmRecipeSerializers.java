@@ -1,5 +1,7 @@
 package com.hbm.registry;
 
+import com.hbm.recipe.BoilingRecipe;
+import com.hbm.recipe.FluidProcessRecipe;
 import com.hbm.recipe.AlloyRecipe;
 import com.hbm.recipe.AssemblerRecipe;
 import com.hbm.recipe.CentrifugeRecipe;
@@ -76,6 +78,34 @@ public final class HbmRecipeSerializers {
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, SolderingRecipe.Serializer> SOLDERING_SERIALIZER =
         RECIPE_SERIALIZERS.register("soldering", SolderingRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<FluidProcessRecipe>> REFINING_TYPE =
+        RECIPE_TYPES.register("refining", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "refining")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, FluidProcessRecipe.Serializer> REFINING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("refining", () -> new FluidProcessRecipe.Serializer(FluidProcessRecipe.Kind.REFINING));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<FluidProcessRecipe>> CRACKING_TYPE =
+        RECIPE_TYPES.register("cracking", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "cracking")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, FluidProcessRecipe.Serializer> CRACKING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("cracking", () -> new FluidProcessRecipe.Serializer(FluidProcessRecipe.Kind.CRACKING));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<FluidProcessRecipe>> FRACTIONING_TYPE =
+        RECIPE_TYPES.register("fractioning", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "fractioning")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, FluidProcessRecipe.Serializer> FRACTIONING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("fractioning", () -> new FluidProcessRecipe.Serializer(FluidProcessRecipe.Kind.FRACTIONING));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<BoilingRecipe>> BOILING_TYPE =
+        RECIPE_TYPES.register("boiling", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "boiling")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, BoilingRecipe.Serializer> BOILING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("boiling", BoilingRecipe.Serializer::new);
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<RBMKPelletRecipe>> RBMK_PELLET_SERIALIZER =
         RECIPE_SERIALIZERS.register("rbmk_pellets", () -> new net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<>(RBMKPelletRecipe::new));

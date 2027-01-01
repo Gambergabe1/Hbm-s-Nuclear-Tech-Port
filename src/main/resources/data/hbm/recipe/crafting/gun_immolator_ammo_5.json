@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "F": {
+      "type": "neoforge:components",
+      "items": "hbm:canister_fuel",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:nitan",
+          "amount": 1000
+        }
+      }
+    }
+  },
+  "pattern": [
+    " F ",
+    "SFS",
+    " F "
+  ],
+  "result": {
+    "id": "hbm:gun_immolator_ammo",
+    "count": 32
+  }
+}

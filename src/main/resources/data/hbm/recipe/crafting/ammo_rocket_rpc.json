@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "hbm:blades_steel"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "C": {
+      "type": "neoforge:components",
+      "items": "hbm:canister_fuel",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:diesel",
+          "amount": 1000
+        }
+      }
+    },
+    "H": {
+      "item": "hbm:hull_small_steel"
+    },
+    "D": {
+      "item": "hbm:piston_selenium"
+    },
+    "R": {
+      "item": "hbm:ammo_rocket"
+    }
+  },
+  "pattern": [
+    "BP ",
+    "CBH",
+    " DR"
+  ],
+  "result": {
+    "id": "hbm:ammo_rocket_rpc",
+    "count": 2
+  }
+}

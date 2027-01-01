@@ -1,0 +1,17 @@
+{
+  "type": "hbm:fractioning",
+  "fluid": {
+    "fluid": "hbm:coalcreosote",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:coaloil",
+      "amount": 10
+    },
+    {
+      "id": "hbm:bitumen",
+      "amount": 90
+    }
+  ]
+}

@@ -9,6 +9,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 public class HbmFluidTank extends FluidTank {
     private Runnable changeListener = () -> {};
+    private int remainder;
 
     public HbmFluidTank(int capacity) {
         super(capacity);
@@ -21,6 +22,25 @@ public class HbmFluidTank extends FluidTank {
     public HbmFluidTank setChangeListener(Runnable changeListener) {
         this.changeListener = changeListener != null ? changeListener : () -> {};
         return this;
+    }
+
+    /** Lets another fluid wash out a remainder of less than this amount, which is too little to be used. */
+    public HbmFluidTank setRemainder(int remainder) {
+        this.remainder = remainder;
+        return this;
+    }
+
+    @Override
+    public int fill(FluidStack resource, FluidAction action) {
+        if (isEmpty() || getFluidAmount() >= remainder || FluidStack.isSameFluidSameComponents(fluid, resource)
+            || resource.isEmpty() || !isFluidValid(resource)) {
+            return super.fill(resource, action);
+        }
+        if (action.execute()) {
+            fluid = FluidStack.EMPTY;
+            return super.fill(resource, action);
+        }
+        return Math.min(capacity, resource.getAmount());
     }
 
     public HbmFluidTank load(HolderLookup.Provider lookupProvider, CompoundTag nbt) {

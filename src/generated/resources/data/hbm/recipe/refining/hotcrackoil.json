@@ -1,0 +1,29 @@
+{
+  "type": "hbm:refining",
+  "fluid": {
+    "fluid": "hbm:hotcrackoil",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:naphtha_crack",
+      "amount": 40
+    },
+    {
+      "id": "hbm:lightoil_crack",
+      "amount": 30
+    },
+    {
+      "id": "hbm:aromatics",
+      "amount": 15
+    },
+    {
+      "id": "hbm:unsaturateds",
+      "amount": 15
+    }
+  ],
+  "byproduct": {
+    "id": "hbm:oil_tar_crack",
+    "count": 1
+  }
+}

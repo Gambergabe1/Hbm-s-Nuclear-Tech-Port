@@ -156,6 +156,7 @@ public final class HbmCreativeTabs {
         (Consumer<CreativeModeTab.Output>) output -> {
             HbmItems.addDynamicControlTabItems(output);
             HbmRBMKItems.addControlTabItems(output);
+            HbmItems.fluidContainers().forEach(container -> container.addVariants(output::accept));
         },
         sup(Items.REDSTONE),
         sup(Items.REPEATER),
@@ -465,6 +466,15 @@ public final class HbmCreativeTabs {
         HbmBlocks.MACHINE_CENTRIFUGE,
         HbmBlocks.MACHINE_GASCENT,
         HbmBlocks.MACHINE_SOLDERING_STATION,
+        HbmBlocks.MACHINE_WELL,
+        HbmBlocks.MACHINE_PUMPJACK,
+        HbmBlocks.MACHINE_REFINERY,
+        HbmBlocks.MACHINE_FRACTION_TOWER,
+        HbmBlocks.FRACTION_SPACER,
+        HbmBlocks.MACHINE_CATALYTIC_CRACKER,
+        HbmBlocks.MACHINE_FLARE,
+        HbmBlocks.MACHINE_BOILER,
+        HbmBlocks.MACHINE_BOILER_ELECTRIC,
         HbmBlocks.MACHINE_SHREDDER,
         HbmBlocks.BARREL_PLASTIC,
         HbmBlocks.BARREL_CORRODED,

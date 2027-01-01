@@ -1,0 +1,17 @@
+{
+  "type": "hbm:fractioning",
+  "fluid": {
+    "fluid": "hbm:naphtha_coker",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:naphtha_crack",
+      "amount": 75
+    },
+    {
+      "id": "hbm:lightoil_crack",
+      "amount": 25
+    }
+  ]
+}

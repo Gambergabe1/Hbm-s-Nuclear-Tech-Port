@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
-public final class AssemblerScreen extends AbstractJobMachineScreen<AssemblerMenu> {
+public final class AssemblerScreen extends AbstractPoweredMachineScreen<AssemblerMenu> {
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "textures/gui/gui_assembler.png");
 
     public AssemblerScreen(AssemblerMenu menu, Inventory playerInventory, Component title) {

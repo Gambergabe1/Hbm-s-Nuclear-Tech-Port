@@ -1,0 +1,22 @@
+{
+  "type": "hbm:alloying",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "hbm:canister_fuel",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:diesel",
+          "amount": 1000
+        }
+      }
+    },
+    {
+      "item": "minecraft:slime_ball"
+    }
+  ],
+  "result": {
+    "id": "hbm:canister_napalm",
+    "count": 1
+  }
+}

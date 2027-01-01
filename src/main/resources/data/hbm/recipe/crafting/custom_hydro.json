@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:plates/copper"
+    },
+    "L": {
+      "tag": "c:plates/lead"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "T": {
+      "type": "neoforge:components",
+      "items": "hbm:cell",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:tritium",
+          "amount": 1000
+        }
+      }
+    }
+  },
+  "pattern": [
+    " C ",
+    "LTL",
+    "LIL"
+  ],
+  "result": {
+    "id": "hbm:custom_hydro",
+    "count": 1
+  }
+}

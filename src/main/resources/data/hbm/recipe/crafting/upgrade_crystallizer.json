@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "type": "neoforge:components",
+      "items": "hbm:fluid_barrel_full",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:acid",
+          "amount": 16000
+        }
+      }
+    },
+    "H": {
+      "item": "hbm:circuit_advanced"
+    },
+    "C": {
+      "item": "hbm:barrel_steel"
+    },
+    "U": {
+      "item": "hbm:upgrade_centrifuge"
+    },
+    "D": {
+      "item": "hbm:motor"
+    },
+    "T": {
+      "item": "hbm:machine_transformer"
+    }
+  },
+  "pattern": [
+    "PHP",
+    "CUC",
+    "DTD"
+  ],
+  "result": {
+    "id": "hbm:upgrade_crystallizer",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "hbm:fractioning",
+  "fluid": {
+    "fluid": "hbm:oil_coker",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:crackoil",
+      "amount": 30
+    },
+    {
+      "id": "hbm:heatingoil",
+      "amount": 70
+    }
+  ]
+}
