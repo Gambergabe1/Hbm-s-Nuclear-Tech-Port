@@ -1,0 +1,38 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "hbm:concrete",
+      "count": 8
+    },
+    {
+      "tag": "c:cast_plates/aluminium",
+      "count": 6
+    },
+    {
+      "tag": "hbm:ingots/any_plastic",
+      "count": 4
+    },
+    {
+      "tag": "c:shells/steel",
+      "count": 3
+    },
+    {
+      "item": "hbm:circuit_capacitor",
+      "count": 12
+    },
+    {
+      "item": "hbm:catalyst_clay",
+      "count": 4
+    },
+    {
+      "item": "hbm:coil_copper",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_solidifier",
+    "count": 1
+  },
+  "duration": 200
+}

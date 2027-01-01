@@ -1,0 +1,12 @@
+{
+  "type": "hbm:mixing",
+  "ingredient": {
+    "item": "minecraft:sunflower",
+    "count": 1
+  },
+  "result": {
+    "id": "hbm:sunfloweroil",
+    "amount": 100
+  },
+  "duration": 50
+}

@@ -8347,6 +8347,8 @@
     "hbm.tank.mode1":  "Takes and gives fluids",
     "hbm.tank.mode2":  "Gives fluids to pipes",
     "hbm.tank.mode3":  "Closed",
+    "info.hbm.mixer.none":  "No recipe selected",
+    "info.hbm.mixer.select":  "Click or scroll to change",
     "block.hbm.heat_boiler":  "Large Boiler",
     "block.hbm.heater_electric":  "Electric Heater",
     "block.hbm.heater_firebox":  "Firebox",

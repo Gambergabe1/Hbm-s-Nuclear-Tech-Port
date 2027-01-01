@@ -1,0 +1,15 @@
+{
+  "type": "hbm:coking",
+  "fluid": {
+    "fluid": "hbm:fishoil",
+    "amount": 10000
+  },
+  "result": {
+    "id": "hbm:coke_petroleum",
+    "count": 1
+  },
+  "byproduct": {
+    "id": "hbm:mercury",
+    "amount": 1000
+  }
+}

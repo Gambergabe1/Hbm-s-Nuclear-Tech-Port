@@ -1,0 +1,23 @@
+{
+	"keys": [
+		{
+			"name": "result",
+			"role": "output",
+			"type": "item_stack"
+		},
+		{
+			"name": "fluid",
+			"role": "input",
+			"type": "flat_sized_fluid_ingredient"
+		},
+		{
+			"name": "byproduct",
+			"role": "output",
+			"type": "fluid_stack",
+			"default_optional": true
+		}
+	],
+	"unique": [
+		"fluid"
+	]
+}

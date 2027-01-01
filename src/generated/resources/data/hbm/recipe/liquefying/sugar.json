@@ -1,0 +1,10 @@
+{
+  "type": "hbm:liquefying",
+  "ingredient": {
+    "item": "minecraft:sugar"
+  },
+  "result": {
+    "id": "hbm:ethanol",
+    "amount": 100
+  }
+}

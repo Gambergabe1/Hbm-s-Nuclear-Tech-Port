@@ -1,0 +1,11 @@
+{
+  "type": "hbm:solidifying",
+  "fluid": {
+    "fluid": "minecraft:lava",
+    "amount": 1000
+  },
+  "result": {
+    "id": "minecraft:obsidian",
+    "count": 1
+  }
+}

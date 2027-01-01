@@ -7,6 +7,7 @@
     "#c:dusts/lignite": 150,
     "#c:storage_blocks/lignite": 1500,
     "hbm:briquette_lignite": 200,
+    "#hbm:gems/any_coke": 400,
     "#hbm:storage_blocks/any_coke": 4000,
     "minecraft:lava_bucket": 12800,
     "minecraft:blaze_rod": 1000,

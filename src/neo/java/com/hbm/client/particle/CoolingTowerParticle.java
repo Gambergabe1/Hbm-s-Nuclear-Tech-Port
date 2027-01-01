@@ -7,7 +7,7 @@ import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.particle.TextureSheetParticle;
 import net.minecraft.core.particles.SimpleParticleType;
 
-/** Steam that rises from a cooling tower, grows, fades and drifts away. */
+/** Steam from a cooling tower or smoke from a coker that rises, grows, fades and drifts away. */
 public final class CoolingTowerParticle extends TextureSheetParticle {
     private static final float ALPHA = 0.25F;
 
@@ -15,7 +15,7 @@ public final class CoolingTowerParticle extends TextureSheetParticle {
     private final float growth;
     private final float lift;
 
-    private CoolingTowerParticle(ClientLevel level, double x, double y, double z, float baseSize, float growth, float lift, int lifetime) {
+    private CoolingTowerParticle(ClientLevel level, double x, double y, double z, float baseSize, float growth, float lift, int lifetime, float brightness) {
         super(level, x, y, z);
         this.baseSize = baseSize;
         this.growth = growth;
@@ -24,7 +24,6 @@ public final class CoolingTowerParticle extends TextureSheetParticle {
         quadSize = baseSize;
         hasPhysics = false;
         alpha = ALPHA;
-        float brightness = 0.9F + random.nextFloat() * 0.05F;
         setColor(brightness, brightness, brightness);
     }
 
@@ -32,8 +31,22 @@ public final class CoolingTowerParticle extends TextureSheetParticle {
     public static ParticleProvider<SimpleParticleType> provider(SpriteSet sprites, boolean large) {
         return (type, level, x, y, z, speedX, speedY, speedZ) -> {
             CoolingTowerParticle particle = large
-                ? new CoolingTowerParticle(level, x, y, z, 1.0F, 5.0F, 1.0F, 750 + level.random.nextInt(750))
-                : new CoolingTowerParticle(level, x, y, z, 0.5F, 3.0F, 1.5F, 250 + level.random.nextInt(250));
+                ? new CoolingTowerParticle(level, x, y, z, 1.0F, 5.0F, 1.0F, 750 + level.random.nextInt(750), steam(level))
+                : new CoolingTowerParticle(level, x, y, z, 0.5F, 3.0F, 1.5F, 250 + level.random.nextInt(250), steam(level));
+            particle.pickSprite(sprites);
+            return particle;
+        };
+    }
+
+    private static float steam(ClientLevel level) {
+        return 0.9F + level.random.nextFloat() * 0.05F;
+    }
+
+    /** Dark smoke that shoots up from the coker. */
+    public static ParticleProvider<SimpleParticleType> smokeProvider(SpriteSet sprites) {
+        return (type, level, x, y, z, speedX, speedY, speedZ) -> {
+            float brightness = 0.25F + level.random.nextFloat() * 0.05F;
+            CoolingTowerParticle particle = new CoolingTowerParticle(level, x, y, z, 0.75F, 3.0F, 10.0F, 200 + level.random.nextInt(50), brightness);
             particle.pickSprite(sprites);
             return particle;
         };

@@ -48,6 +48,10 @@
       "time": 1.25,
       "heat": 2.0
     },
+    "#hbm:gems/any_coke": {
+      "time": 1.25,
+      "heat": 2.0
+    },
     "hbm:block_coke": {
       "time": 1.25,
       "heat": 2.0

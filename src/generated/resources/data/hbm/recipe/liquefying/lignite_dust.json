@@ -1,0 +1,10 @@
+{
+  "type": "hbm:liquefying",
+  "ingredient": {
+    "tag": "c:dusts/lignite"
+  },
+  "result": {
+    "id": "hbm:coaloil",
+    "amount": 50
+  }
+}

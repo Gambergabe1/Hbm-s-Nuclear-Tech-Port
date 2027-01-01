@@ -1,0 +1,18 @@
+{
+  "type": "hbm:mixing",
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 500
+    }
+  ],
+  "ingredient": {
+    "item": "hbm:dust",
+    "count": 1
+  },
+  "result": {
+    "id": "hbm:colloid",
+    "amount": 500
+  },
+  "duration": 20
+}

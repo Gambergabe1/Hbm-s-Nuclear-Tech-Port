@@ -1,0 +1,18 @@
+{
+  "type": "hbm:mixing",
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:ethanol",
+      "amount": 200
+    },
+    {
+      "fluid": "hbm:sunfloweroil",
+      "amount": 800
+    }
+  ],
+  "result": {
+    "id": "hbm:lubricant",
+    "amount": 1000
+  },
+  "duration": 20
+}

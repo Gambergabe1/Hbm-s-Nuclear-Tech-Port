@@ -1,0 +1,11 @@
+{
+  "type": "hbm:solidifying",
+  "fluid": {
+    "fluid": "hbm:ender",
+    "amount": 250
+  },
+  "result": {
+    "id": "minecraft:ender_pearl",
+    "count": 1
+  }
+}

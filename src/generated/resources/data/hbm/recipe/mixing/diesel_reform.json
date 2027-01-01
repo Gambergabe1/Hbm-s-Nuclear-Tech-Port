@@ -1,0 +1,18 @@
+{
+  "type": "hbm:mixing",
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:diesel",
+      "amount": 900
+    },
+    {
+      "fluid": "hbm:reformate",
+      "amount": 100
+    }
+  ],
+  "result": {
+    "id": "hbm:diesel_reform",
+    "amount": 1000
+  },
+  "duration": 50
+}

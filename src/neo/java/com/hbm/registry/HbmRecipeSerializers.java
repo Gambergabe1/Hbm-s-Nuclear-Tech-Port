@@ -14,7 +14,10 @@ import com.hbm.recipe.CrucibleSmeltingRecipe;
 import com.hbm.recipe.CrystallizingRecipe;
 import com.hbm.recipe.FluidEnergyRecipe;
 import com.hbm.recipe.FluidProcessRecipe;
+import com.hbm.recipe.FluidToItemRecipe;
 import com.hbm.recipe.GasCentrifugeRecipe;
+import com.hbm.recipe.LiquefyingRecipe;
+import com.hbm.recipe.MixingRecipe;
 import com.hbm.recipe.PressRecipe;
 import com.hbm.recipe.RBMKPelletRecipe;
 import com.hbm.recipe.ShredderRecipe;
@@ -184,6 +187,55 @@ public final class HbmRecipeSerializers {
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, CrystallizingRecipe.Serializer> CRYSTALLIZING_SERIALIZER =
         RECIPE_SERIALIZERS.register("crystallizing", CrystallizingRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<FluidProcessRecipe>> VACUUM_DISTILLING_TYPE =
+        RECIPE_TYPES.register("vacuum_distilling", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "vacuum_distilling")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, FluidProcessRecipe.Serializer> VACUUM_DISTILLING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("vacuum_distilling", () -> new FluidProcessRecipe.Serializer(FluidProcessRecipe.Kind.VACUUM_DISTILLING));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<FluidProcessRecipe>> REFORMING_TYPE =
+        RECIPE_TYPES.register("reforming", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "reforming")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, FluidProcessRecipe.Serializer> REFORMING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("reforming", () -> new FluidProcessRecipe.Serializer(FluidProcessRecipe.Kind.REFORMING));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<FluidProcessRecipe>> HYDROTREATING_TYPE =
+        RECIPE_TYPES.register("hydrotreating", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "hydrotreating")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, FluidProcessRecipe.Serializer> HYDROTREATING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("hydrotreating", () -> new FluidProcessRecipe.Serializer(FluidProcessRecipe.Kind.HYDROTREATING));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<FluidToItemRecipe>> SOLIDIFYING_TYPE =
+        RECIPE_TYPES.register("solidifying", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "solidifying")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, FluidToItemRecipe.Serializer> SOLIDIFYING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("solidifying", () -> new FluidToItemRecipe.Serializer(FluidToItemRecipe.Kind.SOLIDIFYING));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<FluidToItemRecipe>> COKING_TYPE =
+        RECIPE_TYPES.register("coking", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "coking")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, FluidToItemRecipe.Serializer> COKING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("coking", () -> new FluidToItemRecipe.Serializer(FluidToItemRecipe.Kind.COKING));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<LiquefyingRecipe>> LIQUEFYING_TYPE =
+        RECIPE_TYPES.register("liquefying", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "liquefying")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, LiquefyingRecipe.Serializer> LIQUEFYING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("liquefying", LiquefyingRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<MixingRecipe>> MIXING_TYPE =
+        RECIPE_TYPES.register("mixing", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "mixing")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, MixingRecipe.Serializer> MIXING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("mixing", MixingRecipe.Serializer::new);
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<RBMKPelletRecipe>> RBMK_PELLET_SERIALIZER =
         RECIPE_SERIALIZERS.register("rbmk_pellets", () -> new net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<>(RBMKPelletRecipe::new));

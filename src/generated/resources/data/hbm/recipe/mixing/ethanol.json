@@ -1,0 +1,18 @@
+{
+  "type": "hbm:mixing",
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 500
+    }
+  ],
+  "ingredient": {
+    "item": "minecraft:sugar",
+    "count": 1
+  },
+  "result": {
+    "id": "hbm:ethanol",
+    "amount": 100
+  },
+  "duration": 200
+}

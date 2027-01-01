@@ -1,0 +1,10 @@
+{
+  "type": "hbm:liquefying",
+  "ingredient": {
+    "item": "minecraft:ice"
+  },
+  "result": {
+    "id": "minecraft:water",
+    "amount": 1000
+  }
+}

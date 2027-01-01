@@ -1,0 +1,11 @@
+{
+  "type": "hbm:solidifying",
+  "fluid": {
+    "fluid": "hbm:reformate",
+    "amount": 460
+  },
+  "result": {
+    "id": "hbm:solid_fuel",
+    "count": 1
+  }
+}

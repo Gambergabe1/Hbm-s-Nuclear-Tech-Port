@@ -1,0 +1,15 @@
+{
+  "type": "hbm:coking",
+  "fluid": {
+    "fluid": "hbm:naphtha_crack",
+    "amount": 6400
+  },
+  "result": {
+    "id": "hbm:coke_petroleum",
+    "count": 1
+  },
+  "byproduct": {
+    "id": "hbm:naphtha_coker",
+    "amount": 640
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "hbm:solidifying",
+  "fluid": {
+    "fluid": "hbm:heatingoil",
+    "amount": 2800
+  },
+  "result": {
+    "id": "hbm:solid_fuel",
+    "count": 1
+  }
+}

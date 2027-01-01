@@ -1,7 +1,6 @@
 package com.hbm.client.model;
 
 import com.hbm.HbmNuclearTech;
-
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -10,6 +9,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
+
 import org.jetbrains.annotations.Nullable;
 
 import java.io.BufferedReader;
@@ -67,8 +67,13 @@ public final class ObjModel {
         for (int i = 0; i < vertices.length; i += STRIDE) {
             // Textures repeat, sprites do not.
             float u = vertices[i + 3] < 0.0F ? vertices[i + 3] + 1.0F : vertices[i + 3];
-            addVertex(pose, buffer, i, sprite.getU(u), sprite.getV(vertices[i + 4]), light, color);
+            addVertex(pose, buffer, i, sprite.getU(inset(u)), sprite.getV(inset(vertices[i + 4])), light, color);
         }
+    }
+
+    /** Keeps away from the edge of a sprite, where the next one begins. */
+    private static float inset(float coordinate) {
+        return Math.clamp(coordinate, 0.02F, 0.98F);
     }
 
     private void addVertex(PoseStack.Pose pose, VertexConsumer buffer, int i, float u, float v, int light, int color) {

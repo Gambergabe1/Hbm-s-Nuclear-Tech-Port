@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "hbm:storage_blocks/any_coke"
+    }
+  ],
+  "result": {
+    "id": "hbm:coke_coal",
+    "count": 9
+  }
+}

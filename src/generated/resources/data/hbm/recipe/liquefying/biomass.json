@@ -1,0 +1,10 @@
+{
+  "type": "hbm:liquefying",
+  "ingredient": {
+    "item": "hbm:biomass"
+  },
+  "result": {
+    "id": "hbm:biogas",
+    "amount": 125
+  }
+}

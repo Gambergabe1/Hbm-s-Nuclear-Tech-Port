@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:gems/coal_coke"
+  },
+  "results": [
+    {
+      "material": "hbm:carbon",
+      "amount": 54
+    }
+  ]
+}

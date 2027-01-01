@@ -1,0 +1,14 @@
+{
+  "type": "hbm:mixing",
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:smear",
+      "amount": 1000
+    }
+  ],
+  "result": {
+    "id": "hbm:reclaimed",
+    "amount": 800
+  },
+  "duration": 30
+}

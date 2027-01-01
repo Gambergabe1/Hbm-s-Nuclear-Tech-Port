@@ -1,0 +1,42 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:steel_scaffold",
+      "count": 40
+    },
+    {
+      "item": "hbm:concrete_smooth",
+      "count": 64
+    },
+    {
+      "item": "hbm:drill_titanium",
+      "count": 1
+    },
+    {
+      "item": "hbm:motor_desh",
+      "count": 2
+    },
+    {
+      "item": "hbm:plate_desh",
+      "count": 6
+    },
+    {
+      "item": "hbm:circuit_capacitor",
+      "count": 16
+    },
+    {
+      "tag": "c:shells/steel",
+      "count": 16
+    },
+    {
+      "tag": "c:pipes/steel",
+      "count": 12
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_fracking_tower",
+    "count": 1
+  },
+  "duration": 600
+}

@@ -1,0 +1,21 @@
+{
+  "type": "hbm:reforming",
+  "fluid": {
+    "fluid": "hbm:naphtha",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:reformate",
+      "amount": 50
+    },
+    {
+      "id": "hbm:petroleum",
+      "amount": 15
+    },
+    {
+      "id": "hbm:hydrogen",
+      "amount": 10
+    }
+  ]
+}

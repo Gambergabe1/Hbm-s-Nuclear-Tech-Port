@@ -1,0 +1,18 @@
+{
+  "type": "hbm:mixing",
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:coolant",
+      "amount": 1800
+    }
+  ],
+  "ingredient": {
+    "item": "hbm:powder_ice",
+    "count": 1
+  },
+  "result": {
+    "id": "hbm:cryogel",
+    "amount": 2000
+  },
+  "duration": 50
+}

@@ -1,0 +1,21 @@
+{
+  "type": "hbm:reforming",
+  "fluid": {
+    "fluid": "hbm:sourgas",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:sulfuric_acid",
+      "amount": 75
+    },
+    {
+      "id": "hbm:petroleum",
+      "amount": 10
+    },
+    {
+      "id": "hbm:hydrogen",
+      "amount": 15
+    }
+  ]
+}

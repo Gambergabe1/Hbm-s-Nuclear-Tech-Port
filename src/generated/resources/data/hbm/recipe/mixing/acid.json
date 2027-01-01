@@ -1,0 +1,14 @@
+{
+  "type": "hbm:mixing",
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "result": {
+    "id": "hbm:acid",
+    "amount": 800
+  },
+  "duration": 50
+}

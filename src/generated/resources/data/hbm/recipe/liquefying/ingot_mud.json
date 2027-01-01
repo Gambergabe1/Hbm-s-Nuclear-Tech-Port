@@ -1,0 +1,10 @@
+{
+  "type": "hbm:liquefying",
+  "ingredient": {
+    "item": "hbm:ingot_mud"
+  },
+  "result": {
+    "id": "hbm:mud_fluid",
+    "amount": 16000
+  }
+}

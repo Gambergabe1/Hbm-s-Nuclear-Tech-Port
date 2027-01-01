@@ -1,0 +1,21 @@
+{
+  "type": "hbm:reforming",
+  "fluid": {
+    "fluid": "hbm:lightoil_crack",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:aromatics",
+      "amount": 50
+    },
+    {
+      "id": "hbm:reformgas",
+      "amount": 5
+    },
+    {
+      "id": "hbm:hydrogen",
+      "amount": 20
+    }
+  ]
+}

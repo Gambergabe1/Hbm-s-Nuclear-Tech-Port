@@ -5,6 +5,7 @@ import com.hbm.api.fluid.HbmFluidTank;
 import com.hbm.api.fluid.MachineFluidHandler;
 import com.hbm.block.AbstractMultiblockMachineBlock;
 import com.hbm.machine.MachinePort;
+import com.hbm.machine.MachineUpgrades;
 import com.hbm.menu.OilDrillMenu;
 import com.hbm.menu.slot.FluidContainerSlot;
 import com.hbm.registry.HbmBlocks;
@@ -26,6 +27,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
+import org.jetbrains.annotations.Nullable;
+
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -46,6 +49,8 @@ public abstract class AbstractOilDrillBlockEntity extends AbstractJobMachineBloc
     private static final int MAX_BLAST_RESISTANCE = 1_000;
     private static final int MAX_DEPOSIT_SIZE = 10_000;
     private static final int GAS_BURNED = 50;
+    private static final int OIL_PER_BEDROCK = 100;
+    private static final int GAS_PER_BEDROCK = 10;
     private static final int PUMP_INTERVAL = 10;
 
     /** What the drill ran into last. The menu shows it as a light. */
@@ -57,10 +62,14 @@ public abstract class AbstractOilDrillBlockEntity extends AbstractJobMachineBloc
         FINISHED
     }
 
+    /** What the machine needs to pump, or null. */
+    @Nullable
+    protected final HbmFluidTank solution;
     private final HbmFluidTank oil = new HbmFluidTank(TANK_CAPACITY).setChangeListener(this::setChanged);
     private final HbmFluidTank gas = new HbmFluidTank(TANK_CAPACITY).setChangeListener(this::setChanged);
-    private final List<HbmFluidTank> tanks = List.of(oil, gas);
-    private final IFluidHandler fluidHandler = new MachineFluidHandler(List.of(), tanks);
+    private final List<HbmFluidTank> products = List.of(oil, gas);
+    private final List<HbmFluidTank> tanks;
+    private final IFluidHandler fluidHandler;
     private final int oilPerBlock;
     private final int gasPerBlock;
     private Status status = Status.WORKING;
@@ -69,7 +78,18 @@ public abstract class AbstractOilDrillBlockEntity extends AbstractJobMachineBloc
     protected AbstractOilDrillBlockEntity(
         BlockEntityType<?> type, BlockPos pos, BlockState blockState, int maxPower, int consumption, int interval, int oilPerBlock, int gasPerBlock
     ) {
-        super(type, pos, blockState, SLOT_COUNT, maxPower);
+        this(type, pos, blockState, SLOT_COUNT, maxPower, consumption, interval, oilPerBlock, gasPerBlock, null);
+    }
+
+    /** For machines with additional slots, which hold upgrades. */
+    protected AbstractOilDrillBlockEntity(
+        BlockEntityType<?> type, BlockPos pos, BlockState blockState, int slotCount, int maxPower, int consumption, int interval,
+        int oilPerBlock, int gasPerBlock, @Nullable HbmFluidTank solution
+    ) {
+        super(type, pos, blockState, slotCount, maxPower);
+        this.solution = solution;
+        tanks = solution == null ? products : List.of(oil, gas, solution);
+        fluidHandler = new MachineFluidHandler(solution == null ? List.of() : List.of(solution), products);
         this.consumption = consumption;
         this.maxProgress = interval;
         this.oilPerBlock = oilPerBlock;
@@ -87,6 +107,19 @@ public abstract class AbstractOilDrillBlockEntity extends AbstractJobMachineBloc
     @Override
     public final IFluidHandler getFluidHandler() {
         return fluidHandler;
+    }
+
+    /** Sets how fast the machine works and what it uses. */
+    protected void applyUpgrades() {
+    }
+
+    /** Called whenever a block of oil was pumped. */
+    protected void onPumped() {
+    }
+
+    /** Whether the machine gets oil out of bedrock. That never runs out, but there is less of it. */
+    protected boolean pumpsBedrock() {
+        return false;
     }
 
     private boolean burnsGas() {
@@ -115,13 +148,14 @@ public abstract class AbstractOilDrillBlockEntity extends AbstractJobMachineBloc
         if (changed) {
             setChanged();
         }
+        applyUpgrades();
         tickJob();
         if (burnsGas()) {
             gas.drain(GAS_BURNED, IFluidHandler.FluidAction.EXECUTE);
         }
         if (level.getGameTime() % PUMP_INTERVAL == 0) {
             Direction facing = getBlockState().getValue(AbstractMultiblockMachineBlock.FACING);
-            tanks.forEach(tank -> MachinePort.pushFluid(level, worldPosition, facing, ports(), tank));
+            products.forEach(tank -> MachinePort.pushFluid(level, worldPosition, facing, ports(), tank));
         }
         if (working != (shownStatus() == Status.WORKING)) {
             working = !working;
@@ -130,7 +164,7 @@ public abstract class AbstractOilDrillBlockEntity extends AbstractJobMachineBloc
     }
 
     @Override
-    protected final boolean hasInputs() {
+    protected boolean hasInputs() {
         return true;
     }
 
@@ -152,7 +186,7 @@ public abstract class AbstractOilDrillBlockEntity extends AbstractJobMachineBloc
             if (state.is(HbmBlocks.OIL_PIPE.get())) {
                 continue;
             }
-            if (state.is(HbmBlocks.ORE_OIL.get()) || state.is(HbmBlocks.ORE_OIL_EMPTY.get())) {
+            if (state.is(HbmBlocks.ORE_OIL.get()) || state.is(HbmBlocks.ORE_OIL_EMPTY.get()) || isBedrockOil(state)) {
                 return pump(pos.immutable()) ? Status.WORKING : Status.FINISHED;
             }
             if (state.canBeReplaced() || state.getBlock().getExplosionResistance() < MAX_BLAST_RESISTANCE) {
@@ -165,6 +199,10 @@ public abstract class AbstractOilDrillBlockEntity extends AbstractJobMachineBloc
         return Status.FINISHED;
     }
 
+    private boolean isBedrockOil(BlockState state) {
+        return pumpsBedrock() && state.is(HbmBlocks.ORE_BEDROCK_OIL.get());
+    }
+
     /** Takes one block of oil from anywhere in the deposit that the pipe has reached. */
     private boolean pump(BlockPos start) {
         List<BlockPos> full = new ArrayList<>();
@@ -173,7 +211,7 @@ public abstract class AbstractOilDrillBlockEntity extends AbstractJobMachineBloc
         while (!queue.isEmpty() && seen.size() < MAX_DEPOSIT_SIZE) {
             BlockPos pos = queue.remove();
             BlockState state = level.getBlockState(pos);
-            if (state.is(HbmBlocks.ORE_OIL.get())) {
+            if (state.is(HbmBlocks.ORE_OIL.get()) || isBedrockOil(state)) {
                 full.add(pos);
             } else if (state.is(HbmBlocks.ORE_OIL_EMPTY.get())) {
                 for (Direction direction : Direction.values()) {
@@ -187,16 +225,23 @@ public abstract class AbstractOilDrillBlockEntity extends AbstractJobMachineBloc
         if (full.isEmpty()) {
             return false;
         }
-        level.setBlock(full.get(level.random.nextInt(full.size())), HbmBlocks.ORE_OIL_EMPTY.get().defaultBlockState(), Block.UPDATE_ALL);
-        oil.fill(new FluidStack(HbmFluids.OIL.source().get(), oilPerBlock), IFluidHandler.FluidAction.EXECUTE);
-        gas.fill(new FluidStack(HbmFluids.GAS.source().get(), gasPerBlock + level.random.nextInt(401)), IFluidHandler.FluidAction.EXECUTE);
+        BlockPos pumped = full.get(level.random.nextInt(full.size()));
+        boolean bedrock = isBedrockOil(level.getBlockState(pumped));
+        if (!bedrock) {
+            level.setBlock(pumped, HbmBlocks.ORE_OIL_EMPTY.get().defaultBlockState(), Block.UPDATE_ALL);
+        }
+        int oilAmount = bedrock ? OIL_PER_BEDROCK : oilPerBlock;
+        int gasAmount = bedrock ? GAS_PER_BEDROCK + level.random.nextInt(50) : gasPerBlock + level.random.nextInt(401);
+        oil.fill(new FluidStack(HbmFluids.OIL.source().get(), oilAmount), IFluidHandler.FluidAction.EXECUTE);
+        gas.fill(new FluidStack(HbmFluids.GAS.source().get(), gasAmount), IFluidHandler.FluidAction.EXECUTE);
+        onPumped();
         level.playSound(null, worldPosition, SoundEvents.GENERIC_SWIM, SoundSource.BLOCKS, 2.0F, 0.5F);
         return true;
     }
 
     @Override
     protected final boolean canInsert(int slot) {
-        return slot != SLOT_OIL_FILLED && slot != SLOT_GAS_FILLED;
+        return slot < SLOT_COUNT && slot != SLOT_OIL_FILLED && slot != SLOT_GAS_FILLED;
     }
 
     @Override
@@ -210,12 +255,12 @@ public abstract class AbstractOilDrillBlockEntity extends AbstractJobMachineBloc
             case SLOT_BATTERY -> HbmEnergyHelper.canDischargeIntoMachine(stack);
             case SLOT_OIL_CONTAINER, SLOT_GAS_CONTAINER -> FluidContainerSlot.hasFluidHandler(stack);
             case SLOT_IGNITER -> stack.is(HbmItems.FUSE.get());
-            default -> false;
+            default -> slot >= SLOT_COUNT && MachineUpgrades.isUpgrade(stack);
         };
     }
 
     @Override
-    protected final AbstractContainerMenu createMenu(int containerId, Inventory inventory) {
+    protected AbstractContainerMenu createMenu(int containerId, Inventory inventory) {
         return new OilDrillMenu(containerId, inventory, this, menuData);
     }
 
@@ -228,6 +273,9 @@ public abstract class AbstractOilDrillBlockEntity extends AbstractJobMachineBloc
     protected final void saveTankData(CompoundTag tag, HolderLookup.Provider registries) {
         tag.put("oil", oil.save(registries, new CompoundTag()));
         tag.put("gas", gas.save(registries, new CompoundTag()));
+        if (solution != null) {
+            tag.put("solution", solution.save(registries, new CompoundTag()));
+        }
     }
 
     @Override
@@ -235,5 +283,8 @@ public abstract class AbstractOilDrillBlockEntity extends AbstractJobMachineBloc
         working = tag.getBoolean("working");
         oil.load(registries, tag.getCompound("oil"));
         gas.load(registries, tag.getCompound("gas"));
+        if (solution != null) {
+            solution.load(registries, tag.getCompound("solution"));
+        }
     }
 }

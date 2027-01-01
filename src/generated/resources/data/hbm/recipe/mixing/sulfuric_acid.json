@@ -1,0 +1,18 @@
+{
+  "type": "hbm:mixing",
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:acid",
+      "amount": 800
+    }
+  ],
+  "ingredient": {
+    "tag": "c:dusts/sulfur",
+    "count": 1
+  },
+  "result": {
+    "id": "hbm:sulfuric_acid",
+    "amount": 500
+  },
+  "duration": 50
+}

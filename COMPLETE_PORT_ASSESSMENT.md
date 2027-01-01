@@ -17,14 +17,14 @@ This replaces the 2026-11-03 section, which was written without a compiler.
   its GUIs. Armor, mobs, larger cable and pipe networks and most other GUIs have **not**
   been exercised in game.
 
-**Coverage:** 1,895 / 2,322 legacy item declarations (81.6%) and 537 / 990
-block declarations (54.2%) have a registered counterpart. **Registered does not
+**Coverage:** 1,896 / 2,322 legacy item declarations (81.7%) and 545 / 990
+block declarations (55.1%) have a registered counterpart. **Registered does not
 mean working:** most bulk-ported items are inert, and the large systems (guns,
 missiles, most machines, worldgen structures) are still missing.
 
-**Survival progression:** 1,220 of 2,580 mod items can now be obtained in
+**Survival progression:** 1,269 of 2,591 mod items can now be obtained in
 survival, up from 205 at the start of this session, according to a script that
-follows ores, drops and recipes. It is a static check, not a playthrough. 944
+follows ores, drops and recipes. It is a static check, not a playthrough. 867
 items have a recipe but are still out of reach. Silicon, microchips, the gas
 centrifuge and enriched uranium can now be made. What holds back most of the
 rest is schrabidium, neptunium and the other products of reactors and
@@ -72,8 +72,15 @@ particle machines.
   - Oil sand generates in deserts, and oil spots now kill the plants on them.
     Dead plants drop when cut with shears (they dropped nothing in the original,
     which made their acidizer recipe useless in survival).
-  - Not ported: fracking tower, coker and the other late oil
-    machines.
+  - **Late oil machines:** fracking tower, vacuum refinery (2 recipes), catalytic
+    reformer (8), hydrotreater (6), coker (28), liquefactor (25), solidifier (42)
+    and industrial mixer (35). In a scripted run each one made its product. The
+    fracking tower also pumps bedrock oil, which never runs out.
+  - The mixer has no identifier slot; the player clicks or scrolls through its
+    recipes instead. Its UU-matter mode is not ported.
+  - The vacuum refinery needs a bismoid chip and the reformer and hydrotreater
+    need a catalytic converter. Neither can be made in survival yet.
+  - The three cokes exist now, with their smelting, pressing and torch recipes.
   - Machine sounds are untested, as is connecting fluid ducts to most of these machines.
 - **Fluid containers:** canisters, gas tanks, cells, universal and lead fluid
   tanks and portable barrels hold any fluid they are allowed to, and machines

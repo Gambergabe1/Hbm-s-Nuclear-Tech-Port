@@ -1,0 +1,18 @@
+{
+  "type": "hbm:mixing",
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:coaloil",
+      "amount": 500
+    },
+    {
+      "fluid": "hbm:steam",
+      "amount": 500
+    }
+  ],
+  "result": {
+    "id": "hbm:syngas",
+    "amount": 1000
+  },
+  "duration": 50
+}

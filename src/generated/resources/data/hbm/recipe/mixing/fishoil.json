@@ -1,0 +1,12 @@
+{
+  "type": "hbm:mixing",
+  "ingredient": {
+    "tag": "minecraft:fishes",
+    "count": 1
+  },
+  "result": {
+    "id": "hbm:fishoil",
+    "amount": 100
+  },
+  "duration": 50
+}

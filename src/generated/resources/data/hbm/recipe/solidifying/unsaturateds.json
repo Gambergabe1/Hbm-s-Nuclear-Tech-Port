@@ -1,0 +1,11 @@
+{
+  "type": "hbm:solidifying",
+  "fluid": {
+    "fluid": "hbm:unsaturateds",
+    "amount": 300
+  },
+  "result": {
+    "id": "hbm:solid_fuel",
+    "count": 1
+  }
+}

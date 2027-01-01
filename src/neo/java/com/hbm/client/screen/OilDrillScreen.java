@@ -9,11 +9,18 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
-public final class OilDrillScreen extends AbstractPoweredMachineScreen<OilDrillMenu> {
+public class OilDrillScreen<T extends OilDrillMenu> extends AbstractPoweredMachineScreen<T> {
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "textures/gui/gui_well_large.png");
 
-    public OilDrillScreen(OilDrillMenu menu, Inventory playerInventory, Component title) {
-        super(menu, playerInventory, title, TEXTURE, 222, 8, 18, 52);
+    private final int gasLightY;
+
+    public OilDrillScreen(T menu, Inventory playerInventory, Component title) {
+        this(menu, playerInventory, title, TEXTURE, 89);
+    }
+
+    protected OilDrillScreen(T menu, Inventory playerInventory, Component title, ResourceLocation texture, int gasLightY) {
+        super(menu, playerInventory, title, texture, 222, 8, 18, 52);
+        this.gasLightY = gasLightY;
     }
 
     @Override
@@ -26,7 +33,7 @@ public final class OilDrillScreen extends AbstractPoweredMachineScreen<OilDrillM
             }
         }
         if (menu.getGasStatus() > 0) {
-            blitTexture(guiGraphics, 43, 89, 194 + 18 * menu.getGasStatus(), 52, 18, 18);
+            blitTexture(guiGraphics, 43, gasLightY, 194 + 18 * menu.getGasStatus(), 52, 18, 18);
         }
         for (int tank = 0; tank < 2; tank++) {
             renderFluid(guiGraphics, menu.getFluid(tank), leftPos + 80, topPos + 18 + 54 * tank, 34, 52, AbstractOilDrillBlockEntity.TANK_CAPACITY);
@@ -44,7 +51,7 @@ public final class OilDrillScreen extends AbstractPoweredMachineScreen<OilDrillM
         if (isHoveringArea(43, 17, 18, 18, mouseX, mouseY)) {
             guiGraphics.renderTooltip(font, Component.translatable("info.hbm.oil_drill.status" + menu.getStatus()), mouseX, mouseY);
         }
-        if (isHoveringArea(43, 89, 18, 18, mouseX, mouseY)) {
+        if (isHoveringArea(43, gasLightY, 18, 18, mouseX, mouseY)) {
             guiGraphics.renderTooltip(font, Component.translatable("info.hbm.oil_drill.gas" + menu.getGasStatus()), mouseX, mouseY);
         }
     }

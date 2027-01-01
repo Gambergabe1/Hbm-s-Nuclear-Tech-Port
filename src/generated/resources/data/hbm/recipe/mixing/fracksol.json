@@ -1,0 +1,22 @@
+{
+  "type": "hbm:mixing",
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:petroleum",
+      "amount": 100
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "ingredient": {
+    "tag": "c:dusts/sulfur",
+    "count": 1
+  },
+  "result": {
+    "id": "hbm:fracksol",
+    "amount": 1000
+  },
+  "duration": 20
+}

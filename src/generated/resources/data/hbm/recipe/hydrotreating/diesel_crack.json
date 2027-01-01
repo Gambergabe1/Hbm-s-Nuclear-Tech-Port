@@ -1,0 +1,21 @@
+{
+  "type": "hbm:hydrotreating",
+  "fluid": {
+    "fluid": "hbm:diesel_crack",
+    "amount": 100
+  },
+  "additive": {
+    "fluid": "hbm:hydrogen",
+    "amount": 10
+  },
+  "results": [
+    {
+      "id": "hbm:diesel",
+      "amount": 80
+    },
+    {
+      "id": "hbm:sourgas",
+      "amount": 30
+    }
+  ]
+}

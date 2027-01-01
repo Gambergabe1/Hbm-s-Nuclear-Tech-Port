@@ -1,22 +1,24 @@
 package com.hbm.world.feature;
 
 import com.hbm.block.DeadPlantBlock;
+import com.hbm.registry.HbmBlocks;
+import com.hbm.world.feature.config.OilSpotConfig;
+
+import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.FlowerBlock;
 import net.minecraft.world.level.block.TallGrassBlock;
-import org.jetbrains.annotations.Nullable;
-import com.hbm.registry.HbmBlocks;
-import com.hbm.world.feature.config.OilSpotConfig;
-import net.minecraft.core.BlockPos;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.Heightmap;
+
+import org.jetbrains.annotations.Nullable;
 
 public class OilSpotFeature extends Feature<OilSpotConfig> {
     public OilSpotFeature() {
@@ -41,17 +43,22 @@ public class OilSpotFeature extends Feature<OilSpotConfig> {
             if (Math.abs((rX >> 4) - (x >> 4)) > 1 || Math.abs((rZ >> 4) - (z >> 4)) > 1) {
                 continue;
             }
-            // The ground below plants and leaves.
-            BlockPos pos = new BlockPos(rX, world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, rX, rZ) - 1, rZ);
-            BlockState oily = pos.getY() < world.getMinBuildHeight() ? null : oilyGround(world.getBlockState(pos), random);
-            if (oily != null) {
-                // The plant goes first: it would not survive the change of its ground.
-                killPlant(world, pos.above(), random);
-                world.setBlock(pos, oily, 2);
-                placed = true;
-            }
+            placed |= spoil(world, rX, rZ, random);
         }
         return placed;
+    }
+
+    /** Turns the ground below plants and leaves oily. Returns whether it was something that can be spoiled. */
+    public static boolean spoil(WorldGenLevel world, int x, int z, RandomSource random) {
+        BlockPos pos = new BlockPos(x, world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1, z);
+        BlockState oily = pos.getY() < world.getMinBuildHeight() ? null : oilyGround(world.getBlockState(pos), random);
+        if (oily == null) {
+            return false;
+        }
+        // The plant goes first: it would not survive the change of its ground.
+        killPlant(world, pos.above(), random);
+        world.setBlock(pos, oily, 2);
+        return true;
     }
 
     @Nullable

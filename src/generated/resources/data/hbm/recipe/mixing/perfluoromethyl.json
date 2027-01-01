@@ -1,0 +1,22 @@
+{
+  "type": "hbm:mixing",
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:petroleum",
+      "amount": 1000
+    },
+    {
+      "fluid": "hbm:unsaturateds",
+      "amount": 500
+    }
+  ],
+  "ingredient": {
+    "tag": "c:dusts/fluorite",
+    "count": 1
+  },
+  "result": {
+    "id": "hbm:perfluoromethyl",
+    "amount": 1000
+  },
+  "duration": 20
+}

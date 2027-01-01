@@ -1,0 +1,10 @@
+{
+  "type": "hbm:liquefying",
+  "ingredient": {
+    "tag": "minecraft:fishes"
+  },
+  "result": {
+    "id": "hbm:fishoil",
+    "amount": 100
+  }
+}

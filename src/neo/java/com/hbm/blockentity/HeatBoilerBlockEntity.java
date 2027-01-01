@@ -52,15 +52,7 @@ public final class HeatBoilerBlockEntity extends AbstractTankMachineBlockEntity 
 
     private void pullHeat() {
         int previous = heat;
-        HeatSource source = HeatSource.below(level, worldPosition);
-        int difference = source == null ? 0 : source.getHeatStored() - heat;
-        if (difference > 0) {
-            int pulled = Math.min((int) Math.ceil(difference * DIFFUSION), MAX_HEAT - heat);
-            source.useUpHeat(pulled);
-            heat += pulled;
-        } else if (source == null || difference < 0) {
-            heat = Math.max(heat - Math.max(heat / 1_000, 1), 0);
-        }
+        heat = HeatSource.pull(level, worldPosition, heat, MAX_HEAT, DIFFUSION);
         if (heat != previous) {
             onTankChanged();
         }

@@ -1,0 +1,25 @@
+{
+  "type": "hbm:vacuum_distilling",
+  "fluid": {
+    "fluid": "hbm:oil_ds",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:heavyoil_vacuum",
+      "amount": 40
+    },
+    {
+      "id": "hbm:reformate",
+      "amount": 25
+    },
+    {
+      "id": "hbm:lightoil_vacuum",
+      "amount": 20
+    },
+    {
+      "id": "hbm:reformgas",
+      "amount": 15
+    }
+  ]
+}

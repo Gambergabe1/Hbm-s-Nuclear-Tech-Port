@@ -1,0 +1,18 @@
+{
+  "type": "hbm:mixing",
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 1800
+    }
+  ],
+  "ingredient": {
+    "tag": "c:dusts/saltpeter",
+    "count": 1
+  },
+  "result": {
+    "id": "hbm:coolant",
+    "amount": 2000
+  },
+  "duration": 50
+}

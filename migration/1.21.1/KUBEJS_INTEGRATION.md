@@ -7,7 +7,7 @@ KubeJS is optional. HBM has no compile-time dependency on it and runs without it
 Checked on a dedicated server with KubeJS 2101.7.2-build.382:
 
 - KubeJS loads alongside HBM.
-- Scripts can add recipes to all 22 HBM recipe types, and the recipes are present
+- Scripts can add recipes to all 29 HBM recipe types, and the recipes are present
   in the recipe manager afterwards:
 
   ```js
@@ -29,6 +29,14 @@ Checked on a dedicated server with KubeJS 2101.7.2-build.382:
     event.recipes.hbm.fractioning([Fluid.of('hbm:oil', 50)], Fluid.of('minecraft:water', 100))
     event.recipes.hbm.boiling(Fluid.of('hbm:steam', 100), Fluid.of('hbm:lubricant', 1), 200)
     event.recipes.hbm.heat_exchanging('10x minecraft:water', '1x minecraft:lava', 200)
+    // late oil machines; the last fluids of hydrotreating and coking are optional
+    event.recipes.hbm.vacuum_distilling([Fluid.of('minecraft:lava', 10)], Fluid.of('minecraft:water', 50))
+    event.recipes.hbm.reforming([Fluid.of('minecraft:lava', 10), Fluid.of('hbm:oil', 10)], Fluid.of('minecraft:water', 50))
+    event.recipes.hbm.hydrotreating([Fluid.of('minecraft:lava', 10)], Fluid.of('hbm:ender', 50), Fluid.of('hbm:steam', 5))
+    event.recipes.hbm.coking('minecraft:emerald', Fluid.of('minecraft:lava', 500), Fluid.of('hbm:oil', 50))
+    event.recipes.hbm.liquefying(Fluid.of('minecraft:lava', 10), 'minecraft:stick')
+    event.recipes.hbm.solidifying('2x minecraft:stick', Fluid.of('hbm:steam', 10))
+    event.recipes.hbm.mixing(Fluid.of('minecraft:lava', 10), [Fluid.of('minecraft:water', 50)], '2x minecraft:stick').duration(30)
     // anvil
     event.recipes.hbm.anvil_construction(['2x minecraft:diamond', 'minecraft:emerald'], ['10x minecraft:dirt', '#c:ingots/steel']).chances([1, 0.25]).tier(2)
     event.recipes.hbm.anvil_smithing('minecraft:netherite_ingot', '4x minecraft:gold_ingot', '4x minecraft:netherite_scrap').tier(3)
@@ -78,8 +86,19 @@ HBM recipe type needs one more JSON file there.
 - `turbine`: result, fluid, energy in HE made per run. For all steam turbines; the
   Leviathan only takes the four kinds of steam its lever can be set to.
 
-The fluid is the key of these seven types: a second recipe for the same fluid
+- `vacuum_distilling`: one fluid into 1 to 4 fluids.
+- `reforming`: one fluid into 1 to 3 fluids, with a catalytic converter in the machine.
+- `hydrotreating`: 1 or 2 fluids made, the fluid, and a second fluid such as hydrogen.
+- `coking`: result, fluid, and a fluid made on the side.
+- `solidifying`: result, fluid.
+
+The fluid is the key of these twelve types: a second recipe for the same fluid
 does not run, so remove the HBM one first.
+
+- `liquefying`: fluid made, one ingredient.
+- `mixing`: fluid made, up to 2 fluids, and one ingredient with a count. Both inputs
+  are optional. `.duration(ticks)` defaults to 100. The player picks the recipe on
+  the mixer, so several may make the same fluid; they are listed by id.
 
 - `anvil_construction`: up to 12 results and 12 ingredients. `.tier(n)` and
   `.maxTier(n)` limit the anvils, `.chances([...])` (0 to 1) makes results

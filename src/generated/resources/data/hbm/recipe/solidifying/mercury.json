@@ -1,0 +1,11 @@
+{
+  "type": "hbm:solidifying",
+  "fluid": {
+    "fluid": "hbm:mercury",
+    "amount": 125
+  },
+  "result": {
+    "id": "hbm:nugget_mercury",
+    "count": 1
+  }
+}

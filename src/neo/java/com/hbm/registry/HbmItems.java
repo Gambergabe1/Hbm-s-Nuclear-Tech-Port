@@ -1566,6 +1566,14 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> MACHINE_MINIRTG = ITEMS.registerSimpleBlockItem("machine_minirtg", HbmBlocks.MACHINE_MINIRTG);
     public static final DeferredItem<BlockItem> MACHINE_RTG = ITEMS.registerSimpleBlockItem("machine_rtg", HbmBlocks.MACHINE_RTG);
     public static final DeferredItem<BlockItem> RTG_POLONIUM = ITEMS.registerSimpleBlockItem("rtg_polonium", HbmBlocks.RTG_POLONIUM);
+    public static final DeferredItem<BlockItem> MACHINE_VACUUM_DISTILL = ITEMS.registerSimpleBlockItem("machine_vacuum_distill", HbmBlocks.MACHINE_VACUUM_DISTILL);
+    public static final DeferredItem<BlockItem> MACHINE_CATALYTIC_REFORMER = ITEMS.registerSimpleBlockItem("machine_catalytic_reformer", HbmBlocks.MACHINE_CATALYTIC_REFORMER);
+    public static final DeferredItem<BlockItem> MACHINE_HYDROTREATER = ITEMS.registerSimpleBlockItem("machine_hydrotreater", HbmBlocks.MACHINE_HYDROTREATER);
+    public static final DeferredItem<BlockItem> MACHINE_COKER = ITEMS.registerSimpleBlockItem("machine_coker", HbmBlocks.MACHINE_COKER);
+    public static final DeferredItem<BlockItem> MACHINE_LIQUEFACTOR = ITEMS.registerSimpleBlockItem("machine_liquefactor", HbmBlocks.MACHINE_LIQUEFACTOR);
+    public static final DeferredItem<BlockItem> MACHINE_SOLIDIFIER = ITEMS.registerSimpleBlockItem("machine_solidifier", HbmBlocks.MACHINE_SOLIDIFIER);
+    public static final DeferredItem<BlockItem> MACHINE_MIXER = ITEMS.registerSimpleBlockItem("machine_mixer", HbmBlocks.MACHINE_MIXER);
+    public static final DeferredItem<BlockItem> MACHINE_FRACKING_TOWER = ITEMS.registerSimpleBlockItem("machine_fracking_tower", HbmBlocks.MACHINE_FRACKING_TOWER);
     public static final DeferredItem<BlockItem> MACHINE_ARC_WELDER = ITEMS.registerSimpleBlockItem("machine_arc_welder", HbmBlocks.MACHINE_ARC_WELDER);
     public static final DeferredItem<BlockItem> MACHINE_WELL = ITEMS.registerSimpleBlockItem("machine_well", HbmBlocks.MACHINE_WELL);
     public static final DeferredItem<BlockItem> MACHINE_PUMPJACK = ITEMS.registerSimpleBlockItem("machine_pumpjack", HbmBlocks.MACHINE_PUMPJACK);
@@ -3254,6 +3262,9 @@ public final class HbmItems {
     public static final DeferredItem<Item> OIL_TAR_WOOD = registerFuelItem("oil_tar_wood", 500);
     public static final DeferredItem<Item> OIL_TAR_WAX = registerFuelItem("oil_tar_wax", 1000);
     public static final DeferredItem<Item> OIL_TAR_PARAFFIN = registerFuelItem("oil_tar_paraffin", 2000);
+    public static final DeferredItem<Item> COKE_COAL = registerFuelItem("coke_coal", 3200);
+    public static final DeferredItem<Item> COKE_LIGNITE = registerFuelItem("coke_lignite", 3200);
+    public static final DeferredItem<Item> COKE_PETROLEUM = registerFuelItem("coke_petroleum", 3200);
     public static final DeferredItem<Item> BRIQUETTE_LIGNITE = registerFuelItem("briquette_lignite", 1600);
     public static final DeferredItem<Item> CRYSTAL_COAL = registerFuelItem("crystal_coal", 6400);
     public static final DeferredItem<Item> ROD_THORIUM_FUEL = registerSingleStackControlItem("rod_thorium_fuel");

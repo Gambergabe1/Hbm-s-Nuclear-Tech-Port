@@ -13,6 +13,7 @@ public final class HbmParticleTypes {
 
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> COOLING_TOWER_SMALL = register("cooling_tower_small");
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> COOLING_TOWER_LARGE = register("cooling_tower_large");
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> COKER_SMOKE = register("coker_smoke");
 
     private HbmParticleTypes() {
     }

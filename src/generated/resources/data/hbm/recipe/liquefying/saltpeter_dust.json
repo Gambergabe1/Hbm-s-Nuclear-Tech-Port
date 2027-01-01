@@ -1,0 +1,10 @@
+{
+  "type": "hbm:liquefying",
+  "ingredient": {
+    "tag": "c:dusts/saltpeter"
+  },
+  "result": {
+    "id": "hbm:nitric_acid",
+    "amount": 250
+  }
+}

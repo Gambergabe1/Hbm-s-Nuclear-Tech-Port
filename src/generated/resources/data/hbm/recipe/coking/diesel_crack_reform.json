@@ -1,0 +1,15 @@
+{
+  "type": "hbm:coking",
+  "fluid": {
+    "fluid": "hbm:diesel_crack_reform",
+    "amount": 250
+  },
+  "result": {
+    "id": "hbm:coke_petroleum",
+    "count": 1
+  },
+  "byproduct": {
+    "id": "hbm:gas_coker",
+    "amount": 25
+  }
+}

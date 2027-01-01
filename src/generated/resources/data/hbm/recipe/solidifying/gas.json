@@ -1,0 +1,11 @@
+{
+  "type": "hbm:solidifying",
+  "fluid": {
+    "fluid": "hbm:gas",
+    "amount": 22000
+  },
+  "result": {
+    "id": "hbm:solid_fuel",
+    "count": 1
+  }
+}

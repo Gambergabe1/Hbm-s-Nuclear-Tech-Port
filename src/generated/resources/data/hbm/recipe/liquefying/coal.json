@@ -1,0 +1,10 @@
+{
+  "type": "hbm:liquefying",
+  "ingredient": {
+    "item": "minecraft:coal"
+  },
+  "result": {
+    "id": "hbm:coaloil",
+    "amount": 100
+  }
+}

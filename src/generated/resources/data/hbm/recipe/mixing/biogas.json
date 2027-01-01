@@ -1,0 +1,12 @@
+{
+  "type": "hbm:mixing",
+  "ingredient": {
+    "item": "hbm:biomass",
+    "count": 16
+  },
+  "result": {
+    "id": "hbm:biogas",
+    "amount": 4000
+  },
+  "duration": 200
+}

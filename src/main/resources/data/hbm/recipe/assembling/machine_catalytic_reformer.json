@@ -1,0 +1,42 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:cast_plates/steel",
+      "count": 12
+    },
+    {
+      "tag": "c:plates/copper",
+      "count": 8
+    },
+    {
+      "tag": "c:ingots/niobium",
+      "count": 8
+    },
+    {
+      "tag": "hbm:ingots/any_resistant_alloy",
+      "count": 4
+    },
+    {
+      "tag": "c:shells/steel",
+      "count": 3
+    },
+    {
+      "tag": "c:pipes/steel",
+      "count": 8
+    },
+    {
+      "item": "hbm:motor",
+      "count": 1
+    },
+    {
+      "item": "hbm:circuit_advanced",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_catalytic_reformer",
+    "count": 1
+  },
+  "duration": 200
+}

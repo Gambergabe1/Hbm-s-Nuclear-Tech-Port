@@ -10,6 +10,7 @@ import com.hbm.menu.BoilerMenu;
 import com.hbm.menu.BurnerPressMenu;
 import com.hbm.menu.CentrifugeMenu;
 import com.hbm.menu.ChemicalPlantMenu;
+import com.hbm.menu.CokerMenu;
 import com.hbm.menu.CombustionGeneratorMenu;
 import com.hbm.menu.CrateDeshMenu;
 import com.hbm.menu.CrateIronMenu;
@@ -21,8 +22,11 @@ import com.hbm.menu.ElectricFurnaceMenu;
 import com.hbm.menu.ElectricPressMenu;
 import com.hbm.menu.FluidBarrelMenu;
 import com.hbm.menu.FluidTankMenu;
+import com.hbm.menu.FrackingTowerMenu;
 import com.hbm.menu.GasCentrifugeMenu;
 import com.hbm.menu.GasFlareMenu;
+import com.hbm.menu.LiquidConverterMenu;
+import com.hbm.menu.MixerMenu;
 import com.hbm.menu.OilDrillMenu;
 import com.hbm.menu.RTGFurnaceMenu;
 import com.hbm.menu.RTGMenu;
@@ -109,6 +113,22 @@ public final class HbmMenuTypes {
         MENU_TYPES.register("machine_rtg_furnace_off", () -> new MenuType<>(RTGFurnaceMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<BoilerMenu>> MACHINE_BOILER_RTG =
         MENU_TYPES.register("machine_boiler_rtg_off", () -> new MenuType<>((id, inventory) -> new BoilerMenu(BoilerMenu.Kind.RTG, id, inventory), FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<RefineryMenu>> MACHINE_VACUUM_DISTILL =
+        MENU_TYPES.register("machine_vacuum_distill", () -> new MenuType<>((id, inventory) -> new RefineryMenu(RefineryMenu.Kind.VACUUM_DISTILLERY, id, inventory), FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<RefineryMenu>> MACHINE_CATALYTIC_REFORMER =
+        MENU_TYPES.register("machine_catalytic_reformer", () -> new MenuType<>((id, inventory) -> new RefineryMenu(RefineryMenu.Kind.CATALYTIC_REFORMER, id, inventory), FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<RefineryMenu>> MACHINE_HYDROTREATER =
+        MENU_TYPES.register("machine_hydrotreater", () -> new MenuType<>((id, inventory) -> new RefineryMenu(RefineryMenu.Kind.HYDROTREATER, id, inventory), FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<CokerMenu>> MACHINE_COKER =
+        MENU_TYPES.register("machine_coker", () -> new MenuType<>(CokerMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<LiquidConverterMenu>> MACHINE_LIQUEFACTOR =
+        MENU_TYPES.register("machine_liquefactor", () -> new MenuType<>((id, inventory) -> new LiquidConverterMenu(LiquidConverterMenu.Kind.LIQUEFACTOR, id, inventory), FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<LiquidConverterMenu>> MACHINE_SOLIDIFIER =
+        MENU_TYPES.register("machine_solidifier", () -> new MenuType<>((id, inventory) -> new LiquidConverterMenu(LiquidConverterMenu.Kind.SOLIDIFIER, id, inventory), FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<MixerMenu>> MACHINE_MIXER =
+        MENU_TYPES.register("machine_mixer", () -> new MenuType<>(MixerMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<FrackingTowerMenu>> MACHINE_FRACKING_TOWER =
+        MENU_TYPES.register("machine_fracking_tower", () -> new MenuType<>(FrackingTowerMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<ArcWelderMenu>> MACHINE_ARC_WELDER =
         MENU_TYPES.register("machine_arc_welder", () -> new MenuType<>(ArcWelderMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<SolderingStationMenu>> MACHINE_SOLDERING_STATION =
@@ -116,7 +136,7 @@ public final class HbmMenuTypes {
     public static final DeferredHolder<MenuType<?>, MenuType<OilDrillMenu>> OIL_DRILL =
         MENU_TYPES.register("oil_drill", () -> new MenuType<>(OilDrillMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<RefineryMenu>> MACHINE_REFINERY =
-        MENU_TYPES.register("machine_refinery", () -> new MenuType<>(RefineryMenu::new, FeatureFlags.DEFAULT_FLAGS));
+        MENU_TYPES.register("machine_refinery", () -> new MenuType<>((id, inventory) -> new RefineryMenu(RefineryMenu.Kind.REFINERY, id, inventory), FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<GasFlareMenu>> MACHINE_FLARE =
         MENU_TYPES.register("machine_flare", () -> new MenuType<>(GasFlareMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<CrucibleMenu>> MACHINE_CRUCIBLE =

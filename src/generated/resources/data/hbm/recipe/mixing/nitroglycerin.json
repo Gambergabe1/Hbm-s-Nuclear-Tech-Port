@@ -1,0 +1,18 @@
+{
+  "type": "hbm:mixing",
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:petroleum",
+      "amount": 1000
+    },
+    {
+      "fluid": "hbm:nitric_acid",
+      "amount": 1000
+    }
+  ],
+  "result": {
+    "id": "hbm:nitroglycerin",
+    "amount": 1000
+  },
+  "duration": 20
+}

@@ -1,0 +1,14 @@
+{
+  "type": "hbm:mixing",
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:naphtha",
+      "amount": 1000
+    }
+  ],
+  "result": {
+    "id": "hbm:gasoline",
+    "amount": 800
+  },
+  "duration": 40
+}

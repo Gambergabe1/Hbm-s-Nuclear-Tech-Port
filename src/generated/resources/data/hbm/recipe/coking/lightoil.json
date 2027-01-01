@@ -1,0 +1,15 @@
+{
+  "type": "hbm:coking",
+  "fluid": {
+    "fluid": "hbm:lightoil",
+    "amount": 370
+  },
+  "result": {
+    "id": "hbm:coke_petroleum",
+    "count": 1
+  },
+  "byproduct": {
+    "id": "hbm:gas_coker",
+    "amount": 37
+  }
+}

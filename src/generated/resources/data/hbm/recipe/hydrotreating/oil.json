@@ -1,0 +1,21 @@
+{
+  "type": "hbm:hydrotreating",
+  "fluid": {
+    "fluid": "hbm:oil",
+    "amount": 100
+  },
+  "additive": {
+    "fluid": "hbm:hydrogen",
+    "amount": 5
+  },
+  "results": [
+    {
+      "id": "hbm:oil_ds",
+      "amount": 90
+    },
+    {
+      "id": "hbm:sourgas",
+      "amount": 15
+    }
+  ]
+}

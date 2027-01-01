@@ -1,0 +1,22 @@
+{
+  "type": "hbm:mixing",
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 1000
+    },
+    {
+      "fluid": "hbm:hydrogen",
+      "amount": 200
+    }
+  ],
+  "ingredient": {
+    "item": "hbm:pellet_charged",
+    "count": 1
+  },
+  "result": {
+    "id": "hbm:iongel",
+    "amount": 1000
+  },
+  "duration": 50
+}

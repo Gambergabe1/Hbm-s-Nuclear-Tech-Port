@@ -104,6 +104,14 @@ public final class HbmCapabilityEvents {
         registerLargeMachine(event, HbmBlocks.MACHINE_GASCENT.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_SOLDERING_STATION.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_ARC_WELDER.get());
+        registerLargeMachine(event, HbmBlocks.MACHINE_FRACKING_TOWER.get());
+        registerLargeMachine(event, HbmBlocks.MACHINE_MIXER.get());
+        registerLargeMachine(event, HbmBlocks.MACHINE_SOLIDIFIER.get());
+        registerLargeMachine(event, HbmBlocks.MACHINE_LIQUEFACTOR.get());
+        registerLargeMachine(event, HbmBlocks.MACHINE_COKER.get());
+        registerLargeMachine(event, HbmBlocks.MACHINE_HYDROTREATER.get());
+        registerLargeMachine(event, HbmBlocks.MACHINE_CATALYTIC_REFORMER.get());
+        registerLargeMachine(event, HbmBlocks.MACHINE_VACUUM_DISTILL.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_FLUIDTANK.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_LARGE_TURBINE.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_CRYSTALLIZER.get());

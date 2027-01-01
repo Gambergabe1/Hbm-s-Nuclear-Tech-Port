@@ -1,0 +1,14 @@
+{
+  "type": "hbm:mixing",
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:oxygen",
+      "amount": 250
+    }
+  ],
+  "result": {
+    "id": "hbm:xenon",
+    "amount": 50
+  },
+  "duration": 20
+}

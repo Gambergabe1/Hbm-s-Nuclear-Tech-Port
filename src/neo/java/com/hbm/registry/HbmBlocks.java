@@ -11,8 +11,10 @@ import com.hbm.block.BlastFurnaceExtensionBlock;
 import com.hbm.block.BoilerBlock;
 import com.hbm.block.BurnerPressBlock;
 import com.hbm.block.CatalyticCrackerBlock;
+import com.hbm.block.CatalyticReformerBlock;
 import com.hbm.block.CentrifugeBlock;
 import com.hbm.block.ChemicalPlantBlock;
+import com.hbm.block.CokerBlock;
 import com.hbm.block.CombustionGeneratorBlock;
 import com.hbm.block.CondenserBlock;
 import com.hbm.block.ConnectedCableBlock;
@@ -32,6 +34,7 @@ import com.hbm.block.EnergyCableSwitchBlock;
 import com.hbm.block.FluidBarrelBlock;
 import com.hbm.block.FluidDuctBlock;
 import com.hbm.block.FluidTankBlock;
+import com.hbm.block.FrackingTowerBlock;
 import com.hbm.block.FractionSpacerBlock;
 import com.hbm.block.FractionTowerBlock;
 import com.hbm.block.GasBlock;
@@ -41,11 +44,14 @@ import com.hbm.block.GeothermalGeneratorBlock;
 import com.hbm.block.GrateBlock;
 import com.hbm.block.HeatBoilerBlock;
 import com.hbm.block.HorizontalDecoBlock;
+import com.hbm.block.HydrotreaterBlock;
 import com.hbm.block.IronCrateBlock;
 import com.hbm.block.IsotopeCellBlock;
 import com.hbm.block.LargeCoolingTowerBlock;
 import com.hbm.block.LargeTurbineBlock;
 import com.hbm.block.LeviathanTurbineBlock;
+import com.hbm.block.LiquefactorBlock;
+import com.hbm.block.MixerBlock;
 import com.hbm.block.OilDerrickBlock;
 import com.hbm.block.PoweredCondenserBlock;
 import com.hbm.block.PumpjackBlock;
@@ -57,9 +63,11 @@ import com.hbm.block.RefineryBlock;
 import com.hbm.block.SafeBlock;
 import com.hbm.block.ShredderBlock;
 import com.hbm.block.SolderingStationBlock;
+import com.hbm.block.SolidifierBlock;
 import com.hbm.block.SteelCrateBlock;
 import com.hbm.block.TransformerChargerBlock;
 import com.hbm.block.TurbineBlock;
+import com.hbm.block.VacuumDistilleryBlock;
 import com.hbm.block.foundry.CrucibleBlock;
 import com.hbm.block.foundry.FoundryChannelBlock;
 import com.hbm.block.foundry.FoundryMoldBlock;
@@ -793,6 +801,86 @@ public final class HbmBlocks {
                 .noOcclusion(),
             2_500,
             50_000
+        )
+    );
+    public static final DeferredBlock<VacuumDistilleryBlock> MACHINE_VACUUM_DISTILL = BLOCKS.register(
+        "machine_vacuum_distill",
+        () -> new VacuumDistilleryBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 20.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<CatalyticReformerBlock> MACHINE_CATALYTIC_REFORMER = BLOCKS.register(
+        "machine_catalytic_reformer",
+        () -> new CatalyticReformerBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<HydrotreaterBlock> MACHINE_HYDROTREATER = BLOCKS.register(
+        "machine_hydrotreater",
+        () -> new HydrotreaterBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<CokerBlock> MACHINE_COKER = BLOCKS.register(
+        "machine_coker",
+        () -> new CokerBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<LiquefactorBlock> MACHINE_LIQUEFACTOR = BLOCKS.register(
+        "machine_liquefactor",
+        () -> new LiquefactorBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(10.0F, 20.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<SolidifierBlock> MACHINE_SOLIDIFIER = BLOCKS.register(
+        "machine_solidifier",
+        () -> new SolidifierBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(10.0F, 20.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<MixerBlock> MACHINE_MIXER = BLOCKS.register(
+        "machine_mixer",
+        () -> new MixerBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<FrackingTowerBlock> MACHINE_FRACKING_TOWER = BLOCKS.register(
+        "machine_fracking_tower",
+        () -> new FrackingTowerBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 100.0F)
+                .sound(SoundType.METAL)
         )
     );
     public static final DeferredBlock<ArcWelderBlock> MACHINE_ARC_WELDER = BLOCKS.register(

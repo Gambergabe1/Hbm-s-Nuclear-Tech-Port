@@ -1,0 +1,38 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:cast_plates/steel",
+      "count": 16
+    },
+    {
+      "tag": "c:plates/copper",
+      "count": 16
+    },
+    {
+      "tag": "hbm:ingots/any_resistant_alloy",
+      "count": 4
+    },
+    {
+      "item": "hbm:sphere_steel",
+      "count": 1
+    },
+    {
+      "tag": "c:pipes/steel",
+      "count": 12
+    },
+    {
+      "item": "hbm:motor_desh",
+      "count": 3
+    },
+    {
+      "item": "hbm:circuit_chip_bismoid",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_vacuum_distill",
+    "count": 1
+  },
+  "duration": 200
+}

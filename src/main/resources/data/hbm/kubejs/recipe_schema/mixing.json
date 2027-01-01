@@ -1,0 +1,35 @@
+{
+	"keys": [
+		{
+			"name": "result",
+			"role": "output",
+			"type": "fluid_stack"
+		},
+		{
+			"name": "fluid_ingredients",
+			"role": "input",
+			"type": {
+				"type": "list",
+				"component": "flat_sized_fluid_ingredient",
+				"min": 0,
+				"max": 2
+			},
+			"optional": []
+		},
+		{
+			"name": "ingredient",
+			"role": "input",
+			"type": "flat_sized_ingredient",
+			"default_optional": true
+		},
+		{
+			"name": "duration",
+			"role": "other",
+			"type": "ticks",
+			"optional": 100
+		}
+	],
+	"unique": [
+		"result"
+	]
+}
