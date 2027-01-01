@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crystallizing",
+  "ingredient": {
+    "item": "hbm:ore_tikite"
+  },
+  "fluid": {
+    "fluid": "hbm:sulfuric_acid",
+    "amount": 500
+  },
+  "result": {
+    "id": "hbm:crystal_trixite",
+    "count": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crystallizing",
+  "ingredient": {
+    "item": "minecraft:rotten_flesh"
+  },
+  "fluid": {
+    "fluid": "hbm:acid",
+    "amount": 500
+  },
+  "result": {
+    "id": "minecraft:leather",
+    "count": 1
+  }
+}

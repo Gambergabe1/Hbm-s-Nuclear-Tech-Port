@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crystallizing",
+  "ingredient": {
+    "tag": "c:storage_blocks/coal"
+  },
+  "fluid": {
+    "fluid": "hbm:acid",
+    "amount": 500
+  },
+  "result": {
+    "id": "hbm:block_graphite",
+    "count": 1
+  }
+}

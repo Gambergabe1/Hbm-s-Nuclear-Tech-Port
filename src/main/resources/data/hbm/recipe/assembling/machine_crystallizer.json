@@ -1,0 +1,34 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:welded_plates/steel",
+      "count": 2
+    },
+    {
+      "tag": "c:shells/titanium",
+      "count": 3
+    },
+    {
+      "tag": "c:ingots/desh",
+      "count": 4
+    },
+    {
+      "item": "hbm:motor",
+      "count": 1
+    },
+    {
+      "item": "hbm:circuit_basic",
+      "count": 2
+    },
+    {
+      "item": "hbm:blades_advanced_alloy",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_crystallizer",
+    "count": 1
+  },
+  "duration": 200
+}

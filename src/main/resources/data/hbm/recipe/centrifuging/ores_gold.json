@@ -1,8 +1,13 @@
 {
   "type": "hbm:centrifuging",
-  "ingredient": {
-    "tag": "c:ores/gold"
-  },
+  "ingredient": [
+    {
+      "tag": "c:ores/gold"
+    },
+    {
+      "tag": "c:raw_materials/gold"
+    }
+  ],
   "results": [
     {
       "id": "hbm:powder_gold",

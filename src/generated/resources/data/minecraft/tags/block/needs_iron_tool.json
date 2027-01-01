@@ -38,6 +38,7 @@
     "hbm:machine_flare",
     "hbm:heater_firebox",
     "hbm:machine_crucible",
+    "hbm:machine_crystallizer",
     "hbm:machine_arc_welder",
     "hbm:heater_oven",
     "hbm:heater_electric",

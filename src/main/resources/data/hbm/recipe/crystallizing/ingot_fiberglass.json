@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crystallizing",
+  "ingredient": {
+    "tag": "c:sands"
+  },
+  "fluid": {
+    "fluid": "hbm:acid",
+    "amount": 500
+  },
+  "result": {
+    "id": "hbm:ingot_fiberglass",
+    "count": 1
+  }
+}

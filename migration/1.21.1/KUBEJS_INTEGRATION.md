@@ -7,7 +7,7 @@ KubeJS is optional. HBM has no compile-time dependency on it and runs without it
 Checked on a dedicated server with KubeJS 2101.7.2-build.382:
 
 - KubeJS loads alongside HBM.
-- Scripts can add recipes to all 19 HBM recipe types, and the recipes are present
+- Scripts can add recipes to all 20 HBM recipe types, and the recipes are present
   in the recipe manager afterwards:
 
   ```js
@@ -34,6 +34,8 @@ Checked on a dedicated server with KubeJS 2101.7.2-build.382:
     event.recipes.hbm.anvil_smithing('minecraft:netherite_ingot', '4x minecraft:gold_ingot', '4x minecraft:netherite_scrap').tier(3)
     // arc welder
     event.recipes.hbm.welding('2x minecraft:diamond', ['4x minecraft:iron_ingot', '#minecraft:planks'], Fluid.of('minecraft:water', 500)).duration(40).power(300)
+    // ore acidizer
+    event.recipes.hbm.crystallizing('2x minecraft:diamond', 'minecraft:stick', Fluid.of('minecraft:water', 300)).duration(40)
     // foundry; 144 is one ingot
     event.recipes.hbm.crucible_smelting([{ material: 'hbm:gold', amount: 1152 }], 'minecraft:golden_apple')
     event.recipes.hbm.crucible_alloying([{ material: 'hbm:steel', amount: 16 }], [{ material: 'hbm:gold', amount: 8 }, { material: 'hbm:iron', amount: 8 }]).interval(4)
@@ -84,6 +86,7 @@ does not run, so remove the HBM one first.
   left stack.
 - `welding`: up to 3 ingredients and an optional fluid. `.duration(ticks)`
   defaults to 100 and `.power(energy per tick)` to 1000.
+- `crystallizing`: result, one ingredient, fluid. `.duration(ticks)` defaults to 600.
 - `crucible_smelting`: metals, then the item that melts into them. If several
   recipes take an item, the one with the fewest matching items runs.
 - `crucible_alloying`: metals made, metals used; runs every `.interval(ticks)`.

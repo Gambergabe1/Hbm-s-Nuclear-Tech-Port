@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crystallizing",
+  "ingredient": {
+    "tag": "c:ores/titanium"
+  },
+  "fluid": {
+    "fluid": "hbm:sulfuric_acid",
+    "amount": 500
+  },
+  "result": {
+    "id": "hbm:crystal_titanium",
+    "count": 1
+  }
+}

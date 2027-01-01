@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crystallizing",
+  "ingredient": {
+    "item": "minecraft:cobblestone"
+  },
+  "fluid": {
+    "fluid": "hbm:acid",
+    "amount": 500
+  },
+  "result": {
+    "id": "hbm:reinforced_stone",
+    "count": 1
+  }
+}

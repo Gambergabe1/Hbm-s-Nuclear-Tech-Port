@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crystallizing",
+  "ingredient": {
+    "tag": "c:dusts/emerald"
+  },
+  "fluid": {
+    "fluid": "hbm:acid",
+    "amount": 500
+  },
+  "result": {
+    "id": "minecraft:emerald",
+    "count": 1
+  }
+}

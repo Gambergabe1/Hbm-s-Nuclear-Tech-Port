@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crystallizing",
+  "ingredient": {
+    "item": "hbm:powder_impure_osmiridium"
+  },
+  "fluid": {
+    "fluid": "hbm:schrabidic",
+    "amount": 1000
+  },
+  "result": {
+    "id": "hbm:crystal_osmiridium",
+    "count": 1
+  }
+}

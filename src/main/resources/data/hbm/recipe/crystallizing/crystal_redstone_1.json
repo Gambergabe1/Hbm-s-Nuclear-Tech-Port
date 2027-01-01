@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crystallizing",
+  "ingredient": {
+    "item": "hbm:powder_lithium"
+  },
+  "fluid": {
+    "fluid": "hbm:heatingoil",
+    "amount": 4000
+  },
+  "result": {
+    "id": "hbm:crystal_redstone",
+    "count": 1
+  }
+}

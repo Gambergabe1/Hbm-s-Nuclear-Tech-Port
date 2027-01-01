@@ -27,6 +27,7 @@ public class OilBubbleFeature extends Feature<OilBubbleConfig> {
         int r2 = radius * radius;
         int r22 = r2 / 2;
         boolean placed = false;
+        BlockState ore = config.block().orElseGet(HbmBlocks.ORE_OIL).defaultBlockState();
 
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for(int xx = -radius; xx < radius; xx++) {
@@ -38,11 +39,12 @@ public class OilBubbleFeature extends Feature<OilBubbleConfig> {
                 for(int zz = -radius; zz < radius; zz++) {
                     int Z = zz + z;
                     int ZZ = YY + zz * zz;
-                    if(ZZ < r22) {
+                    // Features may only reach into the chunks next to their own.
+                    if(ZZ < r22 && Math.abs((X >> 4) - (x >> 4)) <= 1 && Math.abs((Z >> 4) - (z >> 4)) <= 1) {
                         pos.set(X, Y, Z);
                         BlockState stateAtPos = world.getBlockState(pos);
-                        if(stateAtPos.is(BlockTags.STONE_ORE_REPLACEABLES) || stateAtPos.is(BlockTags.DEEPSLATE_ORE_REPLACEABLES)) {
-                            world.setBlock(pos, HbmBlocks.ORE_OIL.get().defaultBlockState(), 3);
+                        if(isReplaceable(config, stateAtPos)) {
+                            world.setBlock(pos, ore, 3);
                             placed = true;
                         }
                     }
@@ -50,5 +52,9 @@ public class OilBubbleFeature extends Feature<OilBubbleConfig> {
             }
         }
         return placed;
+    }
+
+    private static boolean isReplaceable(OilBubbleConfig config, BlockState state) {
+        return config.replaceable().map(state::is).orElseGet(() -> state.is(BlockTags.STONE_ORE_REPLACEABLES) || state.is(BlockTags.DEEPSLATE_ORE_REPLACEABLES));
     }
 }

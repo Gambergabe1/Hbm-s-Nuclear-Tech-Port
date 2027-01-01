@@ -1,8 +1,13 @@
 {
   "type": "hbm:centrifuging",
-  "ingredient": {
-    "tag": "c:ores/copper"
-  },
+  "ingredient": [
+    {
+      "tag": "c:ores/copper"
+    },
+    {
+      "tag": "c:raw_materials/copper"
+    }
+  ],
   "results": [
     {
       "id": "hbm:powder_copper",

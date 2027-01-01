@@ -17,18 +17,22 @@ This replaces the 2026-11-03 section, which was written without a compiler.
   its GUIs. Armor, mobs, cables, fluid ducts and most other GUIs have **not**
   been exercised in game.
 
-**Coverage:** 1,894 / 2,322 legacy item declarations (81.6%) and 511 / 990
-block declarations (51.6%) have a registered counterpart. **Registered does not
+**Coverage:** 1,895 / 2,322 legacy item declarations (81.6%) and 517 / 990
+block declarations (52.2%) have a registered counterpart. **Registered does not
 mean working:** most bulk-ported items are inert, and the large systems (guns,
 missiles, most machines, worldgen structures) are still missing.
 
-**Survival progression:** 1,106 of 2,536 mod items can now be obtained in
+**Survival progression:** 1,195 of 2,558 mod items can now be obtained in
 survival, up from 205 at the start of this session, according to a script that
-follows ores, drops and recipes. It is a static check, not a playthrough. 981
+follows ores, drops and recipes. It is a static check, not a playthrough. 942
 items have a recipe but are still out of reach. Silicon, microchips, the gas
 centrifuge and enriched uranium can now be made. What holds back most of the
 rest is schrabidium, neptunium and the other products of reactors and
-particle machines, and the unported crystallizer.
+particle machines.
+- **Ore acidizer** (crystallizer): 68 recipes, among them mercury and six
+  chemical dyes, from which the other ten are mixed. Like the centrifuge and shredder it also takes raw iron, gold and
+  copper, since those ores no longer drop themselves. The bedrock ore chain is
+  not ported.
 - **Foundry:** crucible on a heat source, channels, outlets with filter and
   redstone lock, shallow and deep basins, 24 molds and scraps. 76 metals, 659
   smelting, 14 alloying and 361 casting recipes, all data. Metal is drawn while
@@ -46,8 +50,11 @@ particle machines, and the unported crystallizer.
   - Oil deposits now generate as ore in stone and deepslate. In a test world,
     400 chunks held about 16 deposits. Before, the feature was there but placed
     no oil ore. Existing chunks do not change.
+  - Oil sand generates in deserts, and oil spots now kill the plants on them.
+    Dead plants drop when cut with shears (they dropped nothing in the original,
+    which made their acidizer recipe useless in survival).
   - Not ported: RTG boiler, fracking tower, coker and the other late oil
-    machines, and oil sand deposits.
+    machines.
   - Machine sounds are untested, as is connecting fluid ducts to these machines.
 - **Fluid containers:** canisters, gas tanks, cells, universal and lead fluid
   tanks and portable barrels hold any fluid they are allowed to, and machines

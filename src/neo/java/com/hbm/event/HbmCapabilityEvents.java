@@ -104,6 +104,7 @@ public final class HbmCapabilityEvents {
         registerLargeMachine(event, HbmBlocks.MACHINE_GASCENT.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_SOLDERING_STATION.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_ARC_WELDER.get());
+        registerLargeMachine(event, HbmBlocks.MACHINE_CRYSTALLIZER.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_WELL.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_PUMPJACK.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_REFINERY.get());

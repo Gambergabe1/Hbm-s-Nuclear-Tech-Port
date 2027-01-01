@@ -1,6 +1,7 @@
 {
-    "parent": "block/cross",
-    "textures": {
-        "cross": "hbm:blocks/plant_dead_grass"
-    }
+	"parent": "block/cross",
+	"textures": {
+		"cross": "hbm:blocks/plant_dead_grass"
+	},
+	"render_type": "minecraft:cutout"
 }

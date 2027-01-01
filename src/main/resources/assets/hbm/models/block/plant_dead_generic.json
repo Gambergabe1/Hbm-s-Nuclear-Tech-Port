@@ -1,6 +1,7 @@
 {
-    "parent": "block/cross",
-    "textures": {
-        "cross": "hbm:blocks/plant_dead_generic"
-    }
+	"parent": "block/cross",
+	"textures": {
+		"cross": "hbm:blocks/plant_dead_generic"
+	},
+	"render_type": "minecraft:cutout"
 }

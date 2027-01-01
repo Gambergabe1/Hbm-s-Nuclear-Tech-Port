@@ -313,6 +313,7 @@
     "hbm:foundry_basin",
     "hbm:foundry_channel",
     "hbm:foundry_outlet",
+    "hbm:machine_crystallizer",
     "hbm:machine_arc_welder",
     "hbm:heater_oven",
     "hbm:heater_electric",

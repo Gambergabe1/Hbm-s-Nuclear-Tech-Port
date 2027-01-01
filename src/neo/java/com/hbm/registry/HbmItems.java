@@ -1544,6 +1544,7 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> MACHINE_CENTRIFUGE = ITEMS.registerSimpleBlockItem("machine_centrifuge", HbmBlocks.MACHINE_CENTRIFUGE);
     public static final DeferredItem<BlockItem> MACHINE_GASCENT = ITEMS.registerSimpleBlockItem("machine_gascent", HbmBlocks.MACHINE_GASCENT);
     public static final DeferredItem<BlockItem> MACHINE_SOLDERING_STATION = ITEMS.registerSimpleBlockItem("machine_soldering_station", HbmBlocks.MACHINE_SOLDERING_STATION);
+    public static final DeferredItem<BlockItem> MACHINE_CRYSTALLIZER = ITEMS.registerSimpleBlockItem("machine_crystallizer", HbmBlocks.MACHINE_CRYSTALLIZER);
     public static final DeferredItem<BlockItem> MACHINE_ARC_WELDER = ITEMS.registerSimpleBlockItem("machine_arc_welder", HbmBlocks.MACHINE_ARC_WELDER);
     public static final DeferredItem<BlockItem> MACHINE_WELL = ITEMS.registerSimpleBlockItem("machine_well", HbmBlocks.MACHINE_WELL);
     public static final DeferredItem<BlockItem> MACHINE_PUMPJACK = ITEMS.registerSimpleBlockItem("machine_pumpjack", HbmBlocks.MACHINE_PUMPJACK);
@@ -1566,6 +1567,22 @@ public final class HbmItems {
     public static final DeferredItem<CrucibleTemplateItem> CRUCIBLE_TEMPLATE = ITEMS.registerItem("crucible_template", CrucibleTemplateItem::new, new Item.Properties().stacksTo(1));
     /** The creative tab lists it with every material. */
     public static final DeferredItem<ScrapsItem> SCRAPS = ITEMS.registerItem("scraps", ScrapsItem::new);
+    public static final DeferredItem<Item> CHEMICAL_DYE_BLACK = registerSimplePartItem("chemical_dye_black");
+    public static final DeferredItem<Item> CHEMICAL_DYE_RED = registerSimplePartItem("chemical_dye_red");
+    public static final DeferredItem<Item> CHEMICAL_DYE_GREEN = registerSimplePartItem("chemical_dye_green");
+    public static final DeferredItem<Item> CHEMICAL_DYE_BROWN = registerSimplePartItem("chemical_dye_brown");
+    public static final DeferredItem<Item> CHEMICAL_DYE_BLUE = registerSimplePartItem("chemical_dye_blue");
+    public static final DeferredItem<Item> CHEMICAL_DYE_PURPLE = registerSimplePartItem("chemical_dye_purple");
+    public static final DeferredItem<Item> CHEMICAL_DYE_CYAN = registerSimplePartItem("chemical_dye_cyan");
+    public static final DeferredItem<Item> CHEMICAL_DYE_SILVER = registerSimplePartItem("chemical_dye_silver");
+    public static final DeferredItem<Item> CHEMICAL_DYE_GRAY = registerSimplePartItem("chemical_dye_gray");
+    public static final DeferredItem<Item> CHEMICAL_DYE_PINK = registerSimplePartItem("chemical_dye_pink");
+    public static final DeferredItem<Item> CHEMICAL_DYE_LIME = registerSimplePartItem("chemical_dye_lime");
+    public static final DeferredItem<Item> CHEMICAL_DYE_YELLOW = registerSimplePartItem("chemical_dye_yellow");
+    public static final DeferredItem<Item> CHEMICAL_DYE_LIGHTBLUE = registerSimplePartItem("chemical_dye_lightblue");
+    public static final DeferredItem<Item> CHEMICAL_DYE_MAGENTA = registerSimplePartItem("chemical_dye_magenta");
+    public static final DeferredItem<Item> CHEMICAL_DYE_ORANGE = registerSimplePartItem("chemical_dye_orange");
+    public static final DeferredItem<Item> CHEMICAL_DYE_WHITE = registerSimplePartItem("chemical_dye_white");
     public static final DeferredItem<BlockItem> MACHINE_BOILER = ITEMS.registerSimpleBlockItem("machine_boiler_off", HbmBlocks.MACHINE_BOILER);
     public static final DeferredItem<BlockItem> MACHINE_BOILER_ELECTRIC = ITEMS.registerSimpleBlockItem("machine_boiler_electric_off", HbmBlocks.MACHINE_BOILER_ELECTRIC);
     public static final DeferredItem<BlockItem> OIL_PIPE = ITEMS.registerSimpleBlockItem("oil_pipe", HbmBlocks.OIL_PIPE);
@@ -3475,6 +3492,11 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> GRAVEL_OBSIDIAN = ITEMS.registerSimpleBlockItem("gravel_obsidian", HbmBlocks.GRAVEL_OBSIDIAN);
     public static final DeferredItem<BlockItem> GRAVEL_DIAMOND = ITEMS.registerSimpleBlockItem("gravel_diamond", HbmBlocks.GRAVEL_DIAMOND);
     public static final DeferredItem<BlockItem> DIRT_DEAD = ITEMS.registerSimpleBlockItem("dirt_dead", HbmBlocks.DIRT_DEAD);
+    public static final DeferredItem<BlockItem> PLANT_DEAD_GENERIC = ITEMS.registerSimpleBlockItem("plant_dead_generic", HbmBlocks.PLANT_DEAD_GENERIC);
+    public static final DeferredItem<BlockItem> PLANT_DEAD_GRASS = ITEMS.registerSimpleBlockItem("plant_dead_grass", HbmBlocks.PLANT_DEAD_GRASS);
+    public static final DeferredItem<BlockItem> PLANT_DEAD_FLOWER = ITEMS.registerSimpleBlockItem("plant_dead_flower", HbmBlocks.PLANT_DEAD_FLOWER);
+    public static final DeferredItem<BlockItem> PLANT_DEAD_BIG_FLOWER = ITEMS.registerSimpleBlockItem("plant_dead_big_flower", HbmBlocks.PLANT_DEAD_BIG_FLOWER);
+    public static final DeferredItem<BlockItem> PLANT_DEAD_FERN = ITEMS.registerSimpleBlockItem("plant_dead_fern", HbmBlocks.PLANT_DEAD_FERN);
     public static final DeferredItem<BlockItem> DIRT_OILY = ITEMS.registerSimpleBlockItem("dirt_oily", HbmBlocks.DIRT_OILY);
     public static final DeferredItem<BlockItem> SAND_DIRTY = ITEMS.registerSimpleBlockItem("sand_dirty", HbmBlocks.SAND_DIRTY);
     public static final DeferredItem<BlockItem> SAND_DIRTY_RED = ITEMS.registerSimpleBlockItem("sand_dirty_red", HbmBlocks.SAND_DIRTY_RED);

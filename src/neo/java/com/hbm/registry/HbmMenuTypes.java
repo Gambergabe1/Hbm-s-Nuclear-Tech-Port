@@ -1,5 +1,6 @@
 package com.hbm.registry;
 
+import com.hbm.menu.CrystallizerMenu;
 import com.hbm.menu.ArcWelderMenu;
 import com.hbm.menu.CrucibleMenu;
 import com.hbm.menu.BoilerMenu;
@@ -81,6 +82,8 @@ public final class HbmMenuTypes {
         MENU_TYPES.register("machine_centrifuge", () -> new MenuType<>(CentrifugeMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<GasCentrifugeMenu>> MACHINE_GASCENT =
         MENU_TYPES.register("machine_gascent", () -> new MenuType<>(GasCentrifugeMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<CrystallizerMenu>> MACHINE_CRYSTALLIZER =
+        MENU_TYPES.register("machine_crystallizer", () -> new MenuType<>(CrystallizerMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<ArcWelderMenu>> MACHINE_ARC_WELDER =
         MENU_TYPES.register("machine_arc_welder", () -> new MenuType<>(ArcWelderMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<SolderingStationMenu>> MACHINE_SOLDERING_STATION =

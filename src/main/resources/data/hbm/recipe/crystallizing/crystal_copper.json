@@ -1,0 +1,19 @@
+{
+  "type": "hbm:crystallizing",
+  "ingredient": [
+    {
+      "tag": "c:ores/copper"
+    },
+    {
+      "tag": "c:raw_materials/copper"
+    }
+  ],
+  "fluid": {
+    "fluid": "hbm:acid",
+    "amount": 500
+  },
+  "result": {
+    "id": "hbm:crystal_copper",
+    "count": 1
+  }
+}

@@ -1,5 +1,7 @@
 package com.hbm.registry;
 
+import com.hbm.block.DeadPlantBlock;
+import com.hbm.block.CrystallizerBlock;
 import java.util.function.Function;
 
 import com.hbm.block.BoilerBlock;
@@ -539,6 +541,16 @@ public final class HbmBlocks {
                 .sound(SoundType.METAL)
         )
     );
+    public static final DeferredBlock<CrystallizerBlock> MACHINE_CRYSTALLIZER = BLOCKS.register(
+        "machine_crystallizer",
+        () -> new CrystallizerBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 30.0F)
+                .sound(SoundType.METAL)
+        )
+    );
     public static final DeferredBlock<ArcWelderBlock> MACHINE_ARC_WELDER = BLOCKS.register(
         "machine_arc_welder",
         () -> new ArcWelderBlock(
@@ -1012,6 +1024,11 @@ public final class HbmBlocks {
     public static final DeferredBlock<Block> ORE_OIL_SAND = registerFallingBlock("ore_oil_sand", MapColor.SAND, 0.5F, 1.0F, SoundType.SAND, false);
     public static final DeferredBlock<Block> GRAVEL_OBSIDIAN = registerFallingBlock("gravel_obsidian", MapColor.METAL, 5.0F, 600.0F, SoundType.GRAVEL, true);
     public static final DeferredBlock<Block> GRAVEL_DIAMOND = registerFallingBlock("gravel_diamond", MapColor.DIRT, 0.6F, 0.6F, SoundType.GRAVEL, false);
+    public static final DeferredBlock<DeadPlantBlock> PLANT_DEAD_GENERIC = registerDeadPlant("plant_dead_generic");
+    public static final DeferredBlock<DeadPlantBlock> PLANT_DEAD_GRASS = registerDeadPlant("plant_dead_grass");
+    public static final DeferredBlock<DeadPlantBlock> PLANT_DEAD_FLOWER = registerDeadPlant("plant_dead_flower");
+    public static final DeferredBlock<DeadPlantBlock> PLANT_DEAD_BIG_FLOWER = registerDeadPlant("plant_dead_big_flower");
+    public static final DeferredBlock<DeadPlantBlock> PLANT_DEAD_FERN = registerDeadPlant("plant_dead_fern");
     public static final DeferredBlock<Block> DIRT_DEAD = registerFallingBlock("dirt_dead", MapColor.DIRT, 0.5F, 0.5F, SoundType.GRAVEL, false);
     public static final DeferredBlock<Block> DIRT_OILY = registerFallingBlock("dirt_oily", MapColor.DIRT, 0.5F, 0.5F, SoundType.GRAVEL, false);
     public static final DeferredBlock<Block> SAND_DIRTY = registerFallingBlock("sand_dirty", MapColor.SAND, 0.5F, 0.5F, SoundType.SAND, false);
@@ -1027,6 +1044,18 @@ public final class HbmBlocks {
     public static final DeferredBlock<Block> SAND_QUARTZ = registerFallingBlock("sand_quartz", MapColor.SAND, 0.5F, 0.5F, SoundType.SAND, false);
     public static final DeferredBlock<Block> SAND_GOLD = registerFallingBlock("sand_gold", MapColor.SAND, 0.5F, 0.5F, SoundType.SAND, false);
     public static final DeferredBlock<Block> SAND_GOLD198 = registerFallingBlock("sand_gold198", MapColor.SAND, 0.5F, 0.5F, SoundType.SAND, false);
+
+    private static DeferredBlock<DeadPlantBlock> registerDeadPlant(String name) {
+        return BLOCKS.register(name, () -> new DeadPlantBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.PLANT)
+                .replaceable()
+                .noCollission()
+                .instabreak()
+                .sound(SoundType.GRASS)
+                .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)
+        ));
+    }
 
     private static <T extends Block> DeferredBlock<T> registerFoundry(String name, java.util.function.Function<BlockBehaviour.Properties, T> factory) {
         return BLOCKS.registerBlock(name, factory, BlockBehaviour.Properties.of()

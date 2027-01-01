@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crystallizing",
+  "ingredient": {
+    "tag": "c:dusts/quartz"
+  },
+  "fluid": {
+    "fluid": "hbm:nitroglycerin",
+    "amount": 250
+  },
+  "result": {
+    "id": "hbm:ball_dynamite",
+    "count": 4
+  }
+}

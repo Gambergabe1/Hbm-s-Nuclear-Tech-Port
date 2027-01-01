@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crystallizing",
+  "ingredient": {
+    "tag": "c:dusts/borax"
+  },
+  "fluid": {
+    "fluid": "hbm:sulfuric_acid",
+    "amount": 500
+  },
+  "result": {
+    "id": "hbm:powder_boron_tiny",
+    "count": 3
+  }
+}

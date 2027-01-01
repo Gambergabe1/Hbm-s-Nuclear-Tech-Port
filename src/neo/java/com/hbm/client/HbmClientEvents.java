@@ -1,5 +1,7 @@
 package com.hbm.client;
 
+import com.hbm.client.renderer.blockentity.CrystallizerRenderer;
+import com.hbm.client.screen.CrystallizerScreen;
 import com.hbm.client.renderer.blockentity.ArcWelderRenderer;
 import com.hbm.client.screen.ArcWelderScreen;
 import java.util.List;
@@ -115,6 +117,7 @@ public final class HbmClientEvents {
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_GASCENT.get(), context -> new StaticMachineRenderer<>("centrifuge_gas", "centrifuge_gas", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_SOLDERING_STATION.get(), SolderingStationRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_ARC_WELDER.get(), ArcWelderRenderer::new);
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_CRYSTALLIZER.get(), CrystallizerRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_PUMPJACK.get(), PumpjackRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_WELL.get(), context -> new StaticMachineRenderer<>("derrick", "derrick", 180.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_REFINERY.get(), context -> new StaticMachineRenderer<>("refinery", "refinery", 180.0F));
@@ -164,6 +167,7 @@ public final class HbmClientEvents {
         event.register(HbmMenuTypes.MACHINE_GASCENT.get(), GasCentrifugeScreen::new);
         event.register(HbmMenuTypes.MACHINE_SOLDERING_STATION.get(), SolderingStationScreen::new);
         event.register(HbmMenuTypes.MACHINE_ARC_WELDER.get(), ArcWelderScreen::new);
+        event.register(HbmMenuTypes.MACHINE_CRYSTALLIZER.get(), CrystallizerScreen::new);
         event.register(HbmMenuTypes.OIL_DRILL.get(), OilDrillScreen::new);
         event.register(HbmMenuTypes.MACHINE_REFINERY.get(), RefineryScreen::new);
         event.register(HbmMenuTypes.MACHINE_FLARE.get(), GasFlareScreen::new);

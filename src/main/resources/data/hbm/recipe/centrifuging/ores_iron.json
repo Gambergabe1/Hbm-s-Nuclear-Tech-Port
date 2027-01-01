@@ -1,8 +1,13 @@
 {
   "type": "hbm:centrifuging",
-  "ingredient": {
-    "tag": "c:ores/iron"
-  },
+  "ingredient": [
+    {
+      "tag": "c:ores/iron"
+    },
+    {
+      "tag": "c:raw_materials/iron"
+    }
+  ],
   "results": [
     {
       "id": "hbm:powder_iron",

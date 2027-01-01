@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crystallizing",
+  "ingredient": {
+    "tag": "hbm:dead_plant"
+  },
+  "fluid": {
+    "fluid": "hbm:sulfuric_acid",
+    "amount": 500
+  },
+  "result": {
+    "id": "hbm:nugget_cadmium",
+    "count": 1
+  }
+}

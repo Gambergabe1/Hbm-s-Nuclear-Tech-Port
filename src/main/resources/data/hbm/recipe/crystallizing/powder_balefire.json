@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crystallizing",
+  "ingredient": {
+    "item": "hbm:block_fallout"
+  },
+  "fluid": {
+    "fluid": "hbm:corium_fluid",
+    "amount": 16000
+  },
+  "result": {
+    "id": "hbm:powder_balefire",
+    "count": 1
+  }
+}

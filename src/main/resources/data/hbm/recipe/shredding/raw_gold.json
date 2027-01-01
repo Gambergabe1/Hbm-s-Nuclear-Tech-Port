@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:raw_materials/gold"
+  },
+  "result": {
+    "id": "hbm:powder_gold",
+    "count": 2
+  }
+}

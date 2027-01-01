@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crystallizing",
+  "ingredient": {
+    "item": "minecraft:dirt"
+  },
+  "fluid": {
+    "fluid": "hbm:colloid",
+    "amount": 1000
+  },
+  "result": {
+    "id": "minecraft:clay",
+    "count": 1
+  }
+}

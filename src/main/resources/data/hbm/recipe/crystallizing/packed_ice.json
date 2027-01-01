@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crystallizing",
+  "ingredient": {
+    "item": "minecraft:ice"
+  },
+  "fluid": {
+    "fluid": "hbm:coolant",
+    "amount": 500
+  },
+  "result": {
+    "id": "minecraft:packed_ice",
+    "count": 1
+  }
+}

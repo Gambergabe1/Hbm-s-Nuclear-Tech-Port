@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crystallizing",
+  "ingredient": {
+    "tag": "c:gravels"
+  },
+  "fluid": {
+    "fluid": "minecraft:lava",
+    "amount": 500
+  },
+  "result": {
+    "id": "hbm:gravel_obsidian",
+    "count": 1
+  }
+}

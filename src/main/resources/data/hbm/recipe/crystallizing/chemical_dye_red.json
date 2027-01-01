@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crystallizing",
+  "ingredient": {
+    "tag": "c:dusts/iron"
+  },
+  "fluid": {
+    "fluid": "hbm:lightoil",
+    "amount": 100
+  },
+  "result": {
+    "id": "hbm:chemical_dye_red",
+    "count": 4
+  }
+}

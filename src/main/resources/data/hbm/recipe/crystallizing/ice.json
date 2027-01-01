@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crystallizing",
+  "ingredient": {
+    "item": "minecraft:snowball"
+  },
+  "fluid": {
+    "fluid": "minecraft:water",
+    "amount": 8000
+  },
+  "result": {
+    "id": "minecraft:ice",
+    "count": 1
+  }
+}

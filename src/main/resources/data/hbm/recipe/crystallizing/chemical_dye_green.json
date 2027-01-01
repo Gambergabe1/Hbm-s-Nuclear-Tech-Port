@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crystallizing",
+  "ingredient": {
+    "tag": "c:dusts/copper"
+  },
+  "fluid": {
+    "fluid": "hbm:lightoil",
+    "amount": 100
+  },
+  "result": {
+    "id": "hbm:chemical_dye_green",
+    "count": 4
+  }
+}

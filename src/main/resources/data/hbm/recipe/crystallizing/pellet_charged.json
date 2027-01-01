@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crystallizing",
+  "ingredient": {
+    "item": "hbm:oil_tar_wax"
+  },
+  "fluid": {
+    "fluid": "hbm:iongel",
+    "amount": 500
+  },
+  "result": {
+    "id": "hbm:pellet_charged",
+    "count": 1
+  }
+}

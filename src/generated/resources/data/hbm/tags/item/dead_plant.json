@@ -1,0 +1,9 @@
+{
+  "values": [
+    "hbm:plant_dead_fern",
+    "hbm:plant_dead_generic",
+    "hbm:plant_dead_grass",
+    "hbm:plant_dead_flower",
+    "hbm:plant_dead_big_flower"
+  ]
+}

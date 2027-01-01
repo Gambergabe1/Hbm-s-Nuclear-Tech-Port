@@ -1,5 +1,12 @@
 package com.hbm.world.feature;
 
+import com.hbm.block.DeadPlantBlock;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.FlowerBlock;
+import net.minecraft.world.level.block.TallGrassBlock;
+import org.jetbrains.annotations.Nullable;
 import com.hbm.registry.HbmBlocks;
 import com.hbm.world.feature.config.OilSpotConfig;
 import net.minecraft.core.BlockPos;
@@ -34,28 +41,50 @@ public class OilSpotFeature extends Feature<OilSpotConfig> {
             if (Math.abs((rX >> 4) - (x >> 4)) > 1 || Math.abs((rZ >> 4) - (z >> 4)) > 1) {
                 continue;
             }
-            int rY = world.getHeight(Heightmap.Types.WORLD_SURFACE_WG, rX, rZ) - 1;
-            if (rY < world.getMinBuildHeight()) {
-                continue;
-            }
-
-            BlockPos pos = new BlockPos(rX, rY, rZ);
-            BlockState stateAtPos = world.getBlockState(pos);
-            BlockState replacement = null;
-
-            if (stateAtPos.is(Blocks.GRASS_BLOCK) || stateAtPos.is(Blocks.DIRT) || stateAtPos.is(Blocks.COARSE_DIRT)) {
-                replacement = Blocks.COARSE_DIRT.defaultBlockState();
-            } else if (stateAtPos.is(Blocks.SAND) || stateAtPos.is(Blocks.RED_SAND)) {
-                replacement = Blocks.GRAVEL.defaultBlockState();
-            } else if (stateAtPos.is(Blocks.STONE)) {
-                replacement = HbmBlocks.STONE_CRACKED.get().defaultBlockState();
-            }
-
-            if (replacement != null) {
-                world.setBlock(pos, replacement, 3);
+            // The ground below plants and leaves.
+            BlockPos pos = new BlockPos(rX, world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, rX, rZ) - 1, rZ);
+            BlockState oily = pos.getY() < world.getMinBuildHeight() ? null : oilyGround(world.getBlockState(pos), random);
+            if (oily != null) {
+                // The plant goes first: it would not survive the change of its ground.
+                killPlant(world, pos.above(), random);
+                world.setBlock(pos, oily, 2);
                 placed = true;
             }
         }
         return placed;
+    }
+
+    @Nullable
+    private static BlockState oilyGround(BlockState ground, RandomSource random) {
+        if (ground.is(BlockTags.DIRT)) {
+            return (random.nextInt(10) == 0 ? HbmBlocks.DIRT_OILY : HbmBlocks.DIRT_DEAD).get().defaultBlockState();
+        }
+        if (ground.is(Blocks.SAND) || ground.is(HbmBlocks.ORE_OIL_SAND.get())) {
+            return HbmBlocks.SAND_DIRTY.get().defaultBlockState();
+        }
+        if (ground.is(Blocks.RED_SAND)) {
+            return HbmBlocks.SAND_DIRTY_RED.get().defaultBlockState();
+        }
+        return ground.is(Blocks.STONE) ? HbmBlocks.STONE_CRACKED.get().defaultBlockState() : null;
+    }
+
+    private static void killPlant(WorldGenLevel world, BlockPos pos, RandomSource random) {
+        BlockState plant = world.getBlockState(pos);
+        if (!(plant.getBlock() instanceof BushBlock) || plant.getBlock() instanceof DeadPlantBlock || !plant.getFluidState().isEmpty()) {
+            return;
+        }
+        BlockState dead;
+        if (plant.getBlock() instanceof TallGrassBlock) {
+            dead = random.nextInt(10) != 0 ? Blocks.AIR.defaultBlockState()
+                : (plant.is(Blocks.FERN) ? HbmBlocks.PLANT_DEAD_FERN : HbmBlocks.PLANT_DEAD_GRASS).get().defaultBlockState();
+        } else if (plant.getBlock() instanceof FlowerBlock) {
+            dead = HbmBlocks.PLANT_DEAD_FLOWER.get().defaultBlockState();
+        } else if (plant.getBlock() instanceof DoublePlantBlock) {
+            world.setBlock(pos.above(), Blocks.AIR.defaultBlockState(), 2);
+            dead = HbmBlocks.PLANT_DEAD_BIG_FLOWER.get().defaultBlockState();
+        } else {
+            dead = HbmBlocks.PLANT_DEAD_GENERIC.get().defaultBlockState();
+        }
+        world.setBlock(pos, dead, 2);
     }
 }

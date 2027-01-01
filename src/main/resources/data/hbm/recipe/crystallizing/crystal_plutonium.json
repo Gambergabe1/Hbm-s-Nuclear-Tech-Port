@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crystallizing",
+  "ingredient": {
+    "tag": "c:ores/plutonium"
+  },
+  "fluid": {
+    "fluid": "hbm:sulfuric_acid",
+    "amount": 500
+  },
+  "result": {
+    "id": "hbm:crystal_plutonium",
+    "count": 1
+  }
+}

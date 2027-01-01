@@ -1,0 +1,12 @@
+{
+  "type": "hbm:oil_bubble",
+  "config": {
+    "radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 15,
+      "max_inclusive": 45
+    },
+    "replaceable": "minecraft:sand",
+    "block": "hbm:ore_oil_sand"
+  }
+}

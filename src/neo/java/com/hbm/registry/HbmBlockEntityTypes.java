@@ -1,5 +1,6 @@
 package com.hbm.registry;
 
+import com.hbm.blockentity.CrystallizerBlockEntity;
 import com.hbm.blockentity.ArcWelderBlockEntity;
 import com.hbm.blockentity.foundry.CrucibleBlockEntity;
 import com.hbm.blockentity.foundry.FoundryChannelBlockEntity;
@@ -165,6 +166,8 @@ public final class HbmBlockEntityTypes {
             "machine_gascent",
             () -> BlockEntityType.Builder.of(GasCentrifugeBlockEntity::new, HbmBlocks.MACHINE_GASCENT.get()).build(null)
         );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrystallizerBlockEntity>> MACHINE_CRYSTALLIZER =
+        BLOCK_ENTITY_TYPES.register("machine_crystallizer", () -> BlockEntityType.Builder.of(CrystallizerBlockEntity::new, HbmBlocks.MACHINE_CRYSTALLIZER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ArcWelderBlockEntity>> MACHINE_ARC_WELDER =
         BLOCK_ENTITY_TYPES.register("machine_arc_welder", () -> BlockEntityType.Builder.of(ArcWelderBlockEntity::new, HbmBlocks.MACHINE_ARC_WELDER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolderingStationBlockEntity>> MACHINE_SOLDERING_STATION =

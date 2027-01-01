@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crystallizing",
+  "ingredient": {
+    "item": "hbm:oil_tar_crude"
+  },
+  "fluid": {
+    "fluid": "hbm:chlorine",
+    "amount": 250
+  },
+  "result": {
+    "id": "hbm:oil_tar_wax",
+    "count": 1
+  }
+}

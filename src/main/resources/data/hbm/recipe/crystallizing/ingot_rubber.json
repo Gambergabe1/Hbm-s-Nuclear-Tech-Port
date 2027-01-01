@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crystallizing",
+  "ingredient": {
+    "tag": "c:dusts/cadmium"
+  },
+  "fluid": {
+    "fluid": "hbm:fishoil",
+    "amount": 250
+  },
+  "result": {
+    "id": "hbm:ingot_rubber",
+    "count": 1
+  }
+}

@@ -482,6 +482,7 @@ public final class HbmCreativeTabs {
         HbmBlocks.MACHINE_GASCENT,
         HbmBlocks.MACHINE_SOLDERING_STATION,
         HbmBlocks.MACHINE_ARC_WELDER,
+        HbmBlocks.MACHINE_CRYSTALLIZER,
         HbmBlocks.MACHINE_CRUCIBLE,
         HbmBlocks.FOUNDRY_MOLD,
         HbmBlocks.FOUNDRY_BASIN,

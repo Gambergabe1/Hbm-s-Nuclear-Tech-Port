@@ -1,0 +1,14 @@
+{
+  "type": "hbm:crystallizing",
+  "ingredient": {
+    "item": "minecraft:bone"
+  },
+  "fluid": {
+    "fluid": "hbm:sulfuric_acid",
+    "amount": 1000
+  },
+  "result": {
+    "id": "minecraft:slime_ball",
+    "count": 16
+  }
+}

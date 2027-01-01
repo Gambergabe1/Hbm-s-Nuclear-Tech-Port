@@ -1,5 +1,6 @@
 package com.hbm.registry;
 
+import com.hbm.recipe.CrystallizingRecipe;
 import com.hbm.recipe.BoilingRecipe;
 import com.hbm.recipe.FluidProcessRecipe;
 import com.hbm.recipe.AlloyRecipe;
@@ -162,6 +163,13 @@ public final class HbmRecipeSerializers {
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, WeldingRecipe.Serializer> WELDING_SERIALIZER =
         RECIPE_SERIALIZERS.register("welding", WeldingRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<CrystallizingRecipe>> CRYSTALLIZING_TYPE =
+        RECIPE_TYPES.register("crystallizing", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "crystallizing")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, CrystallizingRecipe.Serializer> CRYSTALLIZING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("crystallizing", CrystallizingRecipe.Serializer::new);
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<RBMKPelletRecipe>> RBMK_PELLET_SERIALIZER =
         RECIPE_SERIALIZERS.register("rbmk_pellets", () -> new net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<>(RBMKPelletRecipe::new));
