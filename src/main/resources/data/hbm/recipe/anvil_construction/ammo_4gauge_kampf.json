@@ -1,0 +1,20 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "item": "hbm:ammo_rocket",
+      "count": 1
+    },
+    {
+      "item": "hbm:ammo_4gauge_explosive",
+      "count": 4
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:ammo_4gauge_kampf",
+      "count": 4
+    }
+  ],
+  "tier": 2
+}

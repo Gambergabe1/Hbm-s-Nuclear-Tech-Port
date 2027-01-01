@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "hbm:blade_meteorite"
+  },
+  "result": {
+    "id": "hbm:blade_meteorite",
+    "count": 1,
+    "components": {
+      "hbm:heat": 200
+    }
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

@@ -1,0 +1,20 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "item": "hbm:ingot_u238",
+      "count": 1
+    },
+    {
+      "item": "hbm:ammo_5mm",
+      "count": 20
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:ammo_5mm_du",
+      "count": 20
+    }
+  ],
+  "tier": 2
+}

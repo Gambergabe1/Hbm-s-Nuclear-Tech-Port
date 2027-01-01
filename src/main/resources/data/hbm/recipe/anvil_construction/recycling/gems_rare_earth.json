@@ -1,0 +1,59 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "tag": "c:gems/rare_earth",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:fragment_boron",
+      "count": 1
+    },
+    {
+      "id": "hbm:fragment_boron",
+      "count": 1
+    },
+    {
+      "id": "hbm:fragment_cobalt",
+      "count": 1
+    },
+    {
+      "id": "hbm:fragment_cobalt",
+      "count": 1
+    },
+    {
+      "id": "hbm:fragment_neodymium",
+      "count": 1
+    },
+    {
+      "id": "hbm:fragment_niobium",
+      "count": 1
+    },
+    {
+      "id": "hbm:fragment_cerium",
+      "count": 1
+    },
+    {
+      "id": "hbm:fragment_lanthanium",
+      "count": 1
+    },
+    {
+      "id": "hbm:fragment_actinium",
+      "count": 1
+    }
+  ],
+  "chances": [
+    1.0,
+    0.5,
+    1.0,
+    0.5,
+    0.5,
+    0.5,
+    0.4,
+    0.3,
+    0.3
+  ],
+  "tier": 2
+}

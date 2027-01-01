@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:anvil_lead"
+  },
+  "result": {
+    "id": "hbm:powder_lead",
+    "count": 15
+  }
+}

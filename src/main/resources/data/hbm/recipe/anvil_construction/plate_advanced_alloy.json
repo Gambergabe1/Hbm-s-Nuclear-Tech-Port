@@ -1,0 +1,16 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "tag": "c:ingots/advanced_alloy",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:plate_advanced_alloy",
+      "count": 1
+    }
+  ],
+  "tier": 3
+}

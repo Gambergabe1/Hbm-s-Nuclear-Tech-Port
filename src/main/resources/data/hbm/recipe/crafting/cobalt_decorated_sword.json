@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/cobalt"
+    },
+    "S": {
+      "item": "hbm:ingot_meteorite_forged"
+    },
+    "B": {
+      "item": "hbm:cobalt_sword"
+    }
+  },
+  "pattern": [
+    " I ",
+    " I ",
+    "SBS"
+  ],
+  "result": {
+    "id": "hbm:cobalt_decorated_sword",
+    "count": 1
+  }
+}

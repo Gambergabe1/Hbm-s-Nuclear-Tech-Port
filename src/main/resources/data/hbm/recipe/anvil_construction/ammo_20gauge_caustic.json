@@ -1,0 +1,20 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "item": "hbm:powder_poison",
+      "count": 1
+    },
+    {
+      "item": "hbm:ammo_20gauge",
+      "count": 20
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:ammo_20gauge_caustic",
+      "count": 20
+    }
+  ],
+  "tier": 2
+}

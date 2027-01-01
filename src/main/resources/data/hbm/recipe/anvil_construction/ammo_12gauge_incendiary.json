@@ -1,0 +1,20 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "item": "hbm:powder_fire",
+      "count": 1
+    },
+    {
+      "item": "hbm:ammo_12gauge",
+      "count": 20
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:ammo_12gauge_incendiary",
+      "count": 20
+    }
+  ],
+  "tier": 2
+}

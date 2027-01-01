@@ -1,0 +1,24 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "tag": "c:plates/titanium",
+      "count": 2
+    },
+    {
+      "tag": "c:ingots/steel",
+      "count": 1
+    },
+    {
+      "item": "hbm:bolt_tungsten",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:plate_armor_titanium",
+      "count": 1
+    }
+  ],
+  "tier": 2
+}

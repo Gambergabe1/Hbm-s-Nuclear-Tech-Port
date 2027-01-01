@@ -33,6 +33,7 @@ public final class HbmBootstrap {
         NeoForge.EVENT_BUS.addListener(HbmArmorEvents::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(HbmArmorEvents::onLivingIncomingDamage);
         NeoForge.EVENT_BUS.addListener(HbmArmorEvents::onLivingDeath);
+        NeoForge.EVENT_BUS.addListener(HbmArmorEvents::onItemEaten);
         NeoForge.EVENT_BUS.addListener(com.hbm.util.HazardHandler::onLivingTick);
         if (FMLEnvironment.dist.isClient()) {
             modEventBus.addListener(HbmClientEvents::registerEntityRenderers);

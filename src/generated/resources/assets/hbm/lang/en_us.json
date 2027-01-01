@@ -8861,5 +8861,7 @@
     "item.hbm.wire_magnetizedtungsten":  "Magnetized Tungsten Wire",
     "item.hbm.wire_mingrade":  "Minecraft Grade Copper Wire",
     "item.hbm.wire_steel":  "Steel Wire",
-    "info.hbm.template_blank":  "Blank - make one with the template folder"
+    "info.hbm.template_blank":  "Blank - make one with the template folder",
+    "block.hbm.anvil.tier":  "Tier: %s",
+    "item.hbm.ingot_steel_dusted.forged":  "Forged %s time(s)"
 }

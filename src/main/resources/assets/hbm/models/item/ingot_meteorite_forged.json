@@ -1,6 +1,7 @@
 {
-	"parent": "item/generated",
-	"textures": {
-		"layer0": "hbm:items/ingot_meteorite_forged"
-	}
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "hbm:items/ingot_meteorite_forged",
+    "layer1": "hbm:items/ingot_meteorite_forged_hot"
+  }
 }

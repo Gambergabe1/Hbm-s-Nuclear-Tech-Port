@@ -1,14 +1,19 @@
 {
-	"forge_marker": 1,
-	"defaults": {
-		"textures": {},
-		"model": "hbm:anvil_bismuth.obj"
-	},
-	"variants": {
-		"facing=north": [{ "y": 90}],
-		"facing=south": [{ "y": 270 }],
-		"facing=west": [{ }],
-		"facing=east": [{ "y": 180 }],
-		"inventory": [{ "transform": "forge:default-block" }]
-	}
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/anvil_bismuth",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "hbm:block/anvil_bismuth",
+      "y": 270
+    },
+    "facing=west": {
+      "model": "hbm:block/anvil_bismuth"
+    },
+    "facing=east": {
+      "model": "hbm:block/anvil_bismuth",
+      "y": 180
+    }
+  }
 }

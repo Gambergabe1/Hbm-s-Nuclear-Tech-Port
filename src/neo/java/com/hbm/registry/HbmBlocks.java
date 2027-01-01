@@ -13,6 +13,7 @@ import com.hbm.block.RefineryBlock;
 import com.hbm.block.GrateBlock;
 import com.hbm.block.BlastFurnaceExtensionBlock;
 import com.hbm.block.BlastFurnaceBlock;
+import com.hbm.block.AnvilBlock;
 import com.hbm.block.AssemblerBlock;
 import com.hbm.block.CentrifugeBlock;
 import com.hbm.block.ChemicalPlantBlock;
@@ -433,6 +434,17 @@ public final class HbmBlocks {
                 .sound(SoundType.METAL)
         )
     );
+    public static final DeferredBlock<AnvilBlock> ANVIL_IRON = registerAnvil("anvil_iron", 1);
+    public static final DeferredBlock<AnvilBlock> ANVIL_LEAD = registerAnvil("anvil_lead", 1);
+    public static final DeferredBlock<AnvilBlock> ANVIL_STEEL = registerAnvil("anvil_steel", 2);
+    public static final DeferredBlock<AnvilBlock> ANVIL_METEORITE = registerAnvil("anvil_meteorite", 3);
+    public static final DeferredBlock<AnvilBlock> ANVIL_STARMETAL = registerAnvil("anvil_starmetal", 3);
+    public static final DeferredBlock<AnvilBlock> ANVIL_FERROURANIUM = registerAnvil("anvil_ferrouranium", 4);
+    public static final DeferredBlock<AnvilBlock> ANVIL_BISMUTH = registerAnvil("anvil_bismuth", 5);
+    public static final DeferredBlock<AnvilBlock> ANVIL_SCHRABIDATE = registerAnvil("anvil_schrabidate", 6);
+    public static final DeferredBlock<AnvilBlock> ANVIL_DNT = registerAnvil("anvil_dnt", 7);
+    public static final DeferredBlock<AnvilBlock> ANVIL_OSMIRIDIUM = registerAnvil("anvil_osmiridium", 8);
+    public static final DeferredBlock<AnvilBlock> ANVIL_MURKY = registerAnvil("anvil_murky", 1916169);
     public static final DeferredBlock<BlastFurnaceBlock> MACHINE_DIFURNACE = BLOCKS.register(
         "machine_difurnace_off",
         () -> new BlastFurnaceBlock(
@@ -1013,6 +1025,21 @@ public final class HbmBlocks {
                     .sound(SoundType.METAL)
                     .noOcclusion(),
                 shape
+            )
+        );
+    }
+
+    private static DeferredBlock<AnvilBlock> registerAnvil(String name, int tier) {
+        return BLOCKS.register(
+            name,
+            () -> new AnvilBlock(
+                BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .requiresCorrectToolForDrops()
+                    .strength(5.0F, 100.0F)
+                    .sound(SoundType.ANVIL)
+                    .noOcclusion(),
+                tier
             )
         );
     }

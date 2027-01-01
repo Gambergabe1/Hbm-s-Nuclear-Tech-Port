@@ -1,0 +1,32 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "tag": "c:ingots/euphemium",
+      "count": 4
+    },
+    {
+      "tag": "c:ingots/astatine",
+      "count": 3
+    },
+    {
+      "tag": "hbm:dusts/any_bismoid",
+      "count": 1
+    },
+    {
+      "tag": "c:gems/volcanic",
+      "count": 1
+    },
+    {
+      "tag": "c:welded_plates/osmiridium",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:plate_euphemium",
+      "count": 8
+    }
+  ],
+  "tier": 6
+}

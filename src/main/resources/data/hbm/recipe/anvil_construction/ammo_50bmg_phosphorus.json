@@ -1,0 +1,20 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "item": "hbm:ingot_phosphorus",
+      "count": 1
+    },
+    {
+      "item": "hbm:ammo_50bmg",
+      "count": 20
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:ammo_50bmg_phosphorus",
+      "count": 20
+    }
+  ],
+  "tier": 2
+}

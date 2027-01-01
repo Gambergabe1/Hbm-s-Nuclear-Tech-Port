@@ -1,6 +1,7 @@
 {
-	"parent": "item/generated",
-	"textures": {
-		"layer0": "hbm:items/ingot_steel_dusted"
-	}
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "hbm:items/ingot_steel_dusted",
+    "layer1": "hbm:items/ingot_steel_dusted_hot"
+  }
 }

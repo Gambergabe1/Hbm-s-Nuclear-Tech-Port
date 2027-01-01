@@ -9,6 +9,8 @@ import com.hbm.armor.HbmArmorUtil.ServoStats;
 import com.hbm.attachment.HbmAttachmentAccess;
 import com.hbm.item.InsertArmorModItem;
 import com.hbm.item.ReviveArmorModItem;
+import com.hbm.registry.HbmDamageTypes;
+import com.hbm.registry.HbmDataComponents;
 import com.hbm.registry.HbmItems;
 import com.hbm.registry.HbmMobEffects;
 
@@ -29,6 +31,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -116,6 +119,17 @@ public final class HbmArmorEvents {
         }
 
         tryTriggerAutoInjector(player);
+    }
+
+    /** Food that was poisoned on an anvil. */
+    public static void onItemEaten(LivingEntityUseItemEvent.Finish event) {
+        LivingEntity eater = event.getEntity();
+        if (!eater.level().isClientSide() && event.getItem().has(HbmDataComponents.POISONED)) {
+            for (int i = 0; i < 10 && eater.isAlive(); i++) {
+                eater.invulnerableTime = 0;
+                eater.hurt(eater.damageSources().source(eater.getRandom().nextBoolean() ? HbmDamageTypes.EUTHANIZED_SELF : HbmDamageTypes.EUTHANIZED_SELF_2), 1000.0F);
+            }
+        }
     }
 
     public static void onLivingIncomingDamage(LivingIncomingDamageEvent event) {

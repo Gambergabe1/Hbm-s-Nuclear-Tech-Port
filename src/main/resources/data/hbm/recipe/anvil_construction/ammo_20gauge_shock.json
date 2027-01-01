@@ -1,0 +1,20 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "tag": "c:dusts/diamond",
+      "count": 1
+    },
+    {
+      "item": "hbm:ammo_20gauge",
+      "count": 20
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:ammo_20gauge_shock",
+      "count": 20
+    }
+  ],
+  "tier": 2
+}

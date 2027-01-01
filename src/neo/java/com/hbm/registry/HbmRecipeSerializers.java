@@ -3,6 +3,8 @@ package com.hbm.registry;
 import com.hbm.recipe.BoilingRecipe;
 import com.hbm.recipe.FluidProcessRecipe;
 import com.hbm.recipe.AlloyRecipe;
+import com.hbm.recipe.AnvilConstructionRecipe;
+import com.hbm.recipe.AnvilSmithingRecipe;
 import com.hbm.recipe.AssemblerRecipe;
 import com.hbm.recipe.CentrifugeRecipe;
 import com.hbm.recipe.ChemistryRecipe;
@@ -106,6 +108,20 @@ public final class HbmRecipeSerializers {
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, BoilingRecipe.Serializer> BOILING_SERIALIZER =
         RECIPE_SERIALIZERS.register("boiling", BoilingRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<AnvilConstructionRecipe>> ANVIL_CONSTRUCTION_TYPE =
+        RECIPE_TYPES.register("anvil_construction", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "anvil_construction")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, AnvilConstructionRecipe.Serializer> ANVIL_CONSTRUCTION_SERIALIZER =
+        RECIPE_SERIALIZERS.register("anvil_construction", AnvilConstructionRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<AnvilSmithingRecipe>> ANVIL_SMITHING_TYPE =
+        RECIPE_TYPES.register("anvil_smithing", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "anvil_smithing")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, AnvilSmithingRecipe.Serializer> ANVIL_SMITHING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("anvil_smithing", AnvilSmithingRecipe.Serializer::new);
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<RBMKPelletRecipe>> RBMK_PELLET_SERIALIZER =
         RECIPE_SERIALIZERS.register("rbmk_pellets", () -> new net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<>(RBMKPelletRecipe::new));

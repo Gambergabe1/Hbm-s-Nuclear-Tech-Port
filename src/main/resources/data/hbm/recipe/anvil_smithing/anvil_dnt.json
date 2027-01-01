@@ -1,0 +1,16 @@
+{
+  "type": "hbm:anvil_smithing",
+  "left": {
+    "item": "hbm:anvil_schrabidate",
+    "count": 1
+  },
+  "right": {
+    "tag": "c:ingots/dineutronium",
+    "count": 10
+  },
+  "result": {
+    "id": "hbm:anvil_dnt",
+    "count": 1
+  },
+  "tier": 1
+}

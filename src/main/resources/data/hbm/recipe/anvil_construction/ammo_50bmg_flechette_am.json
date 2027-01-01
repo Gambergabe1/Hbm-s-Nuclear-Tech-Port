@@ -1,0 +1,20 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "item": "hbm:nugget_am_mix",
+      "count": 1
+    },
+    {
+      "item": "hbm:ammo_50bmg_flechette",
+      "count": 10
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:ammo_50bmg_flechette_am",
+      "count": 10
+    }
+  ],
+  "tier": 3
+}

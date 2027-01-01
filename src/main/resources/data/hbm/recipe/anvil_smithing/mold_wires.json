@@ -1,0 +1,17 @@
+{
+  "type": "hbm:anvil_smithing",
+  "left": {
+    "tag": "c:wires",
+    "count": 16
+  },
+  "right": {
+    "item": "hbm:mold_base",
+    "count": 1
+  },
+  "result": {
+    "id": "hbm:mold_wires",
+    "count": 1
+  },
+  "tier": 1,
+  "pattern": true
+}

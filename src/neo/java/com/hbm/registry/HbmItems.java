@@ -25,6 +25,7 @@ import com.hbm.item.CladdingArmorModItem;
 import com.hbm.item.CraftingRemainderItem;
 import com.hbm.item.CraftingRemainderLoreItem;
 import com.hbm.item.HealthArmorModItem;
+import com.hbm.item.HotItem;
 import com.hbm.item.InsertArmorModItem;
 import com.hbm.item.GasMaskArmorItem;
 import com.hbm.item.GasMaskAttachmentItem;
@@ -38,6 +39,7 @@ import com.hbm.item.LoreItem;
 import com.hbm.item.MedalArmorModItem;
 import com.hbm.item.MedicalPillItem;
 import com.hbm.item.ModularArmorItem;
+import com.hbm.item.MoldItem;
 import com.hbm.item.PadsArmorModItem;
 import com.hbm.item.ReviveArmorModItem;
 import com.hbm.item.ServoArmorModItem;
@@ -238,6 +240,11 @@ public final class HbmItems {
     public static final DeferredItem<Item> INGOT_ASBESTOS = registerSimplePartItem("ingot_asbestos");
     public static final DeferredItem<Item> INGOT_SILICON = registerSimplePartItem("ingot_silicon");
     public static final DeferredItem<Item> INGOT_MAGNETIZED_TUNGSTEN = registerSimplePartItem("ingot_magnetized_tungsten");
+    public static final DeferredItem<Item> INGOT_STEEL_DUSTED = ITEMS.registerItem("ingot_steel_dusted", properties -> new HotItem(properties.component(HbmDataComponents.TIMES_FORGED.get(), 0), 200));
+    public static final DeferredItem<Item> INGOT_CHAINSTEEL = registerHotItem("ingot_chainsteel", 100);
+    public static final DeferredItem<Item> INGOT_METEORITE = registerHotItem("ingot_meteorite", 200);
+    public static final DeferredItem<Item> INGOT_METEORITE_FORGED = registerHotItem("ingot_meteorite_forged", 200);
+    public static final DeferredItem<Item> BLADE_METEORITE = registerHotItem("blade_meteorite", 200);
     public static final DeferredItem<Item> INGOT_COMBINE_STEEL = registerLorePartItem("ingot_combine_steel");
     public static final DeferredItem<Item> INGOT_DURA_STEEL = registerLorePartItem("ingot_dura_steel");
     public static final DeferredItem<Item> INGOT_TECHNETIUM = registerSimplePartItem("ingot_technetium");
@@ -1513,6 +1520,17 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> FLUID_DUCT_MK2 = ITEMS.registerSimpleBlockItem("fluid_duct_mk2", HbmBlocks.FLUID_DUCT_MK2);
     public static final DeferredItem<BlockItem> FLUID_DUCT_SOLID = ITEMS.registerSimpleBlockItem("fluid_duct_solid", HbmBlocks.FLUID_DUCT_SOLID);
     public static final DeferredItem<BlockItem> FLUID_DUCT_SOLID_SEALED = ITEMS.registerSimpleBlockItem("fluid_duct_solid_sealed", HbmBlocks.FLUID_DUCT_SOLID_SEALED);
+    public static final DeferredItem<BlockItem> ANVIL_IRON = ITEMS.registerSimpleBlockItem("anvil_iron", HbmBlocks.ANVIL_IRON);
+    public static final DeferredItem<BlockItem> ANVIL_LEAD = ITEMS.registerSimpleBlockItem("anvil_lead", HbmBlocks.ANVIL_LEAD);
+    public static final DeferredItem<BlockItem> ANVIL_STEEL = ITEMS.registerSimpleBlockItem("anvil_steel", HbmBlocks.ANVIL_STEEL);
+    public static final DeferredItem<BlockItem> ANVIL_METEORITE = ITEMS.registerSimpleBlockItem("anvil_meteorite", HbmBlocks.ANVIL_METEORITE);
+    public static final DeferredItem<BlockItem> ANVIL_STARMETAL = ITEMS.registerSimpleBlockItem("anvil_starmetal", HbmBlocks.ANVIL_STARMETAL);
+    public static final DeferredItem<BlockItem> ANVIL_FERROURANIUM = ITEMS.registerSimpleBlockItem("anvil_ferrouranium", HbmBlocks.ANVIL_FERROURANIUM);
+    public static final DeferredItem<BlockItem> ANVIL_BISMUTH = ITEMS.registerSimpleBlockItem("anvil_bismuth", HbmBlocks.ANVIL_BISMUTH);
+    public static final DeferredItem<BlockItem> ANVIL_SCHRABIDATE = ITEMS.registerSimpleBlockItem("anvil_schrabidate", HbmBlocks.ANVIL_SCHRABIDATE);
+    public static final DeferredItem<BlockItem> ANVIL_DNT = ITEMS.registerSimpleBlockItem("anvil_dnt", HbmBlocks.ANVIL_DNT);
+    public static final DeferredItem<BlockItem> ANVIL_OSMIRIDIUM = ITEMS.registerSimpleBlockItem("anvil_osmiridium", HbmBlocks.ANVIL_OSMIRIDIUM);
+    public static final DeferredItem<BlockItem> ANVIL_MURKY = ITEMS.registerSimpleBlockItem("anvil_murky", HbmBlocks.ANVIL_MURKY);
     public static final DeferredItem<BlockItem> MACHINE_DIFURNACE = ITEMS.registerSimpleBlockItem("machine_difurnace_off", HbmBlocks.MACHINE_DIFURNACE);
     public static final DeferredItem<BlockItem> MACHINE_DIFURNACE_EXT = ITEMS.registerSimpleBlockItem("machine_difurnace_ext", HbmBlocks.MACHINE_DIFURNACE_EXT);
     public static final DeferredItem<BlockItem> STEEL_GRATE = ITEMS.registerSimpleBlockItem("steel_grate", HbmBlocks.STEEL_GRATE);
@@ -3670,6 +3688,44 @@ public final class HbmItems {
         }) {
             registerSimplePartItem(name);
         }
+    }
+
+    /** In the order the creative tab shows them. */
+    static {
+        registerMold("mold_nugget", false, 8, "shape.nugget", 1);
+        registerMold("mold_billet", false, 48, "shape.billet", 1);
+        registerMold("mold_ingot", false, 72, "shape.ingot", 1);
+        registerMold("mold_plate", false, 72, "shape.plate", 1);
+        registerMold("mold_wire", false, 9, "shape.wire", 1);
+        registerMold("mold_plate_cast", false, 216, "shape.plateTriple", 1);
+        registerMold("mold_wire_dense", false, 72, "shape.wireDense", 1);
+        registerMold("mold_blade", false, 216, "shape.blade", 1);
+        registerMold("mold_blades", false, 360, "shape.blades", 1);
+        registerMold("mold_stamp", false, 216, "shape.stamp", 1);
+        registerMold("mold_shell", false, 288, "shape.shell", 1);
+        registerMold("mold_pipe", false, 216, "shape.ntmpipe", 1);
+        registerMold("mold_bolt", false, 9, "shape.bolt", 1);
+        registerMold("mold_ingots", true, 648, "shape.ingot", 9);
+        registerMold("mold_plates", true, 648, "shape.plate", 9);
+        registerMold("mold_wires", true, 144, "shape.wire", 16);
+        registerMold("mold_wires_dense", true, 648, "shape.wireDense", 9);
+        registerMold("mold_block", true, 648, "shape.block", 1);
+        registerMold("mold_pipes", true, 1944, "item.hbm.pipes_steel", 1);
+        registerMold("mold_c357", false, 72, "item.hbm.casing_357", 1);
+        registerMold("mold_c44", false, 72, "item.hbm.casing_44", 1);
+        registerMold("mold_c9", false, 72, "item.hbm.casing_9", 1);
+        registerMold("mold_c50", false, 72, "item.hbm.casing_50", 1);
+        registerMold("mold_cbuckshot", false, 72, "item.hbm.casing_buckshot", 1);
+    }
+
+    private static void registerMold(String name, boolean large, int capacity, String shape, int count) {
+        CONTROL_TAB_DYNAMIC_ITEMS.add(ITEMS.registerItem(name, properties -> new MoldItem(properties, large, capacity, shape, count), new Item.Properties().stacksTo(1)));
+    }
+
+    private static DeferredItem<Item> registerHotItem(String name, int heat) {
+        DeferredItem<Item> item = ITEMS.registerItem(name, properties -> new HotItem(properties, heat));
+        PARTS_TAB_DYNAMIC_ITEMS.add(item);
+        return item;
     }
 
     private static DeferredItem<Item> registerSimplePartItem(String name) {

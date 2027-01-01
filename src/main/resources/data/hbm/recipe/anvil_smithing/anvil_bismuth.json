@@ -1,0 +1,16 @@
+{
+  "type": "hbm:anvil_smithing",
+  "left": {
+    "item": "hbm:anvil_ferrouranium",
+    "count": 1
+  },
+  "right": {
+    "item": "hbm:ingot_bismuth",
+    "count": 10
+  },
+  "result": {
+    "id": "hbm:anvil_bismuth",
+    "count": 1
+  },
+  "tier": 1
+}

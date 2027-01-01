@@ -13,6 +13,7 @@ import com.hbm.client.renderer.blockentity.AssemblerRenderer;
 import com.hbm.client.renderer.blockentity.ChemicalPlantRenderer;
 import com.hbm.client.renderer.blockentity.StaticMachineRenderer;
 import com.hbm.client.renderer.blockentity.SolderingStationRenderer;
+import com.hbm.client.screen.AnvilScreen;
 import com.hbm.client.screen.AssemblerScreen;
 import com.hbm.client.screen.CentrifugeScreen;
 import com.hbm.client.screen.ChemicalPlantScreen;
@@ -33,6 +34,7 @@ import com.hbm.client.renderer.TaintedCreeperRenderer;
 import com.hbm.client.state.HbmClientState;
 import com.hbm.registry.HbmFluidItems;
 import com.hbm.registry.HbmFluids;
+import com.hbm.item.HotItem;
 import com.hbm.registry.HbmItems;
 import com.hbm.client.screen.CrateDeshScreen;
 import com.hbm.client.screen.CrateIronScreen;
@@ -55,6 +57,7 @@ import com.hbm.registry.HbmRBMKItems;
 
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.util.FastColor;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
@@ -130,6 +133,7 @@ public final class HbmClientEvents {
         event.register(HbmMenuTypes.OIL_DRILL.get(), OilDrillScreen::new);
         event.register(HbmMenuTypes.MACHINE_REFINERY.get(), RefineryScreen::new);
         event.register(HbmMenuTypes.MACHINE_FLARE.get(), GasFlareScreen::new);
+        event.register(HbmMenuTypes.ANVIL.get(), AnvilScreen::new);
         event.register(HbmMenuTypes.MACHINE_BOILER.get(), BoilerScreen::new);
         event.register(HbmMenuTypes.MACHINE_BOILER_ELECTRIC.get(), BoilerScreen::new);
         event.register(HbmMenuTypes.BARREL.get(), FluidBarrelScreen::new);
@@ -166,6 +170,11 @@ public final class HbmClientEvents {
             event.register(new DynamicFluidContainerModel.Colors(), HbmFluidItems.bucketItems());
         }
         event.register(new DynamicFluidContainerModel.Colors(), HbmItems.CELL, HbmItems.FLUID_TANK_FULL, HbmItems.FLUID_TANK_LEAD_FULL, HbmItems.FLUID_BARREL_FULL);
+        // The second layer of the model is the glow.
+        event.register(
+            (stack, layer) -> layer == 1 ? FastColor.ARGB32.color(Math.round(HotItem.getHeat(stack) * 255.0F), 0xFFFFFF) : 0xFFFFFFFF,
+            HbmItems.INGOT_STEEL_DUSTED, HbmItems.INGOT_CHAINSTEEL, HbmItems.INGOT_METEORITE, HbmItems.INGOT_METEORITE_FORGED, HbmItems.BLADE_METEORITE
+        );
         event.register(FluidColors::containerColor, HbmItems.CANISTER_GENERIC, HbmItems.GAS_CANISTER);
     }
 

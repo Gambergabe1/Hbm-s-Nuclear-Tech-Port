@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:ingots/asbestos"
+    },
+    "K": {
+      "item": "hbm:insert_esapi"
+    },
+    "D": {
+      "item": "hbm:ducttape"
+    },
+    "S": {
+      "item": "hbm:ingot_meteorite_forged"
+    }
+  },
+  "pattern": [
+    "PKP",
+    "DSD",
+    "PKP"
+  ],
+  "result": {
+    "id": "hbm:insert_xsapi",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "tag": "c:plates/copper",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:casing_357",
+      "count": 1
+    }
+  ],
+  "tier": 1
+}

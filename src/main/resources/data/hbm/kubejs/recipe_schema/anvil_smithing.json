@@ -1,0 +1,34 @@
+{
+	"keys": [
+		{
+			"name": "result",
+			"role": "output",
+			"type": "item_stack"
+		},
+		{
+			"name": "left",
+			"role": "input",
+			"type": "flat_sized_ingredient"
+		},
+		{
+			"name": "right",
+			"role": "input",
+			"type": "flat_sized_ingredient"
+		},
+		{
+			"name": "tier",
+			"role": "other",
+			"type": "positive_int",
+			"optional": 1
+		},
+		{
+			"name": "pattern",
+			"role": "other",
+			"type": "boolean",
+			"optional": false
+		}
+	],
+	"unique": [
+		"result"
+	]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "item": "hbm:pellet_chlorophyte",
+      "count": 1
+    },
+    {
+      "item": "hbm:ammo_5mm",
+      "count": 10
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:ammo_5mm_chlorophyte",
+      "count": 10
+    }
+  ],
+  "tier": 3
+}

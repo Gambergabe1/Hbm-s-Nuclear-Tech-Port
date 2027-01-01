@@ -1,0 +1,17 @@
+{
+  "type": "hbm:anvil_smithing",
+  "left": {
+    "tag": "hbm:mold_patterns/stamp",
+    "count": 1
+  },
+  "right": {
+    "item": "hbm:mold_base",
+    "count": 1
+  },
+  "result": {
+    "id": "hbm:mold_stamp",
+    "count": 1
+  },
+  "tier": 1,
+  "pattern": true
+}

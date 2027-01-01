@@ -1,0 +1,20 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "item": "hbm:ingot_dura_steel",
+      "count": 1
+    },
+    {
+      "item": "hbm:ammo_22lr",
+      "count": 20
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:ammo_22lr_ap",
+      "count": 20
+    }
+  ],
+  "tier": 2
+}

@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:ingot_dineutronium",
+      "count": 32
+    },
+    {
+      "tag": "c:ingots/ghiorsium336",
+      "count": 24
+    },
+    {
+      "item": "hbm:ingot_chainsteel",
+      "count": 8
+    }
+  ],
+  "result": {
+    "id": "hbm:drillbit_dnt",
+    "count": 1
+  },
+  "duration": 2000
+}

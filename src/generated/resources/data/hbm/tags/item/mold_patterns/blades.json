@@ -1,0 +1,13 @@
+{
+  "values": [
+    "hbm:blades_aluminum",
+    "hbm:blades_gold",
+    "hbm:blades_iron",
+    "hbm:blades_steel",
+    "hbm:blades_titanium",
+    "hbm:blades_advanced_alloy",
+    "hbm:blades_combine_steel",
+    "hbm:blades_schrabidium",
+    "hbm:blades_desh"
+  ]
+}

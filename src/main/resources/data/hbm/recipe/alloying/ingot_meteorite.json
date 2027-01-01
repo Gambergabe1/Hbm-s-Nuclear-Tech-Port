@@ -1,0 +1,15 @@
+{
+  "type": "hbm:alloying",
+  "ingredients": [
+    {
+      "item": "hbm:block_meteor"
+    },
+    {
+      "tag": "c:ingots/cobalt"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_meteorite",
+    "count": 1
+  }
+}

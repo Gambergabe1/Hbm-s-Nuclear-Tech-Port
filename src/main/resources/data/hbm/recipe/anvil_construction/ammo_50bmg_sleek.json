@@ -1,0 +1,20 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "item": "hbm:coin_maskman",
+      "count": 1
+    },
+    {
+      "item": "hbm:ammo_50bmg",
+      "count": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:ammo_50bmg_sleek",
+      "count": 100
+    }
+  ],
+  "tier": 4
+}

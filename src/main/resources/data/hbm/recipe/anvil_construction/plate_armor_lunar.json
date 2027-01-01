@@ -1,0 +1,24 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "tag": "c:plates/tung_car",
+      "count": 2
+    },
+    {
+      "item": "hbm:plate_armor_hev",
+      "count": 1
+    },
+    {
+      "item": "hbm:wire_magnetizedtungsten",
+      "count": 4
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:plate_armor_lunar",
+      "count": 1
+    }
+  ],
+  "tier": 4
+}

@@ -5,6 +5,7 @@ import com.hbm.menu.GasFlareMenu;
 import com.hbm.menu.OilDrillMenu;
 import com.hbm.menu.RefineryMenu;
 import com.hbm.menu.BlastFurnaceMenu;
+import com.hbm.menu.AnvilMenu;
 import com.hbm.menu.AssemblerMenu;
 import com.hbm.menu.CentrifugeMenu;
 import com.hbm.menu.ChemicalPlantMenu;
@@ -82,6 +83,8 @@ public final class HbmMenuTypes {
         MENU_TYPES.register("machine_refinery", () -> new MenuType<>(RefineryMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<GasFlareMenu>> MACHINE_FLARE =
         MENU_TYPES.register("machine_flare", () -> new MenuType<>(GasFlareMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<AnvilMenu>> ANVIL =
+        MENU_TYPES.register("anvil", () -> IMenuTypeExtension.create(AnvilMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<BoilerMenu>> MACHINE_BOILER =
         MENU_TYPES.register("machine_boiler", () -> new MenuType<>((containerId, inventory) -> new BoilerMenu(BoilerMenu.Kind.FUEL, containerId, inventory), FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<BoilerMenu>> MACHINE_BOILER_ELECTRIC =

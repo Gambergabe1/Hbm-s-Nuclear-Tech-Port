@@ -1,0 +1,16 @@
+{
+  "type": "hbm:anvil_smithing",
+  "left": {
+    "item": "hbm:gun_thompson",
+    "count": 1
+  },
+  "right": {
+    "item": "hbm:weapon_pipe_lead",
+    "count": 1
+  },
+  "result": {
+    "id": "hbm:gun_ar15",
+    "count": 1
+  },
+  "tier": 1
+}

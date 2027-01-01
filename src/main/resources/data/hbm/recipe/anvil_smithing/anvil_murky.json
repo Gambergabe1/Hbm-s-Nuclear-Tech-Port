@@ -1,0 +1,16 @@
+{
+  "type": "hbm:anvil_smithing",
+  "left": {
+    "item": "hbm:anvil_osmiridium",
+    "count": 1
+  },
+  "right": {
+    "item": "hbm:undefined",
+    "count": 10
+  },
+  "result": {
+    "id": "hbm:anvil_murky",
+    "count": 1
+  },
+  "tier": 1
+}

@@ -1,0 +1,20 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "item": "hbm:ingot_starmetal",
+      "count": 1
+    },
+    {
+      "item": "hbm:ammo_5mm",
+      "count": 10
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:ammo_5mm_star",
+      "count": 10
+    }
+  ],
+  "tier": 3
+}

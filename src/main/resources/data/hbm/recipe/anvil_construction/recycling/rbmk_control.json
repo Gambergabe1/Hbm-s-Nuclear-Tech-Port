@@ -1,0 +1,24 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "item": "hbm:rbmk_control",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:rbmk_absorber",
+      "count": 1
+    },
+    {
+      "id": "hbm:ingot_graphite",
+      "count": 2
+    },
+    {
+      "id": "hbm:motor",
+      "count": 2
+    }
+  ],
+  "tier": 4
+}

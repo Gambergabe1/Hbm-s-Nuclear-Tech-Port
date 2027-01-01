@@ -1,0 +1,24 @@
+{
+  "type": "hbm:anvil_smithing",
+  "left": {
+    "type": "neoforge:components",
+    "items": "hbm:ingot_steel_dusted",
+    "components": {
+      "hbm:times_forged": 9
+    },
+    "count": 1
+  },
+  "right": {
+    "type": "neoforge:components",
+    "items": "hbm:ingot_steel_dusted",
+    "components": {
+      "hbm:times_forged": 9
+    },
+    "count": 1
+  },
+  "result": {
+    "id": "hbm:ingot_chainsteel",
+    "count": 1
+  },
+  "tier": 3
+}

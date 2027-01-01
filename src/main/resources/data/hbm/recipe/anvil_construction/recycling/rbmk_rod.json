@@ -1,0 +1,20 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "item": "hbm:rbmk_rod",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:rbmk_blank",
+      "count": 1
+    },
+    {
+      "id": "hbm:hull_small_steel",
+      "count": 2
+    }
+  ],
+  "tier": 4
+}

@@ -1,0 +1,24 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "tag": "c:cast_plates/advanced_alloy",
+      "count": 1
+    },
+    {
+      "tag": "c:plates/tung_car",
+      "count": 1
+    },
+    {
+      "tag": "c:plates/saturnite",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:plate_mixed",
+      "count": 4
+    }
+  ],
+  "tier": 3
+}

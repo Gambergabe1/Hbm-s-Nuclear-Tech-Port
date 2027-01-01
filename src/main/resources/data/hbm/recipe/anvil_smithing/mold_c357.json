@@ -1,0 +1,17 @@
+{
+  "type": "hbm:anvil_smithing",
+  "left": {
+    "item": "hbm:casing_357",
+    "count": 1
+  },
+  "right": {
+    "item": "hbm:mold_base",
+    "count": 1
+  },
+  "result": {
+    "id": "hbm:mold_c357",
+    "count": 1
+  },
+  "tier": 1,
+  "pattern": true
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "hbm:ingots/any_bismoid"
+    },
+    "M": {
+      "item": "hbm:ingot_meteorite"
+    },
+    "P": {
+      "item": "hbm:starmetal_pickaxe"
+    },
+    "T": {
+      "item": "hbm:bolt_steel"
+    }
+  },
+  "pattern": [
+    " BM",
+    "BPB",
+    "TB "
+  ],
+  "result": {
+    "id": "hbm:bismuth_pickaxe",
+    "count": 1
+  }
+}

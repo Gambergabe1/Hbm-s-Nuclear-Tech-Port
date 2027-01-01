@@ -1,0 +1,24 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "tag": "c:plates/iron",
+      "count": 2
+    },
+    {
+      "item": "hbm:coil_copper",
+      "count": 1
+    },
+    {
+      "item": "hbm:coil_copper_torus",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:motor",
+      "count": 2
+    }
+  ],
+  "tier": 1
+}

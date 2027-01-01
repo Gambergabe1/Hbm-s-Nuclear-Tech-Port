@@ -1,0 +1,20 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "item": "hbm:pellet_canister",
+      "count": 1
+    },
+    {
+      "item": "hbm:ammo_4gauge_kampf",
+      "count": 10
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:ammo_4gauge_canister",
+      "count": 10
+    }
+  ],
+  "tier": 3
+}

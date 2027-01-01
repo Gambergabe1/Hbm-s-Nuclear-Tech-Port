@@ -1,0 +1,20 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "item": "hbm:pellet_charged",
+      "count": 1
+    },
+    {
+      "item": "hbm:ammo_4gauge",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:ammo_4gauge_void",
+      "count": 1
+    }
+  ],
+  "tier": 5
+}

@@ -1,0 +1,24 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "item": "hbm:rbmk_boiler",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:rbmk_blank",
+      "count": 1
+    },
+    {
+      "id": "hbm:pipe_copper",
+      "count": 6
+    },
+    {
+      "id": "hbm:shell_copper",
+      "count": 2
+    }
+  ],
+  "tier": 4
+}

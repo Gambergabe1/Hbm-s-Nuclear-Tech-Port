@@ -1,0 +1,16 @@
+{
+  "type": "hbm:anvil_smithing",
+  "left": {
+    "item": "hbm:anvil_meteorite",
+    "count": 1
+  },
+  "right": {
+    "tag": "c:ingots/ferrouranium",
+    "count": 10
+  },
+  "result": {
+    "id": "hbm:anvil_ferrouranium",
+    "count": 1
+  },
+  "tier": 1
+}

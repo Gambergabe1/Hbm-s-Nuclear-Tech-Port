@@ -1,0 +1,28 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "tag": "c:cast_plates/steel",
+      "count": 2
+    },
+    {
+      "item": "hbm:coil_copper",
+      "count": 4
+    },
+    {
+      "tag": "c:bolts/tungsten",
+      "count": 4
+    },
+    {
+      "item": "hbm:circuit_vacuum_tube",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:machine_soldering_station",
+      "count": 1
+    }
+  ],
+  "tier": 2
+}

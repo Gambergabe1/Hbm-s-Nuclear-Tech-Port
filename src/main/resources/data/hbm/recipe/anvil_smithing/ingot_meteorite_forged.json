@@ -1,0 +1,16 @@
+{
+  "type": "hbm:anvil_smithing",
+  "left": {
+    "item": "hbm:ingot_meteorite",
+    "count": 1
+  },
+  "right": {
+    "item": "hbm:ingot_meteorite",
+    "count": 1
+  },
+  "result": {
+    "id": "hbm:ingot_meteorite_forged",
+    "count": 1
+  },
+  "tier": 3
+}

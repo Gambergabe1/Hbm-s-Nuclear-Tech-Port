@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:gems/volcanic"
+    },
+    "M": {
+      "item": "hbm:ingot_meteorite"
+    },
+    "P": {
+      "item": "hbm:starmetal_pickaxe"
+    },
+    "T": {
+      "item": "hbm:bolt_steel"
+    }
+  },
+  "pattern": [
+    " BM",
+    "BPB",
+    "TB "
+  ],
+  "result": {
+    "id": "hbm:volcanic_pickaxe",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "item": "hbm:rbmk_rod_mod",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:rbmk_rod",
+      "count": 1
+    },
+    {
+      "id": "hbm:block_graphite",
+      "count": 4
+    },
+    {
+      "id": "hbm:nugget_bismuth",
+      "count": 4
+    }
+  ],
+  "tier": 4
+}

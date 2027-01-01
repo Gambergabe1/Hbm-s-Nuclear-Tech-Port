@@ -1,0 +1,16 @@
+{
+  "type": "hbm:anvil_smithing",
+  "left": {
+    "item": "hbm:meteorite_sword_seared",
+    "count": 1
+  },
+  "right": {
+    "item": "hbm:ingot_meteorite_forged",
+    "count": 1
+  },
+  "result": {
+    "id": "hbm:meteorite_sword_reforged",
+    "count": 1
+  },
+  "tier": 3
+}
