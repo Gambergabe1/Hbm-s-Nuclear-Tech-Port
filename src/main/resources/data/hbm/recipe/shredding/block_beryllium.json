@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:storage_blocks/beryllium"
+  },
+  "result": {
+    "id": "hbm:powder_beryllium",
+    "count": 9
+  }
+}

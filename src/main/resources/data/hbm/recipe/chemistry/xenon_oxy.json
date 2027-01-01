@@ -1,0 +1,16 @@
+{
+  "type": "hbm:chemistry",
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:oxygen",
+      "amount": 250
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "hbm:xenon",
+      "amount": 50
+    }
+  ],
+  "duration": 20
+}

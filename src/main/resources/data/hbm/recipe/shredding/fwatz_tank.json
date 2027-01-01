@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:fwatz_tank"
+  },
+  "result": {
+    "id": "hbm:powder_combine_steel",
+    "count": 4
+  }
+}

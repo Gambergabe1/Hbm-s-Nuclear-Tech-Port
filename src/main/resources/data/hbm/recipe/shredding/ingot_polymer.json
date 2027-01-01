@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:ingot_polymer"
+    "tag": "c:ingots/polymer"
   },
   "result": {
     "id": "hbm:powder_polymer",

@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:ingot_tennessine"
+    "tag": "c:ingots/tennessine"
   },
   "result": {
     "id": "hbm:powder_tennessine",

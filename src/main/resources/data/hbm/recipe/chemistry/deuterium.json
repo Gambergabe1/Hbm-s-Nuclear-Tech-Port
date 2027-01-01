@@ -1,0 +1,22 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "tag": "c:dusts/sulfur",
+      "count": 2
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 4000
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "hbm:deuterium",
+      "amount": 500
+    }
+  ],
+  "duration": 200
+}

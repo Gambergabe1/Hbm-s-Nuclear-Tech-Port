@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:steel_wall"
+  },
+  "result": {
+    "id": "hbm:powder_steel",
+    "count": 1
+  }
+}

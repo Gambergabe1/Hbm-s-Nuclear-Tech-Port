@@ -1,0 +1,30 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "item": "minecraft:sugar",
+      "count": 1
+    },
+    {
+      "tag": "c:dusts/saltpeter",
+      "count": 1
+    },
+    {
+      "tag": "c:sands",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:sulfuric_acid",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:ball_dynamite",
+      "count": 2
+    }
+  ],
+  "duration": 50
+}

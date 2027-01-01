@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:ingot_caesium"
+    "tag": "c:ingots/caesium"
   },
   "result": {
     "id": "hbm:powder_caesium",

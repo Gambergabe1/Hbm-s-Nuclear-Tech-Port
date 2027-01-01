@@ -2,6 +2,10 @@ package com.hbm.registry;
 
 import com.hbm.menu.BlastFurnaceMenu;
 import com.hbm.menu.AssemblerMenu;
+import com.hbm.menu.CentrifugeMenu;
+import com.hbm.menu.ChemicalPlantMenu;
+import com.hbm.menu.GasCentrifugeMenu;
+import com.hbm.menu.SolderingStationMenu;
 import com.hbm.HbmNuclearTech;
 import com.hbm.menu.BatteryStorageMenu;
 import com.hbm.menu.BurnerPressMenu;
@@ -43,11 +47,11 @@ public final class HbmMenuTypes {
     public static final DeferredHolder<MenuType<?>, MenuType<ElectricFurnaceMenu>> MACHINE_ELECTRIC_FURNACE =
         MENU_TYPES.register("machine_electric_furnace", () -> new MenuType<>(ElectricFurnaceMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<BatteryStorageMenu>> MACHINE_BATTERY =
-        MENU_TYPES.register("machine_battery", () -> new MenuType<>(BatteryStorageMenu::new, FeatureFlags.DEFAULT_FLAGS));
+        MENU_TYPES.register("machine_battery", () -> IMenuTypeExtension.create(BatteryStorageMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<ShredderMenu>> MACHINE_SHREDDER =
         MENU_TYPES.register("machine_shredder", () -> new MenuType<>(ShredderMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<FluidBarrelMenu>> BARREL =
-        MENU_TYPES.register("barrel", () -> new MenuType<>(FluidBarrelMenu::new, FeatureFlags.DEFAULT_FLAGS));
+        MENU_TYPES.register("barrel", () -> IMenuTypeExtension.create(FluidBarrelMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<RBMKFuelRodMenu>> RBMK_ROD =
         MENU_TYPES.register("rbmk_rod", () -> new MenuType<>(RBMKFuelRodMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<RBMKControlMenu>> RBMK_CONTROL =
@@ -60,6 +64,14 @@ public final class HbmMenuTypes {
         MENU_TYPES.register("machine_difurnace", () -> new MenuType<>(BlastFurnaceMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<AssemblerMenu>> MACHINE_ASSEMBLER =
         MENU_TYPES.register("machine_assembler", () -> new MenuType<>(AssemblerMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<ChemicalPlantMenu>> MACHINE_CHEMPLANT =
+        MENU_TYPES.register("machine_chemplant", () -> new MenuType<>(ChemicalPlantMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<CentrifugeMenu>> MACHINE_CENTRIFUGE =
+        MENU_TYPES.register("machine_centrifuge", () -> new MenuType<>(CentrifugeMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<GasCentrifugeMenu>> MACHINE_GASCENT =
+        MENU_TYPES.register("machine_gascent", () -> new MenuType<>(GasCentrifugeMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<SolderingStationMenu>> MACHINE_SOLDERING_STATION =
+        MENU_TYPES.register("machine_soldering_station", () -> new MenuType<>(SolderingStationMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
     private HbmMenuTypes() {
     }

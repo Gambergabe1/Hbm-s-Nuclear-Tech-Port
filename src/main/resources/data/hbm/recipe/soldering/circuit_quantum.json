@@ -1,0 +1,43 @@
+{
+  "type": "hbm:soldering",
+  "components": [
+    {
+      "item": "hbm:circuit_chip_quantum",
+      "count": 4
+    },
+    {
+      "item": "hbm:circuit_chip_bismoid",
+      "count": 16
+    },
+    {
+      "item": "hbm:circuit_atomic_clock",
+      "count": 4
+    }
+  ],
+  "board": [
+    {
+      "item": "hbm:circuit_pcb",
+      "count": 16
+    },
+    {
+      "tag": "hbm:ingots/any_hard_plastic",
+      "count": 4
+    }
+  ],
+  "solder": [
+    {
+      "tag": "c:wires/schrabidium",
+      "count": 16
+    }
+  ],
+  "fluid": {
+    "fluid": "hbm:iongel",
+    "amount": 1000
+  },
+  "result": {
+    "id": "hbm:circuit_quantum",
+    "count": 1
+  },
+  "duration": 400,
+  "power": 100000
+}

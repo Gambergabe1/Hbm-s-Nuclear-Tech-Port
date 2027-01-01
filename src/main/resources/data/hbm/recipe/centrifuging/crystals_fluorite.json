@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuging",
+  "ingredient": {
+    "tag": "c:crystals/fluorite"
+  },
+  "results": [
+    {
+      "id": "hbm:fluorite",
+      "count": 3
+    },
+    {
+      "id": "hbm:fluorite",
+      "count": 3
+    },
+    {
+      "id": "hbm:fluorite",
+      "count": 3
+    },
+    {
+      "id": "hbm:powder_lithium_tiny",
+      "count": 1
+    }
+  ]
+}

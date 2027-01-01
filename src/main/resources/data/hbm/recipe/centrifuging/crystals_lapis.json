@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuging",
+  "ingredient": {
+    "tag": "c:crystals/lapis"
+  },
+  "results": [
+    {
+      "id": "hbm:powder_lapis",
+      "count": 8
+    },
+    {
+      "id": "hbm:powder_lapis",
+      "count": 8
+    },
+    {
+      "id": "hbm:powder_cobalt",
+      "count": 1
+    },
+    {
+      "id": "minecraft:gravel",
+      "count": 1
+    }
+  ]
+}

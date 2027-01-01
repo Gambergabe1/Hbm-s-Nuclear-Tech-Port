@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:storage_blocks/fluorite"
+  },
+  "result": {
+    "id": "hbm:fluorite",
+    "count": 9
+  }
+}

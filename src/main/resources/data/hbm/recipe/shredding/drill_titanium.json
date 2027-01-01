@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:drill_titanium"
+  },
+  "result": {
+    "id": "hbm:powder_titanium",
+    "count": 6
+  }
+}

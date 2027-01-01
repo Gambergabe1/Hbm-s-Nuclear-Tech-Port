@@ -10,6 +10,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.fluids.FluidActionResult;
+import net.neoforged.neoforge.fluids.FluidUtil;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+
+import java.util.function.Function;
 
 public abstract class AbstractMachineBlockEntity extends BaseContainerBlockEntity {
     protected final int slotCount;
@@ -134,5 +139,33 @@ public abstract class AbstractMachineBlockEntity extends BaseContainerBlockEntit
         }
 
         return false;
+    }
+
+    /** Pours one container from the input slot into the tank and moves the empty container to the output slot. */
+    protected final boolean emptyContainerSlot(int inputSlot, int outputSlot, IFluidHandler tank) {
+        ItemStack container = items.get(inputSlot).copyWithCount(1);
+        return !container.isEmpty() && moveFluid(inputSlot, outputSlot, simulate ->
+            FluidUtil.tryEmptyContainer(container, tank, Integer.MAX_VALUE, null, !simulate));
+    }
+
+    /** Fills one container from the input slot with the tank's fluid and moves it to the output slot. */
+    protected final boolean fillContainerSlot(int inputSlot, int outputSlot, IFluidHandler tank) {
+        ItemStack container = items.get(inputSlot).copyWithCount(1);
+        return !container.isEmpty() && moveFluid(inputSlot, outputSlot, simulate ->
+            FluidUtil.tryFillContainer(container, tank, Integer.MAX_VALUE, null, !simulate));
+    }
+
+    private boolean moveFluid(int inputSlot, int outputSlot, Function<Boolean, FluidActionResult> transfer) {
+        FluidActionResult simulated = transfer.apply(true);
+        if (!simulated.isSuccess() || !simulated.getResult().isEmpty() && !canMergeResultIntoSlot(outputSlot, simulated.getResult())) {
+            return false;
+        }
+        FluidActionResult executed = transfer.apply(false);
+        if (!executed.isSuccess()) {
+            return false;
+        }
+        items.get(inputSlot).shrink(1);
+        mergeResultIntoSlot(outputSlot, executed.getResult());
+        return true;
     }
 }

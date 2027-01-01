@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:ingot_i131"
+    "tag": "c:ingots/iodine131"
   },
   "result": {
     "id": "hbm:powder_i131",

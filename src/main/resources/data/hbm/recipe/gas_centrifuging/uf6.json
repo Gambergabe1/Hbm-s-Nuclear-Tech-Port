@@ -1,0 +1,26 @@
+{
+  "type": "hbm:gas_centrifuging",
+  "fluid": {
+    "fluid": "hbm:uf6",
+    "amount": 200
+  },
+  "results": [
+    {
+      "id": "hbm:nugget_u238",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_uranium_fuel",
+      "count": 1
+    },
+    {
+      "id": "hbm:fluorite",
+      "count": 1
+    }
+  ],
+  "weights": [
+    6,
+    6,
+    4
+  ]
+}

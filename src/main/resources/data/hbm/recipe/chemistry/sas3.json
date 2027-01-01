@@ -1,0 +1,26 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "tag": "c:dusts/schrabidium",
+      "count": 1
+    },
+    {
+      "tag": "c:dusts/sulfur",
+      "count": 2
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:acid",
+      "amount": 2000
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "hbm:sas3",
+      "amount": 1000
+    }
+  ],
+  "duration": 200
+}

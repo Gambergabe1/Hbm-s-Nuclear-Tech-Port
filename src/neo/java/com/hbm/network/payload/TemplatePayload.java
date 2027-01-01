@@ -2,9 +2,11 @@ package com.hbm.network.payload;
 
 import com.hbm.HbmNuclearTech;
 import com.hbm.item.machine.AssemblyTemplateItem;
+import com.hbm.item.machine.ChemistryTemplateItem;
 import com.hbm.item.machine.TemplateFolderItem;
 import com.hbm.machine.PressRecipeRegistry;
 import com.hbm.recipe.AssemblerRecipe;
+import com.hbm.recipe.ChemistryRecipe;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -17,6 +19,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
@@ -25,7 +29,7 @@ import java.util.function.Predicate;
 /**
  * A pick from the template folder.
  *
- * @param id the assembler recipe, or the stamp item if {@code stamp} is set
+ * @param id the assembler or chemistry recipe, or the stamp item if {@code stamp} is set
  */
 public record TemplatePayload(ResourceLocation id, boolean stamp) implements CustomPacketPayload {
     public static final Type<TemplatePayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "template"));
@@ -48,8 +52,13 @@ public record TemplatePayload(ResourceLocation id, boolean stamp) implements Cus
             }
             if (payload.stamp) {
                 giveStamp(player, BuiltInRegistries.ITEM.get(payload.id));
-            } else if (player.level().getRecipeManager().byKey(payload.id).filter(holder -> holder.value() instanceof AssemblerRecipe).isPresent()) {
+                return;
+            }
+            Recipe<?> recipe = player.level().getRecipeManager().byKey(payload.id).<Recipe<?>>map(RecipeHolder::value).orElse(null);
+            if (recipe instanceof AssemblerRecipe) {
                 giveTemplate(player, AssemblyTemplateItem.create(payload.id));
+            } else if (recipe instanceof ChemistryRecipe) {
+                giveTemplate(player, ChemistryTemplateItem.create(payload.id));
             }
         });
     }

@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:ore_cinnebar"
+  },
+  "result": {
+    "id": "hbm:cinnebar",
+    "count": 2
+  }
+}

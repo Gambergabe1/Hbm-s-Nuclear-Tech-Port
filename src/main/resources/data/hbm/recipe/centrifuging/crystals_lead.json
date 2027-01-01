@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuging",
+  "ingredient": {
+    "tag": "c:crystals/lead"
+  },
+  "results": [
+    {
+      "id": "hbm:powder_lead",
+      "count": 2
+    },
+    {
+      "id": "hbm:powder_lead",
+      "count": 2
+    },
+    {
+      "id": "hbm:powder_gold",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_lithium_tiny",
+      "count": 1
+    }
+  ]
+}

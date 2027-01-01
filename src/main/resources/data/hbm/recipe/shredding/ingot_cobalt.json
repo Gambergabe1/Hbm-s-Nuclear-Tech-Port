@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:ingots/cobalt"
+  },
+  "result": {
+    "id": "hbm:powder_cobalt",
+    "count": 1
+  }
+}

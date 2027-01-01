@@ -1,0 +1,43 @@
+{
+  "type": "hbm:soldering",
+  "components": [
+    {
+      "item": "hbm:circuit_chip_bismoid",
+      "count": 4
+    },
+    {
+      "item": "hbm:circuit_chip",
+      "count": 16
+    },
+    {
+      "item": "hbm:circuit_capacitor",
+      "count": 24
+    }
+  ],
+  "board": [
+    {
+      "item": "hbm:circuit_pcb",
+      "count": 12
+    },
+    {
+      "tag": "c:cast_plates/combine_steel",
+      "count": 2
+    }
+  ],
+  "solder": [
+    {
+      "tag": "c:wires/lead",
+      "count": 12
+    }
+  ],
+  "fluid": {
+    "fluid": "hbm:solvent",
+    "amount": 1000
+  },
+  "result": {
+    "id": "hbm:circuit_bismoid",
+    "count": 1
+  },
+  "duration": 400,
+  "power": 10000
+}

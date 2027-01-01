@@ -33,28 +33,25 @@ public final class BatteryStorageBlockEntity extends AbstractLongEnergyMachineBl
     public static final int MODE_OUTPUT = 2;
     public static final int MODE_NONE = 3;
 
-    private static final int DATA_POWER_LOW = 0;
-    private static final int DATA_POWER_HIGH = 1;
-    private static final int DATA_DELTA_LOW = 2;
-    private static final int DATA_DELTA_HIGH = 3;
-    private static final int DATA_RED_LOW = 4;
-    private static final int DATA_RED_HIGH = 5;
-    private static final int DATA_PRIORITY = 6;
-    private static final int DATA_COUNT = 7;
+    /** Values are sent as 16 bits, so the charge and its change take four of them each. */
+    public static final int DATA_POWER = 0;
+    public static final int DATA_DELTA = 4;
+    public static final int DATA_RED_LOW = 8;
+    public static final int DATA_RED_HIGH = 9;
+    public static final int DATA_PRIORITY = 10;
+    public static final int DATA_COUNT = 11;
 
     private final IEnergyStorage externalEnergyView = energyStorage.createView(this::canAcceptExternalEnergy, this::canOutputExternalEnergy);
     private final ContainerData dataAccess = new ContainerData() {
         @Override
         public int get(int index) {
             return switch (index) {
-                case DATA_POWER_LOW -> lowerLong(energyStorage.getEnergyStored());
-                case DATA_POWER_HIGH -> upperLong(energyStorage.getEnergyStored());
-                case DATA_DELTA_LOW -> lowerLong(powerDelta);
-                case DATA_DELTA_HIGH -> upperLong(powerDelta);
                 case DATA_RED_LOW -> redLow;
                 case DATA_RED_HIGH -> redHigh;
                 case DATA_PRIORITY -> priority.ordinal();
-                default -> 0;
+                default -> index < DATA_DELTA
+                    ? (int) (energyStorage.getEnergyStored() >>> 16 * index) & 0xFFFF
+                    : (int) (powerDelta >>> 16 * (index - DATA_DELTA)) & 0xFFFF;
             };
         }
 
@@ -376,14 +373,6 @@ public final class BatteryStorageBlockEntity extends AbstractLongEnergyMachineBl
             return MODE_INPUT;
         }
         return mode;
-    }
-
-    private static int lowerLong(long value) {
-        return (int) value;
-    }
-
-    private static int upperLong(long value) {
-        return (int) (value >>> 32);
     }
 
     public enum ConnectionPriority {

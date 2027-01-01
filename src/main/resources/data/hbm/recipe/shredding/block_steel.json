@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:storage_blocks/steel"
+  },
+  "result": {
+    "id": "hbm:powder_steel",
+    "count": 9
+  }
+}

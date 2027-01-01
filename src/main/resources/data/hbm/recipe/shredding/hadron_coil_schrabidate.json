@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:hadron_coil_schrabidate"
+  },
+  "result": {
+    "id": "hbm:powder_schrabidate",
+    "count": 2
+  }
+}

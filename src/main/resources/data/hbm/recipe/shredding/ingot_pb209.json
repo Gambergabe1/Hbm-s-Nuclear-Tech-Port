@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:ingot_pb209"
+    "tag": "c:ingots/lead209"
   },
   "result": {
     "id": "hbm:powder_pb209",

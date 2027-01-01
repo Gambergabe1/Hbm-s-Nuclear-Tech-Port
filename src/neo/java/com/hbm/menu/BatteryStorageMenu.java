@@ -33,7 +33,7 @@ public final class BatteryStorageMenu extends AbstractContainerMenu {
             containerId,
             playerInventory,
             new SimpleContainer(BatteryStorageBlockEntity.SLOT_COUNT),
-            new SimpleContainerData(7),
+            new SimpleContainerData(BatteryStorageBlockEntity.DATA_COUNT),
             BlockPos.ZERO
         );
     }
@@ -43,7 +43,7 @@ public final class BatteryStorageMenu extends AbstractContainerMenu {
             containerId,
             playerInventory,
             new SimpleContainer(BatteryStorageBlockEntity.SLOT_COUNT),
-            new SimpleContainerData(7),
+            new SimpleContainerData(BatteryStorageBlockEntity.DATA_COUNT),
             buffer.readBlockPos()
         );
     }
@@ -51,7 +51,7 @@ public final class BatteryStorageMenu extends AbstractContainerMenu {
     public BatteryStorageMenu(int containerId, Inventory playerInventory, Container container, ContainerData data, BlockPos pos) {
         super(HbmMenuTypes.MACHINE_BATTERY.get(), containerId);
         checkContainerSize(container, BatteryStorageBlockEntity.SLOT_COUNT);
-        checkContainerDataCount(data, 7);
+        checkContainerDataCount(data, BatteryStorageBlockEntity.DATA_COUNT);
         this.container = container;
         this.data = data;
         this.pos = pos;
@@ -176,23 +176,23 @@ public final class BatteryStorageMenu extends AbstractContainerMenu {
     }
 
     public long getStoredPower() {
-        return combineLong(data.get(0), data.get(1));
+        return getLong(BatteryStorageBlockEntity.DATA_POWER);
     }
 
     public long getPowerDelta() {
-        return combineLong(data.get(2), data.get(3));
+        return getLong(BatteryStorageBlockEntity.DATA_DELTA);
     }
 
     public int getRedLowMode() {
-        return data.get(4);
+        return data.get(BatteryStorageBlockEntity.DATA_RED_LOW);
     }
 
     public int getRedHighMode() {
-        return data.get(5);
+        return data.get(BatteryStorageBlockEntity.DATA_RED_HIGH);
     }
 
     public int getPriority() {
-        return data.get(6);
+        return data.get(BatteryStorageBlockEntity.DATA_PRIORITY);
     }
 
     public long getMaxPower() {
@@ -220,14 +220,18 @@ public final class BatteryStorageMenu extends AbstractContainerMenu {
         if (pixels <= 0 || maxPower <= 0L) {
             return 0;
         }
-        return (int) Math.min(pixels, getStoredPower() * pixels / maxPower);
+        return (int) Math.min(pixels, (double) getStoredPower() / maxPower * pixels);
     }
 
     private static boolean canChargeItem(ItemStack stack) {
         return HbmEnergyHelper.getChargeDemand(stack) > 0;
     }
 
-    private static long combineLong(int low, int high) {
-        return (low & 0xFFFFFFFFL) | ((long) high << 32);
+    private long getLong(int index) {
+        long value = 0L;
+        for (int part = 3; part >= 0; part--) {
+            value = value << 16 | data.get(index + part) & 0xFFFF;
+        }
+        return value;
     }
 }

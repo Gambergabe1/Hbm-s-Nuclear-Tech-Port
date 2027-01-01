@@ -23,7 +23,7 @@ public final class ShredderMenu extends AbstractMachineMenu {
             containerId,
             playerInventory,
             new SimpleContainer(ShredderBlockEntity.SLOT_COUNT),
-            new SimpleContainerData(2)
+            new SimpleContainerData(3)
         );
     }
 
@@ -32,7 +32,7 @@ public final class ShredderMenu extends AbstractMachineMenu {
     }
 
     public ShredderMenu(int containerId, Inventory playerInventory, Container container, ContainerData data) {
-        super(HbmMenuTypes.MACHINE_SHREDDER.get(), containerId, playerInventory, container, ShredderBlockEntity.SLOT_COUNT, data, 2);
+        super(HbmMenuTypes.MACHINE_SHREDDER.get(), containerId, playerInventory, container, ShredderBlockEntity.SLOT_COUNT, data, 3);
 
         addMachineSlot(0, 44, 18, false, false);
         addMachineSlot(1, 62, 18, false, false);
@@ -105,7 +105,7 @@ public final class ShredderMenu extends AbstractMachineMenu {
     }
 
     public int getPowerScaled(int pixels) {
-        return getScaledData(0, pixels, ShredderBlockEntity.MAX_POWER);
+        return getScaledEnergy(pixels, ShredderBlockEntity.MAX_POWER);
     }
 
     public int getProgressScaled(int pixels) {

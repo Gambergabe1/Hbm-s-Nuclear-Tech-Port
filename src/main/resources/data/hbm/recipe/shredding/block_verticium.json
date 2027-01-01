@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:block_verticium"
+    "tag": "c:storage_blocks/verticium"
   },
   "result": {
     "id": "hbm:powder_verticium",

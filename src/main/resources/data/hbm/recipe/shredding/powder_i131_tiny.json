@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:tiny_dusts/iodine131"
+  },
+  "result": {
+    "id": "hbm:dust",
+    "count": 1
+  }
+}

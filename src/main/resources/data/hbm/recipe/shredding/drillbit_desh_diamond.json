@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:drillbit_desh_diamond"
+  },
+  "result": {
+    "id": "hbm:powder_desh",
+    "count": 16
+  }
+}

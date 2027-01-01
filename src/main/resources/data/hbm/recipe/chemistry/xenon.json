@@ -1,0 +1,10 @@
+{
+  "type": "hbm:chemistry",
+  "fluid_results": [
+    {
+      "id": "hbm:xenon",
+      "amount": 50
+    }
+  ],
+  "duration": 300
+}

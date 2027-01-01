@@ -1,0 +1,43 @@
+{
+  "type": "hbm:soldering",
+  "components": [
+    {
+      "item": "hbm:circuit_chip_quantum",
+      "count": 16
+    },
+    {
+      "item": "hbm:circuit_chip_bismoid",
+      "count": 48
+    },
+    {
+      "item": "hbm:circuit_atomic_clock",
+      "count": 8
+    }
+  ],
+  "board": [
+    {
+      "item": "hbm:circuit_controller_advanced",
+      "count": 2
+    },
+    {
+      "item": "hbm:upgrade_overdrive_1",
+      "count": 1
+    }
+  ],
+  "solder": [
+    {
+      "tag": "c:wires/schrabidium",
+      "count": 32
+    }
+  ],
+  "fluid": {
+    "fluid": "hbm:mud_fluid",
+    "amount": 8000
+  },
+  "result": {
+    "id": "hbm:circuit_controller_quantum",
+    "count": 1
+  },
+  "duration": 600,
+  "power": 250000
+}

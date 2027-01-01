@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:ingot_dura_steel"
+    "tag": "c:ingots/dura_steel"
   },
   "result": {
     "id": "hbm:powder_dura_steel",

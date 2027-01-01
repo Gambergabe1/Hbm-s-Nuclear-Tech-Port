@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuging",
+  "ingredient": {
+    "tag": "c:ores/asbestos"
+  },
+  "results": [
+    {
+      "id": "hbm:powder_asbestos",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_asbestos",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_boron_tiny",
+      "count": 1
+    },
+    {
+      "id": "minecraft:gravel",
+      "count": 1
+    }
+  ]
+}

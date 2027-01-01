@@ -1,0 +1,29 @@
+{
+  "type": "hbm:soldering",
+  "components": [
+    {
+      "item": "hbm:circuit_vacuum_tube",
+      "count": 4
+    },
+    {
+      "item": "hbm:circuit_capacitor",
+      "count": 1
+    }
+  ],
+  "board": [
+    {
+      "item": "hbm:upgrade_template",
+      "count": 1
+    },
+    {
+      "tag": "c:dusts/tungsten",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:upgrade_afterburn_1",
+    "count": 1
+  },
+  "duration": 200,
+  "power": 1000
+}

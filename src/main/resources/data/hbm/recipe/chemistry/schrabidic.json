@@ -1,0 +1,26 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "item": "hbm:pellet_charged",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:sas3",
+      "amount": 8000
+    },
+    {
+      "fluid": "hbm:acid",
+      "amount": 6000
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "hbm:schrabidic",
+      "amount": 16000
+    }
+  ],
+  "duration": 100
+}

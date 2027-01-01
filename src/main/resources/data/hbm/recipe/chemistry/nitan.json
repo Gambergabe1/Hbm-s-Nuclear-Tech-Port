@@ -1,0 +1,26 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "item": "hbm:powder_nitan_mix",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:kerosene",
+      "amount": 600
+    },
+    {
+      "fluid": "hbm:mercury",
+      "amount": 200
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "hbm:nitan",
+      "amount": 1000
+    }
+  ],
+  "duration": 50
+}

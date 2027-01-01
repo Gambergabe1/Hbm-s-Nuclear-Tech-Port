@@ -1,20 +1,16 @@
 package com.hbm.client.renderer.blockentity;
 
-import com.hbm.HbmNuclearTech;
 import com.hbm.block.AbstractMultiblockMachineBlock;
 import com.hbm.blockentity.AssemblerBlockEntity;
-import com.hbm.client.model.ObjModel;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -22,26 +18,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 
 public final class AssemblerRenderer implements BlockEntityRenderer<AssemblerBlockEntity> {
-    private static final Part BODY = new Part("assembler_new_body", "assembler_base_new");
-    private static final Part SLIDER = new Part("assembler_new_slider", "assembler_slider_new");
-    private static final Part ARM = new Part("assembler_new_arm", "assembler_arm_new");
-    private static final Part COG = new Part("assembler_new_cog", "assembler_cog_new");
+    private static final MachinePart BODY = new MachinePart("assembler_new_body", "assembler_base_new");
+    private static final MachinePart SLIDER = new MachinePart("assembler_new_slider", "assembler_slider_new");
+    private static final MachinePart ARM = new MachinePart("assembler_new_arm", "assembler_arm_new");
+    private static final MachinePart COG = new MachinePart("assembler_new_cog", "assembler_cog_new");
 
     private final ItemRenderer itemRenderer;
 
     public AssemblerRenderer(BlockEntityRendererProvider.Context context) {
         itemRenderer = context.getItemRenderer();
-    }
-
-    private record Part(ResourceLocation model, RenderType renderType) {
-        Part(String model, String texture) {
-            this(ObjModel.location(model), RenderType.entityCutoutNoCull(
-                ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "textures/models/machines/" + texture + ".png")));
-        }
-
-        void render(PoseStack poseStack, MultiBufferSource buffers, int light) {
-            ObjModel.get(model).render(poseStack.last(), buffers.getBuffer(renderType), light);
-        }
     }
 
     @Override

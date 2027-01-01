@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:storage_blocks/lead"
+  },
+  "result": {
+    "id": "hbm:powder_lead",
+    "count": 9
+  }
+}

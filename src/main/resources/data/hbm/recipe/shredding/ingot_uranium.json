@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:ingot_uranium"
+    "tag": "c:ingots/uranium"
   },
   "result": {
     "id": "hbm:powder_uranium",

@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:ore_cobalt"
+  },
+  "result": {
+    "id": "hbm:powder_cobalt",
+    "count": 2
+  }
+}

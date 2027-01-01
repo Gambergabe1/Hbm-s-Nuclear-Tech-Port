@@ -1,0 +1,43 @@
+{
+  "type": "hbm:soldering",
+  "components": [
+    {
+      "item": "hbm:circuit_chip",
+      "count": 32
+    },
+    {
+      "item": "hbm:circuit_capacitor",
+      "count": 32
+    },
+    {
+      "item": "hbm:circuit_crt_tube",
+      "count": 8
+    }
+  ],
+  "board": [
+    {
+      "item": "hbm:circuit_controller_chassis",
+      "count": 1
+    },
+    {
+      "item": "hbm:upgrade_speed_1",
+      "count": 1
+    }
+  ],
+  "solder": [
+    {
+      "tag": "c:wires/lead",
+      "count": 16
+    }
+  ],
+  "fluid": {
+    "fluid": "hbm:perfluoromethyl",
+    "amount": 1000
+  },
+  "result": {
+    "id": "hbm:circuit_controller",
+    "count": 1
+  },
+  "duration": 400,
+  "power": 15000
+}

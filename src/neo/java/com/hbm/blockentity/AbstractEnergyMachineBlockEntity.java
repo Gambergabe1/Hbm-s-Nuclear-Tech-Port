@@ -64,13 +64,15 @@ public abstract class AbstractEnergyMachineBlockEntity extends AbstractMachineBl
         com.hbm.explosion.ExplosionLarge.explode(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 5.0F, true, true, true);
     }
 
+    /** Values are sent as 16 bits, so the charge takes two of them: 0 and 2. */
     protected final ContainerData createEnergyProgressData(IntSupplier progressGetter, IntConsumer progressSetter) {
         return new ContainerData() {
             @Override
             public int get(int index) {
                 return switch (index) {
-                    case 0 -> energyStorage.getEnergyStored();
+                    case 0 -> energyStorage.getEnergyStored() & 0xFFFF;
                     case 1 -> progressGetter.getAsInt();
+                    case 2 -> energyStorage.getEnergyStored() >>> 16;
                     default -> 0;
                 };
             }
@@ -78,7 +80,6 @@ public abstract class AbstractEnergyMachineBlockEntity extends AbstractMachineBl
             @Override
             public void set(int index, int value) {
                 switch (index) {
-                    case 0 -> energyStorage.setEnergyStored(value);
                     case 1 -> progressSetter.accept(value);
                     default -> {
                     }
@@ -87,7 +88,7 @@ public abstract class AbstractEnergyMachineBlockEntity extends AbstractMachineBl
 
             @Override
             public int getCount() {
-                return 2;
+                return 3;
             }
         };
     }

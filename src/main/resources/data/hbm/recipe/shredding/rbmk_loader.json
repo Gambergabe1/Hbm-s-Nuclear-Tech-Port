@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:rbmk_loader"
+  },
+  "result": {
+    "id": "hbm:powder_steel",
+    "count": 10
+  }
+}

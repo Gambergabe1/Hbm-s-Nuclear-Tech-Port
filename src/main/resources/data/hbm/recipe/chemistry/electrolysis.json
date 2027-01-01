@@ -1,0 +1,20 @@
+{
+  "type": "hbm:chemistry",
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 2000
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "hbm:hydrogen",
+      "amount": 200
+    },
+    {
+      "id": "hbm:oxygen",
+      "amount": 100
+    }
+  ],
+  "duration": 150
+}

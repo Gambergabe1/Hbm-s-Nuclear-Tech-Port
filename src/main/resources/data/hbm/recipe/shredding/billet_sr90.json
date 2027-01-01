@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:billets/strontium90"
+  },
+  "result": {
+    "id": "hbm:powder_sr90_tiny",
+    "count": 6
+  }
+}

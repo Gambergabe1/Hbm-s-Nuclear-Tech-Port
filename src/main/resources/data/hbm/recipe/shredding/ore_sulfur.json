@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:ore_sulfur"
+  },
+  "result": {
+    "id": "hbm:sulfur",
+    "count": 2
+  }
+}

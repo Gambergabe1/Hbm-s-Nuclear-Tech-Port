@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:ingot_boron"
+    "tag": "c:ingots/boron"
   },
   "result": {
     "id": "hbm:powder_boron",

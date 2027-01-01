@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:fins_tri_steel"
+  },
+  "result": {
+    "id": "hbm:powder_steel",
+    "count": 15
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "minecraft:coal_ore"
+  },
+  "result": {
+    "id": "hbm:powder_coal",
+    "count": 2
+  }
+}

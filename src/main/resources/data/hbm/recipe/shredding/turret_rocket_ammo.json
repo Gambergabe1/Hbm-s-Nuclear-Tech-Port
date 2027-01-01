@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:turret_rocket_ammo"
+  },
+  "result": {
+    "id": "minecraft:gunpowder",
+    "count": 4
+  }
+}

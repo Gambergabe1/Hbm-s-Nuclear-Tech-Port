@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:welded_plates/tc_alloy"
+  },
+  "result": {
+    "id": "hbm:powder_tcalloy",
+    "count": 6
+  }
+}

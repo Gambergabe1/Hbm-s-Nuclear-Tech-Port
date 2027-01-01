@@ -1,0 +1,22 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "tag": "c:dusts/iron",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:schrabidic",
+      "amount": 250
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:powder_schrabidate",
+      "count": 1
+    }
+  ],
+  "duration": 600
+}

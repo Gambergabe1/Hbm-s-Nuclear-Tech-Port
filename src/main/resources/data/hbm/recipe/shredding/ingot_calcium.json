@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:ingots/calcium"
+  },
+  "result": {
+    "id": "hbm:powder_calcium",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:ore_schrabidium"
+  },
+  "result": {
+    "id": "hbm:powder_schrabidium",
+    "count": 2
+  }
+}

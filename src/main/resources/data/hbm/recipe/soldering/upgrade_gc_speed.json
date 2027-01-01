@@ -1,0 +1,29 @@
+{
+  "type": "hbm:soldering",
+  "components": [
+    {
+      "item": "hbm:circuit_advanced",
+      "count": 2
+    },
+    {
+      "item": "hbm:circuit_capacitor_tantalium",
+      "count": 4
+    }
+  ],
+  "board": [
+    {
+      "item": "hbm:upgrade_template",
+      "count": 1
+    },
+    {
+      "tag": "c:ingots/uranium_fuel",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:upgrade_gc_speed",
+    "count": 1
+  },
+  "duration": 400,
+  "power": 2000
+}

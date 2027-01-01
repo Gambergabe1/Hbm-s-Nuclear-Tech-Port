@@ -1,0 +1,26 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "item": "hbm:ore_oil_sand",
+      "count": 16
+    },
+    {
+      "tag": "hbm:oiltar",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:sand",
+      "count": 16
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "hbm:bitumen",
+      "amount": 1000
+    }
+  ],
+  "duration": 200
+}

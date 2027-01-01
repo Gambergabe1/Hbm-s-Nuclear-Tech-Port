@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:ingot_bakelite"
+    "tag": "c:ingots/bakelite"
   },
   "result": {
     "id": "hbm:powder_bakelite",

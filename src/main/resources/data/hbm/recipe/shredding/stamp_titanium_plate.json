@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:stamp_titanium_plate"
+  },
+  "result": {
+    "id": "hbm:powder_titanium",
+    "count": 3
+  }
+}

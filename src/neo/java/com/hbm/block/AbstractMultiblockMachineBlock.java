@@ -96,11 +96,15 @@ public abstract class AbstractMultiblockMachineBlock extends AbstractMachineBloc
         builder.add(FACING, partProperty());
     }
 
+    protected Direction facingForPlacement(BlockPlaceContext context) {
+        return context.getHorizontalDirection().getCounterClockWise();
+    }
+
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         Level level = context.getLevel();
-        Direction facing = context.getHorizontalDirection().getCounterClockWise();
+        Direction facing = facingForPlacement(context);
         BlockState state = defaultBlockState().setValue(FACING, facing);
         CollisionContext collision = context.getPlayer() == null ? CollisionContext.empty() : CollisionContext.of(context.getPlayer());
         for (BlockPos offset : offsets()) {

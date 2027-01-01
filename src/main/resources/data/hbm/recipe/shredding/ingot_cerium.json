@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:ingot_cerium"
+    "tag": "c:ingots/cerium"
   },
   "result": {
     "id": "hbm:powder_cerium",

@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:dense_wires/schrabidium"
+  },
+  "result": {
+    "id": "hbm:powder_schrabidium",
+    "count": 1
+  }
+}

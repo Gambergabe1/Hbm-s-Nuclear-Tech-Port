@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuging",
+  "ingredient": {
+    "item": "hbm:powder_cloud"
+  },
+  "results": [
+    {
+      "id": "hbm:powder_copper",
+      "count": 1
+    },
+    {
+      "id": "hbm:sulfur",
+      "count": 1
+    },
+    {
+      "id": "hbm:dust",
+      "count": 1
+    },
+    {
+      "id": "hbm:dust",
+      "count": 1
+    }
+  ]
+}

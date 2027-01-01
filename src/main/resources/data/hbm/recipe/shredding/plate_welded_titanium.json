@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:welded_plates/titanium"
+  },
+  "result": {
+    "id": "hbm:powder_titanium",
+    "count": 6
+  }
+}

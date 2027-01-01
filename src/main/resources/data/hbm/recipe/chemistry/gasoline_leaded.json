@@ -1,0 +1,22 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "item": "hbm:antiknock",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:gasoline",
+      "amount": 10000
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "hbm:gasoline_leaded",
+      "amount": 12000
+    }
+  ],
+  "duration": 40
+}

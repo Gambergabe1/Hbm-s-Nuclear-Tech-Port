@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "minecraft:gold_ore"
+  },
+  "result": {
+    "id": "hbm:powder_gold",
+    "count": 2
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "minecraft:redstone_block"
+  },
+  "result": {
+    "id": "minecraft:redstone",
+    "count": 9
+  }
+}

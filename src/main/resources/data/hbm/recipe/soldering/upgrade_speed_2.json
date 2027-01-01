@@ -1,0 +1,29 @@
+{
+  "type": "hbm:soldering",
+  "components": [
+    {
+      "item": "hbm:circuit_chip",
+      "count": 8
+    },
+    {
+      "item": "hbm:circuit_capacitor",
+      "count": 4
+    }
+  ],
+  "board": [
+    {
+      "item": "hbm:upgrade_speed_1",
+      "count": 1
+    },
+    {
+      "tag": "hbm:ingots/any_plastic",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:upgrade_speed_2",
+    "count": 1
+  },
+  "duration": 300,
+  "power": 10000
+}

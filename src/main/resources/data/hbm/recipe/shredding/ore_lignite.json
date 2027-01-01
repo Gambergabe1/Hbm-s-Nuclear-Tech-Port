@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:ore_lignite"
+  },
+  "result": {
+    "id": "hbm:powder_lignite",
+    "count": 2
+  }
+}

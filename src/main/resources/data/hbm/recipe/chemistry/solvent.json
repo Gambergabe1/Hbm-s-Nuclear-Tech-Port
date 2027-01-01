@@ -1,0 +1,20 @@
+{
+  "type": "hbm:chemistry",
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:naphtha",
+      "amount": 800
+    },
+    {
+      "fluid": "hbm:aromatics",
+      "amount": 300
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "hbm:solvent",
+      "amount": 1000
+    }
+  ],
+  "duration": 50
+}

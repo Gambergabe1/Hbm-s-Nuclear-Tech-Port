@@ -1,0 +1,40 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "item": "hbm:particle_strange",
+      "count": 1
+    },
+    {
+      "item": "hbm:nugget_radspice",
+      "count": 8
+    },
+    {
+      "item": "hbm:catalyst_clay",
+      "count": 8
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:cryogel",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:particle_empty",
+      "count": 1
+    },
+    {
+      "id": "hbm:egg_balefire",
+      "count": 4
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "hbm:mud_fluid",
+      "amount": 200
+    }
+  ],
+  "duration": 1200
+}

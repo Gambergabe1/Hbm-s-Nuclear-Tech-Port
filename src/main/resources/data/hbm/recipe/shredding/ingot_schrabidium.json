@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:ingot_schrabidium"
+    "tag": "c:ingots/schrabidium"
   },
   "result": {
     "id": "hbm:powder_schrabidium",

@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:block_actinium"
+    "tag": "c:storage_blocks/actinium"
   },
   "result": {
     "id": "hbm:powder_actinium",

@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:ingot_red_copper"
+    "tag": "c:ingots/mingrade"
   },
   "result": {
     "id": "hbm:powder_red_copper",

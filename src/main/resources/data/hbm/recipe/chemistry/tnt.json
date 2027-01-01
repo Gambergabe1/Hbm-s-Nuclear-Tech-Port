@@ -1,0 +1,22 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "tag": "c:dusts/saltpeter",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:aromatics",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:ball_tnt",
+      "count": 4
+    }
+  ],
+  "duration": 150
+}

@@ -1,5 +1,6 @@
 {
   "values": [
-    "hbm:powder_lignite"
+    "hbm:powder_lignite",
+    "hbm:oil_tar_wood"
   ]
 }

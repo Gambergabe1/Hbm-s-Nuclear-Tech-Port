@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:fwatz_scaffold"
+  },
+  "result": {
+    "id": "hbm:powder_tungsten",
+    "count": 2
+  }
+}

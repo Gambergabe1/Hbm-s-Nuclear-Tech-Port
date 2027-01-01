@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:hadron_coil_magtung"
+  },
+  "result": {
+    "id": "hbm:powder_magnetized_tungsten",
+    "count": 2
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:storage_blocks/gold"
+  },
+  "result": {
+    "id": "hbm:powder_gold",
+    "count": 9
+  }
+}

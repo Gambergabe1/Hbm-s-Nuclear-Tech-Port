@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:cast_plates/advanced_alloy"
+  },
+  "result": {
+    "id": "hbm:powder_advanced_alloy",
+    "count": 3
+  }
+}

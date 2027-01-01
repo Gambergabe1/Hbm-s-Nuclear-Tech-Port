@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:dusts/meteor"
+  },
+  "result": {
+    "id": "hbm:dust",
+    "count": 1
+  }
+}

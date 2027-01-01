@@ -1,0 +1,31 @@
+{
+  "type": "hbm:gas_centrifuging",
+  "fluid": {
+    "fluid": "hbm:sas3",
+    "amount": 100
+  },
+  "results": [
+    {
+      "id": "hbm:nugget_schrabidium",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_schrabidium",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_solinium",
+      "count": 1
+    },
+    {
+      "id": "hbm:sulfur",
+      "count": 1
+    }
+  ],
+  "weights": [
+    4,
+    4,
+    1,
+    2
+  ]
+}

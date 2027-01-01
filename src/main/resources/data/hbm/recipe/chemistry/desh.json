@@ -1,0 +1,26 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "item": "hbm:powder_desh_mix",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:mercury",
+      "amount": 200
+    },
+    {
+      "fluid": "hbm:lightoil",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:ingot_desh",
+      "count": 1
+    }
+  ],
+  "duration": 300
+}

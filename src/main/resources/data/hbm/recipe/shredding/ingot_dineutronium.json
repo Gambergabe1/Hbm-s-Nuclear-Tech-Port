@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:ingot_dineutronium"
+    "tag": "c:ingots/dineutronium"
   },
   "result": {
     "id": "hbm:powder_dineutronium",

@@ -1,0 +1,43 @@
+{
+  "type": "hbm:soldering",
+  "components": [
+    {
+      "item": "hbm:circuit_chip_bismoid",
+      "count": 16
+    },
+    {
+      "item": "hbm:circuit_capacitor_tantalium",
+      "count": 48
+    },
+    {
+      "item": "hbm:circuit_atomic_clock",
+      "count": 1
+    }
+  ],
+  "board": [
+    {
+      "item": "hbm:circuit_controller_chassis",
+      "count": 1
+    },
+    {
+      "item": "hbm:upgrade_speed_3",
+      "count": 1
+    }
+  ],
+  "solder": [
+    {
+      "tag": "c:wires/lead",
+      "count": 24
+    }
+  ],
+  "fluid": {
+    "fluid": "hbm:perfluoromethyl",
+    "amount": 4000
+  },
+  "result": {
+    "id": "hbm:circuit_controller_advanced",
+    "count": 1
+  },
+  "duration": 600,
+  "power": 25000
+}

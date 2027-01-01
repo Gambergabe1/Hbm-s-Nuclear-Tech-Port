@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:ore_reiium"
+  },
+  "result": {
+    "id": "hbm:powder_reiium",
+    "count": 2
+  }
+}

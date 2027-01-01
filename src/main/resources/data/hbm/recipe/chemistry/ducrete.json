@@ -1,0 +1,30 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "tag": "c:sands",
+      "count": 8
+    },
+    {
+      "tag": "c:billets/uranium238",
+      "count": 2
+    },
+    {
+      "item": "minecraft:clay_ball",
+      "count": 4
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 2000
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:ducrete",
+      "count": 8
+    }
+  ],
+  "duration": 200
+}

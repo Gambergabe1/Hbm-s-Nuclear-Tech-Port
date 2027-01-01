@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:ingot_polonium"
+    "tag": "c:ingots/polonium"
   },
   "result": {
     "id": "hbm:powder_polonium",

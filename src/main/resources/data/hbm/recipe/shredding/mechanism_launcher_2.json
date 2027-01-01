@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:mechanism_launcher_2"
+  },
+  "result": {
+    "id": "hbm:powder_advanced_alloy",
+    "count": 3
+  }
+}

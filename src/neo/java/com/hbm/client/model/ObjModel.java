@@ -6,6 +6,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 
@@ -43,13 +44,26 @@ public final class ObjModel {
 
     public void render(PoseStack.Pose pose, VertexConsumer buffer, int light) {
         for (int i = 0; i < vertices.length; i += STRIDE) {
-            buffer.addVertex(pose, vertices[i], vertices[i + 1], vertices[i + 2])
-                .setColor(-1)
-                .setUv(vertices[i + 3], vertices[i + 4])
-                .setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(light)
-                .setNormal(pose, vertices[i + 5], vertices[i + 6], vertices[i + 7]);
+            addVertex(pose, buffer, i, vertices[i + 3], vertices[i + 4], light, -1);
         }
+    }
+
+    /** Draws the model with a tinted sprite of the block atlas in place of a texture of its own. */
+    public void render(PoseStack.Pose pose, VertexConsumer buffer, TextureAtlasSprite sprite, int light, int color) {
+        for (int i = 0; i < vertices.length; i += STRIDE) {
+            // Textures repeat, sprites do not.
+            float u = vertices[i + 3] < 0.0F ? vertices[i + 3] + 1.0F : vertices[i + 3];
+            addVertex(pose, buffer, i, sprite.getU(u), sprite.getV(vertices[i + 4]), light, color);
+        }
+    }
+
+    private void addVertex(PoseStack.Pose pose, VertexConsumer buffer, int i, float u, float v, int light, int color) {
+        buffer.addVertex(pose, vertices[i], vertices[i + 1], vertices[i + 2])
+            .setColor(color)
+            .setUv(u, v)
+            .setOverlay(OverlayTexture.NO_OVERLAY)
+            .setLight(light)
+            .setNormal(pose, vertices[i + 5], vertices[i + 6], vertices[i + 7]);
     }
 
     private static ObjModel load(ResourceLocation location) {

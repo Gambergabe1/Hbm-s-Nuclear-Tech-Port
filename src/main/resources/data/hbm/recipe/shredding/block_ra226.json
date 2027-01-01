@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:storage_blocks/radium226"
+  },
+  "result": {
+    "id": "hbm:powder_ra226",
+    "count": 9
+  }
+}

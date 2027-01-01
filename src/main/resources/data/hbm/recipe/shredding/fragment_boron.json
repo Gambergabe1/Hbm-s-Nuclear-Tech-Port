@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:nuggets/boron"
+  },
+  "result": {
+    "id": "hbm:powder_boron_tiny",
+    "count": 1
+  }
+}

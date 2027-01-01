@@ -1,0 +1,33 @@
+{
+  "type": "hbm:soldering",
+  "components": [
+    {
+      "item": "hbm:circuit_chip",
+      "count": 16
+    },
+    {
+      "item": "hbm:circuit_capacitor",
+      "count": 16
+    }
+  ],
+  "board": [
+    {
+      "item": "hbm:upgrade_power_2",
+      "count": 1
+    },
+    {
+      "tag": "c:ingots/rubber",
+      "count": 4
+    }
+  ],
+  "fluid": {
+    "fluid": "hbm:solvent",
+    "amount": 500
+  },
+  "result": {
+    "id": "hbm:upgrade_power_3",
+    "count": 1
+  },
+  "duration": 400,
+  "power": 25000
+}

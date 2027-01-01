@@ -1,0 +1,22 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "tag": "c:dusts/diamond",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:experience",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "hbm:ender",
+      "amount": 250
+    }
+  ],
+  "duration": 100
+}

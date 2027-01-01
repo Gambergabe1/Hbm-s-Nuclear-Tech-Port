@@ -1,0 +1,30 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "tag": "c:dusts/saltpeter",
+      "count": 2
+    },
+    {
+      "tag": "c:bricks/normal",
+      "count": 1
+    },
+    {
+      "item": "minecraft:coal",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:petroleum",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:plate_kevlar",
+      "count": 4
+    }
+  ],
+  "duration": 40
+}

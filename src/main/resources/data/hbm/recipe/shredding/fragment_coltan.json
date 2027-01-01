@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:ingots/coltan"
+  },
+  "result": {
+    "id": "hbm:powder_coltan_ore",
+    "count": 1
+  }
+}

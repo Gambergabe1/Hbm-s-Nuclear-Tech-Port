@@ -12,29 +12,42 @@ This replaces the 2026-11-03 section, which was written without a compiler.
   an in-game screenshot of 453 blocks).
 - There are no automated tests in the repository. Checked by scripted runs on a
   live server and client: shredder, both presses, electric furnace, assembler,
-  blast furnace, template folder, and the RBMK reactor with its GUIs. Armor, mobs, batteries, cables and most other
+  chemical plant, both centrifuges, soldering station, blast furnace, template
+  folder, and the RBMK reactor with its GUIs. Armor, mobs, batteries, cables and most other
   GUIs have **not** been exercised in game.
 
-**Coverage:** 1,879 / 2,322 legacy item declarations (80.9%) and 474 / 990
-block declarations (47.9%) have a registered counterpart. Earlier updates said
+**Coverage:** 1,881 / 2,322 legacy item declarations (81.0%) and 478 / 990
+block declarations (48.3%) have a registered counterpart. Earlier updates said
 81.2% of 2,204 items; that count missed 118 declarations. On the same basis it
 was 1,789 / 2,322 (77.0%). **Registered does not mean working:** most
 bulk-ported items are inert, and the large systems (guns, missiles, most
 machines, worldgen, 3D rendering) are still missing.
 
-**Survival progression (new):** 589 of 2,456 mod items can now be obtained in
-survival, up from 205, according to a script that follows ores, drops and
-recipes. It is a static check, not a playthrough. 1,112 items have a recipe but
-are still out of reach, mostly because the centrifuges, chemical plant and
-other machines that make their ingredients are missing.
+**Survival progression:** 669 of 2,467 mod items can now be obtained in
+survival, up from 205 at the start of this session, according to a script that
+follows ores, drops and recipes. It is a static check, not a playthrough. 1,091
+items have a recipe but are still out of reach. **The next blocker is oil:** the
+centrifuges need plastic, and plastic needs petroleum from the refinery chain,
+which is not ported. Until then the centrifuges and everything behind them
+(uranium enrichment included) can only be had in creative mode.
+- **Chemical plant:** 4x4x3 multiblock with two input and two output tanks,
+  templates, upgrades, container slots, chest input and output, and products
+  pumped into neighbouring pipes and tanks. 66 recipes.
+- **Centrifuge** (64 recipes) and **gas centrifuge** (11, including the ones
+  that need the enriching upgrade).
+- **Soldering station:** makes the circuits and machine upgrades. 27 recipes.
+- **Shredder:** had 120 recipes; it now has 579. The original derives most of
+  them from the ore dictionary (ore to 2 dust, ingot to dust and so on), and
+  those had never been ported. Not included: heavy components and two drill
+  bits, whose output in the original does not fit in an item slot.
 - **Assembler:** 4x4x2 multiblock with power and item ports, templates, speed
-  and power upgrades, chest input and output, and the animated model. 207
-  recipes. Its running sound has not been heard: the test machine has no audio.
+  and power upgrades, chest input and output, and the animated model. 211
+  recipes. Machine sounds have not been heard: the test machine has no audio.
 - **Blast furnace** with its chimney extension (three times the speed) and 20
   alloy recipes. Fuels are a data map, `hbm:blast_furnace_fuels`.
 - **Template folder**, and stamps that now decide what a press makes.
 - **Recipes:** about 1,900 crafting and 151 smelting recipes were converted
-  from the 1.12 code. About 880 recipes of all kinds were skipped, nearly all because an ingredient
+  from the 1.12 code. About 1,000 recipes of all kinds were skipped, nearly all because an ingredient
   or result is not ported.
 - **Ores:** uranium, thorium, rare earth, lignite, asbestos, coltan, malachite,
   five Nether ores and the End's tikite never generated. They now do, checked
@@ -45,11 +58,12 @@ other machines that make their ingredients are missing.
   beams, scaffolds and grates.
 
 **Stand-in recipes, not in the original.** They replace machines that are not
-ported and should be removed when those are:
+ported and should be removed when those are. (The hand-crafted concrete recipes
+of earlier builds are gone: the chemical plant makes it now.)
 - Blast furnace: crafting table instead of the anvil
   (`crafting/interim/machine_difurnace_off`).
-- Concrete and asbestos concrete: crafted by hand with a water bucket instead
-  of the chemical plant (`crafting/interim/`).
+- Soldering station: assembler instead of the anvil, same materials
+  (`assembling/interim/machine_soldering_station`).
 - Cast plates, shells, pipes, bolts, dense wire, welded plates and heavy
   components: assembler instead of the foundry (`assembling/foundry/`).
 
@@ -94,6 +108,13 @@ layer over the real base block, so they follow resource packs.
 - `block_zirconium` and the six barrels had no item, which also broke their
   recipes and creative tabs. 186 other block items were in no creative tab.
 - Barrels were invisible; glass, ladders and steel walls rendered opaque.
+- An empty fluid barrel disconnected every player near it: its sync packet could
+  not encode an empty tank.
+- The barrel and battery screens never knew which block they belonged to, so
+  their gauges stayed empty and the barrel's mode button did nothing. Barrels
+  also looked empty after rejoining until their contents changed.
+- Charge above 32,767 was cut off on its way to the screen (battery, electric
+  press, electric furnace).
 
 **Added:** 7 tools (chainsaw and the "miner" tools), 20 falling blocks, 10
 bottled drinks (need a bottle opener, return cap and bottle), 2 syringes, and

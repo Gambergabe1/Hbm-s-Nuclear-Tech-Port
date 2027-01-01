@@ -1,0 +1,36 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "item": "hbm:biomass",
+      "count": 4
+    },
+    {
+      "tag": "c:dusts/saltpeter",
+      "count": 1
+    },
+    {
+      "tag": "c:tiny_dusts/coal",
+      "count": 2
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 8000
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:biomass",
+      "count": 36
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "duration": 1200
+}

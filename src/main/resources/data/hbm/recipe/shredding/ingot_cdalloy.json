@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:ingots/cd_alloy"
+  },
+  "result": {
+    "id": "hbm:powder_cdalloy",
+    "count": 1
+  }
+}

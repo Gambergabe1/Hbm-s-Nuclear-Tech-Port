@@ -5,12 +5,9 @@ import com.hbm.api.fluid.HbmFluidTank;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.fluids.FluidActionResult;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 public abstract class AbstractFluidMachineBlockEntity extends AbstractMachineBlockEntity implements IFluidHandler {
@@ -115,59 +112,10 @@ public abstract class AbstractFluidMachineBlockEntity extends AbstractMachineBlo
     }
 
     protected final boolean drainContainerIntoTank(int inputSlot, int outputSlot) {
-        ItemStack input = items.get(inputSlot);
-        if (input.isEmpty() || tank.getFluidAmount() >= tank.getCapacity()) {
-            return false;
-        }
-
-        ItemStack singleItem = input.copyWithCount(1);
-        FluidActionResult simulated = FluidUtil.tryEmptyContainer(singleItem, this, Integer.MAX_VALUE, null, false);
-        if (!simulated.isSuccess() || !canStoreProcessedContainer(outputSlot, simulated.getResult())) {
-            return false;
-        }
-
-        FluidActionResult executed = FluidUtil.tryEmptyContainer(singleItem, this, Integer.MAX_VALUE, null, true);
-        if (!executed.isSuccess()) {
-            return false;
-        }
-
-        storeProcessedContainer(inputSlot, outputSlot, executed.getResult());
-        return true;
+        return emptyContainerSlot(inputSlot, outputSlot, this);
     }
 
     protected final boolean fillContainerFromTank(int inputSlot, int outputSlot) {
-        ItemStack input = items.get(inputSlot);
-        if (input.isEmpty() || tank.getFluid().isEmpty()) {
-            return false;
-        }
-
-        ItemStack singleItem = input.copyWithCount(1);
-        FluidActionResult simulated = FluidUtil.tryFillContainer(singleItem, this, Integer.MAX_VALUE, null, false);
-        if (!simulated.isSuccess() || !canStoreProcessedContainer(outputSlot, simulated.getResult())) {
-            return false;
-        }
-
-        FluidActionResult executed = FluidUtil.tryFillContainer(singleItem, this, Integer.MAX_VALUE, null, true);
-        if (!executed.isSuccess()) {
-            return false;
-        }
-
-        storeProcessedContainer(inputSlot, outputSlot, executed.getResult());
-        return true;
-    }
-
-    protected final boolean canStoreProcessedContainer(int outputSlot, ItemStack result) {
-        return result.isEmpty() || canMergeResultIntoSlot(outputSlot, result);
-    }
-
-    protected final void storeProcessedContainer(int inputSlot, int outputSlot, ItemStack result) {
-        items.get(inputSlot).shrink(1);
-        if (items.get(inputSlot).isEmpty()) {
-            items.set(inputSlot, ItemStack.EMPTY);
-        }
-
-        if (!result.isEmpty()) {
-            mergeResultIntoSlot(outputSlot, result);
-        }
+        return fillContainerSlot(inputSlot, outputSlot, this);
     }
 }

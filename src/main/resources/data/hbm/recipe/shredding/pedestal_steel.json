@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:pedestal_steel"
+  },
+  "result": {
+    "id": "hbm:powder_steel",
+    "count": 7
+  }
+}

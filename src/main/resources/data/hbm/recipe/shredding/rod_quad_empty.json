@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:rod_quad_empty"
+  },
+  "result": {
+    "id": "hbm:powder_steel",
+    "count": 1
+  }
+}

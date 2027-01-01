@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuging",
+  "ingredient": {
+    "tag": "c:crystals/diamond"
+  },
+  "results": [
+    {
+      "id": "hbm:powder_diamond",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_diamond",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_diamond",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_diamond",
+      "count": 1
+    }
+  ]
+}

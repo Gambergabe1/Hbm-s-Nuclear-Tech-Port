@@ -1,0 +1,39 @@
+{
+  "type": "hbm:soldering",
+  "components": [
+    {
+      "item": "hbm:circuit_chip",
+      "count": 16
+    },
+    {
+      "item": "hbm:circuit_capacitor",
+      "count": 4
+    }
+  ],
+  "board": [
+    {
+      "item": "hbm:circuit_pcb",
+      "count": 8
+    },
+    {
+      "tag": "c:ingots/polymer",
+      "count": 2
+    }
+  ],
+  "solder": [
+    {
+      "tag": "c:wires/lead",
+      "count": 8
+    }
+  ],
+  "fluid": {
+    "fluid": "hbm:sulfuric_acid",
+    "amount": 1000
+  },
+  "result": {
+    "id": "hbm:circuit_advanced",
+    "count": 1
+  },
+  "duration": 300,
+  "power": 1000
+}

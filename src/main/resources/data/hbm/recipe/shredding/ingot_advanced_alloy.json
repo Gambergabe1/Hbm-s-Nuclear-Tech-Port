@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:ingot_advanced_alloy"
+    "tag": "c:ingots/advanced_alloy"
   },
   "result": {
     "id": "hbm:powder_advanced_alloy",

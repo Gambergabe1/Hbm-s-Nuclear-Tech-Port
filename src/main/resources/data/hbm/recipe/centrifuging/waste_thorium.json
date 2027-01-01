@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuging",
+  "ingredient": {
+    "item": "hbm:waste_thorium"
+  },
+  "results": [
+    {
+      "id": "hbm:nugget_u238",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_th232",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_u233",
+      "count": 2
+    },
+    {
+      "id": "hbm:nuclear_waste_tiny",
+      "count": 2
+    }
+  ]
+}

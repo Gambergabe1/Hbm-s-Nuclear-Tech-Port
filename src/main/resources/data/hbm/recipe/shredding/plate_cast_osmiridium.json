@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:cast_plates/osmiridium"
+  },
+  "result": {
+    "id": "hbm:powder_osmiridium",
+    "count": 3
+  }
+}

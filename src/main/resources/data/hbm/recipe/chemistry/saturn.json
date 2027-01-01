@@ -1,0 +1,30 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "tag": "c:dusts/dura_steel",
+      "count": 1
+    },
+    {
+      "tag": "c:dusts/red_phosphorus",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:acid",
+      "amount": 100
+    },
+    {
+      "fluid": "hbm:mercury",
+      "amount": 50
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:ingot_saturnite",
+      "count": 2
+    }
+  ],
+  "duration": 60
+}

@@ -1,0 +1,30 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "item": "hbm:powder_coltan",
+      "count": 1
+    },
+    {
+      "tag": "c:dusts/fluorite",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:gas",
+      "amount": 1000
+    },
+    {
+      "fluid": "hbm:oxygen",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "hbm:pain",
+      "amount": 1000
+    }
+  ],
+  "duration": 120
+}

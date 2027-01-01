@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:ingot_co60"
+    "tag": "c:ingots/cobalt60"
   },
   "result": {
     "id": "hbm:powder_co60",

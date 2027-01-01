@@ -1,0 +1,16 @@
+{
+  "type": "hbm:chemistry",
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:smear",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "hbm:reclaimed",
+      "amount": 800
+    }
+  ],
+  "duration": 30
+}

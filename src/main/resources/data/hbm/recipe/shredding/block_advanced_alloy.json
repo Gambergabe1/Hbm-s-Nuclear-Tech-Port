@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:block_advanced_alloy"
+    "tag": "c:storage_blocks/advanced_alloy"
   },
   "result": {
     "id": "hbm:powder_advanced_alloy",

@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:ingots/thorium"
+  },
+  "result": {
+    "id": "hbm:powder_thorium",
+    "count": 1
+  }
+}

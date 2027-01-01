@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:drillbit_tcalloy_diamond"
+  },
+  "result": {
+    "id": "hbm:powder_tcalloy",
+    "count": 20
+  }
+}

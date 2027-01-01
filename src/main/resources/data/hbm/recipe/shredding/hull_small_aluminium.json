@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:hull_small_aluminium"
+  },
+  "result": {
+    "id": "hbm:powder_aluminium",
+    "count": 6
+  }
+}

@@ -6,6 +6,10 @@ import com.hbm.block.GrateBlock;
 import com.hbm.block.BlastFurnaceExtensionBlock;
 import com.hbm.block.BlastFurnaceBlock;
 import com.hbm.block.AssemblerBlock;
+import com.hbm.block.CentrifugeBlock;
+import com.hbm.block.ChemicalPlantBlock;
+import com.hbm.block.GasCentrifugeBlock;
+import com.hbm.block.SolderingStationBlock;
 import com.hbm.block.HorizontalDecoBlock;
 import com.hbm.HbmNuclearTech;
 import com.hbm.block.BatteryStorageBlock;
@@ -461,6 +465,46 @@ public final class HbmBlocks {
                 .mapColor(MapColor.METAL)
                 .requiresCorrectToolForDrops()
                 .strength(5.0F, 100.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<ChemicalPlantBlock> MACHINE_CHEMPLANT = BLOCKS.register(
+        "machine_chemplant",
+        () -> new ChemicalPlantBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 100.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<CentrifugeBlock> MACHINE_CENTRIFUGE = BLOCKS.register(
+        "machine_centrifuge",
+        () -> new CentrifugeBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<GasCentrifugeBlock> MACHINE_GASCENT = BLOCKS.register(
+        "machine_gascent",
+        () -> new GasCentrifugeBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<SolderingStationBlock> MACHINE_SOLDERING_STATION = BLOCKS.register(
+        "machine_soldering_station",
+        () -> new SolderingStationBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 30.0F)
                 .sound(SoundType.METAL)
         )
     );

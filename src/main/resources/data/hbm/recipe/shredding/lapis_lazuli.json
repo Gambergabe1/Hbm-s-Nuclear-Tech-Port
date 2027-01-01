@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:gems/lapis"
+  },
+  "result": {
+    "id": "hbm:powder_lapis",
+    "count": 1
+  }
+}

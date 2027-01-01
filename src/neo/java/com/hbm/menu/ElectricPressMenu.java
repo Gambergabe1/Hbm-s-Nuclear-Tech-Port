@@ -21,7 +21,7 @@ public final class ElectricPressMenu extends AbstractPressMenu {
             containerId,
             playerInventory,
             createClientContainer(),
-            createClientData(2)
+            createClientData(3)
         );
     }
 
@@ -30,7 +30,7 @@ public final class ElectricPressMenu extends AbstractPressMenu {
     }
 
     public ElectricPressMenu(int containerId, Inventory playerInventory, Container container, ContainerData data) {
-        super(HbmMenuTypes.MACHINE_EPRESS.get(), containerId, playerInventory, container, data, 2, 44);
+        super(HbmMenuTypes.MACHINE_EPRESS.get(), containerId, playerInventory, container, data, 3, 44);
     }
 
     @Override
@@ -49,7 +49,7 @@ public final class ElectricPressMenu extends AbstractPressMenu {
     }
 
     public int getPowerScaled(int pixels) {
-        return getScaledData(0, pixels, ElectricPressBlockEntity.MAX_POWER);
+        return getScaledEnergy(pixels, ElectricPressBlockEntity.MAX_POWER);
     }
 
     public int getProgressScaled(int pixels) {

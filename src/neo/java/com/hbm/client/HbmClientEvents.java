@@ -5,7 +5,14 @@ import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import com.hbm.client.screen.BlastFurnaceScreen;
 import com.hbm.client.model.ObjModel;
 import com.hbm.client.renderer.blockentity.AssemblerRenderer;
+import com.hbm.client.renderer.blockentity.ChemicalPlantRenderer;
+import com.hbm.client.renderer.blockentity.ColumnMachineRenderer;
+import com.hbm.client.renderer.blockentity.SolderingStationRenderer;
 import com.hbm.client.screen.AssemblerScreen;
+import com.hbm.client.screen.CentrifugeScreen;
+import com.hbm.client.screen.ChemicalPlantScreen;
+import com.hbm.client.screen.GasCentrifugeScreen;
+import com.hbm.client.screen.SolderingStationScreen;
 import com.hbm.HbmNuclearTech;
 import com.hbm.client.model.CyberCrabModel;
 import com.hbm.client.overlay.HbmGuiLayers;
@@ -72,6 +79,10 @@ public final class HbmClientEvents {
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_EPRESS.get(), PressBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.BARREL.get(), FluidBarrelBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_ASSEMBLER.get(), AssemblerRenderer::new);
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_CHEMPLANT.get(), ChemicalPlantRenderer::new);
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_CENTRIFUGE.get(), context -> new ColumnMachineRenderer<>("centrifuge", "centrifuge_new"));
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_GASCENT.get(), context -> new ColumnMachineRenderer<>("centrifuge_gas", "centrifuge_gas"));
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_SOLDERING_STATION.get(), SolderingStationRenderer::new);
         event.registerBlockEntityRenderer(HbmRBMKBlocks.RBMK_CONTROL_BE.get(), RBMKControlRodRenderer::new);
     }
 
@@ -99,6 +110,10 @@ public final class HbmClientEvents {
         event.register(HbmMenuTypes.MACHINE_SHREDDER.get(), ShredderScreen::new);
         event.register(HbmMenuTypes.MACHINE_DIFURNACE.get(), BlastFurnaceScreen::new);
         event.register(HbmMenuTypes.MACHINE_ASSEMBLER.get(), AssemblerScreen::new);
+        event.register(HbmMenuTypes.MACHINE_CHEMPLANT.get(), ChemicalPlantScreen::new);
+        event.register(HbmMenuTypes.MACHINE_CENTRIFUGE.get(), CentrifugeScreen::new);
+        event.register(HbmMenuTypes.MACHINE_GASCENT.get(), GasCentrifugeScreen::new);
+        event.register(HbmMenuTypes.MACHINE_SOLDERING_STATION.get(), SolderingStationScreen::new);
         event.register(HbmMenuTypes.BARREL.get(), FluidBarrelScreen::new);
         event.register(HbmMenuTypes.RBMK_ROD.get(), RBMKFuelRodScreen::new);
         event.register(HbmMenuTypes.RBMK_CONTROL.get(), RBMKControlScreen::new);

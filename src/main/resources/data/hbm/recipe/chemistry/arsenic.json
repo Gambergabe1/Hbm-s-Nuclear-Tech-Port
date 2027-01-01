@@ -1,0 +1,22 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "item": "hbm:scrap_oil",
+      "count": 16
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:radiosolvent",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:nugget_arsenic",
+      "count": 1
+    }
+  ],
+  "duration": 1200
+}

@@ -1,9 +1,11 @@
 package com.hbm.client.screen;
 
 import com.hbm.HbmNuclearTech;
+import com.hbm.item.machine.ChemistryTemplateItem;
 import com.hbm.machine.PressRecipeRegistry;
 import com.hbm.network.payload.TemplatePayload;
 import com.hbm.recipe.AssemblerRecipe;
+import com.hbm.recipe.ChemistryRecipe;
 import com.hbm.registry.HbmRecipeSerializers;
 
 import net.minecraft.client.Minecraft;
@@ -18,14 +20,17 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 
-/** Catalogue of press stamps and assembly templates. */
+/** Catalogue of press stamps, assembly templates and chemistry templates. */
 public final class TemplateFolderScreen extends Screen {
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "textures/gui/gui_planner.png");
     private static final int WIDTH = 176;
@@ -42,7 +47,11 @@ public final class TemplateFolderScreen extends Screen {
     private int top;
     private int page;
 
-    private record Entry(ItemStack icon, TemplatePayload payload) {
+    /** @param texture drawn instead of the icon, if not null */
+    private record Entry(Component name, ItemStack icon, @Nullable ResourceLocation texture, TemplatePayload payload) {
+        Entry(ItemStack icon, TemplatePayload payload) {
+            this(icon.getHoverName(), icon, null, payload);
+        }
     }
 
     private TemplateFolderScreen() {
@@ -65,6 +74,10 @@ public final class TemplateFolderScreen extends Screen {
         recipes.sort(Comparator.comparingInt((RecipeHolder<AssemblerRecipe> holder) -> BuiltInRegistries.ITEM.getId(holder.value().result().getItem()))
             .thenComparing(RecipeHolder::id));
         recipes.forEach(holder -> entries.add(new Entry(holder.value().result(), new TemplatePayload(holder.id(), false))));
+        minecraft.level.getRecipeManager().getAllRecipesFor(HbmRecipeSerializers.CHEMISTRY_TYPE.get()).stream()
+            .sorted(Comparator.comparing(RecipeHolder::id))
+            .map(this::chemistryEntry)
+            .forEach(entries::add);
 
         String previous = search == null ? "" : search.getValue();
         search = new EditBox(font, left + 61, top + 213, 48, 12, Component.translatable("itemGroup.search"));
@@ -79,9 +92,31 @@ public final class TemplateFolderScreen extends Screen {
         filter();
     }
 
+    private Entry chemistryEntry(RecipeHolder<ChemistryRecipe> holder) {
+        ChemistryRecipe recipe = holder.value();
+        ItemStack icon;
+        String product;
+        if (recipe.results().isEmpty()) {
+            FluidStack fluid = recipe.fluidResults().getFirst();
+            icon = FluidUtil.getFilledBucket(fluid);
+            product = fluid.getHoverName().getString();
+        } else {
+            icon = recipe.results().getFirst();
+            product = icon.getHoverName().getString();
+        }
+        ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(
+            holder.id().getNamespace(), "textures/items/chem_icon_" + ChemistryTemplateItem.getShortName(holder.id()) + ".png");
+        return new Entry(
+            ChemistryTemplateItem.getProcessName(holder.id(), product),
+            icon,
+            minecraft.getResourceManager().getResource(texture).isPresent() ? texture : null,
+            new TemplatePayload(holder.id(), false)
+        );
+    }
+
     private void filter() {
         String text = search.getValue().toLowerCase(Locale.ROOT);
-        shown = entries.stream().filter(entry -> entry.icon.getHoverName().getString().toLowerCase(Locale.ROOT).contains(text)).toList();
+        shown = entries.stream().filter(entry -> entry.name.getString().toLowerCase(Locale.ROOT).contains(text)).toList();
     }
 
     private int lastPage() {
@@ -131,10 +166,14 @@ public final class TemplateFolderScreen extends Screen {
             Entry entry = shown.get(page * PAGE_SIZE + i);
             boolean hovered = over(buttonX(i), buttonY(i), mouseX, mouseY);
             guiGraphics.blit(TEXTURE, buttonX(i), buttonY(i), hovered ? 194 : 176, 0, BUTTON, BUTTON);
-            guiGraphics.renderItem(entry.icon, buttonX(i) + 1, buttonY(i) + 1);
-            guiGraphics.renderItemDecorations(font, entry.icon, buttonX(i) + 1, buttonY(i) + 1);
+            if (entry.texture != null) {
+                guiGraphics.blit(entry.texture, buttonX(i) + 1, buttonY(i) + 1, 0, 0, 16, 16, 16, 16);
+            } else {
+                guiGraphics.renderItem(entry.icon, buttonX(i) + 1, buttonY(i) + 1);
+                guiGraphics.renderItemDecorations(font, entry.icon, buttonX(i) + 1, buttonY(i) + 1);
+            }
             if (hovered) {
-                tooltip = entry.icon.getHoverName();
+                tooltip = entry.name;
             }
         }
         for (boolean next : new boolean[] {false, true}) {

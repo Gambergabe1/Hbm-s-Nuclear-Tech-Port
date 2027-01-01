@@ -1,0 +1,63 @@
+{
+	"keys": [
+		{
+			"name": "result",
+			"role": "output",
+			"type": "item_stack"
+		},
+		{
+			"name": "components",
+			"role": "input",
+			"type": {
+				"type": "list",
+				"component": "flat_sized_ingredient",
+				"min": 0,
+				"max": 3
+			},
+			"optional": []
+		},
+		{
+			"name": "board",
+			"role": "input",
+			"type": {
+				"type": "list",
+				"component": "flat_sized_ingredient",
+				"min": 0,
+				"max": 2
+			},
+			"optional": []
+		},
+		{
+			"name": "solder",
+			"role": "input",
+			"type": {
+				"type": "list",
+				"component": "flat_sized_ingredient",
+				"min": 0,
+				"max": 1
+			},
+			"optional": []
+		},
+		{
+			"name": "fluid",
+			"role": "input",
+			"type": "flat_sized_fluid_ingredient",
+			"default_optional": true
+		},
+		{
+			"name": "duration",
+			"role": "other",
+			"type": "ticks",
+			"optional": 200
+		},
+		{
+			"name": "power",
+			"role": "other",
+			"type": "positive_int",
+			"optional": 100
+		}
+	],
+	"unique": [
+		"result"
+	]
+}

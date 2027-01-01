@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:crystal_trixite"
+  },
+  "result": {
+    "id": "hbm:powder_plutonium",
+    "count": 6
+  }
+}

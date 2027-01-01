@@ -1,0 +1,20 @@
+{
+  "type": "hbm:chemistry",
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:reclaimed",
+      "amount": 800
+    },
+    {
+      "fluid": "hbm:lubricant",
+      "amount": 200
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "hbm:petroil",
+      "amount": 1000
+    }
+  ],
+  "duration": 30
+}

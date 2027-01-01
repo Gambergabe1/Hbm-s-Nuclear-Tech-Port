@@ -1,0 +1,30 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "tag": "c:gravels",
+      "count": 2
+    },
+    {
+      "tag": "c:sands",
+      "count": 2
+    },
+    {
+      "tag": "c:ingots/asbestos",
+      "count": 4
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 2000
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:concrete_asbestos",
+      "count": 16
+    }
+  ],
+  "duration": 100
+}

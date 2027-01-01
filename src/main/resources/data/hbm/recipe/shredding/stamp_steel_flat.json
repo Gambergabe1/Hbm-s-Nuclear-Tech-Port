@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:stamp_steel_flat"
+  },
+  "result": {
+    "id": "hbm:powder_steel",
+    "count": 3
+  }
+}

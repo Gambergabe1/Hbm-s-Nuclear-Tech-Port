@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:bolts/steel"
+  },
+  "result": {
+    "id": "hbm:powder_steel_tiny",
+    "count": 1
+  }
+}

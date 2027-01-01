@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuging",
+  "ingredient": {
+    "tag": "c:ores/titanium"
+  },
+  "results": [
+    {
+      "id": "hbm:powder_titanium",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_titanium",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_iron",
+      "count": 1
+    },
+    {
+      "id": "minecraft:gravel",
+      "count": 1
+    }
+  ]
+}

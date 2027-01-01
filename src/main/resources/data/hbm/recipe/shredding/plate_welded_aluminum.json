@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:welded_plates/aluminium"
+  },
+  "result": {
+    "id": "hbm:powder_aluminium",
+    "count": 6
+  }
+}

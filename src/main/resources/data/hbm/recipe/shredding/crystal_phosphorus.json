@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:crystal_phosphorus"
+  },
+  "result": {
+    "id": "hbm:powder_fire",
+    "count": 8
+  }
+}

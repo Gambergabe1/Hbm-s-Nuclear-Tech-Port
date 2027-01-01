@@ -1,0 +1,26 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "tag": "c:gravels",
+      "count": 2
+    },
+    {
+      "tag": "c:sands",
+      "count": 6
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:bitumen",
+      "amount": 8000
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:asphalt",
+      "count": 16
+    }
+  ],
+  "duration": 100
+}

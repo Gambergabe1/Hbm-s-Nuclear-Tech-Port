@@ -1,0 +1,30 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "tag": "c:dusts/saltpeter",
+      "count": 2
+    },
+    {
+      "tag": "minecraft:planks",
+      "count": 1
+    },
+    {
+      "item": "minecraft:sugar",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:heatingoil",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:cordite",
+      "count": 4
+    }
+  ],
+  "duration": 40
+}

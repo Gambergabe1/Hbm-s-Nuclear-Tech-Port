@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:ingot_cadmium"
+    "tag": "c:ingots/cadmium"
   },
   "result": {
     "id": "hbm:powder_cadmium",

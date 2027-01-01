@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:rbmk_tool"
+  },
+  "result": {
+    "id": "hbm:powder_lead",
+    "count": 2
+  }
+}

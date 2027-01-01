@@ -1,0 +1,32 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "item": "hbm:powder_yellowcake",
+      "count": 1
+    },
+    {
+      "tag": "c:dusts/fluorite",
+      "count": 3
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:sulfur",
+      "count": 2
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "hbm:uf6",
+      "amount": 1000
+    }
+  ],
+  "duration": 100
+}

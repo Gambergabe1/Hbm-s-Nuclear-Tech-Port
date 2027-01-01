@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "minecraft:anvil"
+  },
+  "result": {
+    "id": "hbm:powder_iron",
+    "count": 31
+  }
+}

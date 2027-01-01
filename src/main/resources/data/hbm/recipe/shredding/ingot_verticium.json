@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:ingot_verticium"
+    "tag": "c:ingots/verticium"
   },
   "result": {
     "id": "hbm:powder_verticium",

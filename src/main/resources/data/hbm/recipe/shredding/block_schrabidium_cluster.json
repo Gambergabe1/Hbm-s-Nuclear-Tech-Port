@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:block_schrabidium_cluster"
+  },
+  "result": {
+    "id": "hbm:powder_schrabidium",
+    "count": 4
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:dusts/schrabidium"
+  },
+  "result": {
+    "id": "hbm:dust",
+    "count": 1
+  }
+}

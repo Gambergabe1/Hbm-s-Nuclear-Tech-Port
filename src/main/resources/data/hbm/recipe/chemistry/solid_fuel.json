@@ -1,0 +1,30 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "item": "hbm:solid_fuel",
+      "count": 2
+    },
+    {
+      "tag": "c:dusts/saltpeter",
+      "count": 1
+    },
+    {
+      "tag": "c:dusts/redstone",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:petroleum",
+      "amount": 200
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:rocket_fuel",
+      "count": 4
+    }
+  ],
+  "duration": 200
+}

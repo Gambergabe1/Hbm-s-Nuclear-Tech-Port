@@ -1,0 +1,31 @@
+{
+  "type": "hbm:gas_centrifuging",
+  "fluid": {
+    "fluid": "hbm:liquid_osmiridium",
+    "amount": 1000
+  },
+  "results": [
+    {
+      "id": "hbm:powder_impure_osmiridium",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_meteorite",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_meteorite_tiny",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_paleogenite_tiny",
+      "count": 1
+    }
+  ],
+  "weights": [
+    1,
+    2,
+    4,
+    1
+  ]
+}

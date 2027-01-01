@@ -10,6 +10,7 @@ import java.util.function.UnaryOperator;
 
 import com.hbm.item.machine.TemplateFolderItem;
 import com.hbm.item.machine.AssemblyTemplateItem;
+import com.hbm.item.machine.ChemistryTemplateItem;
 import com.hbm.item.BottledDrinkItem;
 import com.hbm.armor.ArmorModSlot;
 import com.hbm.HbmNuclearTech;
@@ -1518,6 +1519,11 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> STEEL_SCAFFOLD = ITEMS.registerSimpleBlockItem("steel_scaffold", HbmBlocks.STEEL_SCAFFOLD);
     public static final DeferredItem<BlockItem> MACHINE_ASSEMBLER = ITEMS.registerSimpleBlockItem("machine_assembler", HbmBlocks.MACHINE_ASSEMBLER);
     public static final DeferredItem<AssemblyTemplateItem> ASSEMBLY_TEMPLATE = ITEMS.register("assembly_template", () -> new AssemblyTemplateItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<BlockItem> MACHINE_CHEMPLANT = ITEMS.registerSimpleBlockItem("machine_chemplant", HbmBlocks.MACHINE_CHEMPLANT);
+    public static final DeferredItem<BlockItem> MACHINE_CENTRIFUGE = ITEMS.registerSimpleBlockItem("machine_centrifuge", HbmBlocks.MACHINE_CENTRIFUGE);
+    public static final DeferredItem<BlockItem> MACHINE_GASCENT = ITEMS.registerSimpleBlockItem("machine_gascent", HbmBlocks.MACHINE_GASCENT);
+    public static final DeferredItem<BlockItem> MACHINE_SOLDERING_STATION = ITEMS.registerSimpleBlockItem("machine_soldering_station", HbmBlocks.MACHINE_SOLDERING_STATION);
+    public static final DeferredItem<ChemistryTemplateItem> CHEMISTRY_TEMPLATE = ITEMS.register("chemistry_template", () -> new ChemistryTemplateItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<TemplateFolderItem> TEMPLATE_FOLDER = ITEMS.register("template_folder", () -> new TemplateFolderItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<BlockItem> MACHINE_SHREDDER = ITEMS.registerSimpleBlockItem("machine_shredder", HbmBlocks.MACHINE_SHREDDER);
     public static final DeferredItem<BlockItem> PRESS_PREHEATER = ITEMS.registerSimpleBlockItem("press_preheater", HbmBlocks.PRESS_PREHEATER);
@@ -3151,6 +3157,12 @@ public final class HbmItems {
     public static final DeferredItem<Item> SOLID_FUEL_BF = registerFuelItem("solid_fuel_bf", 32000);
     public static final DeferredItem<Item> SOLID_FUEL_PRESTO_BF = registerFuelItem("solid_fuel_presto_bf", 64000);
     public static final DeferredItem<Item> SOLID_FUEL_PRESTO_TRIPLET_BF = registerFuelItem("solid_fuel_presto_triplet_bf", 192000);
+    public static final DeferredItem<Item> OIL_TAR_CRUDE = registerFuelItem("oil_tar_crude", 800);
+    public static final DeferredItem<Item> OIL_TAR_CRACK = registerFuelItem("oil_tar_crack", 1200);
+    public static final DeferredItem<Item> OIL_TAR_COAL = registerFuelItem("oil_tar_coal", 1000);
+    public static final DeferredItem<Item> OIL_TAR_WOOD = registerFuelItem("oil_tar_wood", 500);
+    public static final DeferredItem<Item> OIL_TAR_WAX = registerFuelItem("oil_tar_wax", 1000);
+    public static final DeferredItem<Item> OIL_TAR_PARAFFIN = registerFuelItem("oil_tar_paraffin", 2000);
     public static final DeferredItem<Item> BRIQUETTE_LIGNITE = registerFuelItem("briquette_lignite", 1600);
     public static final DeferredItem<Item> CRYSTAL_COAL = registerFuelItem("crystal_coal", 6400);
     public static final DeferredItem<Item> ROD_THORIUM_FUEL = registerSingleStackControlItem("rod_thorium_fuel");

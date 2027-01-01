@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:cast_plates/iron"
+  },
+  "result": {
+    "id": "hbm:powder_iron",
+    "count": 3
+  }
+}

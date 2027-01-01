@@ -1,0 +1,40 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "item": "hbm:particle_higgs",
+      "count": 1
+    },
+    {
+      "tag": "c:ingots/uranium",
+      "count": 8
+    },
+    {
+      "item": "hbm:catalyst_clay",
+      "count": 8
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:coolant",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:particle_empty",
+      "count": 1
+    },
+    {
+      "id": "hbm:ingot_schrabidium",
+      "count": 8
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "hbm:mud_fluid",
+      "amount": 50
+    }
+  ],
+  "duration": 600
+}

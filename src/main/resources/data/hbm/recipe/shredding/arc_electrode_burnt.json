@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:arc_electrode_burnt"
+  },
+  "result": {
+    "id": "hbm:powder_coal",
+    "count": 1
+  }
+}

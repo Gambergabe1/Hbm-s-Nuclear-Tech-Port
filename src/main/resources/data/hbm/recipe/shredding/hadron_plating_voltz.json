@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:hadron_plating_voltz"
+  },
+  "result": {
+    "id": "hbm:powder_steel",
+    "count": 2
+  }
+}

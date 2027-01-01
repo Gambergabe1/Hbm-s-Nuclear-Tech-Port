@@ -28,7 +28,7 @@ public record BarrelModePayload(BlockPos pos) implements CustomPacketPayload {
     public static void handle(BarrelModePayload payload, IPayloadContext context) {
         context.enqueueWork(() -> {
             var level = context.player().level();
-            if (level.getBlockEntity(payload.pos()) instanceof FluidBarrelBlockEntity barrel) {
+            if (level.isLoaded(payload.pos()) && level.getBlockEntity(payload.pos()) instanceof FluidBarrelBlockEntity barrel && barrel.stillValid(context.player())) {
                 barrel.cycleMode();
             }
         });

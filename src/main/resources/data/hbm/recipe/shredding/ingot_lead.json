@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:ingots/lead"
+  },
+  "result": {
+    "id": "hbm:powder_lead",
+    "count": 1
+  }
+}

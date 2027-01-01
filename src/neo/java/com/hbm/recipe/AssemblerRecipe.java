@@ -17,7 +17,6 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -43,30 +42,9 @@ public record AssemblerRecipe(List<SizedIngredient> sizedIngredients, ItemStack 
         }
     }
 
-    /** Returns how many items to take from each stack, or null if something is missing. */
-    public int @Nullable [] findConsumption(List<ItemStack> stacks) {
-        int[] taken = new int[stacks.size()];
-        for (SizedIngredient sized : sizedIngredients) {
-            int missing = sized.count();
-            for (int slot = 0; slot < taken.length && missing > 0; slot++) {
-                ItemStack stack = stacks.get(slot);
-                int available = stack.getCount() - taken[slot];
-                if (available > 0 && sized.ingredient().test(stack)) {
-                    int used = Math.min(available, missing);
-                    taken[slot] += used;
-                    missing -= used;
-                }
-            }
-            if (missing > 0) {
-                return null;
-            }
-        }
-        return taken;
-    }
-
     @Override
     public boolean matches(Input input, Level level) {
-        return findConsumption(input.stacks()) != null;
+        return IngredientMatcher.findConsumption(sizedIngredients, input.stacks()) != null;
     }
 
     @Override

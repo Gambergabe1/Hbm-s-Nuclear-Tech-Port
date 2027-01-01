@@ -1,0 +1,26 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "tag": "c:dusts/uranium",
+      "count": 1
+    },
+    {
+      "tag": "c:dusts/sulfur",
+      "count": 2
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:acid",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:powder_yellowcake",
+      "count": 1
+    }
+  ],
+  "duration": 250
+}

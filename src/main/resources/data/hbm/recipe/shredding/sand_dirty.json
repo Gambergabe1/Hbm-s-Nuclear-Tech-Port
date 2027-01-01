@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:sand_dirty"
+  },
+  "result": {
+    "id": "hbm:scrap_oil",
+    "count": 1
+  }
+}

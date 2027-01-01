@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuging",
+  "ingredient": {
+    "item": "minecraft:blaze_rod"
+  },
+  "results": [
+    {
+      "id": "minecraft:blaze_powder",
+      "count": 1
+    },
+    {
+      "id": "minecraft:blaze_powder",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_fire",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_fire",
+      "count": 1
+    }
+  ]
+}

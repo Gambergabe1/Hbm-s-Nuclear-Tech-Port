@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:nuggets/neoveline"
+  },
+  "result": {
+    "id": "hbm:powder_radspice_tiny",
+    "count": 1
+  }
+}

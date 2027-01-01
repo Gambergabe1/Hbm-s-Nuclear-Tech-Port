@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:shells/aluminium"
+  },
+  "result": {
+    "id": "hbm:powder_aluminium",
+    "count": 4
+  }
+}

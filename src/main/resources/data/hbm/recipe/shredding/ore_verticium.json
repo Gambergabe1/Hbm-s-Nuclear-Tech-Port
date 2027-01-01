@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:ore_verticium"
+  },
+  "result": {
+    "id": "hbm:powder_verticium",
+    "count": 2
+  }
+}

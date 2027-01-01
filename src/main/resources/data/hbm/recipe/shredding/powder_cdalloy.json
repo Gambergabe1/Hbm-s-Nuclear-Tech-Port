@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:dusts/cd_alloy"
+  },
+  "result": {
+    "id": "hbm:dust",
+    "count": 1
+  }
+}

@@ -23,7 +23,7 @@ public final class ElectricFurnaceMenu extends AbstractMachineMenu {
             containerId,
             playerInventory,
             new SimpleContainer(ElectricFurnaceBlockEntity.SLOT_COUNT),
-            new SimpleContainerData(2)
+            new SimpleContainerData(3)
         );
     }
 
@@ -32,7 +32,7 @@ public final class ElectricFurnaceMenu extends AbstractMachineMenu {
     }
 
     public ElectricFurnaceMenu(int containerId, Inventory playerInventory, Container container, ContainerData data) {
-        super(HbmMenuTypes.MACHINE_ELECTRIC_FURNACE.get(), containerId, playerInventory, container, ElectricFurnaceBlockEntity.SLOT_COUNT, data, 2);
+        super(HbmMenuTypes.MACHINE_ELECTRIC_FURNACE.get(), containerId, playerInventory, container, ElectricFurnaceBlockEntity.SLOT_COUNT, data, 3);
         addSlot(new BatteryInputSlot(container, ElectricFurnaceBlockEntity.SLOT_BATTERY, 56, 53));
         addSlot(new FilteredSlot(
             container,
@@ -63,7 +63,7 @@ public final class ElectricFurnaceMenu extends AbstractMachineMenu {
     }
 
     public int getPowerScaled(int pixels) {
-        return getScaledData(0, pixels, ElectricFurnaceBlockEntity.MAX_POWER);
+        return getScaledEnergy(pixels, ElectricFurnaceBlockEntity.MAX_POWER);
     }
 
     public int getProgressScaled(int pixels) {

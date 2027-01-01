@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuging",
+  "ingredient": {
+    "tag": "c:ores/cinnabar"
+  },
+  "results": [
+    {
+      "id": "hbm:cinnebar",
+      "count": 2
+    },
+    {
+      "id": "hbm:cinnebar",
+      "count": 2
+    },
+    {
+      "id": "minecraft:redstone",
+      "count": 1
+    },
+    {
+      "id": "minecraft:gravel",
+      "count": 1
+    }
+  ]
+}

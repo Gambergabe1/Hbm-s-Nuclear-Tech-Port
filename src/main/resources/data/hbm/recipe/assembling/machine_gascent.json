@@ -1,0 +1,34 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:centrifuge_element",
+      "count": 4
+    },
+    {
+      "tag": "hbm:ingots/any_plastic",
+      "count": 4
+    },
+    {
+      "tag": "c:ingots/desh",
+      "count": 2
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 8
+    },
+    {
+      "item": "hbm:coil_tungsten",
+      "count": 4
+    },
+    {
+      "item": "hbm:circuit_advanced",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_gascent",
+    "count": 1
+  },
+  "duration": 300
+}

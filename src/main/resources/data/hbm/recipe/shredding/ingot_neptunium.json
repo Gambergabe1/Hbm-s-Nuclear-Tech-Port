@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:ingot_neptunium"
+    "tag": "c:ingots/neptunium"
   },
   "result": {
     "id": "hbm:powder_neptunium",

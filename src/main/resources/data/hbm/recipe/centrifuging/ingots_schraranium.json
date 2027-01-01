@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuging",
+  "ingredient": {
+    "tag": "c:ingots/schraranium"
+  },
+  "results": [
+    {
+      "id": "hbm:nugget_schrabidium",
+      "count": 2
+    },
+    {
+      "id": "hbm:nugget_schrabidium",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_uranium",
+      "count": 3
+    },
+    {
+      "id": "hbm:nugget_plutonium",
+      "count": 2
+    }
+  ]
+}

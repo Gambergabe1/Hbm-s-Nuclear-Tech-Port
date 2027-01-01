@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:storage_blocks/asbestos"
+  },
+  "result": {
+    "id": "hbm:powder_asbestos",
+    "count": 9
+  }
+}

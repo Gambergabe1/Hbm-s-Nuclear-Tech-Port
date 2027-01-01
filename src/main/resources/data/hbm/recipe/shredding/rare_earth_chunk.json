@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:gems/rare_earth"
+  },
+  "result": {
+    "id": "hbm:powder_desh_mix",
+    "count": 1
+  }
+}

@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:block_weidanium"
+    "tag": "c:storage_blocks/weidanium"
   },
   "result": {
     "id": "hbm:powder_weidanium",

@@ -1,0 +1,32 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "item": "hbm:ore_gneiss_gas",
+      "count": 2
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:superhotsteam",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:stone_gneiss",
+      "count": 2
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "hbm:gas",
+      "amount": 1000
+    },
+    {
+      "id": "hbm:spentsteam",
+      "amount": 1000
+    }
+  ],
+  "duration": 100
+}

@@ -1,8 +1,7 @@
 {
-	"variants": {
-		"facing=north": { "model": "hbm:block/machine_gascent" },
-		"facing=south": { "model": "hbm:block/machine_gascent", "y": 180 },
-		"facing=west": { "model": "hbm:block/machine_gascent", "y": 270 },
-		"facing=east": { "model": "hbm:block/machine_gascent", "y": 90 }
-	}
+  "variants": {
+    "": {
+      "model": "hbm:block/machine_gascent"
+    }
+  }
 }

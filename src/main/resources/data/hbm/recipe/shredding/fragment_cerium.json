@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:nuggets/cerium"
+  },
+  "result": {
+    "id": "hbm:powder_cerium_tiny",
+    "count": 1
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "item": "hbm:powder_paleogenite",
+      "count": 1
+    },
+    {
+      "tag": "c:dusts/fluorite",
+      "count": 8
+    },
+    {
+      "item": "hbm:nugget_bismuth",
+      "count": 4
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:sulfuric_acid",
+      "amount": 1000
+    },
+    {
+      "fluid": "hbm:sas3",
+      "amount": 1000
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "hbm:liquid_osmiridium",
+      "amount": 1000
+    }
+  ],
+  "duration": 240
+}

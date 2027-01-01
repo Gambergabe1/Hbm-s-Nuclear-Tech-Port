@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuging",
+  "ingredient": {
+    "tag": "c:crystals/copper"
+  },
+  "results": [
+    {
+      "id": "hbm:powder_copper",
+      "count": 2
+    },
+    {
+      "id": "hbm:powder_copper",
+      "count": 2
+    },
+    {
+      "id": "hbm:sulfur",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_lithium_tiny",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "item": "hbm:egg_balefire_shard",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:kerosene",
+      "amount": 6000
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:powder_balefire",
+      "count": 1
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "hbm:balefire",
+      "amount": 8000
+    }
+  ],
+  "duration": 100
+}

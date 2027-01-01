@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:boxcar"
+  },
+  "result": {
+    "id": "hbm:powder_steel",
+    "count": 32
+  }
+}

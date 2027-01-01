@@ -1,0 +1,20 @@
+{
+  "type": "hbm:chemistry",
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:biogas",
+      "amount": 1500
+    },
+    {
+      "fluid": "hbm:ethanol",
+      "amount": 250
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "hbm:biofuel",
+      "amount": 1000
+    }
+  ],
+  "duration": 100
+}

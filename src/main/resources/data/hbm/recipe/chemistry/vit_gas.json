@@ -1,0 +1,22 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "item": "hbm:sand_lead",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:wastegas",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:nuclear_waste_vitrified",
+      "count": 1
+    }
+  ],
+  "duration": 100
+}

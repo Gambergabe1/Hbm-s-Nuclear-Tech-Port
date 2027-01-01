@@ -1,0 +1,44 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "tag": "c:dusts/coltan",
+      "count": 2
+    },
+    {
+      "tag": "c:dusts/coal",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:acid",
+      "amount": 250
+    },
+    {
+      "fluid": "hbm:hydrogen",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:powder_coltan",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_niobium",
+      "count": 1
+    },
+    {
+      "id": "hbm:dust",
+      "count": 1
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "minecraft:water",
+      "amount": 500
+    }
+  ],
+  "duration": 60
+}

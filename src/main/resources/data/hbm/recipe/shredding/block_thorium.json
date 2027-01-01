@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:storage_blocks/thorium"
+  },
+  "result": {
+    "id": "hbm:powder_thorium",
+    "count": 9
+  }
+}

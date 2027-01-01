@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:cast_plates/zirconium"
+  },
+  "result": {
+    "id": "hbm:powder_zirconium",
+    "count": 3
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:storage_blocks/lignite"
+  },
+  "result": {
+    "id": "hbm:powder_lignite",
+    "count": 9
+  }
+}

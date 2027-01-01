@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:ingots/lanthanium"
+  },
+  "result": {
+    "id": "hbm:powder_lanthanium",
+    "count": 1
+  }
+}

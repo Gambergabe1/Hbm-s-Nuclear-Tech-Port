@@ -1,0 +1,26 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "tag": "c:gravels",
+      "count": 8
+    },
+    {
+      "tag": "c:sands",
+      "count": 8
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 2000
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:concrete_smooth",
+      "count": 16
+    }
+  ],
+  "duration": 100
+}

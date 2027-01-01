@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:nuggets/actinium227"
+  },
+  "result": {
+    "id": "hbm:powder_ac227_tiny",
+    "count": 1
+  }
+}

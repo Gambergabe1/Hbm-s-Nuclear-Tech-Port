@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:storage_blocks/tungsten"
+  },
+  "result": {
+    "id": "hbm:powder_tungsten",
+    "count": 9
+  }
+}

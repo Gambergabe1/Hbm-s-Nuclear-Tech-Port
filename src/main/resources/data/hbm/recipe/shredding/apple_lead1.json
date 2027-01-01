@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:apple_lead1"
+  },
+  "result": {
+    "id": "hbm:powder_lead",
+    "count": 8
+  }
+}

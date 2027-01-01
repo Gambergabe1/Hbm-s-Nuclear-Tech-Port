@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:ingot_unobtainium"
+    "tag": "c:ingots/unobtainium"
   },
   "result": {
     "id": "hbm:powder_unobtainium",

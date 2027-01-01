@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:factory_advanced_hull"
+  },
+  "result": {
+    "id": "hbm:powder_advanced_alloy",
+    "count": 8
+  }
+}

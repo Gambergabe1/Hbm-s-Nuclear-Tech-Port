@@ -1,0 +1,22 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "tag": "c:dusts/saltpeter",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:unsaturateds",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:ingot_c4",
+      "count": 4
+    }
+  ],
+  "duration": 150
+}

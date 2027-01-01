@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:steel_beam"
+  },
+  "result": {
+    "id": "hbm:powder_steel_tiny",
+    "count": 3
+  }
+}

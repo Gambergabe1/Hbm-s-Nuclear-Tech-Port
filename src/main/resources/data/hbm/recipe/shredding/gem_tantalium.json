@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:gems/tantalium"
+  },
+  "result": {
+    "id": "hbm:powder_tantalium",
+    "count": 1
+  }
+}

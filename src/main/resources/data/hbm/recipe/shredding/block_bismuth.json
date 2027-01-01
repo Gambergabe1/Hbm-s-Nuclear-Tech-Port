@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:block_bismuth"
+    "tag": "hbm:storage_blocks/any_bismoid"
   },
   "result": {
     "id": "hbm:powder_bismuth",

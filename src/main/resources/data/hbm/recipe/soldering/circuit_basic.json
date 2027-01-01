@@ -1,0 +1,27 @@
+{
+  "type": "hbm:soldering",
+  "components": [
+    {
+      "item": "hbm:circuit_chip",
+      "count": 4
+    }
+  ],
+  "board": [
+    {
+      "item": "hbm:circuit_pcb",
+      "count": 4
+    }
+  ],
+  "solder": [
+    {
+      "tag": "c:wires/lead",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:circuit_basic",
+    "count": 1
+  },
+  "duration": 200,
+  "power": 250
+}

@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:block_polymer"
+    "tag": "c:storage_blocks/polymer"
   },
   "result": {
     "id": "hbm:powder_polymer",

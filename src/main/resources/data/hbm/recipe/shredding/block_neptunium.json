@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:storage_blocks/neptunium"
+  },
+  "result": {
+    "id": "hbm:powder_neptunium",
+    "count": 9
+  }
+}

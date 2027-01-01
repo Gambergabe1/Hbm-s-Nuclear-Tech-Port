@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:drillbit_ferro"
+  },
+  "result": {
+    "id": "hbm:powder_bismuth",
+    "count": 4
+  }
+}

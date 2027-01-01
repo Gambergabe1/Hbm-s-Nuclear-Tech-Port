@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:barrel_tcalloy"
+  },
+  "result": {
+    "id": "hbm:powder_tcalloy",
+    "count": 6
+  }
+}

@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:ingot_bismuth"
+    "tag": "hbm:ingots/any_bismoid"
   },
   "result": {
     "id": "hbm:powder_bismuth",

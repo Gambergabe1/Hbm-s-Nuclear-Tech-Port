@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:apple_schrabidium2"
+  },
+  "result": {
+    "id": "hbm:powder_schrabidium",
+    "count": 64
+  }
+}

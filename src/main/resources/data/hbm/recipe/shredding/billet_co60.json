@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:billets/cobalt60"
+  },
+  "result": {
+    "id": "hbm:powder_co60_tiny",
+    "count": 6
+  }
+}

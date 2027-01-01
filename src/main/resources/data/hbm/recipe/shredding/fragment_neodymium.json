@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:nuggets/neodymium"
+  },
+  "result": {
+    "id": "hbm:powder_neodymium_tiny",
+    "count": 1
+  }
+}

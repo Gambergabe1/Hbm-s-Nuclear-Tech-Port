@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:gravel_obsidian"
+  },
+  "result": {
+    "id": "minecraft:gravel",
+    "count": 4
+  }
+}

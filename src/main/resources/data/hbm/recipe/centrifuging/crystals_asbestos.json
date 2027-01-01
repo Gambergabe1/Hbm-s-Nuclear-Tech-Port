@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuging",
+  "ingredient": {
+    "tag": "c:crystals/asbestos"
+  },
+  "results": [
+    {
+      "id": "hbm:powder_asbestos",
+      "count": 2
+    },
+    {
+      "id": "hbm:powder_asbestos",
+      "count": 2
+    },
+    {
+      "id": "hbm:powder_boron_tiny",
+      "count": 1
+    },
+    {
+      "id": "minecraft:gravel",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "item": "hbm:biomass",
+      "count": 16
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "hbm:biogas",
+      "amount": 4000
+    }
+  ],
+  "duration": 200
+}

@@ -2,6 +2,7 @@ package com.hbm.blockentity;
 
 import com.hbm.api.fluid.HbmFluidTank;
 import com.hbm.api.fluid.HbmFluidTraits;
+import com.hbm.client.state.HbmClientState;
 import com.hbm.menu.FluidBarrelMenu;
 import com.hbm.network.HbmNetwork;
 import com.hbm.registry.HbmBlockEntityTypes;
@@ -117,6 +118,19 @@ public final class FluidBarrelBlockEntity extends AbstractFluidMachineBlockEntit
     public void setChanged() {
         super.setChanged();
         syncTrackedState();
+    }
+
+    /** Sent with the chunk, so that barrels do not look empty until their contents change. */
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        tag.put("fluid", getFluidTank().getFluid().saveOptional(registries));
+        return tag;
+    }
+
+    @Override
+    public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
+        HbmClientState.putBarrelState(worldPosition, FluidStack.parseOptional(registries, tag.getCompound("fluid")));
     }
 
     @Override

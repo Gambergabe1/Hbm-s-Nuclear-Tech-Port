@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:fins_quad_titanium"
+  },
+  "result": {
+    "id": "hbm:powder_steel",
+    "count": 7
+  }
+}

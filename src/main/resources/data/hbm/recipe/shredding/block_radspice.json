@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:storage_blocks/neoveline"
+  },
+  "result": {
+    "id": "hbm:powder_radspice",
+    "count": 9
+  }
+}

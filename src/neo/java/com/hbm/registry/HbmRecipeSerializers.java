@@ -2,6 +2,10 @@ package com.hbm.registry;
 
 import com.hbm.recipe.AlloyRecipe;
 import com.hbm.recipe.AssemblerRecipe;
+import com.hbm.recipe.CentrifugeRecipe;
+import com.hbm.recipe.ChemistryRecipe;
+import com.hbm.recipe.GasCentrifugeRecipe;
+import com.hbm.recipe.SolderingRecipe;
 import com.hbm.HbmNuclearTech;
 import com.hbm.recipe.PressRecipe;
 import com.hbm.recipe.RBMKPelletRecipe;
@@ -44,6 +48,34 @@ public final class HbmRecipeSerializers {
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, AssemblerRecipe.Serializer> ASSEMBLING_SERIALIZER =
         RECIPE_SERIALIZERS.register("assembling", AssemblerRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<ChemistryRecipe>> CHEMISTRY_TYPE =
+        RECIPE_TYPES.register("chemistry", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "chemistry")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, ChemistryRecipe.Serializer> CHEMISTRY_SERIALIZER =
+        RECIPE_SERIALIZERS.register("chemistry", ChemistryRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<CentrifugeRecipe>> CENTRIFUGING_TYPE =
+        RECIPE_TYPES.register("centrifuging", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "centrifuging")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, CentrifugeRecipe.Serializer> CENTRIFUGING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("centrifuging", CentrifugeRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<GasCentrifugeRecipe>> GAS_CENTRIFUGING_TYPE =
+        RECIPE_TYPES.register("gas_centrifuging", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "gas_centrifuging")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, GasCentrifugeRecipe.Serializer> GAS_CENTRIFUGING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("gas_centrifuging", GasCentrifugeRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<SolderingRecipe>> SOLDERING_TYPE =
+        RECIPE_TYPES.register("soldering", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "soldering")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, SolderingRecipe.Serializer> SOLDERING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("soldering", SolderingRecipe.Serializer::new);
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<RBMKPelletRecipe>> RBMK_PELLET_SERIALIZER =
         RECIPE_SERIALIZERS.register("rbmk_pellets", () -> new net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<>(RBMKPelletRecipe::new));

@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:storage_blocks/meteor"
+  },
+  "result": {
+    "id": "hbm:powder_meteorite",
+    "count": 9
+  }
+}

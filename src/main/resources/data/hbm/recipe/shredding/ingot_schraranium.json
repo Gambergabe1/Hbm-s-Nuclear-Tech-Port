@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:ingot_schraranium"
+  },
+  "result": {
+    "id": "hbm:nugget_schrabidium",
+    "count": 2
+  }
+}

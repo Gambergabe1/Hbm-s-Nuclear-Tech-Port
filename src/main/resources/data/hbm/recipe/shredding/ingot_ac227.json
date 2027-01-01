@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:ingot_ac227"
+    "tag": "c:ingots/actinium227"
   },
   "result": {
     "id": "hbm:powder_ac227",

@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "minecraft:sand"
+  },
+  "result": {
+    "id": "hbm:dust",
+    "count": 2
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:mechanism_revolver_1"
+  },
+  "result": {
+    "id": "hbm:powder_aluminium",
+    "count": 1
+  }
+}

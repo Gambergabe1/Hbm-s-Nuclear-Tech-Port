@@ -1,0 +1,22 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "tag": "c:dusts/saltpeter",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:sulfuric_acid",
+      "amount": 500
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "hbm:nitric_acid",
+      "amount": 500
+    }
+  ],
+  "duration": 50
+}

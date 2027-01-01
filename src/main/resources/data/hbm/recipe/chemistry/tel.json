@@ -1,0 +1,30 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "tag": "hbm:oiltar",
+      "count": 1
+    },
+    {
+      "tag": "c:dusts/lead",
+      "count": 1
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:petroleum",
+      "amount": 100
+    },
+    {
+      "fluid": "hbm:steam",
+      "amount": 1000
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:antiknock",
+      "count": 1
+    }
+  ],
+  "duration": 40
+}

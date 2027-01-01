@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:dense_wires/dineutronium"
+  },
+  "result": {
+    "id": "hbm:powder_dineutronium",
+    "count": 1
+  }
+}

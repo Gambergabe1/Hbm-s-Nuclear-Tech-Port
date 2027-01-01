@@ -1,0 +1,40 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "item": "hbm:particle_dark",
+      "count": 1
+    },
+    {
+      "tag": "c:ingots/solinium",
+      "count": 8
+    },
+    {
+      "item": "hbm:catalyst_clay",
+      "count": 16
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:cryogel",
+      "amount": 2000
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:particle_empty",
+      "count": 1
+    },
+    {
+      "id": "hbm:ingot_euphemium",
+      "count": 8
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "hbm:mud_fluid",
+      "amount": 100
+    }
+  ],
+  "duration": 2400
+}

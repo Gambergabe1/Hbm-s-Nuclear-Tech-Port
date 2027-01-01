@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:ore_niter"
+  },
+  "result": {
+    "id": "hbm:niter",
+    "count": 2
+  }
+}

@@ -2,6 +2,10 @@ package com.hbm.registry;
 
 import com.hbm.blockentity.BlastFurnaceBlockEntity;
 import com.hbm.blockentity.AssemblerBlockEntity;
+import com.hbm.blockentity.CentrifugeBlockEntity;
+import com.hbm.blockentity.ChemicalPlantBlockEntity;
+import com.hbm.blockentity.GasCentrifugeBlockEntity;
+import com.hbm.blockentity.SolderingStationBlockEntity;
 import com.hbm.HbmNuclearTech;
 import com.hbm.blockentity.BatteryStorageBlockEntity;
 import com.hbm.blockentity.BurnerPressBlockEntity;
@@ -125,6 +129,26 @@ public final class HbmBlockEntityTypes {
         BLOCK_ENTITY_TYPES.register(
             "machine_assembler",
             () -> BlockEntityType.Builder.of(AssemblerBlockEntity::new, HbmBlocks.MACHINE_ASSEMBLER.get()).build(null)
+        );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ChemicalPlantBlockEntity>> MACHINE_CHEMPLANT =
+        BLOCK_ENTITY_TYPES.register(
+            "machine_chemplant",
+            () -> BlockEntityType.Builder.of(ChemicalPlantBlockEntity::new, HbmBlocks.MACHINE_CHEMPLANT.get()).build(null)
+        );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CentrifugeBlockEntity>> MACHINE_CENTRIFUGE =
+        BLOCK_ENTITY_TYPES.register(
+            "machine_centrifuge",
+            () -> BlockEntityType.Builder.of(CentrifugeBlockEntity::new, HbmBlocks.MACHINE_CENTRIFUGE.get()).build(null)
+        );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GasCentrifugeBlockEntity>> MACHINE_GASCENT =
+        BLOCK_ENTITY_TYPES.register(
+            "machine_gascent",
+            () -> BlockEntityType.Builder.of(GasCentrifugeBlockEntity::new, HbmBlocks.MACHINE_GASCENT.get()).build(null)
+        );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolderingStationBlockEntity>> MACHINE_SOLDERING_STATION =
+        BLOCK_ENTITY_TYPES.register(
+            "machine_soldering_station",
+            () -> BlockEntityType.Builder.of(SolderingStationBlockEntity::new, HbmBlocks.MACHINE_SOLDERING_STATION.get()).build(null)
         );
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidBarrelBlockEntity>> BARREL =
         BLOCK_ENTITY_TYPES.register(

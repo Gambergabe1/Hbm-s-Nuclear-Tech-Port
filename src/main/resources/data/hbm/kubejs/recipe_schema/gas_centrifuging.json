@@ -1,0 +1,38 @@
+{
+	"keys": [
+		{
+			"name": "results",
+			"role": "output",
+			"type": {
+				"type": "list",
+				"component": "item_stack",
+				"max": 4
+			}
+		},
+		{
+			"name": "fluid",
+			"role": "input",
+			"type": "flat_sized_fluid_ingredient"
+		},
+		{
+			"name": "weights",
+			"role": "other",
+			"type": {
+				"type": "list",
+				"component": "positive_int",
+				"min": 0,
+				"max": 4
+			},
+			"optional": []
+		},
+		{
+			"name": "enriching",
+			"role": "other",
+			"type": "boolean",
+			"optional": false
+		}
+	],
+	"unique": [
+		"fluid"
+	]
+}

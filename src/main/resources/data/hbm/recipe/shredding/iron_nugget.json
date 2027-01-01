@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:nuggets/iron"
+  },
+  "result": {
+    "id": "hbm:powder_iron_tiny",
+    "count": 1
+  }
+}

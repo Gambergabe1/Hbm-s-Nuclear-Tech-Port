@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:nuggets/lead209"
+  },
+  "result": {
+    "id": "hbm:powder_pb209_tiny",
+    "count": 1
+  }
+}

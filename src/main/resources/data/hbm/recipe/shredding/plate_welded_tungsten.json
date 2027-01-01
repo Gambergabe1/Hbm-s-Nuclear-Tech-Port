@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:welded_plates/tungsten"
+  },
+  "result": {
+    "id": "hbm:powder_tungsten",
+    "count": 6
+  }
+}

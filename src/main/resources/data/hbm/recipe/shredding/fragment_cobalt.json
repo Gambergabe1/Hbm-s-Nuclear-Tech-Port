@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:nuggets/cobalt"
+  },
+  "result": {
+    "id": "hbm:powder_cobalt_tiny",
+    "count": 1
+  }
+}

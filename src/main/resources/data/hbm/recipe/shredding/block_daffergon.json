@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:block_daffergon"
+    "tag": "c:storage_blocks/daffergon"
   },
   "result": {
     "id": "hbm:powder_daffergon",

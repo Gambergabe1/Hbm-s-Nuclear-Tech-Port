@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:crystal_starmetal"
+  },
+  "result": {
+    "id": "hbm:powder_dura_steel",
+    "count": 6
+  }
+}

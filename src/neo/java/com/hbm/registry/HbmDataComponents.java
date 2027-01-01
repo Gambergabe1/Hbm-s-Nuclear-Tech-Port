@@ -27,6 +27,9 @@ public final class HbmDataComponents {
     /** The recipe an assembly template stands for. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ResourceLocation>> ASSEMBLY_RECIPE = register("assembly_recipe", builder -> builder.persistent(ResourceLocation.CODEC).networkSynchronized(ResourceLocation.STREAM_CODEC));
 
+    /** The recipe a chemistry template stands for. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ResourceLocation>> CHEMISTRY_RECIPE = register("chemistry_recipe", builder -> builder.persistent(ResourceLocation.CODEC).networkSynchronized(ResourceLocation.STREAM_CODEC));
+
     private static <T> DeferredHolder<DataComponentType<?>, DataComponentType<T>> register(String name, UnaryOperator<DataComponentType.Builder<T>> builder) {
         return COMPONENTS.register(name, () -> builder.apply(DataComponentType.builder()).build());
     }

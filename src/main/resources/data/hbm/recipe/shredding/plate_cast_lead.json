@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:cast_plates/lead"
+  },
+  "result": {
+    "id": "hbm:powder_lead",
+    "count": 3
+  }
+}

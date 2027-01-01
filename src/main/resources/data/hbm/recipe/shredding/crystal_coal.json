@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:crystal_coal"
+  },
+  "result": {
+    "id": "hbm:powder_coal",
+    "count": 3
+  }
+}

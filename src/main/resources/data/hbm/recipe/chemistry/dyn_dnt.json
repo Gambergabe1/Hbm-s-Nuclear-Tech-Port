@@ -1,0 +1,40 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "item": "hbm:particle_sparkticle",
+      "count": 1
+    },
+    {
+      "tag": "c:ingots/schrabidate",
+      "count": 8
+    },
+    {
+      "item": "hbm:catalyst_clay",
+      "count": 32
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:cryogel",
+      "amount": 4000
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:particle_empty",
+      "count": 1
+    },
+    {
+      "id": "hbm:ingot_dineutronium",
+      "count": 8
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "hbm:mud_fluid",
+      "amount": 400
+    }
+  ],
+  "duration": 6000
+}

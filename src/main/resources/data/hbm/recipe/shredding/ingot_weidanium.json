@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:ingot_weidanium"
+    "tag": "c:ingots/weidanium"
   },
   "result": {
     "id": "hbm:powder_weidanium",

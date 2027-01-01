@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:ingot_euphemium"
+    "tag": "c:ingots/euphemium"
   },
   "result": {
     "id": "hbm:powder_euphemium",

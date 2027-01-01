@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:ore_tektite_osmiridium"
+  },
+  "result": {
+    "id": "hbm:powder_tektite",
+    "count": 1
+  }
+}

@@ -1,7 +1,7 @@
 {
   "type": "hbm:shredding",
   "ingredient": {
-    "item": "hbm:ingot_niobium"
+    "tag": "c:ingots/niobium"
   },
   "result": {
     "id": "hbm:powder_niobium",

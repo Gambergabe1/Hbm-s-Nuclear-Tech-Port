@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:mechanism_revolver_2"
+  },
+  "result": {
+    "id": "hbm:powder_advanced_alloy",
+    "count": 4
+  }
+}

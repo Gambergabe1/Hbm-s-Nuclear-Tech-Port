@@ -1,0 +1,30 @@
+{
+  "type": "hbm:chemistry",
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:pain",
+      "amount": 1000
+    },
+    {
+      "fluid": "hbm:acid",
+      "amount": 500
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:gem_tantalium",
+      "count": 1
+    },
+    {
+      "id": "hbm:dust",
+      "count": 3
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "duration": 80
+}

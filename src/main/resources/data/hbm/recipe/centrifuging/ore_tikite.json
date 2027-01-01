@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuging",
+  "ingredient": {
+    "item": "hbm:ore_tikite"
+  },
+  "results": [
+    {
+      "id": "hbm:powder_plutonium",
+      "count": 2
+    },
+    {
+      "id": "hbm:powder_cobalt",
+      "count": 2
+    },
+    {
+      "id": "hbm:powder_nitan_mix",
+      "count": 1
+    },
+    {
+      "id": "minecraft:end_stone",
+      "count": 1
+    }
+  ]
+}

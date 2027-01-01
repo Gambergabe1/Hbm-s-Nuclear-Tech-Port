@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:scrap"
+  },
+  "result": {
+    "id": "hbm:dust",
+    "count": 1
+  }
+}

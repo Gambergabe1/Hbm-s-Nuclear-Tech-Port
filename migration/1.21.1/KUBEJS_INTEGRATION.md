@@ -7,7 +7,7 @@ KubeJS is optional. HBM has no compile-time dependency on it and runs without it
 Checked on a dedicated server with KubeJS 2101.7.2-build.382:
 
 - KubeJS loads alongside HBM.
-- Scripts can add recipes to all four HBM recipe types, and the recipes are present
+- Scripts can add recipes to all eight HBM recipe types, and the recipes are present
   in the recipe manager afterwards:
 
   ```js
@@ -17,6 +17,12 @@ Checked on a dedicated server with KubeJS 2101.7.2-build.382:
     event.recipes.hbm.pressing('minecraft:chain', '#c:ingots/iron').stamp('#hbm:stamps/wire')
     event.recipes.hbm.assembling('minecraft:piston', ['4x minecraft:cobblestone', '#c:ingots/steel']).duration(200)
     event.recipes.hbm.alloying('minecraft:netherite_scrap', ['minecraft:gold_ingot', '#c:ingots/steel'])
+    // item results, fluid results, item ingredients, fluid ingredients
+    event.recipes.hbm.chemistry(['2x minecraft:diamond'], [], ['3x minecraft:dirt'], [Fluid.of('minecraft:water', 1000)]).duration(40)
+    event.recipes.hbm.centrifuging(['minecraft:diamond', '2x minecraft:dirt'], 'minecraft:cobblestone')
+    event.recipes.hbm.gas_centrifuging(['minecraft:diamond', 'minecraft:dirt'], Fluid.of('hbm:uf6', 100)).weights([1, 3])
+    event.recipes.hbm.soldering('minecraft:comparator').components(['2x minecraft:redstone']).board(['minecraft:stone'])
+      .fluid(Fluid.of('minecraft:water', 300)).duration(50).power(60)
   })
   ```
 
@@ -32,6 +38,16 @@ HBM recipe type needs one more JSON file there.
 - `assembling`: up to 12 ingredients with counts. `.duration(ticks)` defaults to
   100. Added recipes get their own template in the template folder.
 - `alloying`: exactly two ingredients, used in the blast furnace.
+- `chemistry`: up to 4 items and 2 fluids each way; pass `[]` for none. At least
+  one result is needed. `.duration(ticks)` defaults to 100. Added recipes get a
+  template like the ones for the assembler.
+- `centrifuging`: one ingredient, 1 to 4 results, all of them every time.
+- `gas_centrifuging`: one fluid, 1 to 4 results, of which one is picked each time.
+  `.weights([...])` sets the odds (even by default); `.enriching(true)` makes the
+  recipe need the enriching upgrade.
+- `soldering`: `.components` (up to 3), `.board` (up to 2), `.solder` (1) and
+  `.fluid` are all optional, but at least one item is needed. `.duration(ticks)`
+  defaults to 200 and `.power(energy per tick)` to 100.
 
 Blast furnace fuels are the NeoForge data map `hbm:blast_furnace_fuels` (item to
 burn time in ticks), so a data pack can change them.

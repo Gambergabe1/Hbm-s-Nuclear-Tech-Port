@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:dense_wires/advanced_alloy"
+  },
+  "result": {
+    "id": "hbm:powder_advanced_alloy",
+    "count": 1
+  }
+}

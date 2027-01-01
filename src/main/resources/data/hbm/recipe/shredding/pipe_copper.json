@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:pipes/copper"
+  },
+  "result": {
+    "id": "hbm:powder_copper",
+    "count": 3
+  }
+}

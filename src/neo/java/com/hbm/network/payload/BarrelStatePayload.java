@@ -18,7 +18,7 @@ public record BarrelStatePayload(BlockPos pos, FluidStack fluid) implements Cust
     public static final StreamCodec<RegistryFriendlyByteBuf, BarrelStatePayload> STREAM_CODEC = StreamCodec.composite(
             BlockPos.STREAM_CODEC,
             BarrelStatePayload::pos,
-            FluidStack.STREAM_CODEC,
+            FluidStack.OPTIONAL_STREAM_CODEC,
             BarrelStatePayload::fluid,
             BarrelStatePayload::new
     );

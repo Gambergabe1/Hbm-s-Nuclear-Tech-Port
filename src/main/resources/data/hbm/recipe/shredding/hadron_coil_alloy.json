@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:hadron_coil_alloy"
+  },
+  "result": {
+    "id": "hbm:powder_advanced_alloy",
+    "count": 4
+  }
+}

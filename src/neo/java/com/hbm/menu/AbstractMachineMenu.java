@@ -105,6 +105,12 @@ public abstract class AbstractMachineMenu extends AbstractContainerMenu {
         return data.get(index) * pixels / maxValue;
     }
 
+    /** The charge of a machine that uses {@code createEnergyProgressData}. */
+    protected final int getScaledEnergy(int pixels, int capacity) {
+        int energy = data.get(0) & 0xFFFF | data.get(2) << 16;
+        return capacity <= 0 ? 0 : (int) Math.min(pixels, (long) energy * pixels / capacity);
+    }
+
     protected final int getDataValue(int index) {
         return data.get(index);
     }

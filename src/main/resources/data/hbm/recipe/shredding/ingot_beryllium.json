@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:ingots/beryllium"
+  },
+  "result": {
+    "id": "hbm:powder_beryllium",
+    "count": 1
+  }
+}

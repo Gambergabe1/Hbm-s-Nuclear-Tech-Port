@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:stamp_schrabidium_circuit"
+  },
+  "result": {
+    "id": "hbm:powder_schrabidium",
+    "count": 3
+  }
+}

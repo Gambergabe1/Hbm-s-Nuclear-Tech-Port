@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:tiny_dusts/neodymium"
+  },
+  "result": {
+    "id": "hbm:dust",
+    "count": 1
+  }
+}

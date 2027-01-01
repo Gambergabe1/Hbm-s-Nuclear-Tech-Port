@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "tag": "c:cast_plates/cd_alloy"
+  },
+  "result": {
+    "id": "hbm:powder_cdalloy",
+    "count": 3
+  }
+}
