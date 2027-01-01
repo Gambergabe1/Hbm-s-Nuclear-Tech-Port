@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:machine_coal_off"
+  },
+  "result": {
+    "id": "hbm:powder_steel",
+    "count": 12
+  }
+}

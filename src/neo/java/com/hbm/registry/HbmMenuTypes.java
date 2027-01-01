@@ -10,11 +10,13 @@ import com.hbm.menu.BoilerMenu;
 import com.hbm.menu.BurnerPressMenu;
 import com.hbm.menu.CentrifugeMenu;
 import com.hbm.menu.ChemicalPlantMenu;
+import com.hbm.menu.CombustionGeneratorMenu;
 import com.hbm.menu.CrateDeshMenu;
 import com.hbm.menu.CrateIronMenu;
 import com.hbm.menu.CrateSteelMenu;
 import com.hbm.menu.CrucibleMenu;
 import com.hbm.menu.CrystallizerMenu;
+import com.hbm.menu.DieselGeneratorMenu;
 import com.hbm.menu.ElectricFurnaceMenu;
 import com.hbm.menu.ElectricPressMenu;
 import com.hbm.menu.FluidBarrelMenu;
@@ -22,6 +24,9 @@ import com.hbm.menu.FluidTankMenu;
 import com.hbm.menu.GasCentrifugeMenu;
 import com.hbm.menu.GasFlareMenu;
 import com.hbm.menu.OilDrillMenu;
+import com.hbm.menu.RTGFurnaceMenu;
+import com.hbm.menu.RTGMenu;
+import com.hbm.menu.RadialEngineMenu;
 import com.hbm.menu.RefineryMenu;
 import com.hbm.menu.SafeMenu;
 import com.hbm.menu.ShredderMenu;
@@ -92,6 +97,18 @@ public final class HbmMenuTypes {
         MENU_TYPES.register("machine_large_turbine", () -> new MenuType<>((id, inventory) -> new TurbineMenu(TurbineMenu.Kind.LARGE, id, inventory), FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<FluidTankMenu>> MACHINE_FLUIDTANK =
         MENU_TYPES.register("machine_fluidtank", () -> new MenuType<>(FluidTankMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<CombustionGeneratorMenu>> MACHINE_COAL =
+        MENU_TYPES.register("machine_coal_off", () -> new MenuType<>(CombustionGeneratorMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<DieselGeneratorMenu>> MACHINE_DIESEL =
+        MENU_TYPES.register("machine_diesel", () -> new MenuType<>(DieselGeneratorMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<RadialEngineMenu>> MACHINE_SELENIUM =
+        MENU_TYPES.register("machine_selenium", () -> new MenuType<>(RadialEngineMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<RTGMenu>> MACHINE_RTG_GREY =
+        MENU_TYPES.register("machine_rtg_grey", () -> new MenuType<>(RTGMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<RTGFurnaceMenu>> MACHINE_RTG_FURNACE =
+        MENU_TYPES.register("machine_rtg_furnace_off", () -> new MenuType<>(RTGFurnaceMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<BoilerMenu>> MACHINE_BOILER_RTG =
+        MENU_TYPES.register("machine_boiler_rtg_off", () -> new MenuType<>((id, inventory) -> new BoilerMenu(BoilerMenu.Kind.RTG, id, inventory), FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<ArcWelderMenu>> MACHINE_ARC_WELDER =
         MENU_TYPES.register("machine_arc_welder", () -> new MenuType<>(ArcWelderMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<SolderingStationMenu>> MACHINE_SOLDERING_STATION =

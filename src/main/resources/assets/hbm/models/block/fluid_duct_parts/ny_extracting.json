@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:obj",
+  "model": "hbm:models/block/fluid_duct.obj",
+  "flip_v": true,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "texture": "hbm:blocks/pipe_neo_succ",
+    "particle": "hbm:blocks/pipe_neo_succ"
+  },
+  "visibility": {
+    "pZ": false,
+    "pX": false,
+    "nZ": false,
+    "nX": false,
+    "pY": false,
+    "nnn": false,
+    "nnp": false,
+    "pnp": false,
+    "pnn": false,
+    "ppn": false,
+    "npn": false,
+    "npp": false,
+    "ppp": false
+  }
+}

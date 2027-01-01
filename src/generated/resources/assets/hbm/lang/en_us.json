@@ -866,6 +866,8 @@
     "desc.guimachinecoal2":  "Water consumption rate:$  1 mB/t$  20 mB/s$(Consumption rate is constant)",
     "desc.guimachinecoal3":  "Error: Water is required for$the generator to function properly!",
     "desc.guimachinediesel1":  "Fuel consumption rate:$  1 mB/t$  20 mB/s$(Consumption rate is constant)",
+    "desc.guimachineselenium1":  "Fuel consumption rate:$  1 mB/t per piston$  20 mB/s per piston$(Consumption rate is constant)",
+    "desc.guimachineselenium2":  "Error: The engine needs at least$three pistons to run!",
     "desc.guimachinediesel2":  "Error: The currently set fuel type$is not supported by this engine!",
     "desc.guimachinegen1":  "Error: Water is required for$the reactor to function properly!",
     "desc.guimachinegen2":  "Use of coolant is advised.",

@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:shells/steel",
+      "count": 1
+    },
+    {
+      "item": "hbm:piston_selenium",
+      "count": 1
+    },
+    {
+      "tag": "c:cast_plates/steel",
+      "count": 1
+    },
+    {
+      "item": "hbm:coil_copper",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_diesel",
+    "count": 1
+  },
+  "duration": 60
+}

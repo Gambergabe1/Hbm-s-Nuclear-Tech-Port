@@ -4,6 +4,8 @@ import com.hbm.api.energy.HbmEnergyHelper;
 import com.hbm.blockentity.AbstractBoilerBlockEntity;
 import com.hbm.blockentity.BoilerBlockEntity;
 import com.hbm.blockentity.ElectricBoilerBlockEntity;
+import com.hbm.blockentity.RTGBoilerBlockEntity;
+import com.hbm.item.RTGPelletItem;
 import com.hbm.menu.slot.FilteredSlot;
 import com.hbm.menu.slot.FluidContainerSlot;
 import com.hbm.menu.slot.FuelSlot;
@@ -27,7 +29,8 @@ import java.util.function.Supplier;
 public final class BoilerMenu extends AbstractPoweredMachineMenu {
     public enum Kind {
         FUEL(BoilerBlockEntity.TANK_CAPACITY, BoilerBlockEntity.MAX_HEAT),
-        ELECTRIC(ElectricBoilerBlockEntity.TANK_CAPACITY, ElectricBoilerBlockEntity.MAX_HEAT);
+        ELECTRIC(ElectricBoilerBlockEntity.TANK_CAPACITY, ElectricBoilerBlockEntity.MAX_HEAT),
+        RTG(RTGBoilerBlockEntity.TANK_CAPACITY, RTGBoilerBlockEntity.MAX_HEAT);
 
         public final int tankCapacity;
         /** In degrees. */
@@ -39,36 +42,57 @@ public final class BoilerMenu extends AbstractPoweredMachineMenu {
         }
 
         private MenuType<?> type() {
-            return this == ELECTRIC ? HbmMenuTypes.MACHINE_BOILER_ELECTRIC.get() : HbmMenuTypes.MACHINE_BOILER.get();
+            return switch (this) {
+                case FUEL -> HbmMenuTypes.MACHINE_BOILER.get();
+                case ELECTRIC -> HbmMenuTypes.MACHINE_BOILER_ELECTRIC.get();
+                case RTG -> HbmMenuTypes.MACHINE_BOILER_RTG.get();
+            };
         }
 
         private Supplier<? extends Block> block() {
-            return this == ELECTRIC ? HbmBlocks.MACHINE_BOILER_ELECTRIC : HbmBlocks.MACHINE_BOILER;
+            return switch (this) {
+                case FUEL -> HbmBlocks.MACHINE_BOILER;
+                case ELECTRIC -> HbmBlocks.MACHINE_BOILER_ELECTRIC;
+                case RTG -> HbmBlocks.MACHINE_BOILER_RTG;
+            };
+        }
+
+        private int slotCount() {
+            return this == RTG ? RTGBoilerBlockEntity.RTG_SLOT_COUNT : AbstractBoilerBlockEntity.SLOT_COUNT;
         }
 
         private Slot heatingSlot(Container container) {
-            return this == ELECTRIC
-                ? new FilteredSlot(container, AbstractBoilerBlockEntity.SLOT_HEATING, 80, 53, HbmEnergyHelper::canDischargeIntoMachine)
-                : new FuelSlot(container, AbstractBoilerBlockEntity.SLOT_HEATING, 80, 53, RecipeType.SMELTING);
+            return switch (this) {
+                case FUEL -> new FuelSlot(container, AbstractBoilerBlockEntity.SLOT_HEATING, 80, 53, RecipeType.SMELTING);
+                case ELECTRIC -> new FilteredSlot(container, AbstractBoilerBlockEntity.SLOT_HEATING, 80, 53, HbmEnergyHelper::canDischargeIntoMachine);
+                case RTG -> pelletSlot(container, AbstractBoilerBlockEntity.SLOT_HEATING, 71);
+            };
         }
     }
 
     private final Kind kind;
 
     public BoilerMenu(Kind kind, int containerId, Inventory playerInventory) {
-        this(kind, containerId, playerInventory, new SimpleContainer(AbstractBoilerBlockEntity.SLOT_COUNT), new SimpleContainerData(AbstractBoilerBlockEntity.dataCount(2)));
+        this(kind, containerId, playerInventory, new SimpleContainer(kind.slotCount()), new SimpleContainerData(AbstractBoilerBlockEntity.dataCount(2)));
     }
 
     public BoilerMenu(Kind kind, int containerId, Inventory playerInventory, Container container, ContainerData data) {
-        super(kind.type(), containerId, playerInventory, container, AbstractBoilerBlockEntity.SLOT_COUNT, data, 2, kind.block());
+        super(kind.type(), containerId, playerInventory, container, kind.slotCount(), data, 2, kind.block());
         this.kind = kind;
         addSlot(kind.heatingSlot(container));
         addSlot(new FluidContainerSlot(container, AbstractBoilerBlockEntity.SLOT_DRAIN, 26, 17));
         addSlot(new OutputSlot(container, AbstractBoilerBlockEntity.SLOT_DRAINED, 26, 53));
         addSlot(new FluidContainerSlot(container, AbstractBoilerBlockEntity.SLOT_FILL, 134, 17));
         addSlot(new OutputSlot(container, AbstractBoilerBlockEntity.SLOT_FILLED, 134, 53));
+        if (kind == Kind.RTG) {
+            addSlot(pelletSlot(container, RTGBoilerBlockEntity.SLOT_SECOND_PELLET, 89));
+        }
         addPlayerInventorySlots(8, 84);
         addDataSlots(data);
+    }
+
+    private static Slot pelletSlot(Container container, int slot, int x) {
+        return new FilteredSlot(container, slot, x, 53, stack -> stack.getItem() instanceof RTGPelletItem);
     }
 
     public Kind getKind() {
@@ -79,7 +103,7 @@ public final class BoilerMenu extends AbstractPoweredMachineMenu {
         return getOption();
     }
 
-    /** How long the fuel still burns, in ticks. */
+    /** How long the fuel still burns, in ticks, or how hot the pellets are. */
     public int getBurnTime() {
         return getDataValue(2) & 0xFFFF;
     }

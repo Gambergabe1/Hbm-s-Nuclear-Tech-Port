@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
+
 import org.jetbrains.annotations.Nullable;
 
 /** Heats at full strength while it is at least half charged. */
@@ -21,7 +22,7 @@ public final class ElectricBoilerBlockEntity extends AbstractBoilerBlockEntity {
     private static final int IDLE_CONSUMPTION = 150;
 
     public ElectricBoilerBlockEntity(BlockPos pos, BlockState blockState) {
-        super(HbmBlockEntityTypes.MACHINE_BOILER_ELECTRIC.get(), pos, blockState, MAX_POWER, TANK_CAPACITY, MAX_HEAT, 30, 35);
+        super(HbmBlockEntityTypes.MACHINE_BOILER_ELECTRIC.get(), pos, blockState, SLOT_COUNT, MAX_POWER, TANK_CAPACITY, MAX_HEAT, 30, 35);
     }
 
     @Override

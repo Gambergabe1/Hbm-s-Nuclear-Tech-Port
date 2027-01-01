@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:cast_plates/titanium"
+    },
+    "R": {
+      "item": "hbm:rtg_unit"
+    },
+    "P": {
+      "item": "hbm:pellet_rtg"
+    },
+    "T": {
+      "item": "hbm:brick_compound"
+    },
+    "A": {
+      "item": "hbm:circuit_basic"
+    }
+  },
+  "pattern": [
+    "CRC",
+    "CPC",
+    "TAT"
+  ],
+  "result": {
+    "id": "hbm:machine_minirtg",
+    "count": 1
+  }
+}

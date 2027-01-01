@@ -1513,6 +1513,8 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> MACHINE_RADSPICE_BATTERY = ITEMS.registerSimpleBlockItem("machine_radspice_battery", HbmBlocks.MACHINE_RADSPICE_BATTERY);
     public static final DeferredItem<BlockItem> MACHINE_DINEUTRONIUM_BATTERY = ITEMS.registerSimpleBlockItem("machine_dineutronium_battery", HbmBlocks.MACHINE_DINEUTRONIUM_BATTERY);
     public static final DeferredItem<BlockItem> MACHINE_ELECTRONIUM_BATTERY = ITEMS.registerSimpleBlockItem("machine_electronium_battery", HbmBlocks.MACHINE_ELECTRONIUM_BATTERY);
+    public static final DeferredItem<BlockItem> RED_WIRE_COATED = ITEMS.registerSimpleBlockItem("red_wire_coated", HbmBlocks.RED_WIRE_COATED);
+    public static final DeferredItem<BlockItem> RED_WIRE_SEALED = ITEMS.registerSimpleBlockItem("red_wire_sealed", HbmBlocks.RED_WIRE_SEALED);
     public static final DeferredItem<BlockItem> RED_CABLE = ITEMS.registerSimpleBlockItem("red_cable", HbmBlocks.RED_CABLE);
     public static final DeferredItem<BlockItem> CABLE_SWITCH = ITEMS.registerSimpleBlockItem("cable_switch", HbmBlocks.CABLE_SWITCH);
     public static final DeferredItem<BlockItem> CABLE_DETECTOR = ITEMS.registerSimpleBlockItem("cable_detector", HbmBlocks.CABLE_DETECTOR);
@@ -1554,6 +1556,16 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> MACHINE_TOWER_SMALL = ITEMS.registerSimpleBlockItem("machine_tower_small", HbmBlocks.MACHINE_TOWER_SMALL);
     public static final DeferredItem<BlockItem> MACHINE_TOWER_LARGE = ITEMS.registerSimpleBlockItem("machine_tower_large", HbmBlocks.MACHINE_TOWER_LARGE);
     public static final DeferredItem<BlockItem> MACHINE_FLUIDTANK = ITEMS.registerSimpleBlockItem("machine_fluidtank", HbmBlocks.MACHINE_FLUIDTANK);
+    public static final DeferredItem<BlockItem> MACHINE_COAL = ITEMS.registerSimpleBlockItem("machine_coal_off", HbmBlocks.MACHINE_COAL);
+    public static final DeferredItem<BlockItem> MACHINE_DIESEL = ITEMS.registerSimpleBlockItem("machine_diesel", HbmBlocks.MACHINE_DIESEL);
+    public static final DeferredItem<BlockItem> MACHINE_SELENIUM = ITEMS.registerSimpleBlockItem("machine_selenium", HbmBlocks.MACHINE_SELENIUM);
+    public static final DeferredItem<BlockItem> MACHINE_RTG_GREY = ITEMS.registerSimpleBlockItem("machine_rtg_grey", HbmBlocks.MACHINE_RTG_GREY);
+    public static final DeferredItem<BlockItem> MACHINE_RTG_FURNACE = ITEMS.registerSimpleBlockItem("machine_rtg_furnace_off", HbmBlocks.MACHINE_RTG_FURNACE);
+    public static final DeferredItem<BlockItem> MACHINE_BOILER_RTG = ITEMS.registerSimpleBlockItem("machine_boiler_rtg_off", HbmBlocks.MACHINE_BOILER_RTG);
+    public static final DeferredItem<BlockItem> MACHINE_GEO = ITEMS.registerSimpleBlockItem("machine_geo", HbmBlocks.MACHINE_GEO);
+    public static final DeferredItem<BlockItem> MACHINE_MINIRTG = ITEMS.registerSimpleBlockItem("machine_minirtg", HbmBlocks.MACHINE_MINIRTG);
+    public static final DeferredItem<BlockItem> MACHINE_RTG = ITEMS.registerSimpleBlockItem("machine_rtg", HbmBlocks.MACHINE_RTG);
+    public static final DeferredItem<BlockItem> RTG_POLONIUM = ITEMS.registerSimpleBlockItem("rtg_polonium", HbmBlocks.RTG_POLONIUM);
     public static final DeferredItem<BlockItem> MACHINE_ARC_WELDER = ITEMS.registerSimpleBlockItem("machine_arc_welder", HbmBlocks.MACHINE_ARC_WELDER);
     public static final DeferredItem<BlockItem> MACHINE_WELL = ITEMS.registerSimpleBlockItem("machine_well", HbmBlocks.MACHINE_WELL);
     public static final DeferredItem<BlockItem> MACHINE_PUMPJACK = ITEMS.registerSimpleBlockItem("machine_pumpjack", HbmBlocks.MACHINE_PUMPJACK);

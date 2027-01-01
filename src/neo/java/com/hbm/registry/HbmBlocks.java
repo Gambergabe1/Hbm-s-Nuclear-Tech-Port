@@ -13,11 +13,15 @@ import com.hbm.block.BurnerPressBlock;
 import com.hbm.block.CatalyticCrackerBlock;
 import com.hbm.block.CentrifugeBlock;
 import com.hbm.block.ChemicalPlantBlock;
+import com.hbm.block.CombustionGeneratorBlock;
 import com.hbm.block.CondenserBlock;
+import com.hbm.block.ConnectedCableBlock;
+import com.hbm.block.ConnectedDuctBlock;
 import com.hbm.block.CoolingTowerBlock;
 import com.hbm.block.CrystallizerBlock;
 import com.hbm.block.DeadPlantBlock;
 import com.hbm.block.DeshCrateBlock;
+import com.hbm.block.DieselGeneratorBlock;
 import com.hbm.block.ElectricFurnaceBlock;
 import com.hbm.block.ElectricPressBlock;
 import com.hbm.block.EnergyCableBlock;
@@ -33,16 +37,22 @@ import com.hbm.block.FractionTowerBlock;
 import com.hbm.block.GasBlock;
 import com.hbm.block.GasCentrifugeBlock;
 import com.hbm.block.GasFlareBlock;
+import com.hbm.block.GeothermalGeneratorBlock;
 import com.hbm.block.GrateBlock;
 import com.hbm.block.HeatBoilerBlock;
 import com.hbm.block.HorizontalDecoBlock;
 import com.hbm.block.IronCrateBlock;
+import com.hbm.block.IsotopeCellBlock;
 import com.hbm.block.LargeCoolingTowerBlock;
 import com.hbm.block.LargeTurbineBlock;
 import com.hbm.block.LeviathanTurbineBlock;
 import com.hbm.block.OilDerrickBlock;
 import com.hbm.block.PoweredCondenserBlock;
 import com.hbm.block.PumpjackBlock;
+import com.hbm.block.RTGBlock;
+import com.hbm.block.RTGBoilerBlock;
+import com.hbm.block.RTGFurnaceBlock;
+import com.hbm.block.RadialEngineBlock;
 import com.hbm.block.RefineryBlock;
 import com.hbm.block.SafeBlock;
 import com.hbm.block.ShredderBlock;
@@ -368,11 +378,32 @@ public final class HbmBlocks {
     public static final DeferredBlock<BatteryStorageBlock> MACHINE_ELECTRONIUM_BATTERY = registerBattery("machine_electronium_battery", 1_000_000_000_000_000L);
     public static final DeferredBlock<EnergyCableBlock> RED_CABLE = BLOCKS.register(
         "red_cable",
+        () -> new ConnectedCableBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+                .noOcclusion()
+        )
+    );
+    public static final DeferredBlock<EnergyCableBlock> RED_WIRE_COATED = BLOCKS.register(
+        "red_wire_coated",
         () -> new EnergyCableBlock(
             BlockBehaviour.Properties.of()
                 .mapColor(MapColor.METAL)
                 .requiresCorrectToolForDrops()
                 .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<EnergyCableBlock> RED_WIRE_SEALED = BLOCKS.register(
+        "red_wire_sealed",
+        () -> new EnergyCableBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(15.0F, 10000.0F)
                 .sound(SoundType.METAL)
         )
     );
@@ -428,12 +459,13 @@ public final class HbmBlocks {
     );
     public static final DeferredBlock<FluidDuctBlock> FLUID_DUCT_MK2 = BLOCKS.register(
         "fluid_duct_mk2",
-        () -> new FluidDuctBlock(
+        () -> new ConnectedDuctBlock(
             BlockBehaviour.Properties.of()
                 .mapColor(MapColor.METAL)
                 .requiresCorrectToolForDrops()
                 .strength(5.0F, 10.0F)
                 .sound(SoundType.METAL)
+                .noOcclusion()
         )
     );
     public static final DeferredBlock<FluidDuctBlock> FLUID_DUCT_SOLID = BLOCKS.register(
@@ -648,6 +680,119 @@ public final class HbmBlocks {
                 .requiresCorrectToolForDrops()
                 .strength(5.0F, 30.0F)
                 .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<CombustionGeneratorBlock> MACHINE_COAL = BLOCKS.register(
+        "machine_coal_off",
+        () -> new CombustionGeneratorBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+                .lightLevel(state -> state.getValue(CombustionGeneratorBlock.LIT) ? 15 : 0)
+        )
+    );
+    public static final DeferredBlock<DieselGeneratorBlock> MACHINE_DIESEL = BLOCKS.register(
+        "machine_diesel",
+        () -> new DieselGeneratorBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<RadialEngineBlock> MACHINE_SELENIUM = BLOCKS.register(
+        "machine_selenium",
+        () -> new RadialEngineBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+                .noOcclusion()
+        )
+    );
+    public static final DeferredBlock<RTGBlock> MACHINE_RTG_GREY = BLOCKS.register(
+        "machine_rtg_grey",
+        () -> new RTGBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<RTGFurnaceBlock> MACHINE_RTG_FURNACE = BLOCKS.register(
+        "machine_rtg_furnace_off",
+        () -> new RTGFurnaceBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+                .lightLevel(state -> state.getValue(RTGFurnaceBlock.LIT) ? 15 : 0)
+        )
+    );
+    public static final DeferredBlock<RTGBoilerBlock> MACHINE_BOILER_RTG = BLOCKS.register(
+        "machine_boiler_rtg_off",
+        () -> new RTGBoilerBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+                .lightLevel(state -> state.getValue(RTGBoilerBlock.LIT) ? 15 : 0)
+        )
+    );
+    public static final DeferredBlock<GeothermalGeneratorBlock> MACHINE_GEO = BLOCKS.register(
+        "machine_geo",
+        () -> new GeothermalGeneratorBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<IsotopeCellBlock> MACHINE_MINIRTG = BLOCKS.register(
+        "machine_minirtg",
+        () -> new IsotopeCellBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+                .noOcclusion(),
+            100,
+            5_000
+        )
+    );
+    public static final DeferredBlock<IsotopeCellBlock> MACHINE_RTG = BLOCKS.register(
+        "machine_rtg",
+        () -> new IsotopeCellBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+                .noOcclusion(),
+            500,
+            10_000
+        )
+    );
+    public static final DeferredBlock<IsotopeCellBlock> RTG_POLONIUM = BLOCKS.register(
+        "rtg_polonium",
+        () -> new IsotopeCellBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+                .noOcclusion(),
+            2_500,
+            50_000
         )
     );
     public static final DeferredBlock<ArcWelderBlock> MACHINE_ARC_WELDER = BLOCKS.register(

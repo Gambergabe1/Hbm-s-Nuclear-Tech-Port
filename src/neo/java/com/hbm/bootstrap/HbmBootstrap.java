@@ -47,6 +47,7 @@ public final class HbmBootstrap {
             modEventBus.addListener(HbmClientEvents::registerKeyMappings);
             modEventBus.addListener(HbmClientEvents::registerMenuScreens);
             modEventBus.addListener(HbmClientEvents::registerClientExtensions);
+            modEventBus.addListener(HbmClientEvents::registerBlockColors);
             modEventBus.addListener(HbmClientEvents::registerItemColors);
             modEventBus.addListener(HbmClientEvents::registerAdditionalModels);
             modEventBus.addListener(HbmClientEvents::registerReloadListeners);

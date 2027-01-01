@@ -1,6 +1,93 @@
 {
-	"parent": "block/cube_all",
-	"textures": {
-		"all": "hbm:blocks/fluid_duct_solid_sealed"
-	}
+  "parent": "block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "hbm:blocks/fluid_duct_solid_sealed",
+    "base": "hbm:blocks/fluid_duct_solid_sealed",
+    "fluid": "hbm:blocks/fluid_duct_solid_sealed_o"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#base",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#base",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#base",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#base",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#base",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#base",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#fluid",
+          "cullface": "down",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#fluid",
+          "cullface": "up",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#fluid",
+          "cullface": "north",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#fluid",
+          "cullface": "south",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#fluid",
+          "cullface": "west",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#fluid",
+          "cullface": "east",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
 }

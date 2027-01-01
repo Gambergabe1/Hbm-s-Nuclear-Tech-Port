@@ -3,17 +3,22 @@ package com.hbm.blockentity;
 import com.hbm.block.FluidDuctBlock;
 import com.hbm.registry.HbmBlockEntityTypes;
 
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -32,6 +37,8 @@ public final class FluidDuctBlockEntity extends BlockEntity {
     private final IFluidHandler[] sidedHandlers = new IFluidHandler[Direction.values().length];
     private final IFluidHandler unsidedHandler = new NetworkFluidHandler(null);
     private ResourceLocation lockedFluidId;
+    /** What went through last, which colors the pipe. */
+    private Fluid shownFluid = Fluids.EMPTY;
 
     public FluidDuctBlockEntity(BlockPos pos, BlockState blockState) {
         super(HbmBlockEntityTypes.FLUID_DUCT.get(), pos, blockState);
@@ -53,6 +60,13 @@ public final class FluidDuctBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        Fluid shown = BuiltInRegistries.FLUID.get(ResourceLocation.parse(tag.getString("shownFluid")));
+        if (shown != shownFluid) {
+            shownFluid = shown;
+            if (level != null && level.isClientSide) {
+                level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+            }
+        }
         lockedFluidId = tag.contains("lockedFluid") ? ResourceLocation.tryParse(tag.getString("lockedFluid")) : null;
     }
 
@@ -62,6 +76,30 @@ public final class FluidDuctBlockEntity extends BlockEntity {
         if (lockedFluidId != null) {
             tag.putString("lockedFluid", lockedFluidId.toString());
         }
+        saveShownFluid(tag);
+    }
+
+    private void saveShownFluid(CompoundTag tag) {
+        if (shownFluid != Fluids.EMPTY) {
+            tag.putString("shownFluid", BuiltInRegistries.FLUID.getKey(shownFluid).toString());
+        }
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = super.getUpdateTag(registries);
+        saveShownFluid(tag);
+        return tag;
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    /** What went through the pipe last. */
+    public Fluid getShownFluid() {
+        return shownFluid;
     }
 
     private void extractFromNeighbors() {
@@ -441,6 +479,11 @@ public final class FluidDuctBlockEntity extends BlockEntity {
 
         lockedFluidId = fluidId;
         setChanged();
+        Fluid fluid = fluidId == null ? shownFluid : BuiltInRegistries.FLUID.get(fluidId);
+        if (fluid != shownFluid && level != null) {
+            shownFluid = fluid;
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        }
     }
 
     private static boolean matchesLockedFluid(ResourceLocation networkFluidId, FluidStack stack) {

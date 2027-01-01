@@ -1,5 +1,378 @@
 {
-	"variants": {
-		"": { "model": "hbm:block/red_cable" }
-	}
+  "multipart": [
+    {
+      "when": {
+        "east": "true",
+        "west": "true",
+        "up": "false",
+        "down": "false",
+        "south": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "hbm:block/red_cable_parts/cx"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "true",
+        "east": "false",
+        "west": "false",
+        "south": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "hbm:block/red_cable_parts/cy"
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "north": "true",
+        "east": "false",
+        "west": "false",
+        "up": "false",
+        "down": "false"
+      },
+      "apply": {
+        "model": "hbm:block/red_cable_parts/cz"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "true",
+            "west": "false"
+          },
+          {
+            "west": "true",
+            "east": "false"
+          },
+          {
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "down": "true",
+            "up": "false"
+          },
+          {
+            "south": "true",
+            "north": "false"
+          },
+          {
+            "north": "true",
+            "south": "false"
+          },
+          {
+            "east": "false",
+            "west": "false",
+            "up": "false",
+            "down": "false",
+            "south": "false",
+            "north": "false"
+          },
+          {
+            "east": "true",
+            "up": "true"
+          },
+          {
+            "east": "true",
+            "south": "true"
+          },
+          {
+            "up": "true",
+            "south": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/red_cable_parts/core"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "true",
+            "west": "false"
+          },
+          {
+            "up": "true",
+            "down": "false",
+            "east": "true"
+          },
+          {
+            "down": "true",
+            "up": "false",
+            "east": "true"
+          },
+          {
+            "south": "true",
+            "north": "false",
+            "east": "true"
+          },
+          {
+            "north": "true",
+            "south": "false",
+            "east": "true"
+          },
+          {
+            "east": "true",
+            "up": "true"
+          },
+          {
+            "east": "true",
+            "south": "true"
+          },
+          {
+            "up": "true",
+            "south": "true",
+            "east": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/red_cable_parts/posx"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "west": "true",
+            "east": "false"
+          },
+          {
+            "up": "true",
+            "down": "false",
+            "west": "true"
+          },
+          {
+            "down": "true",
+            "up": "false",
+            "west": "true"
+          },
+          {
+            "south": "true",
+            "north": "false",
+            "west": "true"
+          },
+          {
+            "north": "true",
+            "south": "false",
+            "west": "true"
+          },
+          {
+            "east": "true",
+            "up": "true",
+            "west": "true"
+          },
+          {
+            "east": "true",
+            "south": "true",
+            "west": "true"
+          },
+          {
+            "up": "true",
+            "south": "true",
+            "west": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/red_cable_parts/negx"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "true",
+            "west": "false",
+            "up": "true"
+          },
+          {
+            "west": "true",
+            "east": "false",
+            "up": "true"
+          },
+          {
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "south": "true",
+            "north": "false",
+            "up": "true"
+          },
+          {
+            "north": "true",
+            "south": "false",
+            "up": "true"
+          },
+          {
+            "east": "true",
+            "up": "true"
+          },
+          {
+            "east": "true",
+            "south": "true",
+            "up": "true"
+          },
+          {
+            "up": "true",
+            "south": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/red_cable_parts/posy"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "true",
+            "west": "false",
+            "down": "true"
+          },
+          {
+            "west": "true",
+            "east": "false",
+            "down": "true"
+          },
+          {
+            "down": "true",
+            "up": "false"
+          },
+          {
+            "south": "true",
+            "north": "false",
+            "down": "true"
+          },
+          {
+            "north": "true",
+            "south": "false",
+            "down": "true"
+          },
+          {
+            "east": "true",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "east": "true",
+            "south": "true",
+            "down": "true"
+          },
+          {
+            "up": "true",
+            "south": "true",
+            "down": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/red_cable_parts/negy"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "true",
+            "west": "false",
+            "south": "true"
+          },
+          {
+            "west": "true",
+            "east": "false",
+            "south": "true"
+          },
+          {
+            "up": "true",
+            "down": "false",
+            "south": "true"
+          },
+          {
+            "down": "true",
+            "up": "false",
+            "south": "true"
+          },
+          {
+            "south": "true",
+            "north": "false"
+          },
+          {
+            "east": "true",
+            "up": "true",
+            "south": "true"
+          },
+          {
+            "east": "true",
+            "south": "true"
+          },
+          {
+            "up": "true",
+            "south": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/red_cable_parts/negz"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "true",
+            "west": "false",
+            "north": "true"
+          },
+          {
+            "west": "true",
+            "east": "false",
+            "north": "true"
+          },
+          {
+            "up": "true",
+            "down": "false",
+            "north": "true"
+          },
+          {
+            "down": "true",
+            "up": "false",
+            "north": "true"
+          },
+          {
+            "north": "true",
+            "south": "false"
+          },
+          {
+            "east": "true",
+            "up": "true",
+            "north": "true"
+          },
+          {
+            "east": "true",
+            "south": "true",
+            "north": "true"
+          },
+          {
+            "up": "true",
+            "south": "true",
+            "north": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/red_cable_parts/posz"
+      }
+    }
+  ]
 }

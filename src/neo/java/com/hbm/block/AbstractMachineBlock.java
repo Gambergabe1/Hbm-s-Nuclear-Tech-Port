@@ -1,5 +1,7 @@
 package com.hbm.block;
 
+import com.hbm.blockentity.AbstractPoweredMachineBlockEntity;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.Containers;
@@ -10,9 +12,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+
+import org.jetbrains.annotations.Nullable;
 
 public abstract class AbstractMachineBlock extends BaseEntityBlock {
     private final boolean sneakBypassesMenu;
@@ -54,6 +60,16 @@ public abstract class AbstractMachineBlock extends BaseEntityBlock {
         }
 
         return InteractionResult.CONSUME;
+    }
+
+    /** For blocks whose block entity does all its work on the server. */
+    @Nullable
+    protected static <T extends BlockEntity> BlockEntityTicker<T> machineTicker(Level level) {
+        return level.isClientSide ? null : (serverLevel, pos, state, blockEntity) -> {
+            if (blockEntity instanceof AbstractPoweredMachineBlockEntity machine) {
+                machine.serverTick();
+            }
+        };
     }
 
     protected void onMenuOpened(Player player) {

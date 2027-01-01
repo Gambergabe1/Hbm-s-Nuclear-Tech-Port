@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:obj",
+  "model": "hbm:models/block/rtg.obj",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "hbm:blocks/machine_rtg_top"
+  }
+}

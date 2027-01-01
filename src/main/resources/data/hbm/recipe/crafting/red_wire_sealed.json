@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:red_wire_coated"
+    },
+    {
+      "item": "hbm:brick_compound"
+    }
+  ],
+  "result": {
+    "id": "hbm:red_wire_sealed",
+    "count": 1
+  }
+}

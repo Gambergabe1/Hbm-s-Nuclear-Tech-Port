@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "T": {
+      "item": "hbm:tank_steel"
+    },
+    "C": {
+      "tag": "c:ingots/mingrade"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    }
+  },
+  "pattern": [
+    "STS",
+    "SCS",
+    "SFS"
+  ],
+  "result": {
+    "id": "hbm:machine_coal_off",
+    "count": 1
+  }
+}

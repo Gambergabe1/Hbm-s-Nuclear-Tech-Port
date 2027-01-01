@@ -1,6 +1,7 @@
 package com.hbm.blockentity;
 
 import com.hbm.api.fluid.HbmFluidTank;
+import com.hbm.block.AbstractLitFacingMachineBlock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -17,6 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.wrapper.InvWrapper;
+
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -119,6 +121,14 @@ public abstract class AbstractPoweredMachineBlockEntity extends AbstractEnergyMa
         if (this.active != active) {
             this.active = active;
             syncToClients();
+        }
+    }
+
+    /** Switches the lights on the block on or off; for blocks that are an {@link AbstractLitFacingMachineBlock}. */
+    protected final void setLit(boolean lit) {
+        BlockState state = getBlockState();
+        if (level != null && state.getValue(AbstractLitFacingMachineBlock.LIT) != lit) {
+            level.setBlock(worldPosition, state.setValue(AbstractLitFacingMachineBlock.LIT, lit), Block.UPDATE_ALL);
         }
     }
 

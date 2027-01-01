@@ -5,15 +5,20 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ExtraCodecs;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
+
 import org.jetbrains.annotations.Nullable;
+
+import java.util.Locale;
 
 public final class HbmDataMaps {
     private static final Codec<Integer> TICKS = ExtraCodecs.POSITIVE_INT;
@@ -46,6 +51,40 @@ public final class HbmDataMaps {
         .synced(ENERGY, true)
         .build();
 
+    /** What kind of engine burns a fuel. */
+    public enum FuelGrade implements StringRepresentable {
+        LOW, MEDIUM, HIGH, AERO, GAS;
+
+        private static final Codec<FuelGrade> CODEC = StringRepresentable.fromEnum(FuelGrade::values);
+
+        @Override
+        public String getSerializedName() {
+            return name().toLowerCase(Locale.ROOT);
+        }
+
+        public Component displayName() {
+            return Component.translatable("trait.fuelgrade." + getSerializedName());
+        }
+    }
+
+    /**
+     * How a fluid burns in an engine.
+     *
+     * @param energy what an engine without losses makes out of a bucket, in HE
+     */
+    public record CombustionFuel(FuelGrade grade, int energy) {
+        private static final Codec<CombustionFuel> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            FuelGrade.CODEC.fieldOf("grade").forGetter(CombustionFuel::grade),
+            ENERGY.fieldOf("energy").forGetter(CombustionFuel::energy)
+        ).apply(instance, CombustionFuel::new));
+    }
+
+    /** {@code data/hbm/data_maps/fluid/combustion_fuels.json}. */
+    public static final DataMapType<Fluid, CombustionFuel> COMBUSTION_FUELS = DataMapType
+        .builder(ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "combustion_fuels"), Registries.FLUID, CombustionFuel.CODEC)
+        .synced(CombustionFuel.CODEC, true)
+        .build();
+
     /**
      * What makes an item a mold.
      *
@@ -71,6 +110,7 @@ public final class HbmDataMaps {
     public static void register(RegisterDataMapTypesEvent event) {
         event.register(BLAST_FURNACE_FUELS);
         event.register(FLARE_FUELS);
+        event.register(COMBUSTION_FUELS);
         event.register(FIREBOX_FUELS);
         event.register(MOLDS);
     }
@@ -78,6 +118,12 @@ public final class HbmDataMaps {
     public static int flareFuel(FluidStack fluid) {
         Integer energy = fluid.getFluidHolder().getData(FLARE_FUELS);
         return energy == null ? 0 : energy;
+    }
+
+    /** Null if no engine burns the fluid. */
+    @Nullable
+    public static CombustionFuel combustionFuel(FluidStack fluid) {
+        return fluid.getFluidHolder().getData(COMBUSTION_FUELS);
     }
 
     public static FireboxFuel fireboxFuel(ItemStack stack) {

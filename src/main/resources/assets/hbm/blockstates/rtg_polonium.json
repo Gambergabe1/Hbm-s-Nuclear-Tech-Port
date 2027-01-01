@@ -1,11 +1,7 @@
 {
-	"forge_marker": 1,
-	"defaults": {
-		"textures": {},
-		"model": "hbm:rtg_polonium.obj"
-	},
-	"variants": {
-		"normal": [{}],
-		"inventory": [{ "transform": "forge:default-block" }]
-	}
+  "variants": {
+    "": {
+      "model": "hbm:block/rtg_polonium"
+    }
+  }
 }

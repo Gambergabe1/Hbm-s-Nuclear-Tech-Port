@@ -10,10 +10,12 @@ import com.hbm.blockentity.BurnerPressBlockEntity;
 import com.hbm.blockentity.CatalyticCrackerBlockEntity;
 import com.hbm.blockentity.CentrifugeBlockEntity;
 import com.hbm.blockentity.ChemicalPlantBlockEntity;
+import com.hbm.blockentity.CombustionGeneratorBlockEntity;
 import com.hbm.blockentity.CondenserBlockEntity;
 import com.hbm.blockentity.CoolingTowerBlockEntity;
 import com.hbm.blockentity.CrystallizerBlockEntity;
 import com.hbm.blockentity.DeshCrateBlockEntity;
+import com.hbm.blockentity.DieselGeneratorBlockEntity;
 import com.hbm.blockentity.ElectricBoilerBlockEntity;
 import com.hbm.blockentity.ElectricFurnaceBlockEntity;
 import com.hbm.blockentity.ElectricPressBlockEntity;
@@ -25,14 +27,20 @@ import com.hbm.blockentity.FractionSpacerBlockEntity;
 import com.hbm.blockentity.FractionTowerBlockEntity;
 import com.hbm.blockentity.GasCentrifugeBlockEntity;
 import com.hbm.blockentity.GasFlareBlockEntity;
+import com.hbm.blockentity.GeothermalGeneratorBlockEntity;
 import com.hbm.blockentity.HeatBoilerBlockEntity;
 import com.hbm.blockentity.IronCrateBlockEntity;
+import com.hbm.blockentity.IsotopeCellBlockEntity;
 import com.hbm.blockentity.LargeCoolingTowerBlockEntity;
 import com.hbm.blockentity.LargeTurbineBlockEntity;
 import com.hbm.blockentity.LeviathanTurbineBlockEntity;
 import com.hbm.blockentity.OilDerrickBlockEntity;
 import com.hbm.blockentity.PoweredCondenserBlockEntity;
 import com.hbm.blockentity.PumpjackBlockEntity;
+import com.hbm.blockentity.RTGBlockEntity;
+import com.hbm.blockentity.RTGBoilerBlockEntity;
+import com.hbm.blockentity.RTGFurnaceBlockEntity;
+import com.hbm.blockentity.RadialEngineBlockEntity;
 import com.hbm.blockentity.RefineryBlockEntity;
 import com.hbm.blockentity.SafeBlockEntity;
 import com.hbm.blockentity.ShredderBlockEntity;
@@ -128,6 +136,8 @@ public final class HbmBlockEntityTypes {
             () -> BlockEntityType.Builder.of(
                 EnergyCableBlockEntity::new,
                 HbmBlocks.RED_CABLE.get(),
+                HbmBlocks.RED_WIRE_SEALED.get(),
+                HbmBlocks.RED_WIRE_COATED.get(),
                 HbmBlocks.CABLE_SWITCH.get(),
                 HbmBlocks.CABLE_DETECTOR.get(),
                 HbmBlocks.CABLE_DIODE.get(),
@@ -195,6 +205,27 @@ public final class HbmBlockEntityTypes {
         BLOCK_ENTITY_TYPES.register("machine_tower_large", () -> BlockEntityType.Builder.of(LargeCoolingTowerBlockEntity::new, HbmBlocks.MACHINE_TOWER_LARGE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidTankBlockEntity>> MACHINE_FLUIDTANK =
         BLOCK_ENTITY_TYPES.register("machine_fluidtank", () -> BlockEntityType.Builder.of(FluidTankBlockEntity::new, HbmBlocks.MACHINE_FLUIDTANK.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CombustionGeneratorBlockEntity>> MACHINE_COAL =
+        BLOCK_ENTITY_TYPES.register("machine_coal_off", () -> BlockEntityType.Builder.of(CombustionGeneratorBlockEntity::new, HbmBlocks.MACHINE_COAL.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DieselGeneratorBlockEntity>> MACHINE_DIESEL =
+        BLOCK_ENTITY_TYPES.register("machine_diesel", () -> BlockEntityType.Builder.of(DieselGeneratorBlockEntity::new, HbmBlocks.MACHINE_DIESEL.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RadialEngineBlockEntity>> MACHINE_SELENIUM =
+        BLOCK_ENTITY_TYPES.register("machine_selenium", () -> BlockEntityType.Builder.of(RadialEngineBlockEntity::new, HbmBlocks.MACHINE_SELENIUM.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RTGBlockEntity>> MACHINE_RTG_GREY =
+        BLOCK_ENTITY_TYPES.register("machine_rtg_grey", () -> BlockEntityType.Builder.of(RTGBlockEntity::new, HbmBlocks.MACHINE_RTG_GREY.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RTGFurnaceBlockEntity>> MACHINE_RTG_FURNACE =
+        BLOCK_ENTITY_TYPES.register("machine_rtg_furnace_off", () -> BlockEntityType.Builder.of(RTGFurnaceBlockEntity::new, HbmBlocks.MACHINE_RTG_FURNACE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RTGBoilerBlockEntity>> MACHINE_BOILER_RTG =
+        BLOCK_ENTITY_TYPES.register("machine_boiler_rtg_off", () -> BlockEntityType.Builder.of(RTGBoilerBlockEntity::new, HbmBlocks.MACHINE_BOILER_RTG.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GeothermalGeneratorBlockEntity>> MACHINE_GEO =
+        BLOCK_ENTITY_TYPES.register("machine_geo", () -> BlockEntityType.Builder.of(GeothermalGeneratorBlockEntity::new, HbmBlocks.MACHINE_GEO.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<IsotopeCellBlockEntity>> ISOTOPE_CELL =
+        BLOCK_ENTITY_TYPES.register("isotope_cell", () -> BlockEntityType.Builder.of(
+            IsotopeCellBlockEntity::new,
+            HbmBlocks.MACHINE_MINIRTG.get(),
+            HbmBlocks.MACHINE_RTG.get(),
+            HbmBlocks.RTG_POLONIUM.get()
+        ).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ArcWelderBlockEntity>> MACHINE_ARC_WELDER =
         BLOCK_ENTITY_TYPES.register("machine_arc_welder", () -> BlockEntityType.Builder.of(ArcWelderBlockEntity::new, HbmBlocks.MACHINE_ARC_WELDER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolderingStationBlockEntity>> MACHINE_SOLDERING_STATION =

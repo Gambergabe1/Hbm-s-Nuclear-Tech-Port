@@ -9,8 +9,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
-public final class FluidDuctBlock extends BaseEntityBlock implements EntityBlock {
+public class FluidDuctBlock extends BaseEntityBlock implements EntityBlock {
     public static final MapCodec<FluidDuctBlock> CODEC = simpleCodec(FluidDuctBlock::new);
     public static final BooleanProperty EXTRACTS = BooleanProperty.create("extracts");
 

@@ -14,7 +14,11 @@ public final class BoilerScreen extends AbstractMachineScreen<BoilerMenu> {
 
     public BoilerScreen(BoilerMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title, ResourceLocation.fromNamespaceAndPath(
-            HbmNuclearTech.MODID, menu.getKind() == BoilerMenu.Kind.ELECTRIC ? "textures/gui/gui_boiler_electric.png" : "textures/gui/gui_boiler.png"
+            HbmNuclearTech.MODID, switch (menu.getKind()) {
+                case FUEL -> "textures/gui/gui_boiler.png";
+                case ELECTRIC -> "textures/gui/gui_boiler_electric.png";
+                case RTG -> "textures/gui/gui_boiler_rtg.png";
+            }
         ), 176, 168);
         electric = menu.getKind() == BoilerMenu.Kind.ELECTRIC;
     }
@@ -22,7 +26,7 @@ public final class BoilerScreen extends AbstractMachineScreen<BoilerMenu> {
     @Override
     protected void renderMachineGraphics(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         if (menu.isHeating()) {
-            blitTexture(guiGraphics, 79, 34, 176, 0, 18, 18);
+            blitTexture(guiGraphics, 79, menu.getKind() == BoilerMenu.Kind.RTG ? 35 : 34, 176, 0, 18, 18);
         }
         blitVerticalBar(guiGraphics, 85, 17, 194, 0, 6, 16, Math.min(16, menu.getTemperature() * 17 / menu.getKind().maxTemperature));
         if (electric) {
@@ -44,11 +48,17 @@ public final class BoilerScreen extends AbstractMachineScreen<BoilerMenu> {
         if (isHoveringArea(84, 16, 8, 18, mouseX, mouseY)) {
             guiGraphics.renderTooltip(font, Component.literal(menu.getTemperature() + "°C"), mouseX, mouseY);
         } else if (!electric && isHoveringArea(79, 34, 18, 18, mouseX, mouseY)) {
-            guiGraphics.renderTooltip(font, Component.literal(Mth.ceil(menu.getBurnTime() / 20.0F) + "s"), mouseX, mouseY);
+            guiGraphics.renderTooltip(font, Component.literal(
+                menu.getKind() == BoilerMenu.Kind.RTG ? menu.getBurnTime() + " TU/t" : Mth.ceil(menu.getBurnTime() / 20.0F) + "s"
+            ), mouseX, mouseY);
         } else if (electric && isHoveringArea(105, 35, 7, 34, mouseX, mouseY)) {
             guiGraphics.renderTooltip(font, Component.literal(menu.getPower() + " / " + menu.getMaxPower() + " HE"), mouseX, mouseY);
         } else if (isHoveringArea(-16, 36, 16, 16, mouseX, mouseY)) {
-            guiGraphics.renderComponentTooltip(font, lines(electric ? "desc.guimachboilerel" : "desc.guimachboiler"), mouseX, mouseY);
+            guiGraphics.renderComponentTooltip(font, lines(switch (menu.getKind()) {
+                case FUEL -> "desc.guimachboiler";
+                case ELECTRIC -> "desc.guimachboilerel";
+                case RTG -> "desc.guimachboilerrtg";
+            }), mouseX, mouseY);
         } else if (isHoveringArea(-16, 52, 16, 16, mouseX, mouseY)) {
             guiGraphics.renderComponentTooltip(font, lines("desc.guimachboiler1"), mouseX, mouseY);
         }

@@ -1,0 +1,24 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:machine_coal_off"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 864
+    },
+    {
+      "material": "hbm:stone",
+      "amount": 576
+    },
+    {
+      "material": "hbm:titanium",
+      "amount": 144
+    },
+    {
+      "material": "hbm:mingrade",
+      "amount": 72
+    }
+  ]
+}

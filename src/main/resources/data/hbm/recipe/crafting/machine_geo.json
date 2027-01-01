@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/advanced_alloy"
+    },
+    "T": {
+      "item": "hbm:thermo_element"
+    },
+    "P": {
+      "tag": "c:cast_plates/copper"
+    },
+    "A": {
+      "item": "hbm:red_wire_coated"
+    }
+  },
+  "pattern": [
+    "ITI",
+    "PAP",
+    "ITI"
+  ],
+  "result": {
+    "id": "hbm:machine_geo",
+    "count": 1
+  }
+}

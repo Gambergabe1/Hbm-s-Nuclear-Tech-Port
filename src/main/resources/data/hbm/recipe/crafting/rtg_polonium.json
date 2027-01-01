@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:welded_plates/tungsten"
+    },
+    "R": {
+      "item": "hbm:rtg_unit"
+    },
+    "P": {
+      "item": "hbm:pellet_rtg_polonium"
+    },
+    "T": {
+      "item": "hbm:brick_compound"
+    },
+    "A": {
+      "item": "hbm:circuit_bismoid"
+    }
+  },
+  "pattern": [
+    "CRC",
+    "CPC",
+    "TAT"
+  ],
+  "result": {
+    "id": "hbm:rtg_polonium",
+    "count": 1
+  }
+}

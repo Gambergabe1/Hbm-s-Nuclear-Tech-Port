@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:obj",
+  "model": "hbm:models/block/red_cable.obj",
+  "flip_v": true,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "texture": "hbm:blocks/cable_neo",
+    "particle": "hbm:blocks/cable_neo"
+  },
+  "visibility": {
+    "negY": false,
+    "negX": false,
+    "negZ": false,
+    "posX": false,
+    "Core": false,
+    "posZ": false,
+    "CZ": false,
+    "CX": false,
+    "CY": false
+  }
+}

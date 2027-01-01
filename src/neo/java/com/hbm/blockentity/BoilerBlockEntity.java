@@ -5,12 +5,11 @@ import com.hbm.recipe.BoilingRecipe;
 import com.hbm.registry.HbmBlockEntityTypes;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.state.BlockState;
+
 import org.jetbrains.annotations.Nullable;
 
 /** Burns furnace fuel, each piece for a quarter of the time it lasts in a furnace. */
@@ -20,7 +19,7 @@ public final class BoilerBlockEntity extends AbstractBoilerBlockEntity {
     private static final int HEAT_PER_TICK = 50;
 
     public BoilerBlockEntity(BlockPos pos, BlockState blockState) {
-        super(HbmBlockEntityTypes.MACHINE_BOILER.get(), pos, blockState, 0, TANK_CAPACITY, MAX_HEAT, 15, 25);
+        super(HbmBlockEntityTypes.MACHINE_BOILER.get(), pos, blockState, SLOT_COUNT, 0, TANK_CAPACITY, MAX_HEAT, 15, 25);
     }
 
     /** The menu's progress is the fuel that is left to burn. */

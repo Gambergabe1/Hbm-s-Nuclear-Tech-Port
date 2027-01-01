@@ -2,7 +2,6 @@ package com.hbm.blockentity;
 
 import com.hbm.api.fluid.HbmFluidTank;
 import com.hbm.api.fluid.MachineFluidHandler;
-import com.hbm.block.AbstractLitFacingMachineBlock;
 import com.hbm.machine.MachinePort;
 import com.hbm.menu.BoilerMenu;
 import com.hbm.menu.slot.FluidContainerSlot;
@@ -16,18 +15,18 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
 /** Heats up and boils a fluid once it is hot enough, the faster the hotter it gets. Temperatures are in hundredths of a degree. */
 public abstract class AbstractBoilerBlockEntity extends AbstractPoweredMachineBlockEntity {
-    /** Fuel, or a battery if the boiler is electric. */
+    /** Fuel, a battery or a pellet. */
     public static final int SLOT_HEATING = 0;
     public static final int SLOT_DRAIN = 1;
     public static final int SLOT_DRAINED = 2;
@@ -52,9 +51,9 @@ public abstract class AbstractBoilerBlockEntity extends AbstractPoweredMachineBl
     private int heat = MIN_HEAT;
 
     protected AbstractBoilerBlockEntity(
-        BlockEntityType<?> type, BlockPos pos, BlockState blockState, int maxPower, int tankCapacity, int maxHeat, int cooling, int stepCost
+        BlockEntityType<?> type, BlockPos pos, BlockState blockState, int slotCount, int maxPower, int tankCapacity, int maxHeat, int cooling, int stepCost
     ) {
-        super(type, pos, blockState, SLOT_COUNT, maxPower);
+        super(type, pos, blockState, slotCount, maxPower);
         this.maxHeat = maxHeat;
         this.cooling = cooling;
         this.stepCost = stepCost;
@@ -105,9 +104,7 @@ public abstract class AbstractBoilerBlockEntity extends AbstractPoweredMachineBl
             MachinePort.pushFluid(level, worldPosition, Direction.NORTH, MachinePort.ALL_SIDES, output);
         }
         setActive(isHeating());
-        if (getBlockState().getValue(AbstractLitFacingMachineBlock.LIT) != isActive()) {
-            level.setBlock(worldPosition, getBlockState().setValue(AbstractLitFacingMachineBlock.LIT, isActive()), Block.UPDATE_ALL);
-        }
+        setLit(isActive());
     }
 
     private void boil(BoilingRecipe recipe) {
@@ -125,6 +122,10 @@ public abstract class AbstractBoilerBlockEntity extends AbstractPoweredMachineBl
 
     protected abstract boolean canHeatWith(ItemStack stack);
 
+    protected boolean isHeatingSlot(int slot) {
+        return slot == SLOT_HEATING;
+    }
+
     @Override
     protected final boolean canInsert(int slot) {
         return slot != SLOT_DRAINED && slot != SLOT_FILLED;
@@ -133,13 +134,15 @@ public abstract class AbstractBoilerBlockEntity extends AbstractPoweredMachineBl
     /** What is left of the fuel, such as an empty bucket, may be taken out too. */
     @Override
     protected final boolean canExtract(int slot) {
-        return !canInsert(slot) || slot == SLOT_HEATING && !canHeatWith(items.get(slot));
+        return !canInsert(slot) || isHeatingSlot(slot) && !canHeatWith(items.get(slot));
     }
 
     @Override
     public final boolean canPlaceItem(int slot, ItemStack stack) {
+        if (isHeatingSlot(slot)) {
+            return canHeatWith(stack);
+        }
         return switch (slot) {
-            case SLOT_HEATING -> canHeatWith(stack);
             case SLOT_DRAIN -> FluidUtil.getFluidContained(stack).isPresent();
             case SLOT_FILL -> FluidContainerSlot.hasFluidHandler(stack);
             default -> false;

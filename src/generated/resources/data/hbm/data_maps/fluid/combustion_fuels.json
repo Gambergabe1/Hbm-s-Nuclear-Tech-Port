@@ -1,0 +1,168 @@
+{
+  "values": {
+    "hbm:gas": {
+      "grade": "gas",
+      "energy": 75000
+    },
+    "hbm:gas_coker": {
+      "grade": "gas",
+      "energy": 93700
+    },
+    "hbm:heavyoil": {
+      "grade": "low",
+      "energy": 68700
+    },
+    "hbm:smear": {
+      "grade": "low",
+      "energy": 103000
+    },
+    "hbm:reclaimed": {
+      "grade": "low",
+      "energy": 141000
+    },
+    "hbm:petroil": {
+      "grade": "medium",
+      "energy": 195000
+    },
+    "hbm:petroil_leaded": {
+      "grade": "medium",
+      "energy": 293000
+    },
+    "hbm:heatingoil": {
+      "grade": "low",
+      "energy": 489000
+    },
+    "hbm:naphtha": {
+      "grade": "medium",
+      "energy": 165000
+    },
+    "hbm:naphtha_ds": {
+      "grade": "medium",
+      "energy": 330000
+    },
+    "hbm:naphtha_crack": {
+      "grade": "medium",
+      "energy": 128000
+    },
+    "hbm:naphtha_coker": {
+      "grade": "medium",
+      "energy": 187000
+    },
+    "hbm:gasoline": {
+      "grade": "high",
+      "energy": 1510000
+    },
+    "hbm:gasoline_leaded": {
+      "grade": "high",
+      "energy": 2260000
+    },
+    "hbm:diesel": {
+      "grade": "high",
+      "energy": 1370000
+    },
+    "hbm:diesel_crack": {
+      "grade": "high",
+      "energy": 1280000
+    },
+    "hbm:diesel_reform": {
+      "grade": "high",
+      "energy": 3430000
+    },
+    "hbm:diesel_crack_reform": {
+      "grade": "high",
+      "energy": 3220000
+    },
+    "hbm:lightoil": {
+      "grade": "medium",
+      "energy": 2200000
+    },
+    "hbm:lightoil_ds": {
+      "grade": "medium",
+      "energy": 4400000
+    },
+    "hbm:lightoil_crack": {
+      "grade": "medium",
+      "energy": 1370000
+    },
+    "hbm:kerosene": {
+      "grade": "aero",
+      "energy": 3850000
+    },
+    "hbm:kerosene_reform": {
+      "grade": "aero",
+      "energy": 9620000
+    },
+    "hbm:petroleum": {
+      "grade": "gas",
+      "energy": 2470000
+    },
+    "hbm:nitan": {
+      "grade": "high",
+      "energy": 160000000
+    },
+    "hbm:balefire": {
+      "grade": "high",
+      "energy": 641000000
+    },
+    "hbm:heavyoil_vacuum": {
+      "grade": "low",
+      "energy": 234000
+    },
+    "hbm:reformate": {
+      "grade": "high",
+      "energy": 6000000
+    },
+    "hbm:lightoil_vacuum": {
+      "grade": "medium",
+      "energy": 4500000
+    },
+    "hbm:xylene": {
+      "grade": "high",
+      "energy": 7870000
+    },
+    "hbm:heatingoil_vacuum": {
+      "grade": "low",
+      "energy": 1640000
+    },
+    "hbm:reformgas": {
+      "grade": "gas",
+      "energy": 15700000
+    },
+    "hbm:coalgas": {
+      "grade": "medium",
+      "energy": 9520000
+    },
+    "hbm:coalgas_leaded": {
+      "grade": "medium",
+      "energy": 14200000
+    },
+    "hbm:ethanol": {
+      "grade": "high",
+      "energy": 687000
+    },
+    "hbm:biogas": {
+      "grade": "gas",
+      "energy": 78100
+    },
+    "hbm:biofuel": {
+      "grade": "high",
+      "energy": 1250000
+    },
+    "hbm:syngas": {
+      "grade": "gas",
+      "energy": 2060000
+    },
+    "hbm:hydrogen": {
+      "grade": "gas",
+      "energy": 15000
+    },
+    "hbm:deuterium": {
+      "grade": "gas",
+      "energy": 15000
+    },
+    "hbm:tritium": {
+      "grade": "gas",
+      "energy": 15000
+    }
+  }
+}

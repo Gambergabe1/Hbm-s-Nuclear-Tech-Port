@@ -1,6 +1,784 @@
 {
-	"variants": {
-		"extracts=false": { "model": "hbm:block/fluid_duct_mk2" },
-		"extracts=true": { "model": "hbm:block/fluid_duct_mk2" }
-	}
+  "multipart": [
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "true",
+            "extracts": "false"
+          },
+          {
+            "east": "false",
+            "up": "false",
+            "down": "false",
+            "south": "false",
+            "north": "false",
+            "extracts": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/px"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "west": "true",
+            "extracts": "false"
+          },
+          {
+            "west": "false",
+            "up": "false",
+            "down": "false",
+            "south": "false",
+            "north": "false",
+            "extracts": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/nx"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "up": "true",
+            "extracts": "false"
+          },
+          {
+            "east": "false",
+            "west": "false",
+            "up": "false",
+            "south": "false",
+            "north": "false",
+            "extracts": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/py"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "down": "true",
+            "extracts": "false"
+          },
+          {
+            "east": "false",
+            "west": "false",
+            "down": "false",
+            "south": "false",
+            "north": "false",
+            "extracts": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/ny"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "south": "true",
+            "extracts": "false"
+          },
+          {
+            "east": "false",
+            "west": "false",
+            "up": "false",
+            "down": "false",
+            "south": "false",
+            "extracts": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/nz"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "north": "true",
+            "extracts": "false"
+          },
+          {
+            "east": "false",
+            "west": "false",
+            "up": "false",
+            "down": "false",
+            "north": "false",
+            "extracts": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/pz"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "west": "true",
+            "down": "true",
+            "east": "false",
+            "up": "false",
+            "north": "false",
+            "extracts": "false"
+          },
+          {
+            "west": "true",
+            "south": "true",
+            "east": "false",
+            "up": "false",
+            "north": "false",
+            "extracts": "false"
+          },
+          {
+            "down": "true",
+            "south": "true",
+            "east": "false",
+            "up": "false",
+            "north": "false",
+            "extracts": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/ppp"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "west": "true",
+            "down": "true",
+            "east": "false",
+            "up": "false",
+            "south": "false",
+            "extracts": "false"
+          },
+          {
+            "west": "true",
+            "north": "true",
+            "east": "false",
+            "up": "false",
+            "south": "false",
+            "extracts": "false"
+          },
+          {
+            "down": "true",
+            "north": "true",
+            "east": "false",
+            "up": "false",
+            "south": "false",
+            "extracts": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/ppn"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "west": "true",
+            "up": "true",
+            "east": "false",
+            "down": "false",
+            "north": "false",
+            "extracts": "false"
+          },
+          {
+            "west": "true",
+            "south": "true",
+            "east": "false",
+            "down": "false",
+            "north": "false",
+            "extracts": "false"
+          },
+          {
+            "up": "true",
+            "south": "true",
+            "east": "false",
+            "down": "false",
+            "north": "false",
+            "extracts": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/pnp"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "west": "true",
+            "up": "true",
+            "east": "false",
+            "down": "false",
+            "south": "false",
+            "extracts": "false"
+          },
+          {
+            "west": "true",
+            "north": "true",
+            "east": "false",
+            "down": "false",
+            "south": "false",
+            "extracts": "false"
+          },
+          {
+            "up": "true",
+            "north": "true",
+            "east": "false",
+            "down": "false",
+            "south": "false",
+            "extracts": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/pnn"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "true",
+            "down": "true",
+            "west": "false",
+            "up": "false",
+            "north": "false",
+            "extracts": "false"
+          },
+          {
+            "east": "true",
+            "south": "true",
+            "west": "false",
+            "up": "false",
+            "north": "false",
+            "extracts": "false"
+          },
+          {
+            "down": "true",
+            "south": "true",
+            "west": "false",
+            "up": "false",
+            "north": "false",
+            "extracts": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/npp"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "true",
+            "down": "true",
+            "west": "false",
+            "up": "false",
+            "south": "false",
+            "extracts": "false"
+          },
+          {
+            "east": "true",
+            "north": "true",
+            "west": "false",
+            "up": "false",
+            "south": "false",
+            "extracts": "false"
+          },
+          {
+            "down": "true",
+            "north": "true",
+            "west": "false",
+            "up": "false",
+            "south": "false",
+            "extracts": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/npn"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "true",
+            "up": "true",
+            "west": "false",
+            "down": "false",
+            "north": "false",
+            "extracts": "false"
+          },
+          {
+            "east": "true",
+            "south": "true",
+            "west": "false",
+            "down": "false",
+            "north": "false",
+            "extracts": "false"
+          },
+          {
+            "up": "true",
+            "south": "true",
+            "west": "false",
+            "down": "false",
+            "north": "false",
+            "extracts": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/nnp"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "true",
+            "up": "true",
+            "west": "false",
+            "down": "false",
+            "south": "false",
+            "extracts": "false"
+          },
+          {
+            "east": "true",
+            "north": "true",
+            "west": "false",
+            "down": "false",
+            "south": "false",
+            "extracts": "false"
+          },
+          {
+            "up": "true",
+            "north": "true",
+            "west": "false",
+            "down": "false",
+            "south": "false",
+            "extracts": "false"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/nnn"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "true",
+            "extracts": "true"
+          },
+          {
+            "east": "false",
+            "up": "false",
+            "down": "false",
+            "south": "false",
+            "north": "false",
+            "extracts": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/px_extracting"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "west": "true",
+            "extracts": "true"
+          },
+          {
+            "west": "false",
+            "up": "false",
+            "down": "false",
+            "south": "false",
+            "north": "false",
+            "extracts": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/nx_extracting"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "up": "true",
+            "extracts": "true"
+          },
+          {
+            "east": "false",
+            "west": "false",
+            "up": "false",
+            "south": "false",
+            "north": "false",
+            "extracts": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/py_extracting"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "down": "true",
+            "extracts": "true"
+          },
+          {
+            "east": "false",
+            "west": "false",
+            "down": "false",
+            "south": "false",
+            "north": "false",
+            "extracts": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/ny_extracting"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "south": "true",
+            "extracts": "true"
+          },
+          {
+            "east": "false",
+            "west": "false",
+            "up": "false",
+            "down": "false",
+            "south": "false",
+            "extracts": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/nz_extracting"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "north": "true",
+            "extracts": "true"
+          },
+          {
+            "east": "false",
+            "west": "false",
+            "up": "false",
+            "down": "false",
+            "north": "false",
+            "extracts": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/pz_extracting"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "west": "true",
+            "down": "true",
+            "east": "false",
+            "up": "false",
+            "north": "false",
+            "extracts": "true"
+          },
+          {
+            "west": "true",
+            "south": "true",
+            "east": "false",
+            "up": "false",
+            "north": "false",
+            "extracts": "true"
+          },
+          {
+            "down": "true",
+            "south": "true",
+            "east": "false",
+            "up": "false",
+            "north": "false",
+            "extracts": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/ppp_extracting"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "west": "true",
+            "down": "true",
+            "east": "false",
+            "up": "false",
+            "south": "false",
+            "extracts": "true"
+          },
+          {
+            "west": "true",
+            "north": "true",
+            "east": "false",
+            "up": "false",
+            "south": "false",
+            "extracts": "true"
+          },
+          {
+            "down": "true",
+            "north": "true",
+            "east": "false",
+            "up": "false",
+            "south": "false",
+            "extracts": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/ppn_extracting"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "west": "true",
+            "up": "true",
+            "east": "false",
+            "down": "false",
+            "north": "false",
+            "extracts": "true"
+          },
+          {
+            "west": "true",
+            "south": "true",
+            "east": "false",
+            "down": "false",
+            "north": "false",
+            "extracts": "true"
+          },
+          {
+            "up": "true",
+            "south": "true",
+            "east": "false",
+            "down": "false",
+            "north": "false",
+            "extracts": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/pnp_extracting"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "west": "true",
+            "up": "true",
+            "east": "false",
+            "down": "false",
+            "south": "false",
+            "extracts": "true"
+          },
+          {
+            "west": "true",
+            "north": "true",
+            "east": "false",
+            "down": "false",
+            "south": "false",
+            "extracts": "true"
+          },
+          {
+            "up": "true",
+            "north": "true",
+            "east": "false",
+            "down": "false",
+            "south": "false",
+            "extracts": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/pnn_extracting"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "true",
+            "down": "true",
+            "west": "false",
+            "up": "false",
+            "north": "false",
+            "extracts": "true"
+          },
+          {
+            "east": "true",
+            "south": "true",
+            "west": "false",
+            "up": "false",
+            "north": "false",
+            "extracts": "true"
+          },
+          {
+            "down": "true",
+            "south": "true",
+            "west": "false",
+            "up": "false",
+            "north": "false",
+            "extracts": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/npp_extracting"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "true",
+            "down": "true",
+            "west": "false",
+            "up": "false",
+            "south": "false",
+            "extracts": "true"
+          },
+          {
+            "east": "true",
+            "north": "true",
+            "west": "false",
+            "up": "false",
+            "south": "false",
+            "extracts": "true"
+          },
+          {
+            "down": "true",
+            "north": "true",
+            "west": "false",
+            "up": "false",
+            "south": "false",
+            "extracts": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/npn_extracting"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "true",
+            "up": "true",
+            "west": "false",
+            "down": "false",
+            "north": "false",
+            "extracts": "true"
+          },
+          {
+            "east": "true",
+            "south": "true",
+            "west": "false",
+            "down": "false",
+            "north": "false",
+            "extracts": "true"
+          },
+          {
+            "up": "true",
+            "south": "true",
+            "west": "false",
+            "down": "false",
+            "north": "false",
+            "extracts": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/nnp_extracting"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "true",
+            "up": "true",
+            "west": "false",
+            "down": "false",
+            "south": "false",
+            "extracts": "true"
+          },
+          {
+            "east": "true",
+            "north": "true",
+            "west": "false",
+            "down": "false",
+            "south": "false",
+            "extracts": "true"
+          },
+          {
+            "up": "true",
+            "north": "true",
+            "west": "false",
+            "down": "false",
+            "south": "false",
+            "extracts": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "hbm:block/fluid_duct_parts/nnn_extracting"
+      }
+    }
+  ]
 }

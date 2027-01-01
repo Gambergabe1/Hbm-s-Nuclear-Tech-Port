@@ -1,14 +1,21 @@
 package com.hbm.client;
 
+import com.hbm.blockentity.FluidDuctBlockEntity;
 import com.hbm.item.FluidContainerItem;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.core.BlockPos;
 import net.minecraft.util.FastColor;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidStack;
+
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -29,6 +36,14 @@ public final class FluidColors {
         }
         FluidStack fluid = FluidContainerItem.getFluid(stack);
         return fluid.isEmpty() ? EMPTY_CONTAINER : of(fluid);
+    }
+
+    /** Colors a pipe after what went through it last. */
+    public static int ductColor(BlockState state, @Nullable BlockAndTintGetter level, @Nullable BlockPos pos, int tintIndex) {
+        return tintIndex == 0 && level != null && pos != null
+            && level.getBlockEntity(pos) instanceof FluidDuctBlockEntity duct && duct.getShownFluid() != Fluids.EMPTY
+            ? of(new FluidStack(duct.getShownFluid(), 1))
+            : 0xFFFFFFFF;
     }
 
     public static int of(FluidStack fluid) {

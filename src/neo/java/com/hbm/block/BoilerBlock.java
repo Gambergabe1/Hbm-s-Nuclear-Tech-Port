@@ -1,6 +1,5 @@
 package com.hbm.block;
 
-import com.hbm.blockentity.AbstractPoweredMachineBlockEntity;
 import com.hbm.blockentity.BoilerBlockEntity;
 import com.hbm.blockentity.ElectricBoilerBlockEntity;
 import com.mojang.serialization.Codec;
@@ -8,9 +7,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -20,6 +17,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+
 import org.jetbrains.annotations.Nullable;
 
 public final class BoilerBlock extends AbstractLitFacingMachineBlock {
@@ -46,17 +44,12 @@ public final class BoilerBlock extends AbstractLitFacingMachineBlock {
         if (!state.getValue(LIT)) {
             return;
         }
-        Direction front = state.getValue(FACING);
-        double side = random.nextDouble() * 0.6D - 0.3D;
-        double x = pos.getX() + 0.5D + front.getStepX() * 0.52D + front.getStepZ() * side;
-        double y = pos.getY() + (electric ? 0.25D : 0.0D) + random.nextDouble() * 0.375D;
-        double z = pos.getZ() + 0.5D + front.getStepZ() * 0.52D + front.getStepX() * side;
-        for (ParticleOptions particle : electric
-            ? new ParticleOptions[] {DustParticleOptions.REDSTONE}
-            : new ParticleOptions[] {ParticleTypes.SMOKE, ParticleTypes.FLAME}) {
-            level.addParticle(particle, x, y, z, 0.0D, 0.0D, 0.0D);
+        if (electric) {
+            addFrontParticles(state, level, pos, random, 0.25D, DustParticleOptions.REDSTONE);
+            return;
         }
-        if (!electric && random.nextInt(10) == 0) {
+        addFrontParticles(state, level, pos, random, 0.0D, ParticleTypes.SMOKE, ParticleTypes.FLAME);
+        if (random.nextInt(10) == 0) {
             level.playLocalSound(pos, SoundEvents.FURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 1.0F, 1.0F, false);
         }
     }
@@ -69,10 +62,6 @@ public final class BoilerBlock extends AbstractLitFacingMachineBlock {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : (serverLevel, pos, serverState, blockEntity) -> {
-            if (blockEntity instanceof AbstractPoweredMachineBlockEntity boiler) {
-                boiler.serverTick();
-            }
-        };
+        return machineTicker(level);
     }
 }

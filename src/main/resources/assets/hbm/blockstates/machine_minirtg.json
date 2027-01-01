@@ -1,11 +1,7 @@
 {
-	"forge_marker": 1,
-	"defaults": {
-		"textures": {},
-		"model": "hbm:rtg_mini.obj"
-	},
-	"variants": {
-		"normal": [{}],
-		"inventory": [{ "transform": "forge:default-block" }]
-	}
+  "variants": {
+    "": {
+      "model": "hbm:block/machine_minirtg"
+    }
+  }
 }

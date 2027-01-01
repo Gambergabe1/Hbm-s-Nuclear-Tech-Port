@@ -1,0 +1,4 @@
+newmtl fluid_duct
+Kd 1.000000 1.000000 1.000000
+map_Kd #texture
+neoforge_TintIndex 0

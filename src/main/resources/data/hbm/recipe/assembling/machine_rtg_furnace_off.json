@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "minecraft:furnace",
+      "count": 1
+    },
+    {
+      "item": "hbm:rtg_unit",
+      "count": 3
+    },
+    {
+      "tag": "c:plates/lead",
+      "count": 6
+    },
+    {
+      "tag": "c:plates/tung_car",
+      "count": 4
+    },
+    {
+      "tag": "c:plates/copper",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_rtg_furnace_off",
+    "count": 1
+  },
+  "duration": 150
+}

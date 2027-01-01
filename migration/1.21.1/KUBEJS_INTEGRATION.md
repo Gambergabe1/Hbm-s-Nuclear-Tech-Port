@@ -113,6 +113,12 @@ cause that. The data map `hbm:molds` makes any item a mold:
 Firebox and heating oven fuels are the data map `hbm:firebox_fuels` (item to
 factors for burn `time` and `heat`).
 
+Engine fuels are the data map `hbm:combustion_fuels` (fluid to `grade` and
+`energy` in HE per bucket):
+`{ "values": { "hbm:diesel": { "grade": "high", "energy": 1370000 } } }`.
+Grades are `low`, `medium`, `high`, `aero` and `gas`; each engine lists in its
+tooltip how well it burns which.
+
 What the flare stack burns is the data map `hbm:flare_fuels` (fluid to energy).
 Which fluids fit a canister, gas tank or cell is set by the fluid tags
 `#hbm:containers/canister`, `#hbm:containers/gas_canister` and

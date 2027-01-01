@@ -20,12 +20,14 @@ import com.hbm.client.renderer.blockentity.FluidTankRenderer;
 import com.hbm.client.renderer.blockentity.FoundryChannelRenderer;
 import com.hbm.client.renderer.blockentity.FoundryMoldRenderer;
 import com.hbm.client.renderer.blockentity.FoundryOutletRenderer;
+import com.hbm.client.renderer.blockentity.IsotopeCellRenderer;
 import com.hbm.client.renderer.blockentity.LargeTurbineRenderer;
 import com.hbm.client.renderer.blockentity.LeviathanTurbineRenderer;
 import com.hbm.client.renderer.blockentity.PoweredCondenserRenderer;
 import com.hbm.client.renderer.blockentity.PressBlockEntityRenderer;
 import com.hbm.client.renderer.blockentity.PumpjackRenderer;
 import com.hbm.client.renderer.blockentity.RBMKControlRodRenderer;
+import com.hbm.client.renderer.blockentity.RadialEngineRenderer;
 import com.hbm.client.renderer.blockentity.SolderingStationRenderer;
 import com.hbm.client.renderer.blockentity.StaticMachineRenderer;
 import com.hbm.client.screen.AnvilScreen;
@@ -37,11 +39,13 @@ import com.hbm.client.screen.BoilerScreen;
 import com.hbm.client.screen.BurnerPressScreen;
 import com.hbm.client.screen.CentrifugeScreen;
 import com.hbm.client.screen.ChemicalPlantScreen;
+import com.hbm.client.screen.CombustionGeneratorScreen;
 import com.hbm.client.screen.CrateDeshScreen;
 import com.hbm.client.screen.CrateIronScreen;
 import com.hbm.client.screen.CrateSteelScreen;
 import com.hbm.client.screen.CrucibleScreen;
 import com.hbm.client.screen.CrystallizerScreen;
+import com.hbm.client.screen.DieselGeneratorScreen;
 import com.hbm.client.screen.ElectricFurnaceScreen;
 import com.hbm.client.screen.ElectricPressScreen;
 import com.hbm.client.screen.FluidBarrelScreen;
@@ -49,6 +53,9 @@ import com.hbm.client.screen.FluidTankScreen;
 import com.hbm.client.screen.GasCentrifugeScreen;
 import com.hbm.client.screen.GasFlareScreen;
 import com.hbm.client.screen.OilDrillScreen;
+import com.hbm.client.screen.RTGFurnaceScreen;
+import com.hbm.client.screen.RTGScreen;
+import com.hbm.client.screen.RadialEngineScreen;
 import com.hbm.client.screen.RefineryScreen;
 import com.hbm.client.screen.SafeScreen;
 import com.hbm.client.screen.ShredderScreen;
@@ -69,6 +76,7 @@ import com.hbm.item.ScrapsItem;
 import com.hbm.item.rbmk.RBMKPelletItem;
 import com.hbm.recipe.FoundryRecipes;
 import com.hbm.registry.HbmBlockEntityTypes;
+import com.hbm.registry.HbmBlocks;
 import com.hbm.registry.HbmEntityTypes;
 import com.hbm.registry.HbmFluidItems;
 import com.hbm.registry.HbmFluids;
@@ -127,6 +135,8 @@ public final class HbmClientEvents {
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_GASCENT.get(), context -> new StaticMachineRenderer<>("centrifuge_gas", "centrifuge_gas", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_SOLDERING_STATION.get(), SolderingStationRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_ARC_WELDER.get(), ArcWelderRenderer::new);
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.ISOTOPE_CELL.get(), IsotopeCellRenderer::new);
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_SELENIUM.get(), RadialEngineRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_FLUIDTANK.get(), FluidTankRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_TOWER_LARGE.get(), context -> new StaticMachineRenderer<>("machines/tower_large", "tower_large", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_TOWER_SMALL.get(), context -> new StaticMachineRenderer<>("machines/tower_small", "tower_small", 0.0F));
@@ -189,6 +199,12 @@ public final class HbmClientEvents {
         event.register(HbmMenuTypes.MACHINE_GASCENT.get(), GasCentrifugeScreen::new);
         event.register(HbmMenuTypes.MACHINE_SOLDERING_STATION.get(), SolderingStationScreen::new);
         event.register(HbmMenuTypes.MACHINE_ARC_WELDER.get(), ArcWelderScreen::new);
+        event.register(HbmMenuTypes.MACHINE_BOILER_RTG.get(), BoilerScreen::new);
+        event.register(HbmMenuTypes.MACHINE_RTG_FURNACE.get(), RTGFurnaceScreen::new);
+        event.register(HbmMenuTypes.MACHINE_RTG_GREY.get(), RTGScreen::new);
+        event.register(HbmMenuTypes.MACHINE_SELENIUM.get(), RadialEngineScreen::new);
+        event.register(HbmMenuTypes.MACHINE_DIESEL.get(), DieselGeneratorScreen::new);
+        event.register(HbmMenuTypes.MACHINE_COAL.get(), CombustionGeneratorScreen::new);
         event.register(HbmMenuTypes.MACHINE_FLUIDTANK.get(), FluidTankScreen::new);
         event.register(HbmMenuTypes.MACHINE_LARGE_TURBINE.get(), TurbineScreen::new);
         event.register(HbmMenuTypes.MACHINE_TURBINE.get(), TurbineScreen::new);
@@ -232,6 +248,10 @@ public final class HbmClientEvents {
 
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
         HbmFluids.registerClientExtensions(event);
+    }
+
+    public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
+        event.register(FluidColors::ductColor, HbmBlocks.FLUID_DUCT_MK2.get(), HbmBlocks.FLUID_DUCT_SOLID.get(), HbmBlocks.FLUID_DUCT_SOLID_SEALED.get());
     }
 
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {

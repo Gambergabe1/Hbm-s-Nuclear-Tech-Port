@@ -13,18 +13,18 @@ This replaces the 2026-11-03 section, which was written without a compiler.
 - There are no automated tests in the repository. Checked by scripted runs on a
   live server and client: shredder, both presses, electric furnace, assembler,
   chemical plant, both centrifuges, soldering station, blast furnace, foundry,
-  arc welder, anvils, heaters, steam power, template folder, the oil machines and fluid containers below, and the RBMK reactor with
-  its GUIs. Armor, mobs, cables, fluid ducts and most other GUIs have **not**
+  arc welder, anvils, heaters, steam power, generators, a generator fed by pipe and wired to a battery, template folder, the oil machines and fluid containers below, and the RBMK reactor with
+  its GUIs. Armor, mobs, larger cable and pipe networks and most other GUIs have **not**
   been exercised in game.
 
-**Coverage:** 1,895 / 2,322 legacy item declarations (81.6%) and 526 / 990
-block declarations (53.1%) have a registered counterpart. **Registered does not
+**Coverage:** 1,895 / 2,322 legacy item declarations (81.6%) and 537 / 990
+block declarations (54.2%) have a registered counterpart. **Registered does not
 mean working:** most bulk-ported items are inert, and the large systems (guns,
 missiles, most machines, worldgen structures) are still missing.
 
-**Survival progression:** 1,210 of 2,567 mod items can now be obtained in
+**Survival progression:** 1,220 of 2,580 mod items can now be obtained in
 survival, up from 205 at the start of this session, according to a script that
-follows ores, drops and recipes. It is a static check, not a playthrough. 942
+follows ores, drops and recipes. It is a static check, not a playthrough. 944
 items have a recipe but are still out of reach. Silicon, microchips, the gas
 centrifuge and enriched uranium can now be made. What holds back most of the
 rest is schrabidium, neptunium and the other products of reactors and
@@ -34,8 +34,18 @@ particle machines.
   towers and the 256-bucket tank. In a scripted run a heated boiler turned water
   into steam, the turbine made power from it, and the condenser turned the spent
   steam back into water. 9 boiling and 4 turbine recipes, all data. The turbines
-  and the tank have no fluid identifier slots. Not ported: solar boiler, RTG
-  generators, diesel and combustion generators.
+  and the tank have no fluid identifier slots. Not ported: solar boiler.
+- **Generators:** combustion, diesel, radial engine, RTG, three isotope cells and
+  geothermal, plus the RTG furnace and RTG boiler. 41 fluids have a fuel grade
+  and energy, as in the original, in a data map. The geothermal generator needs
+  corium or volcanic lava next to it; the geysers it also used are not ported.
+  The actinium and polonium cells have recipes, but their pellets cannot be made
+  in survival yet. Not ported: turbofan, decay generator and radiation generator
+  (chunk radiation is missing).
+- **Cables and pipes** now reach out to what they are connected to, have a
+  matching outline, and pipes take the color of what flowed through them last.
+  They were plain cubes before. The coated and sealed cable blocks are new, which
+  gives the cable switches their recipes.
 - Breaking a very large machine could leave some of its blocks behind, because
   every part removed all the others again. Only the first one does so now.
 - **Ore acidizer** (crystallizer): 68 recipes, among them mercury and six
@@ -48,7 +58,7 @@ particle machines.
   it flows. Raw iron, copper and gold melt as well, which the original could not
   have. Not ported: the strand caster.
 - **Arc welder:** shells, pipes, welded plates, motors, missile parts. 57 recipes.
-- **Anvils:** 11 kinds with 51 smithing and 145 construction recipes.
+- **Anvils:** 11 kinds with 51 smithing and 149 construction recipes.
 - **Heaters:** firebox, heating oven, electric, fluid burner, heat exchanger and
   radioisotope heater.
 - **Oil and refining:** oil derrick, pumpjack, refinery (5 recipes), fraction
@@ -62,9 +72,9 @@ particle machines.
   - Oil sand generates in deserts, and oil spots now kill the plants on them.
     Dead plants drop when cut with shears (they dropped nothing in the original,
     which made their acidizer recipe useless in survival).
-  - Not ported: RTG boiler, fracking tower, coker and the other late oil
+  - Not ported: fracking tower, coker and the other late oil
     machines.
-  - Machine sounds are untested, as is connecting fluid ducts to these machines.
+  - Machine sounds are untested, as is connecting fluid ducts to most of these machines.
 - **Fluid containers:** canisters, gas tanks, cells, universal and lead fluid
   tanks and portable barrels hold any fluid they are allowed to, and machines
   fill and drain them, as they do all HBM buckets. Not ported: the explosion of
