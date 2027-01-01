@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:concrete_cyan_stairs"
+    },
+    {
+      "item": "hbm:concrete_cyan_stairs"
+    },
+    {
+      "item": "hbm:concrete_cyan_stairs"
+    },
+    {
+      "item": "hbm:concrete_cyan_stairs"
+    }
+  ],
+  "result": {
+    "id": "hbm:concrete_cyan",
+    "count": 3
+  }
+}

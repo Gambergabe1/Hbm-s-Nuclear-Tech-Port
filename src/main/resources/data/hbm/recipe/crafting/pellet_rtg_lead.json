@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:billets/lead209"
+    },
+    {
+      "tag": "c:billets/lead209"
+    },
+    {
+      "tag": "c:billets/lead209"
+    },
+    {
+      "tag": "c:plates/iron"
+    }
+  ],
+  "result": {
+    "id": "hbm:pellet_rtg_lead",
+    "count": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:concrete_asbestos",
+      "count": 4
+    },
+    {
+      "tag": "c:cast_plates/steel",
+      "count": 4
+    },
+    {
+      "tag": "c:ingots/copper",
+      "count": 4
+    },
+    {
+      "item": "hbm:plate_polymer",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:rbmk_blank",
+    "count": 1
+  },
+  "duration": 100
+}

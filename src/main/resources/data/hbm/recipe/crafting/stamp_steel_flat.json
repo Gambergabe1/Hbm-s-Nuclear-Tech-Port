@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "I": {
+      "tag": "c:bricks/normal"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    }
+  },
+  "pattern": [
+    " R ",
+    "III",
+    "SSS"
+  ],
+  "result": {
+    "id": "hbm:stamp_steel_flat",
+    "count": 1
+  }
+}

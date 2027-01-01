@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:ams_catalyst_blank"
+    },
+    {
+      "item": "hbm:rune_hagalaz"
+    },
+    {
+      "item": "hbm:rune_jera"
+    },
+    {
+      "item": "hbm:rune_jera"
+    },
+    {
+      "item": "hbm:rune_jera"
+    },
+    {
+      "tag": "c:dusts/euphemium"
+    },
+    {
+      "tag": "c:dusts/euphemium"
+    },
+    {
+      "tag": "c:dusts/euphemium"
+    },
+    {
+      "tag": "c:dusts/euphemium"
+    }
+  ],
+  "result": {
+    "id": "hbm:ams_catalyst_euphemium",
+    "count": 1
+  }
+}

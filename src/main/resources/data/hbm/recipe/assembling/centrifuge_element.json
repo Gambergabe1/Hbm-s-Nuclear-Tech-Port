@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/steel",
+      "count": 4
+    },
+    {
+      "tag": "c:plates/titanium",
+      "count": 4
+    },
+    {
+      "item": "hbm:motor",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:centrifuge_element",
+    "count": 1
+  },
+  "duration": 100
+}

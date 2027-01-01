@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dusts/redstone"
+    },
+    {
+      "tag": "c:dusts/glowstone"
+    },
+    {
+      "tag": "c:dusts/diamond"
+    },
+    {
+      "tag": "c:dusts/neptunium"
+    },
+    {
+      "tag": "c:dusts/magnetized_tungsten"
+    }
+  ],
+  "result": {
+    "id": "hbm:powder_power",
+    "count": 5
+  }
+}

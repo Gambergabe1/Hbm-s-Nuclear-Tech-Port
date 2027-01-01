@@ -1,0 +1,11 @@
+{
+  "values": [
+    "hbm:stamp_desh_wire",
+    "hbm:stamp_iron_wire",
+    "hbm:stamp_obsidian_wire",
+    "hbm:stamp_schrabidium_wire",
+    "hbm:stamp_steel_wire",
+    "hbm:stamp_stone_wire",
+    "hbm:stamp_titanium_wire"
+  ]
+}

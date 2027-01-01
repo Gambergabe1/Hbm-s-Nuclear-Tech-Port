@@ -1,0 +1,15 @@
+{
+  "values": [
+    "#c:wires/advanced_alloy",
+    "#c:wires/aluminium",
+    "#c:wires/copper",
+    "#c:wires/gold",
+    "#c:wires/graphite",
+    "#c:wires/lead",
+    "#c:wires/magnetized_tungsten",
+    "#c:wires/mingrade",
+    "#c:wires/schrabidium",
+    "#c:wires/steel",
+    "#c:wires/tungsten"
+  ]
+}

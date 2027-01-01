@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "hbm:ammo_556"
+    },
+    "A": {
+      "tag": "c:ingots/white_phosphorus"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "BAB",
+    "BBB"
+  ],
+  "result": {
+    "id": "hbm:ammo_556_phosphorus",
+    "count": 8
+  }
+}

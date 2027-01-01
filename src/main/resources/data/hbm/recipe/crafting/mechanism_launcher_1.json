@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": {
+      "tag": "c:plates/titanium"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "B": {
+      "item": "hbm:bolt_steel"
+    },
+    "I": {
+      "tag": "c:ingots/mingrade"
+    }
+  },
+  "pattern": [
+    "TTT",
+    "SSS",
+    "BBI"
+  ],
+  "result": {
+    "id": "hbm:mechanism_launcher_1",
+    "count": 1
+  }
+}

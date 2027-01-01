@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "hbm:plate_polymer"
+    },
+    "S": {
+      "item": "hbm:circuit_silicon"
+    },
+    "W": {
+      "tag": "c:wires/gold"
+    }
+  },
+  "pattern": [
+    "I",
+    "S",
+    "W"
+  ],
+  "result": {
+    "id": "hbm:circuit_chip",
+    "count": 2
+  }
+}

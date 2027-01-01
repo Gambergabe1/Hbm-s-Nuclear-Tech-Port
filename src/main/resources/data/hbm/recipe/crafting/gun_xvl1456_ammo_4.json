@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "R": {
+      "item": "hbm:rod_uranium_fuel_depleted"
+    }
+  },
+  "pattern": [
+    "SRS"
+  ],
+  "result": {
+    "id": "hbm:gun_xvl1456_ammo",
+    "count": 16
+  }
+}

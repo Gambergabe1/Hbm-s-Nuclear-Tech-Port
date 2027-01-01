@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "I": {
+      "tag": "c:ingots/steel"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "M": {
+      "item": "hbm:mechanism_revolver_2"
+    }
+  },
+  "pattern": [
+    "IIM",
+    "SPW"
+  ],
+  "result": {
+    "id": "hbm:gun_uboinik",
+    "count": 1
+  }
+}

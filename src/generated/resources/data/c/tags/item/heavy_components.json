@@ -1,0 +1,14 @@
+{
+  "values": [
+    "#c:heavy_components/advanced_alloy",
+    "#c:heavy_components/aluminium",
+    "#c:heavy_components/cd_alloy",
+    "#c:heavy_components/copper",
+    "#c:heavy_components/desh",
+    "#c:heavy_components/lead",
+    "#c:heavy_components/steel",
+    "#c:heavy_components/tc_alloy",
+    "#c:heavy_components/titanium",
+    "#c:heavy_components/tungsten"
+  ]
+}

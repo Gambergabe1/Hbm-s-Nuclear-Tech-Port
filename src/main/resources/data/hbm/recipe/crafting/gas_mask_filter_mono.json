@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Z": {
+      "tag": "c:nuggets/zirconium"
+    },
+    "C": {
+      "item": "hbm:catalyst_clay"
+    }
+  },
+  "pattern": [
+    "ZZZ",
+    "ZCZ",
+    "ZZZ"
+  ],
+  "result": {
+    "id": "hbm:gas_mask_filter_mono",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "hbm:pressing",
+  "ingredient": {
+    "item": "hbm:assembly_smg"
+  },
+  "stamp": {
+    "tag": "hbm:stamps/9"
+  },
+  "result": {
+    "id": "hbm:ammo_9mm",
+    "count": 1
+  }
+}

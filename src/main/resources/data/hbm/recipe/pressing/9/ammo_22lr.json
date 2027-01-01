@@ -1,0 +1,13 @@
+{
+  "type": "hbm:pressing",
+  "ingredient": {
+    "item": "hbm:assembly_uzi"
+  },
+  "stamp": {
+    "tag": "hbm:stamps/9"
+  },
+  "result": {
+    "id": "hbm:ammo_22lr",
+    "count": 1
+  }
+}

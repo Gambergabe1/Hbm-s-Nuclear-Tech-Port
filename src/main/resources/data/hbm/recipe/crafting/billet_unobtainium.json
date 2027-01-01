@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:nugget_radspice"
+    },
+    {
+      "tag": "c:nuggets/americium_rg"
+    },
+    {
+      "item": "hbm:nugget_unobtainium_lesser"
+    },
+    {
+      "item": "hbm:nugget_unobtainium_greater"
+    },
+    {
+      "item": "hbm:nugget_unobtainium_greater"
+    },
+    {
+      "item": "hbm:nugget_unobtainium_greater"
+    }
+  ],
+  "result": {
+    "id": "hbm:billet_unobtainium",
+    "count": 1
+  }
+}

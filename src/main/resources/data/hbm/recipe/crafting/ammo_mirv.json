@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:clip_mirv"
+    }
+  ],
+  "result": {
+    "id": "hbm:ammo_mirv",
+    "count": 3
+  }
+}

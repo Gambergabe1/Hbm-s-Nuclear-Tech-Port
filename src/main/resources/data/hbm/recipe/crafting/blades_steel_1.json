@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "I": {
+      "item": "hbm:blades_steel"
+    }
+  },
+  "pattern": [
+    "PIP"
+  ],
+  "result": {
+    "id": "hbm:blades_steel",
+    "count": 1
+  }
+}

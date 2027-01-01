@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/mingrade"
+    },
+    {
+      "item": "hbm:steel_scaffold"
+    }
+  ],
+  "result": {
+    "id": "hbm:deco_red_copper",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "N": {
+      "item": "minecraft:netherrack"
+    },
+    "L": {
+      "item": "minecraft:lava_bucket"
+    }
+  },
+  "pattern": [
+    "INI",
+    "ILI",
+    "INI"
+  ],
+  "result": {
+    "id": "hbm:press_preheater",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "hbm:ingots/any_rubber",
+      "count": 1
+    },
+    {
+      "tag": "c:dusts/copper",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:part_copper",
+    "count": 4
+  },
+  "duration": 50
+}

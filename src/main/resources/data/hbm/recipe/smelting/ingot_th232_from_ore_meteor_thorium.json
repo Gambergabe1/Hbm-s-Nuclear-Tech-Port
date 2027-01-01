@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "hbm:ore_meteor_thorium"
+  },
+  "result": {
+    "id": "hbm:ingot_th232",
+    "count": 2
+  },
+  "experience": 6.0,
+  "cookingtime": 200
+}

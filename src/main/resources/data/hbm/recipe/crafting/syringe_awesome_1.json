@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "hbm:syringe_empty"
+    },
+    "S": {
+      "tag": "c:dusts/sulfur"
+    },
+    "P": {
+      "tag": "c:nuggets/plutonium239"
+    },
+    "N": {
+      "tag": "c:nuggets/plutonium238"
+    }
+  },
+  "pattern": [
+    "SNS",
+    "PCP",
+    "SNS"
+  ],
+  "result": {
+    "id": "hbm:syringe_awesome",
+    "count": 1
+  }
+}

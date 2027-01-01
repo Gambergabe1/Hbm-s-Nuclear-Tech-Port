@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/iron",
+      "count": 1
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 1
+    },
+    {
+      "tag": "c:nuggets/plutonium239",
+      "count": 2
+    },
+    {
+      "tag": "c:wires/mingrade",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:grenade_nuclear",
+    "count": 1
+  },
+  "duration": 200
+}

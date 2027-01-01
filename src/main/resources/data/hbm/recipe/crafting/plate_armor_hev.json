@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "item": "hbm:wire_tungsten"
+    },
+    "P": {
+      "tag": "c:plates/advanced_alloy"
+    },
+    "I": {
+      "item": "hbm:plate_armor_ajr"
+    },
+    "A": {
+      "item": "hbm:plate_paa"
+    }
+  },
+  "pattern": [
+    "NPN",
+    "AIA",
+    "NPN"
+  ],
+  "result": {
+    "id": "hbm:plate_armor_hev",
+    "count": 1
+  }
+}

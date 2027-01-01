@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "tag": "c:nuggets/tantalium"
+    },
+    "B": {
+      "tag": "c:billets/americium241"
+    },
+    "P": {
+      "tag": "hbm:ingots/any_plastic"
+    },
+    "C": {
+      "item": "hbm:battery_sc_lead"
+    }
+  },
+  "pattern": [
+    "NBN",
+    "PCP",
+    "NBN"
+  ],
+  "result": {
+    "id": "hbm:battery_sc_americium",
+    "count": 1
+  }
+}

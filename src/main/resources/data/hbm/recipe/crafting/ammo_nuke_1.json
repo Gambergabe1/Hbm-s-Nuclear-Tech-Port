@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:nuggets/plutonium239"
+    },
+    "S": {
+      "item": "hbm:assembly_nuke"
+    }
+  },
+  "pattern": [
+    "P",
+    "S",
+    "P"
+  ],
+  "result": {
+    "id": "hbm:ammo_nuke",
+    "count": 1
+  }
+}

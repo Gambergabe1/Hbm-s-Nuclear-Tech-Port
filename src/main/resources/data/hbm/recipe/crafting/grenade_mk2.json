@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "hbm:grenade_strong"
+    },
+    "S": {
+      "item": "minecraft:gunpowder"
+    }
+  },
+  "pattern": [
+    " G ",
+    "SGS",
+    " S "
+  ],
+  "result": {
+    "id": "hbm:grenade_mk2",
+    "count": 2
+  }
+}

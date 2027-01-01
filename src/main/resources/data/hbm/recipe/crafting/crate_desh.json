@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "hbm:plate_desh"
+    },
+    "A": {
+      "item": "hbm:crate_steel"
+    }
+  },
+  "pattern": [
+    " P ",
+    "PAP",
+    " P "
+  ],
+  "result": {
+    "id": "hbm:crate_desh",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dusts/gold198"
+    }
+  ],
+  "result": {
+    "id": "hbm:powder_au198_tiny",
+    "count": 9
+  }
+}

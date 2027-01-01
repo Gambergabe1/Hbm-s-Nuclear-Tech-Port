@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "minecraft:dirt"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "DDD",
+    "SDS",
+    "DDD"
+  ],
+  "result": {
+    "id": "hbm:definitelyfood",
+    "count": 1
+  }
+}

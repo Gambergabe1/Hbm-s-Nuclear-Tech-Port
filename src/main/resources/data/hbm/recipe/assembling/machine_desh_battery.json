@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/desh",
+      "count": 12
+    },
+    {
+      "tag": "c:dusts/bakelite",
+      "count": 12
+    },
+    {
+      "tag": "c:dusts/red_phosphorus",
+      "count": 12
+    },
+    {
+      "tag": "c:ingots/graphite",
+      "count": 6
+    },
+    {
+      "tag": "c:nuggets/radium226",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_desh_battery",
+    "count": 1
+  },
+  "duration": 400
+}

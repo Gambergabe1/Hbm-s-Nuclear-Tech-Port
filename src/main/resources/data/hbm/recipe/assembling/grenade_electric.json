@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:grenade_generic",
+      "count": 1
+    },
+    {
+      "item": "hbm:circuit_capacitor",
+      "count": 3
+    },
+    {
+      "tag": "c:plates/gold",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:grenade_electric",
+    "count": 1
+  },
+  "duration": 200
+}

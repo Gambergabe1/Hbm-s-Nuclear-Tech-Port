@@ -1,0 +1,13 @@
+{
+  "type": "hbm:pressing",
+  "ingredient": {
+    "tag": "c:ingots/saturnite"
+  },
+  "stamp": {
+    "tag": "hbm:stamps/plate"
+  },
+  "result": {
+    "id": "hbm:plate_saturnite",
+    "count": 1
+  }
+}

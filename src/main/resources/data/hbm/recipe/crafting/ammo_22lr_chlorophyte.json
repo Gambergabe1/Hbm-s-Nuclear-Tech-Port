@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "hbm:ammo_22lr"
+    },
+    "A": {
+      "item": "hbm:pellet_chlorophyte"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "BAB",
+    "BBB"
+  ],
+  "result": {
+    "id": "hbm:ammo_22lr_chlorophyte",
+    "count": 8
+  }
+}

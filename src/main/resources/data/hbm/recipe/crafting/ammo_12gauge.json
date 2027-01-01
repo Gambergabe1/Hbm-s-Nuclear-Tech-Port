@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:clip_uboinik"
+    }
+  ],
+  "result": {
+    "id": "hbm:ammo_12gauge",
+    "count": 24
+  }
+}

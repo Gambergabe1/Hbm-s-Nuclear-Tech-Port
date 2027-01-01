@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/unobtainium"
+    }
+  ],
+  "result": {
+    "id": "hbm:nugget_unobtainium",
+    "count": 9
+  }
+}

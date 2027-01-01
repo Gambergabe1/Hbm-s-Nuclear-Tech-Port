@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:billets/high_enriched_schrabidium"
+    },
+    {
+      "tag": "c:billets/high_enriched_schrabidium"
+    },
+    {
+      "tag": "c:billets/high_enriched_schrabidium"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_hes",
+    "count": 2
+  }
+}

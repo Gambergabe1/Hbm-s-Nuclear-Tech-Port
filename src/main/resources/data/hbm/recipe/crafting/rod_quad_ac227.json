@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_quad_empty"
+    },
+    {
+      "tag": "c:ingots/actinium227"
+    },
+    {
+      "tag": "c:ingots/actinium227"
+    },
+    {
+      "tag": "c:nuggets/actinium227"
+    },
+    {
+      "tag": "c:nuggets/actinium227"
+    },
+    {
+      "tag": "c:nuggets/actinium227"
+    },
+    {
+      "tag": "c:nuggets/actinium227"
+    },
+    {
+      "tag": "c:nuggets/actinium227"
+    },
+    {
+      "tag": "c:nuggets/actinium227"
+    }
+  ],
+  "result": {
+    "id": "hbm:rod_quad_ac227",
+    "count": 1
+  }
+}

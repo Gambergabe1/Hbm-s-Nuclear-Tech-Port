@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "B": {
+      "item": "hbm:pipes_steel"
+    },
+    "M": {
+      "item": "hbm:mechanism_rifle_1"
+    },
+    "I": {
+      "tag": "c:ingots/steel"
+    }
+  },
+  "pattern": [
+    " PI",
+    "BBM",
+    " PI"
+  ],
+  "result": {
+    "id": "hbm:gun_calamity",
+    "count": 1
+  }
+}

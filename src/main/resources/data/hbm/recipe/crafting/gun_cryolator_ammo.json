@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:clip_cryolator"
+    }
+  ],
+  "result": {
+    "id": "hbm:gun_cryolator_ammo",
+    "count": 64
+  }
+}

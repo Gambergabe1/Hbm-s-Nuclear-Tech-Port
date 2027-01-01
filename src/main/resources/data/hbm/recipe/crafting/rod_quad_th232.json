@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_quad_empty"
+    },
+    {
+      "tag": "c:ingots/thorium"
+    },
+    {
+      "tag": "c:ingots/thorium"
+    },
+    {
+      "tag": "c:nuggets/thorium"
+    },
+    {
+      "tag": "c:nuggets/thorium"
+    },
+    {
+      "tag": "c:nuggets/thorium"
+    },
+    {
+      "tag": "c:nuggets/thorium"
+    },
+    {
+      "tag": "c:nuggets/thorium"
+    },
+    {
+      "tag": "c:nuggets/thorium"
+    }
+  ],
+  "result": {
+    "id": "hbm:rod_quad_th232",
+    "count": 1
+  }
+}

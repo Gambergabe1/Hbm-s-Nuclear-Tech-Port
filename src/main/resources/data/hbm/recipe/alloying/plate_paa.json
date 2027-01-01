@@ -1,0 +1,15 @@
+{
+  "type": "hbm:alloying",
+  "ingredients": [
+    {
+      "item": "hbm:plate_mixed"
+    },
+    {
+      "tag": "c:plates/gold"
+    }
+  ],
+  "result": {
+    "id": "hbm:plate_paa",
+    "count": 2
+  }
+}

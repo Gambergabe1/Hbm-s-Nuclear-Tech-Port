@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "tag": "c:glass_panes"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "P": {
+      "item": "hbm:mechanism_revolver_2"
+    },
+    "T": {
+      "item": "hbm:wire_tungsten"
+    },
+    "I": {
+      "tag": "hbm:ingots/any_plastic"
+    }
+  },
+  "pattern": [
+    " G ",
+    "SSP",
+    " TI"
+  ],
+  "result": {
+    "id": "hbm:gun_revolver_pip",
+    "count": 1
+  }
+}

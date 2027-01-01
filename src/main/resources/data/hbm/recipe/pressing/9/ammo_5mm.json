@@ -1,0 +1,13 @@
+{
+  "type": "hbm:pressing",
+  "ingredient": {
+    "item": "hbm:assembly_lacunae"
+  },
+  "stamp": {
+    "tag": "hbm:stamps/9"
+  },
+  "result": {
+    "id": "hbm:ammo_5mm",
+    "count": 1
+  }
+}

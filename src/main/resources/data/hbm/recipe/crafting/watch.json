@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "tag": "c:ingots/euphemium"
+    },
+    "L": {
+      "item": "minecraft:lapis_lazuli"
+    },
+    "W": {
+      "item": "minecraft:clock"
+    }
+  },
+  "pattern": [
+    "LEL",
+    "EWE",
+    "LEL"
+  ],
+  "result": {
+    "id": "hbm:watch",
+    "count": 1
+  }
+}

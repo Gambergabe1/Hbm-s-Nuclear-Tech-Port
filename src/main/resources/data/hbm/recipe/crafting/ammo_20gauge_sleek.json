@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "hbm:ammo_20gauge"
+    },
+    "A": {
+      "item": "hbm:coin_maskman"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "BAB",
+    "BBB"
+  ],
+  "result": {
+    "id": "hbm:ammo_20gauge_sleek",
+    "count": 64
+  }
+}

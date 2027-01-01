@@ -1,0 +1,13 @@
+{
+  "type": "hbm:pressing",
+  "ingredient": {
+    "tag": "c:dusts/emerald"
+  },
+  "stamp": {
+    "tag": "hbm:stamps/flat"
+  },
+  "result": {
+    "id": "minecraft:emerald",
+    "count": 1
+  }
+}

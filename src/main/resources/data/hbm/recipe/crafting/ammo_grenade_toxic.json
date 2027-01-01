@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "hbm:ammo_grenade"
+    },
+    "I": {
+      "item": "hbm:powder_poison"
+    }
+  },
+  "pattern": [
+    "GIG"
+  ],
+  "result": {
+    "id": "hbm:ammo_grenade_toxic",
+    "count": 2
+  }
+}

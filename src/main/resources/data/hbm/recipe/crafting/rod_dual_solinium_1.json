@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_dual_empty"
+    },
+    {
+      "item": "hbm:billet_solinium"
+    },
+    {
+      "item": "hbm:billet_solinium"
+    }
+  ],
+  "result": {
+    "id": "hbm:rod_dual_solinium",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:slime_balls"
+    },
+    "P": {
+      "item": "hbm:pads_rubber"
+    },
+    "D": {
+      "item": "hbm:ducttape"
+    }
+  },
+  "pattern": [
+    "SPS",
+    "DSD",
+    "SPS"
+  ],
+  "result": {
+    "id": "hbm:pads_slime",
+    "count": 1
+  }
+}

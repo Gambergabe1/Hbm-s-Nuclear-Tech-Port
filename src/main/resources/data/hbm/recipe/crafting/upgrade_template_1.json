@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "tag": "c:wires/copper"
+    },
+    "I": {
+      "tag": "hbm:ingots/any_plastic"
+    },
+    "C": {
+      "item": "hbm:circuit_basic"
+    },
+    "P": {
+      "item": "hbm:plate_polymer"
+    }
+  },
+  "pattern": [
+    "WIW",
+    "PCP",
+    "WIW"
+  ],
+  "result": {
+    "id": "hbm:upgrade_template",
+    "count": 1
+  }
+}

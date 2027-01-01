@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "hbm:coil_tungsten"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "T": {
+      "item": "minecraft:tnt"
+    }
+  },
+  "pattern": [
+    " C ",
+    "PTP",
+    " P "
+  ],
+  "result": {
+    "id": "hbm:grenade_if_generic",
+    "count": 1
+  }
+}

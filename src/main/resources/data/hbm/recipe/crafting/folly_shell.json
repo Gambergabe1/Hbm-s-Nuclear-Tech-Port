@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "M": {
+      "item": "hbm:primer_50"
+    }
+  },
+  "pattern": [
+    "IPI",
+    "IPI",
+    "IMI"
+  ],
+  "result": {
+    "id": "hbm:folly_shell",
+    "count": 1
+  }
+}

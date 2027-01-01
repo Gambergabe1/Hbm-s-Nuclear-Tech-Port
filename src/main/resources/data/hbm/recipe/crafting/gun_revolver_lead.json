@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:plates/lead"
+    },
+    "W": {
+      "tag": "c:ingots/tungsten"
+    },
+    "R": {
+      "item": "hbm:wire_tungsten"
+    },
+    "M": {
+      "item": "hbm:mechanism_revolver_2"
+    }
+  },
+  "pattern": [
+    "SSM",
+    " RW"
+  ],
+  "result": {
+    "id": "hbm:gun_revolver_lead",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:billets/americium_rg"
+    },
+    {
+      "tag": "c:billets/americium_rg"
+    },
+    {
+      "tag": "c:billets/americium_rg"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_am_mix",
+    "count": 2
+  }
+}

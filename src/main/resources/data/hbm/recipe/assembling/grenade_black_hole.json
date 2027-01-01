@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "hbm:ingots/any_plastic",
+      "count": 6
+    },
+    {
+      "tag": "c:plates/tung_car",
+      "count": 3
+    },
+    {
+      "item": "hbm:coil_magnetized_tungsten",
+      "count": 2
+    },
+    {
+      "item": "hbm:black_hole",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:grenade_black_hole",
+    "count": 1
+  },
+  "duration": 500
+}

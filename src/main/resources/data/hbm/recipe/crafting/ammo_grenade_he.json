@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "hbm:ammo_grenade"
+    },
+    "I": {
+      "tag": "hbm:ingots/any_plasticexplosive"
+    }
+  },
+  "pattern": [
+    "GIG"
+  ],
+  "result": {
+    "id": "hbm:ammo_grenade_he",
+    "count": 2
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "L": {
+      "tag": "c:dyes/blue"
+    },
+    "B": {
+      "tag": "c:dyes/white"
+    }
+  },
+  "pattern": [
+    "LPL",
+    "BPB",
+    "LPL"
+  ],
+  "result": {
+    "id": "hbm:template_folder",
+    "count": 1
+  }
+}

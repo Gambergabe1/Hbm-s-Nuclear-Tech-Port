@@ -1,0 +1,23 @@
+{
+  "values": {
+    "#minecraft:coals": 200,
+    "#c:dusts/coal": 220,
+    "#c:storage_blocks/coal": 2000,
+    "#c:gems/lignite": 150,
+    "#c:dusts/lignite": 150,
+    "#c:storage_blocks/lignite": 1500,
+    "hbm:briquette_lignite": 200,
+    "#hbm:storage_blocks/any_coke": 4000,
+    "minecraft:lava_bucket": 12800,
+    "minecraft:blaze_rod": 1000,
+    "minecraft:blaze_powder": 300,
+    "#c:gems/infernal_coal": 300,
+    "#c:storage_blocks/infernal_coal": 3000,
+    "hbm:solid_fuel": 400,
+    "hbm:solid_fuel_presto": 800,
+    "hbm:solid_fuel_presto_triplet": 2400,
+    "hbm:block_solid_fuel": 4000,
+    "hbm:block_solid_fuel_presto": 8000,
+    "hbm:block_solid_fuel_presto_triplet": 12800
+  }
+}

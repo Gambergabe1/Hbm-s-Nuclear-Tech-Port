@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_dual_empty"
+    },
+    {
+      "item": "hbm:egg_balefire_shard"
+    },
+    {
+      "item": "hbm:egg_balefire_shard"
+    },
+    {
+      "item": "hbm:egg_balefire_shard"
+    },
+    {
+      "item": "hbm:egg_balefire_shard"
+    }
+  ],
+  "result": {
+    "id": "hbm:rod_dual_balefire",
+    "count": 1
+  }
+}

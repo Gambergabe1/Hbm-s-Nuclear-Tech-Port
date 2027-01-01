@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:billets/uranium235"
+    },
+    {
+      "tag": "c:billets/uranium235"
+    },
+    {
+      "tag": "c:billets/uranium235"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_u235",
+    "count": 2
+  }
+}

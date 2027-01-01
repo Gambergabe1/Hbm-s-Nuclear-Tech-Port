@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:plates/tung_car"
+    },
+    "W": {
+      "tag": "c:ingots/tungsten"
+    },
+    "R": {
+      "item": "hbm:wire_gold"
+    },
+    "M": {
+      "item": "hbm:mechanism_special"
+    }
+  },
+  "pattern": [
+    "SSM",
+    "RRW"
+  ],
+  "result": {
+    "id": "hbm:gun_revolver_nightmare2",
+    "count": 1
+  }
+}

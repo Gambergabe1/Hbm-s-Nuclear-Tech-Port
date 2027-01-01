@@ -27,6 +27,10 @@ public class HorizontalDecoBlock extends HorizontalDirectionalBlock {
     private static final VoxelShape WALL_EAST = box(0, 0, 0, 2, 16, 16);
     private static final VoxelShape ROOF = box(0, 0, 0, 16, 1, 16);
 
+    private static final VoxelShape BEAM = box(7, 0, 7, 9, 16, 9);
+    private static final VoxelShape SCAFFOLD_X = box(2, 0, 0, 14, 16, 16);
+    private static final VoxelShape SCAFFOLD_Z = box(0, 0, 2, 16, 16, 14);
+
     private final Function<Direction, VoxelShape> shape;
 
     public HorizontalDecoBlock(BlockBehaviour.Properties properties) {
@@ -46,6 +50,14 @@ public class HorizontalDecoBlock extends HorizontalDirectionalBlock {
             case EAST -> WALL_EAST;
             default -> WALL_NORTH;
         };
+    }
+
+    public static VoxelShape beamShape(Direction facing) {
+        return BEAM;
+    }
+
+    public static VoxelShape scaffoldShape(Direction facing) {
+        return facing.getAxis() == Direction.Axis.X ? SCAFFOLD_X : SCAFFOLD_Z;
     }
 
     public static VoxelShape roofShape(Direction facing) {

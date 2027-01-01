@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "D": {
+      "item": "hbm:ducttape"
+    }
+  },
+  "pattern": [
+    "OOO",
+    "PDP",
+    "OOO"
+  ],
+  "result": {
+    "id": "hbm:cladding_obsidian",
+    "count": 1
+  }
+}

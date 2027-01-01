@@ -1,5 +1,9 @@
 package com.hbm.event;
 
+import com.hbm.blockentity.BlastFurnaceBlockEntity;
+import com.hbm.registry.HbmBlocks;
+import com.hbm.blockentity.AssemblerBlockEntity;
+import com.hbm.block.AssemblerBlock;
 import com.hbm.block.rbmk.RBMKColumnBlock;
 import com.hbm.blockentity.rbmk.RBMKBoilerBlockEntity;
 import com.hbm.blockentity.rbmk.RBMKFuelRodBlockEntity;
@@ -73,6 +77,31 @@ public final class HbmCapabilityEvents {
             Capabilities.FluidHandler.BLOCK,
             HbmBlockEntityTypes.FLUID_DUCT.get(),
             (blockEntity, context) -> blockEntity.getFluidCapability(context)
+        );
+        event.registerBlockEntity(
+            Capabilities.ItemHandler.BLOCK,
+            HbmBlockEntityTypes.MACHINE_DIFURNACE.get(),
+            (blockEntity, context) -> blockEntity.getItemHandler()
+        );
+        event.registerBlock(
+            Capabilities.ItemHandler.BLOCK,
+            (level, pos, state, blockEntity, side) ->
+                level.getBlockEntity(pos.below()) instanceof BlastFurnaceBlockEntity furnace ? furnace.getItemHandler() : null,
+            HbmBlocks.MACHINE_DIFURNACE_EXT.get()
+        );
+        event.registerBlock(
+            Capabilities.EnergyStorage.BLOCK,
+            (level, pos, state, blockEntity, side) ->
+                state.getBlock() instanceof AssemblerBlock block && block.isPowerPort(state)
+                    && block.machineAt(level, state, pos) instanceof AssemblerBlockEntity assembler ? assembler.getEnergyStorage() : null,
+            HbmBlocks.MACHINE_ASSEMBLER.get()
+        );
+        event.registerBlock(
+            Capabilities.ItemHandler.BLOCK,
+            (level, pos, state, blockEntity, side) ->
+                state.getBlock() instanceof AssemblerBlock block
+                    && block.machineAt(level, state, pos) instanceof AssemblerBlockEntity assembler ? assembler.getItemHandler() : null,
+            HbmBlocks.MACHINE_ASSEMBLER.get()
         );
         // Columns are four blocks tall but only the lowest has a block entity, so these are bound to the blocks.
         event.registerBlock(

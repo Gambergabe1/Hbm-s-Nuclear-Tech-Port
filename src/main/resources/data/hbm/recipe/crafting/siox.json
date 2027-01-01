@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dusts/coal"
+    },
+    {
+      "tag": "c:dusts/asbestos"
+    },
+    {
+      "tag": "hbm:nuggets/any_bismoid"
+    }
+  ],
+  "result": {
+    "id": "hbm:siox",
+    "count": 8
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "hbm:hull_small_steel"
+    },
+    "W": {
+      "tag": "c:plates/iron"
+    },
+    "M": {
+      "item": "hbm:mechanism_launcher_1"
+    }
+  },
+  "pattern": [
+    "SSW",
+    " MW"
+  ],
+  "result": {
+    "id": "hbm:gun_rpg",
+    "count": 1
+  }
+}

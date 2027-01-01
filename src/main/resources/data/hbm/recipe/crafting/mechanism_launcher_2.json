@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": {
+      "tag": "c:plates/advanced_alloy"
+    },
+    "S": {
+      "tag": "hbm:ingots/any_plastic"
+    },
+    "B": {
+      "item": "hbm:bolt_durasteel"
+    },
+    "I": {
+      "tag": "c:ingots/desh"
+    }
+  },
+  "pattern": [
+    "TTT",
+    "SSS",
+    "BBI"
+  ],
+  "result": {
+    "id": "hbm:mechanism_launcher_2",
+    "count": 1
+  }
+}

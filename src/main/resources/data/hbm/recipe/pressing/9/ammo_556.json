@@ -1,0 +1,13 @@
+{
+  "type": "hbm:pressing",
+  "ingredient": {
+    "item": "hbm:assembly_556"
+  },
+  "stamp": {
+    "tag": "hbm:stamps/9"
+  },
+  "result": {
+    "id": "hbm:ammo_556",
+    "count": 1
+  }
+}

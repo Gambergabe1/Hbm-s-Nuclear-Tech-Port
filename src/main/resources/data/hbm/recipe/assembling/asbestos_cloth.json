@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/asbestos",
+      "count": 2
+    },
+    {
+      "item": "minecraft:string",
+      "count": 6
+    },
+    {
+      "item": "minecraft:white_wool",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:asbestos_cloth",
+    "count": 4
+  },
+  "duration": 50
+}

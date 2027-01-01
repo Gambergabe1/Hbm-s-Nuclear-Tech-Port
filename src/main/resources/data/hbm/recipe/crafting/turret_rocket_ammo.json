@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": {
+      "item": "minecraft:tnt"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "G": {
+      "item": "minecraft:gunpowder"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    }
+  },
+  "pattern": [
+    "TS ",
+    "SGS",
+    " SR"
+  ],
+  "result": {
+    "id": "hbm:turret_rocket_ammo",
+    "count": 1
+  }
+}

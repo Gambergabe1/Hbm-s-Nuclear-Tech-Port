@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Q": {
+      "item": "hbm:glass_trinitite"
+    },
+    "D": {
+      "item": "hbm:ingot_verticium"
+    },
+    "B": {
+      "item": "hbm:rbmk_pellet_balefire"
+    },
+    "S": {
+      "item": "hbm:nugget_radspice"
+    }
+  },
+  "pattern": [
+    "QDQ",
+    "SBS",
+    "QDQ"
+  ],
+  "result": {
+    "id": "hbm:laser_crystal_bale",
+    "count": 1
+  }
+}

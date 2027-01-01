@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:billets/zirconium"
+    },
+    {
+      "tag": "c:billets/zirconium"
+    },
+    {
+      "tag": "c:billets/zirconium"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_zirconium",
+    "count": 2
+  }
+}

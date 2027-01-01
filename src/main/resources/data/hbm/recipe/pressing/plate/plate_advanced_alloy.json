@@ -1,0 +1,13 @@
+{
+  "type": "hbm:pressing",
+  "ingredient": {
+    "tag": "c:ingots/advanced_alloy"
+  },
+  "stamp": {
+    "tag": "hbm:stamps/plate"
+  },
+  "result": {
+    "id": "hbm:plate_advanced_alloy",
+    "count": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:storage_blocks/schrabidium"
+    },
+    "W": {
+      "item": "hbm:starmetal_shield"
+    },
+    "S": {
+      "item": "hbm:pellet_charged"
+    },
+    "P": {
+      "item": "hbm:powder_fire"
+    }
+  },
+  "pattern": [
+    "ISI",
+    "IWI",
+    "PIP"
+  ],
+  "result": {
+    "id": "hbm:schrabidium_shield",
+    "count": 1
+  }
+}

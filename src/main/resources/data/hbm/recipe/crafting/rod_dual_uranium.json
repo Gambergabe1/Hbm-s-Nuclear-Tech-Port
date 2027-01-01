@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_dual_empty"
+    },
+    {
+      "tag": "c:ingots/uranium"
+    },
+    {
+      "tag": "c:nuggets/uranium"
+    },
+    {
+      "tag": "c:nuggets/uranium"
+    },
+    {
+      "tag": "c:nuggets/uranium"
+    }
+  ],
+  "result": {
+    "id": "hbm:rod_dual_uranium",
+    "count": 1
+  }
+}

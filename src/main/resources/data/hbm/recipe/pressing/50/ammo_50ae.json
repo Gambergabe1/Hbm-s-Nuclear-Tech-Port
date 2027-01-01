@@ -1,0 +1,13 @@
+{
+  "type": "hbm:pressing",
+  "ingredient": {
+    "item": "hbm:assembly_actionexpress"
+  },
+  "stamp": {
+    "tag": "hbm:stamps/50"
+  },
+  "result": {
+    "id": "hbm:ammo_50ae",
+    "count": 1
+  }
+}

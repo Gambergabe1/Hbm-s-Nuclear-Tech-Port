@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_dual_empty"
+    },
+    {
+      "tag": "c:ingots/radium226"
+    },
+    {
+      "tag": "c:nuggets/radium226"
+    },
+    {
+      "tag": "c:nuggets/radium226"
+    },
+    {
+      "tag": "c:nuggets/radium226"
+    }
+  ],
+  "result": {
+    "id": "hbm:rod_dual_ra226",
+    "count": 1
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:ams_catalyst_blank"
+    },
+    {
+      "item": "hbm:rune_thurisaz"
+    },
+    {
+      "item": "hbm:rune_thurisaz"
+    },
+    {
+      "item": "hbm:rune_isa"
+    },
+    {
+      "item": "hbm:rune_isa"
+    },
+    {
+      "tag": "c:dusts/aluminium"
+    },
+    {
+      "tag": "c:dusts/aluminium"
+    },
+    {
+      "tag": "c:dusts/aluminium"
+    },
+    {
+      "tag": "c:dusts/aluminium"
+    }
+  ],
+  "result": {
+    "id": "hbm:ams_catalyst_aluminium",
+    "count": 1
+  }
+}

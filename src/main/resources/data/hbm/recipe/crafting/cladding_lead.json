@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": {
+      "item": "hbm:cladding_rubber"
+    },
+    "P": {
+      "tag": "c:plates/lead"
+    },
+    "D": {
+      "item": "hbm:ducttape"
+    }
+  },
+  "pattern": [
+    "DPD",
+    "PRP",
+    "DPD"
+  ],
+  "result": {
+    "id": "hbm:cladding_lead",
+    "count": 1
+  }
+}

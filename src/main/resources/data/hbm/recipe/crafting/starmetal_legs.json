@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "tag": "c:ingots/starmetal"
+    },
+    "C": {
+      "item": "hbm:cobalt_legs"
+    }
+  },
+  "pattern": [
+    "EEE",
+    "ECE",
+    "E E"
+  ],
+  "result": {
+    "id": "hbm:starmetal_legs",
+    "count": 1
+  }
+}

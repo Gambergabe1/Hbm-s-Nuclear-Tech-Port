@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "L": {
+      "tag": "c:plates/lead"
+    },
+    "W": {
+      "item": "hbm:wire_gold"
+    },
+    "F": {
+      "item": "hbm:gun_fatman"
+    }
+  },
+  "pattern": [
+    "LLL",
+    "WFW",
+    "SSS"
+  ],
+  "result": {
+    "id": "hbm:gun_mirv",
+    "count": 1
+  }
+}

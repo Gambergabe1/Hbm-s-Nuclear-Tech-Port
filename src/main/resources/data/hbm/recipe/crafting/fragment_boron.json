@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/boron"
+    }
+  ],
+  "result": {
+    "id": "hbm:fragment_boron",
+    "count": 9
+  }
+}

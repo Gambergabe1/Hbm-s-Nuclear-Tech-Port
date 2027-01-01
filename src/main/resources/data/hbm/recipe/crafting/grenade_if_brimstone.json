@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "hbm:grenade_if_generic"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "A": {
+      "item": "hbm:powder_power"
+    }
+  },
+  "pattern": [
+    "R",
+    "G",
+    "A"
+  ],
+  "result": {
+    "id": "hbm:grenade_if_brimstone",
+    "count": 1
+  }
+}

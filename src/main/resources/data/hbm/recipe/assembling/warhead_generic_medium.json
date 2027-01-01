@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/titanium",
+      "count": 8
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 5
+    },
+    {
+      "tag": "hbm:ingots/any_highexplosive",
+      "count": 4
+    },
+    {
+      "item": "hbm:circuit_basic",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:warhead_generic_medium",
+    "count": 1
+  },
+  "duration": 150
+}

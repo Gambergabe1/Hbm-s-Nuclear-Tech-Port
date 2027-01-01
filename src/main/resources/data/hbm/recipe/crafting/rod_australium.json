@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_empty"
+    },
+    {
+      "tag": "c:nuggets/australium"
+    },
+    {
+      "tag": "c:nuggets/australium"
+    },
+    {
+      "tag": "c:nuggets/australium"
+    },
+    {
+      "tag": "c:nuggets/australium"
+    },
+    {
+      "tag": "c:nuggets/australium"
+    },
+    {
+      "tag": "c:nuggets/australium"
+    }
+  ],
+  "result": {
+    "id": "hbm:rod_australium",
+    "count": 1
+  }
+}

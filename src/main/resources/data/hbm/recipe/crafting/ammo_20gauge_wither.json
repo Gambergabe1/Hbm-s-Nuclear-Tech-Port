@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "hbm:ammo_20gauge"
+    },
+    "A": {
+      "item": "minecraft:soul_sand"
+    },
+    "C": {
+      "tag": "c:dusts/coal"
+    }
+  },
+  "pattern": [
+    "BCB",
+    "CAC",
+    "BCB"
+  ],
+  "result": {
+    "id": "hbm:ammo_20gauge_wither",
+    "count": 4
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "hbm:bolt_steel"
+    },
+    "B": {
+      "item": "hbm:reinforced_brick"
+    }
+  },
+  "pattern": [
+    "FBF",
+    "BFB",
+    "FBF"
+  ],
+  "result": {
+    "id": "hbm:brick_compound",
+    "count": 8
+  }
+}

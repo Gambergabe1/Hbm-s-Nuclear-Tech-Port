@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_dual_empty"
+    },
+    {
+      "tag": "c:ingots/actinium227"
+    },
+    {
+      "tag": "c:nuggets/actinium227"
+    },
+    {
+      "tag": "c:nuggets/actinium227"
+    },
+    {
+      "tag": "c:nuggets/actinium227"
+    }
+  ],
+  "result": {
+    "id": "hbm:rod_dual_ac227",
+    "count": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Q": {
+      "item": "hbm:glass_quartz"
+    },
+    "B": {
+      "tag": "c:ingots/starmetal"
+    },
+    "C": {
+      "tag": "c:nuggets/lead209"
+    },
+    "S": {
+      "tag": "c:dusts/xenon135"
+    }
+  },
+  "pattern": [
+    "QBQ",
+    "CSC",
+    "QBQ"
+  ],
+  "result": {
+    "id": "hbm:laser_crystal_cmb",
+    "count": 1
+  }
+}

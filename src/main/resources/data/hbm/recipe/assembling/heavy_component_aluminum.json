@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:cast_plates/aluminium",
+      "count": 64
+    },
+    {
+      "tag": "c:cast_plates/aluminium",
+      "count": 64
+    },
+    {
+      "tag": "c:cast_plates/aluminium",
+      "count": 64
+    },
+    {
+      "tag": "c:cast_plates/aluminium",
+      "count": 64
+    }
+  ],
+  "result": {
+    "id": "hbm:heavy_component_aluminum",
+    "count": 1
+  },
+  "duration": 12000
+}

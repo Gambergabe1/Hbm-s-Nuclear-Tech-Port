@@ -1,0 +1,42 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:rocket_fuel",
+      "count": 10
+    },
+    {
+      "item": "hbm:thruster_small",
+      "count": 3
+    },
+    {
+      "item": "hbm:tank_steel",
+      "count": 2
+    },
+    {
+      "item": "hbm:circuit_basic",
+      "count": 4
+    },
+    {
+      "tag": "hbm:ingots/any_rubber",
+      "count": 32
+    },
+    {
+      "item": "hbm:hull_big_aluminium",
+      "count": 2
+    },
+    {
+      "item": "hbm:sphere_steel",
+      "count": 1
+    },
+    {
+      "item": "hbm:low_density_element",
+      "count": 12
+    }
+  ],
+  "result": {
+    "id": "hbm:missile_soyuz_lander",
+    "count": 1
+  },
+  "duration": 600
+}

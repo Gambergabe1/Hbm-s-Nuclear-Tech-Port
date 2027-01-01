@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "hbm:hazmat_paa_boots"
+    },
+    "N": {
+      "tag": "c:plates/tung_car"
+    },
+    "G": {
+      "item": "hbm:billet_gh336"
+    },
+    "X": {
+      "item": "hbm:powder_verticium"
+    }
+  },
+  "pattern": [
+    "XGX",
+    "NEN"
+  ],
+  "result": {
+    "id": "hbm:paa_boots",
+    "count": 1
+  }
+}

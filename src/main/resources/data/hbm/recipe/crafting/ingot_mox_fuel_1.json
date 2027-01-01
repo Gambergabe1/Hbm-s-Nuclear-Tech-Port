@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/uranium_fuel"
+    },
+    {
+      "tag": "c:ingots/uranium_fuel"
+    },
+    {
+      "tag": "c:ingots/plutonium_rg"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_mox_fuel",
+    "count": 3
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/beryllium"
+    },
+    {
+      "item": "hbm:steel_scaffold"
+    }
+  ],
+  "result": {
+    "id": "hbm:deco_beryllium",
+    "count": 1
+  }
+}

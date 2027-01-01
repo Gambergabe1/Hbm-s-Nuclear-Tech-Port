@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "hbm:ammo_556_flechette"
+    },
+    "A": {
+      "item": "hbm:pellet_chlorophyte"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "BAB",
+    "BBB"
+  ],
+  "result": {
+    "id": "hbm:ammo_556_flechette_chlorophyte",
+    "count": 8
+  }
+}

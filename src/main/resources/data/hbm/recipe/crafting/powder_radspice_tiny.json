@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:tiny_dusts/cobalt60"
+    },
+    {
+      "tag": "c:tiny_dusts/strontium90"
+    },
+    {
+      "tag": "c:tiny_dusts/iodine131"
+    },
+    {
+      "tag": "c:tiny_dusts/caesium137"
+    },
+    {
+      "tag": "c:tiny_dusts/xenon135"
+    },
+    {
+      "tag": "c:tiny_dusts/gold198"
+    },
+    {
+      "tag": "c:tiny_dusts/lead209"
+    },
+    {
+      "tag": "c:tiny_dusts/astatine209"
+    },
+    {
+      "tag": "c:tiny_dusts/actinium227"
+    }
+  ],
+  "result": {
+    "id": "hbm:powder_radspice_tiny",
+    "count": 1
+  }
+}

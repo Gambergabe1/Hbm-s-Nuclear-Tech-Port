@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "tag": "c:nuggets/dineutronium"
+    },
+    "B": {
+      "item": "hbm:billet_yharonite"
+    },
+    "P": {
+      "tag": "hbm:ingots/any_plastic"
+    },
+    "C": {
+      "item": "hbm:battery_sc_schrabidium"
+    }
+  },
+  "pattern": [
+    "NBN",
+    "PCP",
+    "NBN"
+  ],
+  "result": {
+    "id": "hbm:battery_sc_yharonite",
+    "count": 1
+  }
+}

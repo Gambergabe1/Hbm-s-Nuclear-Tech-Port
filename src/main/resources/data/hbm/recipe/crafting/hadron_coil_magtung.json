@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "item": "hbm:wire_dense_magnetizedtungsten"
+    },
+    "G": {
+      "item": "hbm:wire_dense_bscco"
+    }
+  },
+  "pattern": [
+    "WG",
+    "GW"
+  ],
+  "result": {
+    "id": "hbm:hadron_coil_magtung",
+    "count": 1
+  }
+}

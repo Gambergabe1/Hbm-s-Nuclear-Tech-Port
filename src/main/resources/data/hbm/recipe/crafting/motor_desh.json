@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "hbm:ingots/any_plastic"
+    },
+    "C": {
+      "item": "hbm:coil_gold_torus"
+    },
+    "D": {
+      "tag": "c:ingots/desh"
+    },
+    "M": {
+      "item": "hbm:motor"
+    }
+  },
+  "pattern": [
+    "PCP",
+    "DMD",
+    "PCP"
+  ],
+  "result": {
+    "id": "hbm:motor_desh",
+    "count": 1
+  }
+}

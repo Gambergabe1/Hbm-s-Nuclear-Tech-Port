@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/moxfuel"
+    },
+    {
+      "tag": "c:ingots/moxfuel"
+    }
+  ],
+  "result": {
+    "id": "hbm:billet_mox_fuel",
+    "count": 3
+  }
+}

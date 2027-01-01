@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/schrabidium",
+      "count": 16
+    },
+    {
+      "tag": "c:dusts/schrabidium",
+      "count": 12
+    },
+    {
+      "tag": "c:dusts/neptunium",
+      "count": 12
+    },
+    {
+      "tag": "c:ingots/reiium",
+      "count": 8
+    },
+    {
+      "tag": "hbm:nuggets/any_bismoid",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_schrabidium_battery",
+    "count": 1
+  },
+  "duration": 800
+}

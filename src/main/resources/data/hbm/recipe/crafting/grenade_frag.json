@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "hbm:grenade_generic"
+    },
+    "W": {
+      "item": "minecraft:oak_planks"
+    },
+    "K": {
+      "item": "minecraft:gravel"
+    }
+  },
+  "pattern": [
+    " G ",
+    "WGW",
+    " K "
+  ],
+  "result": {
+    "id": "hbm:grenade_frag",
+    "count": 2
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:plate_polymer",
+      "count": 1
+    },
+    {
+      "item": "hbm:gun_xvl1456_ammo",
+      "count": 64
+    }
+  ],
+  "result": {
+    "id": "hbm:clip_xvl1456",
+    "count": 1
+  },
+  "duration": 40
+}

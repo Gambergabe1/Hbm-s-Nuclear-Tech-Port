@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "hbm:ingots/any_plastic"
+    },
+    "I": {
+      "tag": "c:ingots/desh"
+    }
+  },
+  "pattern": [
+    "  I",
+    " I ",
+    "S  "
+  ],
+  "result": {
+    "id": "hbm:screwdriver_desh",
+    "count": 1
+  }
+}

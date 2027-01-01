@@ -1,0 +1,13 @@
+{
+  "type": "hbm:pressing",
+  "ingredient": {
+    "item": "hbm:assembly_nopip"
+  },
+  "stamp": {
+    "tag": "hbm:stamps/44"
+  },
+  "result": {
+    "id": "hbm:ammo_44",
+    "count": 1
+  }
+}

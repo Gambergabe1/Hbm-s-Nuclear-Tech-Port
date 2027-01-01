@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:clip_euthanasia"
+    }
+  ],
+  "result": {
+    "id": "hbm:gun_euthanasia_ammo",
+    "count": 16
+  }
+}

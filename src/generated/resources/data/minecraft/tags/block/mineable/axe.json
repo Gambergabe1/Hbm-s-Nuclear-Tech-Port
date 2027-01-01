@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:pink_planks",
+    "hbm:waste_planks"
+  ]
+}

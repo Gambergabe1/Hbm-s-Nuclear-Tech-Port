@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_quad_empty"
+    },
+    {
+      "tag": "c:ingots/moxfuel"
+    },
+    {
+      "tag": "c:ingots/moxfuel"
+    },
+    {
+      "tag": "c:nuggets/moxfuel"
+    },
+    {
+      "tag": "c:nuggets/moxfuel"
+    },
+    {
+      "tag": "c:nuggets/moxfuel"
+    },
+    {
+      "tag": "c:nuggets/moxfuel"
+    },
+    {
+      "tag": "c:nuggets/moxfuel"
+    },
+    {
+      "tag": "c:nuggets/moxfuel"
+    }
+  ],
+  "result": {
+    "id": "hbm:rod_quad_mox_fuel",
+    "count": 1
+  }
+}

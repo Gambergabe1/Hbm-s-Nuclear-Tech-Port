@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/saturnite",
+      "count": 8
+    },
+    {
+      "tag": "c:dusts/dura_steel",
+      "count": 12
+    },
+    {
+      "tag": "c:dusts/zirconium",
+      "count": 12
+    },
+    {
+      "tag": "c:ingots/plutonium238",
+      "count": 4
+    },
+    {
+      "tag": "c:nuggets/technetium99",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_saturnite_battery",
+    "count": 1
+  },
+  "duration": 600
+}

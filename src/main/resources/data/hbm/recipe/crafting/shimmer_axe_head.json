@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "B": {
+      "tag": "c:storage_blocks/desh"
+    },
+    "I": {
+      "tag": "c:ingots/tungsten"
+    }
+  },
+  "pattern": [
+    "PII",
+    "PBB",
+    "PII"
+  ],
+  "result": {
+    "id": "hbm:shimmer_axe_head",
+    "count": 1
+  }
+}

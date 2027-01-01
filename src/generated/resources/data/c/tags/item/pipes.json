@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#c:pipes/aluminium",
+    "#c:pipes/copper",
+    "#c:pipes/dura_steel",
+    "#c:pipes/iron",
+    "#c:pipes/lead",
+    "#c:pipes/steel"
+  ]
+}

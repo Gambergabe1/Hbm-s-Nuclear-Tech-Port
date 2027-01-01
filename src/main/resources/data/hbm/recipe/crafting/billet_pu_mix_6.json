@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/plutonium_rg"
+    },
+    {
+      "tag": "c:ingots/plutonium_rg"
+    }
+  ],
+  "result": {
+    "id": "hbm:billet_pu_mix",
+    "count": 3
+  }
+}

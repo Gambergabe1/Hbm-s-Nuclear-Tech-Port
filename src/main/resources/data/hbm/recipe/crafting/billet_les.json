@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:billets/schrabidium"
+    },
+    {
+      "tag": "c:billets/neptunium"
+    },
+    {
+      "tag": "c:billets/neptunium"
+    },
+    {
+      "tag": "c:billets/neptunium"
+    },
+    {
+      "tag": "c:billets/neptunium"
+    },
+    {
+      "tag": "c:billets/beryllium"
+    },
+    {
+      "tag": "c:billets/beryllium"
+    },
+    {
+      "tag": "c:billets/beryllium"
+    }
+  ],
+  "result": {
+    "id": "hbm:billet_les",
+    "count": 9
+  }
+}

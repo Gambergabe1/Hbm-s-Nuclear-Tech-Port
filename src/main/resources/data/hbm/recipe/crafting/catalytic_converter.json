@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "hbm:ingots/any_hard_plastic"
+    },
+    "C": {
+      "tag": "c:dusts/cobalt"
+    },
+    "B": {
+      "tag": "hbm:ingots/any_bismoid"
+    }
+  },
+  "pattern": [
+    "PCP",
+    "PBP",
+    "PCP"
+  ],
+  "result": {
+    "id": "hbm:catalytic_converter",
+    "count": 1
+  }
+}

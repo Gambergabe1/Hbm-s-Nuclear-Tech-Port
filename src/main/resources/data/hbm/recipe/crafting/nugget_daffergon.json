@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_daffergon"
+    }
+  ],
+  "result": {
+    "id": "hbm:nugget_daffergon",
+    "count": 6
+  }
+}

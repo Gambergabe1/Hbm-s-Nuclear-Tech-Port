@@ -1,0 +1,20 @@
+{
+  "type": "hbm:alloying",
+  "ingredients": [
+    [
+      {
+        "tag": "c:ingots/copper"
+      },
+      {
+        "tag": "c:dusts/copper"
+      }
+    ],
+    {
+      "tag": "c:dusts/redstone"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_red_copper",
+    "count": 2
+  }
+}

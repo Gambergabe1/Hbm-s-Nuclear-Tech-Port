@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "hbm:motor_desh"
+    },
+    "B": {
+      "item": "hbm:bolt_durasteel"
+    },
+    "P": {
+      "tag": "c:plates/advanced_alloy"
+    },
+    "S": {
+      "item": "hbm:servo_set"
+    }
+  },
+  "pattern": [
+    "MBM",
+    "PSP",
+    "MBM"
+  ],
+  "result": {
+    "id": "hbm:servo_set_desh",
+    "count": 1
+  }
+}

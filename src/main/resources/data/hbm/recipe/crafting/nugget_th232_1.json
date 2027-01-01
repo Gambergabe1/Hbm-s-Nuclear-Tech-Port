@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:billets/thorium"
+    }
+  ],
+  "result": {
+    "id": "hbm:nugget_th232",
+    "count": 6
+  }
+}

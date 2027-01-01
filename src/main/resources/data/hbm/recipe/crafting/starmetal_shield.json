@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/starmetal"
+    },
+    "A": {
+      "tag": "c:ingots/cobalt"
+    }
+  },
+  "pattern": [
+    "IAI",
+    "III",
+    " I "
+  ],
+  "result": {
+    "id": "hbm:starmetal_shield",
+    "count": 1
+  }
+}

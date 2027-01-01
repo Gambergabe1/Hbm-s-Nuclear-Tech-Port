@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dusts/iron"
+    },
+    {
+      "tag": "c:dusts/copper"
+    },
+    {
+      "tag": "c:dusts/lithium"
+    },
+    {
+      "tag": "c:dusts/tungsten"
+    },
+    {
+      "tag": "c:dusts/uranium"
+    }
+  ],
+  "result": {
+    "id": "hbm:powder_meteorite",
+    "count": 5
+  }
+}

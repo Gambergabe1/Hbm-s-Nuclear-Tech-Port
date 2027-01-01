@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:billets/technetium99"
+    },
+    {
+      "tag": "c:billets/technetium99"
+    },
+    {
+      "tag": "c:billets/technetium99"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_technetium",
+    "count": 2
+  }
+}

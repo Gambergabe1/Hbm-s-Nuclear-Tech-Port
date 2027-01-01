@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "hbm:gun_immolator_ammo"
+    },
+    "S": {
+      "item": "hbm:pipes_steel"
+    },
+    "P": {
+      "tag": "c:plates/copper"
+    }
+  },
+  "pattern": [
+    "FSF",
+    "FPF",
+    "FPF"
+  ],
+  "result": {
+    "id": "hbm:turret_flamer_ammo",
+    "count": 1
+  }
+}

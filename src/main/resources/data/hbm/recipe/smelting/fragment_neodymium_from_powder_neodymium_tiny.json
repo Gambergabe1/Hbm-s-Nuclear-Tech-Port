@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "hbm:powder_neodymium_tiny"
+  },
+  "result": {
+    "id": "hbm:fragment_neodymium",
+    "count": 1
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

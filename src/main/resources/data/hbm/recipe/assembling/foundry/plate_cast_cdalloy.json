@@ -1,0 +1,14 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/cd_alloy",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "hbm:plate_cast_cdalloy",
+    "count": 1
+  },
+  "duration": 100
+}

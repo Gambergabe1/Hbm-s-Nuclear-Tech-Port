@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "I": {
+      "item": "hbm:plate_kevlar"
+    },
+    "G": {
+      "tag": "c:glass_panes"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "IGI"
+  ],
+  "result": {
+    "id": "hbm:security_helmet",
+    "count": 1
+  }
+}

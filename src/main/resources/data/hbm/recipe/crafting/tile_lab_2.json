@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:brick"
+    },
+    "B": {
+      "tag": "c:ingots/asbestos"
+    }
+  },
+  "pattern": [
+    "CBC",
+    "CBC",
+    "CBC"
+  ],
+  "result": {
+    "id": "hbm:tile_lab",
+    "count": 4
+  }
+}

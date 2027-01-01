@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:bricks/normal"
+    }
+  },
+  "pattern": [
+    "BB"
+  ],
+  "result": {
+    "id": "hbm:plate_polymer",
+    "count": 4
+  }
+}

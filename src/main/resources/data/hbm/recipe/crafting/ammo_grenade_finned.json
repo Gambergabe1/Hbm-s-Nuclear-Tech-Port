@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:feather"
+    },
+    "R": {
+      "item": "hbm:ammo_grenade"
+    }
+  },
+  "pattern": [
+    "G",
+    "R"
+  ],
+  "result": {
+    "id": "hbm:ammo_grenade_finned",
+    "count": 1
+  }
+}

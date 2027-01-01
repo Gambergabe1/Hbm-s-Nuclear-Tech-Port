@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "tag": "c:billets/polonium"
+    },
+    "H": {
+      "item": "hbm:heart_booster"
+    },
+    "M": {
+      "item": "hbm:ingot_euphemium"
+    },
+    "C": {
+      "item": "hbm:coin_worm"
+    }
+  },
+  "pattern": [
+    "GHG",
+    "MCM",
+    "GHG"
+  ],
+  "result": {
+    "id": "hbm:heart_fab",
+    "count": 1
+  }
+}

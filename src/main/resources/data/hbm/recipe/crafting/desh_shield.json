@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/desh"
+    },
+    "A": {
+      "tag": "c:ingots/polymer"
+    }
+  },
+  "pattern": [
+    "IAI",
+    "III",
+    " I "
+  ],
+  "result": {
+    "id": "hbm:desh_shield",
+    "count": 1
+  }
+}

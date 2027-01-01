@@ -1,0 +1,13 @@
+{
+  "type": "hbm:pressing",
+  "ingredient": {
+    "tag": "c:ingots/steel"
+  },
+  "stamp": {
+    "tag": "hbm:stamps/wire"
+  },
+  "result": {
+    "id": "hbm:wire_steel",
+    "count": 8
+  }
+}

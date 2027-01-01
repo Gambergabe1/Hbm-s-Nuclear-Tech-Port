@@ -1,0 +1,15 @@
+{
+  "type": "hbm:alloying",
+  "ingredients": [
+    {
+      "tag": "c:ingots/tungsten"
+    },
+    {
+      "item": "minecraft:coal"
+    }
+  ],
+  "result": {
+    "id": "hbm:neutron_reflector",
+    "count": 2
+  }
+}

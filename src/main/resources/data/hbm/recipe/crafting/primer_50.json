@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/aluminium"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    }
+  },
+  "pattern": [
+    "P",
+    "R"
+  ],
+  "result": {
+    "id": "hbm:primer_50",
+    "count": 1
+  }
+}

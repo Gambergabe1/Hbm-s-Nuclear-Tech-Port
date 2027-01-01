@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Z": {
+      "tag": "c:ingots/zirconium"
+    },
+    "C": {
+      "item": "hbm:catalyst_clay"
+    },
+    "F": {
+      "item": "hbm:gas_mask_filter"
+    }
+  },
+  "pattern": [
+    "ZCZ",
+    "CFC",
+    "ZCZ"
+  ],
+  "result": {
+    "id": "hbm:gas_mask_filter_combo",
+    "count": 1
+  }
+}

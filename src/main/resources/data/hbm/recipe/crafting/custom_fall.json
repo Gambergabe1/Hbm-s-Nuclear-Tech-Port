@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "hbm:ingots/any_rubber"
+    },
+    "P": {
+      "tag": "c:plates/saturnite"
+    },
+    "C": {
+      "item": "hbm:circuit_advanced"
+    },
+    "H": {
+      "item": "hbm:hull_small_steel"
+    },
+    "W": {
+      "item": "hbm:coil_copper"
+    }
+  },
+  "pattern": [
+    "IIP",
+    "CHW",
+    "IIP"
+  ],
+  "result": {
+    "id": "hbm:custom_fall",
+    "count": 1
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:concrete_smooth"
+    },
+    {
+      "item": "hbm:concrete_smooth"
+    },
+    {
+      "item": "hbm:concrete_smooth"
+    },
+    {
+      "item": "hbm:concrete_smooth"
+    },
+    {
+      "item": "hbm:concrete_smooth"
+    },
+    {
+      "item": "hbm:concrete_smooth"
+    },
+    {
+      "item": "hbm:concrete_smooth"
+    },
+    {
+      "item": "hbm:concrete_smooth"
+    },
+    {
+      "tag": "c:dyes/purple"
+    }
+  ],
+  "result": {
+    "id": "hbm:concrete_purple",
+    "count": 8
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:plates/gold"
+    },
+    "B": {
+      "item": "hbm:circuit_vacuum_tube"
+    },
+    "C": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "A",
+    "B",
+    "C"
+  ],
+  "result": {
+    "id": "hbm:gas_sensor",
+    "count": 1
+  }
+}

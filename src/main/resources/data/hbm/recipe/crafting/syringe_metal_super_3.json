@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "item": "hbm:bottle_cherry"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "S": {
+      "item": "hbm:syringe_metal_stimpak"
+    },
+    "L": {
+      "tag": "hbm:ingots/any_rubber"
+    }
+  },
+  "pattern": [
+    " N ",
+    "PSP",
+    "L L"
+  ],
+  "result": {
+    "id": "hbm:syringe_metal_super",
+    "count": 1
+  }
+}

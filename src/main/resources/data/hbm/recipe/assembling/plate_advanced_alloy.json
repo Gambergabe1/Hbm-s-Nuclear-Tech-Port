@@ -1,0 +1,14 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/advanced_alloy",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "hbm:plate_advanced_alloy",
+    "count": 2
+  },
+  "duration": 30
+}

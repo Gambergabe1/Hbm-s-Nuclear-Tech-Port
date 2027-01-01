@@ -1,5 +1,6 @@
 package com.hbm.bootstrap;
 
+import com.hbm.registry.HbmDataMaps;
 import com.hbm.HbmNuclearTech;
 import com.hbm.client.HbmClientEvents;
 import com.hbm.client.HbmClientInput;
@@ -25,6 +26,7 @@ public final class HbmBootstrap {
         modEventBus.addListener(HbmEntityEvents::registerAttributes);
         modEventBus.addListener(HbmEntityEvents::registerSpawnPlacements);
         modEventBus.addListener(HbmNetwork::register);
+        modEventBus.addListener(HbmDataMaps::register);
         NeoForge.EVENT_BUS.addListener(HbmNetworkEvents::onPlayerLoggedIn);
         NeoForge.EVENT_BUS.addListener(HbmNetworkEvents::onPlayerRespawn);
         NeoForge.EVENT_BUS.addListener(HbmNetworkEvents::onStartTracking);
@@ -41,6 +43,7 @@ public final class HbmBootstrap {
             modEventBus.addListener(HbmClientEvents::registerClientExtensions);
             modEventBus.addListener(HbmClientEvents::registerItemColors);
             modEventBus.addListener(HbmClientEvents::registerAdditionalModels);
+            modEventBus.addListener(HbmClientEvents::registerReloadListeners);
             modEventBus.addListener(HbmClientEvents::clientSetup);
             NeoForge.EVENT_BUS.addListener(HbmClientInput::onClientTick);
             NeoForge.EVENT_BUS.addListener(HbmClientEvents::onClientLogout);

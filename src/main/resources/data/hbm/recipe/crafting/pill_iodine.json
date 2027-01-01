@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:dusts/iodine"
+    },
+    "F": {
+      "tag": "c:dusts/fluorite"
+    }
+  },
+  "pattern": [
+    "IF"
+  ],
+  "result": {
+    "id": "hbm:pill_iodine",
+    "count": 8
+  }
+}

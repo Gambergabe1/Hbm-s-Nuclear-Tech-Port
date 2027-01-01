@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:dusts/aluminium"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "G": {
+      "tag": "c:glass_panes"
+    },
+    "T": {
+      "item": "hbm:circuit_vacuum_tube"
+    }
+  },
+  "pattern": [
+    " A ",
+    "SGS",
+    " T "
+  ],
+  "result": {
+    "id": "hbm:circuit_crt_tube",
+    "count": 4
+  }
+}

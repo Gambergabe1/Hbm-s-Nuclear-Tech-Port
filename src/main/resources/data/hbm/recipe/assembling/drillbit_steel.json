@@ -1,0 +1,18 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/steel",
+      "count": 12
+    },
+    {
+      "tag": "c:ingots/tungsten",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:drillbit_steel",
+    "count": 1
+  },
+  "duration": 200
+}

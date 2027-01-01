@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "hbm:coil_copper"
+    },
+    "P": {
+      "tag": "c:plates/lead"
+    },
+    "G": {
+      "item": "hbm:circuit_controller"
+    },
+    "M": {
+      "item": "hbm:magnetron"
+    },
+    "I": {
+      "tag": "c:ingots/tungsten"
+    },
+    "F": {
+      "item": "hbm:mechanism_special"
+    }
+  },
+  "pattern": [
+    "CPG",
+    "CMF",
+    "CPI"
+  ],
+  "result": {
+    "id": "hbm:gun_emp",
+    "count": 1
+  }
+}

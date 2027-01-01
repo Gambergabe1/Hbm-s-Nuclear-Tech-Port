@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "hbm:ducttape"
+    },
+    "K": {
+      "tag": "c:ingots/ghiorsium336"
+    },
+    "S": {
+      "item": "hbm:insert_kevlar"
+    }
+  },
+  "pattern": [
+    "PKP",
+    "KSK",
+    "PKP"
+  ],
+  "result": {
+    "id": "hbm:insert_ghiorsium",
+    "count": 1
+  }
+}

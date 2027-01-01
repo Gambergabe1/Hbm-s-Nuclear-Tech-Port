@@ -1,0 +1,34 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:pipes/aluminium",
+      "count": 2
+    },
+    {
+      "tag": "c:shells/aluminium",
+      "count": 2
+    },
+    {
+      "tag": "c:plates/titanium",
+      "count": 8
+    },
+    {
+      "tag": "hbm:ingots/any_plastic",
+      "count": 8
+    },
+    {
+      "item": "hbm:rocket_fuel",
+      "count": 8
+    },
+    {
+      "item": "hbm:circuit_basic",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:missile_assembly",
+    "count": 1
+  },
+  "duration": 200
+}

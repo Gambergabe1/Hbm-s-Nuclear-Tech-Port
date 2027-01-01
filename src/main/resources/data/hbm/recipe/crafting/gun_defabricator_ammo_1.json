@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "C": {
+      "item": "hbm:coil_copper"
+    },
+    "D": {
+      "tag": "c:dusts/lithium"
+    }
+  },
+  "pattern": [
+    "PCP",
+    "DDD",
+    "PCP"
+  ],
+  "result": {
+    "id": "hbm:gun_defabricator_ammo",
+    "count": 16
+  }
+}

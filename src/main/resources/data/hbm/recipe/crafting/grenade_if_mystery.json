@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "hbm:grenade_if_generic"
+    },
+    "A": {
+      "item": "hbm:powder_magic"
+    },
+    "B": {
+      "item": "hbm:powder_cloud"
+    }
+  },
+  "pattern": [
+    " A ",
+    "BGB",
+    " A "
+  ],
+  "result": {
+    "id": "hbm:grenade_if_mystery",
+    "count": 1
+  }
+}

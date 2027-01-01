@@ -1,0 +1,14 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/copper",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:shell_copper",
+    "count": 1
+  },
+  "duration": 100
+}

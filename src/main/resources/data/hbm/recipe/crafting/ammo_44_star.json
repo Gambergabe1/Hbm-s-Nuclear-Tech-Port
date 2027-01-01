@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "hbm:ammo_44_du"
+    },
+    "A": {
+      "tag": "c:ingots/starmetal"
+    }
+  },
+  "pattern": [
+    " B ",
+    "BAB",
+    " B "
+  ],
+  "result": {
+    "id": "hbm:ammo_44_star",
+    "count": 4
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": {
+      "tag": "c:ingots/tc_alloy"
+    },
+    "C": {
+      "item": "hbm:concrete"
+    },
+    "N": {
+      "tag": "c:storage_blocks/saltpeter"
+    }
+  },
+  "pattern": [
+    "TCT",
+    "CNC",
+    "TCT"
+  ],
+  "result": {
+    "id": "hbm:block_niter_reinforced",
+    "count": 1
+  }
+}

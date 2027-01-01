@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "hbm:pellet_canister"
+    },
+    "R": {
+      "item": "hbm:ammo_rocket"
+    }
+  },
+  "pattern": [
+    "G",
+    "R"
+  ],
+  "result": {
+    "id": "hbm:ammo_rocket_canister",
+    "count": 1
+  }
+}

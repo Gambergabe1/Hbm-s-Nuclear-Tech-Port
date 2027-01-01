@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "hbm:ingots/any_rubber"
+    },
+    "L": {
+      "item": "hbm:plate_desh"
+    },
+    "W": {
+      "item": "hbm:wire_tungsten"
+    },
+    "F": {
+      "item": "hbm:gun_fatman"
+    }
+  },
+  "pattern": [
+    "LLL",
+    "WFW",
+    "SSS"
+  ],
+  "result": {
+    "id": "hbm:gun_proto",
+    "count": 1
+  }
+}

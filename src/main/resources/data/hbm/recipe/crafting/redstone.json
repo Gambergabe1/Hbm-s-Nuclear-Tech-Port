@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:redstone_depleted"
+    },
+    {
+      "item": "hbm:redstone_depleted"
+    }
+  ],
+  "result": {
+    "id": "minecraft:redstone",
+    "count": 1
+  }
+}

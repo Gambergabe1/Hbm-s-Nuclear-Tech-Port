@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/schrabidate"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_schrabidate",
+    "count": 9
+  }
+}

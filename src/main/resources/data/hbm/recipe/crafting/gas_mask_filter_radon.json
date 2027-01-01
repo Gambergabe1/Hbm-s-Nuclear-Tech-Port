@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Z": {
+      "item": "hbm:nugget_verticium"
+    },
+    "N": {
+      "item": "hbm:powder_radspice"
+    },
+    "C": {
+      "item": "hbm:insert_xsapi"
+    },
+    "F": {
+      "item": "hbm:gas_mask_filter_combo"
+    }
+  },
+  "pattern": [
+    "ZCZ",
+    "NFN",
+    "ZCZ"
+  ],
+  "result": {
+    "id": "hbm:gas_mask_filter_radon",
+    "count": 1
+  }
+}

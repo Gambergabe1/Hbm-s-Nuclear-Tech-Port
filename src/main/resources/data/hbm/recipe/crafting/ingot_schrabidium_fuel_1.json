@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/schrabidium"
+    },
+    {
+      "tag": "c:ingots/neptunium"
+    },
+    {
+      "tag": "c:ingots/beryllium"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_schrabidium_fuel",
+    "count": 3
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "I": {
+      "tag": "c:ingots/steel"
+    }
+  },
+  "pattern": [
+    "P P",
+    "P P",
+    "III"
+  ],
+  "result": {
+    "id": "hbm:pedestal_steel",
+    "count": 1
+  }
+}

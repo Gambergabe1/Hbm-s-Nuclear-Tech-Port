@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/combine_steel"
+    },
+    "A": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "pattern": [
+    "IAI",
+    "III",
+    " I "
+  ],
+  "result": {
+    "id": "hbm:cmb_shield",
+    "count": 1
+  }
+}

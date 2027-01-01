@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "T": {
+      "item": "minecraft:tnt"
+    },
+    "I": {
+      "tag": "c:plates/aluminium"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    }
+  },
+  "pattern": [
+    "SS ",
+    "STI",
+    " IR"
+  ],
+  "result": {
+    "id": "hbm:gun_stinger_ammo",
+    "count": 4
+  }
+}

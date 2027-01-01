@@ -1,0 +1,15 @@
+{
+  "type": "hbm:alloying",
+  "ingredients": [
+    {
+      "item": "hbm:meteorite_sword_hardened"
+    },
+    {
+      "tag": "c:ingots/cobalt"
+    }
+  ],
+  "result": {
+    "id": "hbm:meteorite_sword_alloyed",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "hbm:ammo_9mm"
+    },
+    "A": {
+      "tag": "c:ingots/uranium238"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "BAB",
+    "BBB"
+  ],
+  "result": {
+    "id": "hbm:ammo_9mm_du",
+    "count": 8
+  }
+}

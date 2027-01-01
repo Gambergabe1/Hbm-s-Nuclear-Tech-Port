@@ -1,0 +1,13 @@
+{
+  "type": "hbm:pressing",
+  "ingredient": {
+    "tag": "c:ingots/titanium"
+  },
+  "stamp": {
+    "tag": "hbm:stamps/plate"
+  },
+  "result": {
+    "id": "hbm:plate_titanium",
+    "count": 1
+  }
+}

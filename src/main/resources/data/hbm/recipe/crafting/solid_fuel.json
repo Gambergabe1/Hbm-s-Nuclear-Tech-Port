@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:block_solid_fuel"
+    }
+  ],
+  "result": {
+    "id": "hbm:solid_fuel",
+    "count": 9
+  }
+}

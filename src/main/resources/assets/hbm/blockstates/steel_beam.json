@@ -1,14 +1,19 @@
 {
-	"forge_marker": 1,
-	"defaults": {
-		"textures": {},
-		"model": "hbm:beam.obj"
-	},
-	"variants": {
-		"facing=north": [{}],
-		"facing=south": [{ "y": 180 }],
-		"facing=west": [{ "y": 270 }],
-		"facing=east": [{ "y": 90 }],
-		"inventory": [{ "transform": "forge:default-block" }]
-	}
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/steel_beam"
+    },
+    "facing=south": {
+      "model": "hbm:block/steel_beam",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "hbm:block/steel_beam",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "hbm:block/steel_beam",
+      "y": 90
+    }
+  }
 }

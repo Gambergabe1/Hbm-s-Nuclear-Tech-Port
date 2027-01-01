@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:shells/steel",
+      "count": 3
+    },
+    {
+      "item": "hbm:plate_desh",
+      "count": 4
+    },
+    {
+      "item": "hbm:circuit_advanced",
+      "count": 4
+    },
+    {
+      "item": "hbm:glass_quartz",
+      "count": 8
+    }
+  ],
+  "result": {
+    "id": "hbm:sat_head_mapper",
+    "count": 1
+  },
+  "duration": 400
+}

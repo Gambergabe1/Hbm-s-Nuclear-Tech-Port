@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/titanium",
+      "count": 5
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 3
+    },
+    {
+      "item": "hbm:ball_dynamite",
+      "count": 2
+    },
+    {
+      "item": "hbm:circuit_chip",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:warhead_generic_small",
+    "count": 1
+  },
+  "duration": 100
+}

@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/lead",
+      "count": 3
+    },
+    {
+      "tag": "c:plates/advanced_alloy",
+      "count": 1
+    },
+    {
+      "item": "hbm:coil_advanced_torus",
+      "count": 1
+    },
+    {
+      "item": "hbm:gun_xvl1456_ammo",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:grenade_tau",
+    "count": 2
+  },
+  "duration": 300
+}

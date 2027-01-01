@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:ams_catalyst_blank"
+    },
+    {
+      "item": "hbm:rune_hagalaz"
+    },
+    {
+      "item": "hbm:rune_hagalaz"
+    },
+    {
+      "item": "hbm:rune_hagalaz"
+    },
+    {
+      "item": "hbm:rune_hagalaz"
+    },
+    {
+      "tag": "c:dusts/strontium"
+    },
+    {
+      "tag": "c:dusts/strontium"
+    },
+    {
+      "tag": "c:dusts/strontium"
+    },
+    {
+      "tag": "c:dusts/strontium"
+    }
+  ],
+  "result": {
+    "id": "hbm:ams_catalyst_strontium",
+    "count": 1
+  }
+}

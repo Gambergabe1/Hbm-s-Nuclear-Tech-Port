@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": {
+      "item": "hbm:cladding_ghiorsium"
+    },
+    "P": {
+      "item": "hbm:plate_euphemium"
+    },
+    "D": {
+      "item": "hbm:ducttape"
+    }
+  },
+  "pattern": [
+    "DPD",
+    "PRP",
+    "DPD"
+  ],
+  "result": {
+    "id": "hbm:cladding_euphemium",
+    "count": 1
+  }
+}

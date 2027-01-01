@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": {
+      "tag": "c:dusts/tennessine"
+    },
+    "E": {
+      "tag": "c:ingots/euphemium"
+    }
+  },
+  "pattern": [
+    "TET",
+    "ETE",
+    "TET"
+  ],
+  "result": {
+    "id": "hbm:ams_catalyst_blank",
+    "count": 1
+  }
+}

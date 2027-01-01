@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "tag": "c:nuggets/gold"
+    },
+    "B": {
+      "tag": "c:billets/uranium238"
+    },
+    "P": {
+      "tag": "c:plates/lead"
+    },
+    "C": {
+      "item": "hbm:thermo_element"
+    }
+  },
+  "pattern": [
+    "NBN",
+    "PCP",
+    "NBN"
+  ],
+  "result": {
+    "id": "hbm:battery_sc_uranium",
+    "count": 1
+  }
+}

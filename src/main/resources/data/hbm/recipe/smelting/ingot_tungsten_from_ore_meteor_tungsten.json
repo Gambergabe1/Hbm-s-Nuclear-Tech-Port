@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "hbm:ore_meteor_tungsten"
+  },
+  "result": {
+    "id": "hbm:ingot_tungsten",
+    "count": 3
+  },
+  "experience": 12.0,
+  "cookingtime": 200
+}

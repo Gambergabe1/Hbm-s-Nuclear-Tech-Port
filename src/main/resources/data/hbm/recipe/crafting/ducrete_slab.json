@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "hbm:ducrete"
+    }
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "id": "hbm:ducrete_slab",
+    "count": 6
+  }
+}

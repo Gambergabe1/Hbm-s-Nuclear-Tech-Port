@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "hbm:folly_bullet"
+    },
+    "M": {
+      "item": "hbm:powder_magic"
+    },
+    "E": {
+      "item": "hbm:powder_power"
+    },
+    "S": {
+      "item": "hbm:folly_shell"
+    }
+  },
+  "pattern": [
+    " B ",
+    "MEM",
+    " S "
+  ],
+  "result": {
+    "id": "hbm:ammo_folly",
+    "count": 1
+  }
+}

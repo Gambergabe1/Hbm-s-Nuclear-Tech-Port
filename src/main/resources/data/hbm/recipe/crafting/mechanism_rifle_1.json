@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "C": {
+      "tag": "c:ingots/copper"
+    },
+    "A": {
+      "tag": "c:ingots/aluminium"
+    },
+    "M": {
+      "item": "hbm:mechanism_revolver_1"
+    }
+  },
+  "pattern": [
+    "ICI",
+    "CMA",
+    "IAM"
+  ],
+  "result": {
+    "id": "hbm:mechanism_rifle_1",
+    "count": 1
+  }
+}

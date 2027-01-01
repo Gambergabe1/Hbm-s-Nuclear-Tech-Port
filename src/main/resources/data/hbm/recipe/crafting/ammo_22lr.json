@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:clip_uzi"
+    }
+  ],
+  "result": {
+    "id": "hbm:ammo_22lr",
+    "count": 32
+  }
+}

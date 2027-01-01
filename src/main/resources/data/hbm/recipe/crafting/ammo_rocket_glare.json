@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:redstone"
+    },
+    "R": {
+      "item": "hbm:ammo_rocket"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "GRG",
+    "GGG"
+  ],
+  "result": {
+    "id": "hbm:ammo_rocket_glare",
+    "count": 1
+  }
+}

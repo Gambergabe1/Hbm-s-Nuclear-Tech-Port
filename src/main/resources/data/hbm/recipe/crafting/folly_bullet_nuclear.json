@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "item": "hbm:ammo_nuke"
+    },
+    "U": {
+      "tag": "c:ingots/iron"
+    },
+    "T": {
+      "tag": "c:storage_blocks/tungsten"
+    }
+  },
+  "pattern": [
+    " N ",
+    "UTU",
+    "UTU"
+  ],
+  "result": {
+    "id": "hbm:folly_bullet_nuclear",
+    "count": 1
+  }
+}

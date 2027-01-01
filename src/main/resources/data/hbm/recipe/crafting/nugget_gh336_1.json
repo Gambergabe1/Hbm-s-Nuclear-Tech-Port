@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:billets/ghiorsium336"
+    }
+  ],
+  "result": {
+    "id": "hbm:nugget_gh336",
+    "count": 6
+  }
+}

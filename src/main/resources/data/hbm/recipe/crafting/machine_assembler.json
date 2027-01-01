@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "tag": "c:glass_panes"
+    },
+    "M": {
+      "item": "hbm:motor"
+    },
+    "C": {
+      "item": "hbm:circuit_vacuum_tube"
+    },
+    "I": {
+      "tag": "c:storage_blocks/copper"
+    },
+    "S": {
+      "tag": "c:storage_blocks/steel"
+    }
+  },
+  "pattern": [
+    "WWW",
+    "MCM",
+    "ISI"
+  ],
+  "result": {
+    "id": "hbm:machine_assembler",
+    "count": 1
+  }
+}

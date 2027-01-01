@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:plates/copper"
+    },
+    "D": {
+      "item": "hbm:ducttape"
+    },
+    "I": {
+      "item": "hbm:plate_polymer"
+    },
+    "S": {
+      "item": "hbm:pads_slime"
+    }
+  },
+  "pattern": [
+    "CDC",
+    "ISI",
+    "CDC"
+  ],
+  "result": {
+    "id": "hbm:pads_static",
+    "count": 1
+  }
+}

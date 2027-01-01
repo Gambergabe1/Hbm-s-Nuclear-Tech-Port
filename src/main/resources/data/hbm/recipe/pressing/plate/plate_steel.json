@@ -1,0 +1,13 @@
+{
+  "type": "hbm:pressing",
+  "ingredient": {
+    "tag": "c:ingots/steel"
+  },
+  "stamp": {
+    "tag": "hbm:stamps/plate"
+  },
+  "result": {
+    "id": "hbm:plate_steel",
+    "count": 1
+  }
+}

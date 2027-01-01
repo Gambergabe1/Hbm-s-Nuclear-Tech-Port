@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "tag": "c:nuggets/technetium99"
+    },
+    "B": {
+      "tag": "c:billets/polonium"
+    },
+    "P": {
+      "tag": "hbm:ingots/any_plastic"
+    },
+    "C": {
+      "item": "hbm:battery_sc_plutonium"
+    }
+  },
+  "pattern": [
+    "NBN",
+    "PCP",
+    "NBN"
+  ],
+  "result": {
+    "id": "hbm:battery_sc_polonium",
+    "count": 1
+  }
+}

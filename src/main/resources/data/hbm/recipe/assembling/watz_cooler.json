@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:cast_plates/steel",
+      "count": 2
+    },
+    {
+      "tag": "c:cast_plates/copper",
+      "count": 4
+    },
+    {
+      "tag": "c:ingots/rubber",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:watz_cooler",
+    "count": 3
+  },
+  "duration": 200
+}

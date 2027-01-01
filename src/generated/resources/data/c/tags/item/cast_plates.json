@@ -1,0 +1,21 @@
+{
+  "values": [
+    "#c:cast_plates/advanced_alloy",
+    "#c:cast_plates/aluminium",
+    "#c:cast_plates/cd_alloy",
+    "#c:cast_plates/combine_steel",
+    "#c:cast_plates/copper",
+    "#c:cast_plates/desh",
+    "#c:cast_plates/gold",
+    "#c:cast_plates/iron",
+    "#c:cast_plates/lead",
+    "#c:cast_plates/osmiridium",
+    "#c:cast_plates/saturnite",
+    "#c:cast_plates/schrabidium",
+    "#c:cast_plates/steel",
+    "#c:cast_plates/tc_alloy",
+    "#c:cast_plates/titanium",
+    "#c:cast_plates/tungsten",
+    "#c:cast_plates/zirconium"
+  ]
+}

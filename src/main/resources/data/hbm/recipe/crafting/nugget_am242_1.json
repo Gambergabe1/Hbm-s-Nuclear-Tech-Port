@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:billets/americium242"
+    }
+  ],
+  "result": {
+    "id": "hbm:nugget_am242",
+    "count": 6
+  }
+}

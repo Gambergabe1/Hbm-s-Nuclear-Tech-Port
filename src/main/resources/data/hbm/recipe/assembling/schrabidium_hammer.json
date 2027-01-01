@@ -1,0 +1,58 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/schrabidium",
+      "count": 35
+    },
+    {
+      "item": "hbm:billet_yharonite",
+      "count": 64
+    },
+    {
+      "item": "hbm:billet_yharonite",
+      "count": 64
+    },
+    {
+      "item": "hbm:coin_ufo",
+      "count": 1
+    },
+    {
+      "item": "hbm:fragment_meteorite",
+      "count": 64
+    },
+    {
+      "item": "hbm:fragment_meteorite",
+      "count": 64
+    },
+    {
+      "item": "hbm:fragment_meteorite",
+      "count": 64
+    },
+    {
+      "item": "hbm:fragment_meteorite",
+      "count": 64
+    },
+    {
+      "item": "hbm:fragment_meteorite",
+      "count": 64
+    },
+    {
+      "item": "hbm:fragment_meteorite",
+      "count": 64
+    },
+    {
+      "item": "hbm:fragment_meteorite",
+      "count": 64
+    },
+    {
+      "item": "hbm:fragment_meteorite",
+      "count": 64
+    }
+  ],
+  "result": {
+    "id": "hbm:schrabidium_hammer",
+    "count": 1
+  },
+  "duration": 1000
+}

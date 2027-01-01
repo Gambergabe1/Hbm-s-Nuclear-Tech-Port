@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": {
+      "tag": "hbm:ingots/any_hard_plastic"
+    },
+    "S": {
+      "tag": "c:dense_wires/bscco"
+    },
+    "I": {
+      "item": "hbm:pellet_charged"
+    },
+    "W": {
+      "tag": "c:wires/copper"
+    }
+  },
+  "pattern": [
+    "HHH",
+    "SIS",
+    "WWW"
+  ],
+  "result": {
+    "id": "hbm:circuit_chip_quantum",
+    "count": 1
+  }
+}

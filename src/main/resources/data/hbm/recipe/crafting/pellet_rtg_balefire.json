@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:egg_balefire"
+    },
+    {
+      "item": "hbm:egg_balefire"
+    },
+    {
+      "item": "hbm:egg_balefire"
+    },
+    {
+      "tag": "c:plates/iron"
+    }
+  ],
+  "result": {
+    "id": "hbm:pellet_rtg_balefire",
+    "count": 1
+  }
+}

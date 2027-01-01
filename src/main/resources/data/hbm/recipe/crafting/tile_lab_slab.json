@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "hbm:tile_lab"
+    }
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "id": "hbm:tile_lab_slab",
+    "count": 6
+  }
+}

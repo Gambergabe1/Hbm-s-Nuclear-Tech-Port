@@ -1,0 +1,13 @@
+{
+  "type": "hbm:pressing",
+  "ingredient": {
+    "tag": "c:ingots/tungsten"
+  },
+  "stamp": {
+    "tag": "hbm:stamps/wire"
+  },
+  "result": {
+    "id": "hbm:wire_tungsten",
+    "count": 8
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "hbm:pellet_cluster"
+    },
+    "I": {
+      "tag": "c:ingots/plutonium239"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "PIP",
+    "PPP"
+  ],
+  "result": {
+    "id": "hbm:ammo_nuke_tots",
+    "count": 1
+  }
+}

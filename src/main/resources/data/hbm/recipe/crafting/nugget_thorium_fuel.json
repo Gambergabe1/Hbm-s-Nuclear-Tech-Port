@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:nuggets/uranium233"
+    },
+    {
+      "tag": "c:nuggets/thorium"
+    },
+    {
+      "tag": "c:nuggets/thorium"
+    },
+    {
+      "tag": "c:nuggets/thorium"
+    },
+    {
+      "tag": "c:nuggets/thorium"
+    },
+    {
+      "tag": "c:nuggets/thorium"
+    }
+  ],
+  "result": {
+    "id": "hbm:nugget_thorium_fuel",
+    "count": 6
+  }
+}

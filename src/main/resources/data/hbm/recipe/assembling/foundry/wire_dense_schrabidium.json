@@ -1,0 +1,14 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/schrabidium",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:wire_dense_schrabidium",
+    "count": 1
+  },
+  "duration": 50
+}

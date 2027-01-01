@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "minecraft:iron_sword"
+    },
+    "D": {
+      "item": "hbm:ducttape"
+    },
+    "W": {
+      "item": "hbm:wrench"
+    }
+  },
+  "pattern": [
+    "S",
+    "D",
+    "W"
+  ],
+  "result": {
+    "id": "hbm:wrench_flipped",
+    "count": 1
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "M": {
+      "item": "hbm:mechanism_rifle_1"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "W": {
+      "item": "hbm:wire_tungsten"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    }
+  },
+  "pattern": [
+    "PPM",
+    "SWL"
+  ],
+  "result": {
+    "id": "hbm:gun_ks23",
+    "count": 1
+  }
+}

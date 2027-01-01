@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dusts/cobalt60"
+    }
+  ],
+  "result": {
+    "id": "hbm:powder_co60_tiny",
+    "count": 9
+  }
+}

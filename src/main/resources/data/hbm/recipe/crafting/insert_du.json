@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "hbm:ducttape"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "S": {
+      "tag": "c:storage_blocks/uranium238"
+    }
+  },
+  "pattern": [
+    "DPD",
+    "PSP",
+    "DPD"
+  ],
+  "result": {
+    "id": "hbm:insert_du",
+    "count": 1
+  }
+}

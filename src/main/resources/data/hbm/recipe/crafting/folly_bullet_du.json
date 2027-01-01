@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "U": {
+      "tag": "c:storage_blocks/uranium238"
+    },
+    "D": {
+      "tag": "c:storage_blocks/desh"
+    },
+    "T": {
+      "tag": "c:storage_blocks/tungsten"
+    }
+  },
+  "pattern": [
+    " U ",
+    "UDU",
+    "UTU"
+  ],
+  "result": {
+    "id": "hbm:folly_bullet_du",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "tag": "c:nuggets/gold198"
+    },
+    "I": {
+      "item": "hbm:ink"
+    },
+    "G": {
+      "tag": "c:gems/volcanic"
+    }
+  },
+  "pattern": [
+    "NIN",
+    "IGI",
+    "NIN"
+  ],
+  "result": {
+    "id": "hbm:black_diamond",
+    "count": 1
+  }
+}

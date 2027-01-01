@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:plates/iron"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    },
+    "R": {
+      "item": "hbm:wire_aluminum"
+    },
+    "M": {
+      "item": "hbm:mechanism_revolver_1"
+    }
+  },
+  "pattern": [
+    "SSM",
+    " RW"
+  ],
+  "result": {
+    "id": "hbm:gun_revolver_iron",
+    "count": 1
+  }
+}

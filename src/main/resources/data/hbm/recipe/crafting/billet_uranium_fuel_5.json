@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/uranium_fuel"
+    },
+    {
+      "tag": "c:ingots/uranium_fuel"
+    }
+  ],
+  "result": {
+    "id": "hbm:billet_uranium_fuel",
+    "count": 3
+  }
+}

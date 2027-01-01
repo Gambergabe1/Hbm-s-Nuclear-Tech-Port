@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:ingot_radspice",
+      "count": 32
+    },
+    {
+      "item": "hbm:powder_chlorophyte",
+      "count": 24
+    },
+    {
+      "item": "hbm:powder_balefire",
+      "count": 24
+    },
+    {
+      "tag": "c:ingots/verticium",
+      "count": 16
+    },
+    {
+      "tag": "c:nuggets/arsenic",
+      "count": 8
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_radspice_battery",
+    "count": 1
+  },
+  "duration": 3200
+}

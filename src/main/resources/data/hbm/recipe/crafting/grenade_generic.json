@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "R": {
+      "item": "hbm:wire_mingrade"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "T": {
+      "item": "minecraft:tnt"
+    }
+  },
+  "pattern": [
+    "RS ",
+    "ITI",
+    " I "
+  ],
+  "result": {
+    "id": "hbm:grenade_generic",
+    "count": 4
+  }
+}

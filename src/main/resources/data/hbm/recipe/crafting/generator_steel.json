@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "hbm:coil_gold_torus"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "R": {
+      "item": "hbm:rotor_steel"
+    }
+  },
+  "pattern": [
+    "RRR",
+    "CCC",
+    "SSS"
+  ],
+  "result": {
+    "id": "hbm:generator_steel",
+    "count": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "M": {
+      "item": "hbm:mechanism_rifle_2"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "B": {
+      "item": "hbm:bolt_durasteel"
+    }
+  },
+  "pattern": [
+    "SMS",
+    " PB",
+    " P "
+  ],
+  "result": {
+    "id": "hbm:gun_uzi",
+    "count": 1
+  }
+}

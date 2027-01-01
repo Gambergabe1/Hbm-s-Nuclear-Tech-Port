@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dusts/coal"
+    }
+  ],
+  "result": {
+    "id": "hbm:powder_coal_tiny",
+    "count": 9
+  }
+}

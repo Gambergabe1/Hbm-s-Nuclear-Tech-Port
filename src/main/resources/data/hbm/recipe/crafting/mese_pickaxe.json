@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "hbm:blades_desh"
+    },
+    "D": {
+      "tag": "c:dusts/dineutronium"
+    },
+    "A": {
+      "item": "hbm:plate_paa"
+    },
+    "P": {
+      "item": "hbm:chlorophyte_pickaxe"
+    },
+    "F": {
+      "item": "hbm:shimmer_handle"
+    }
+  },
+  "pattern": [
+    " SD",
+    "APS",
+    "FA "
+  ],
+  "result": {
+    "id": "hbm:mese_pickaxe",
+    "count": 1
+  }
+}

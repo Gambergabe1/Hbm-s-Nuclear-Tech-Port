@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_dual_thorium_fuel_depleted"
+    }
+  ],
+  "result": {
+    "id": "hbm:waste_thorium_hot",
+    "count": 2
+  }
+}

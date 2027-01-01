@@ -1,0 +1,13 @@
+{
+  "type": "hbm:pressing",
+  "ingredient": {
+    "item": "hbm:biomass"
+  },
+  "stamp": {
+    "tag": "hbm:stamps/flat"
+  },
+  "result": {
+    "id": "hbm:biomass_compressed",
+    "count": 1
+  }
+}

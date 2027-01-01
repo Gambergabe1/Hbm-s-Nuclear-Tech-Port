@@ -1,0 +1,18 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:plate_polymer",
+      "count": 1
+    },
+    {
+      "item": "hbm:gun_spark_ammo",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:clip_spark",
+    "count": 1
+  },
+  "duration": 40
+}

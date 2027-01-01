@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/meteor"
+    }
+  ],
+  "result": {
+    "id": "hbm:fragment_meteorite",
+    "count": 9
+  }
+}

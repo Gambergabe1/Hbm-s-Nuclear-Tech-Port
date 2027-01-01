@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/steel",
+      "count": 2
+    },
+    {
+      "tag": "c:ingots/dura_steel",
+      "count": 2
+    },
+    {
+      "tag": "c:bolts/dura_steel",
+      "count": 4
+    },
+    {
+      "tag": "c:plates/titanium",
+      "count": 6
+    }
+  ],
+  "result": {
+    "id": "hbm:drill_titanium",
+    "count": 1
+  },
+  "duration": 100
+}

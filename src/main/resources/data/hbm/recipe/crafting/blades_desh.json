@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "tag": "c:nuggets/schrabidium"
+    },
+    "P": {
+      "item": "hbm:plate_desh"
+    },
+    "B": {
+      "item": "hbm:blades_combine_steel"
+    }
+  },
+  "pattern": [
+    "NPN",
+    "PBP",
+    "NPN"
+  ],
+  "result": {
+    "id": "hbm:blades_desh",
+    "count": 1
+  }
+}

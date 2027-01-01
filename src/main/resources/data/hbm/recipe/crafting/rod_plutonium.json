@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_empty"
+    },
+    {
+      "tag": "c:nuggets/plutonium"
+    },
+    {
+      "tag": "c:nuggets/plutonium"
+    },
+    {
+      "tag": "c:nuggets/plutonium"
+    },
+    {
+      "tag": "c:nuggets/plutonium"
+    },
+    {
+      "tag": "c:nuggets/plutonium"
+    },
+    {
+      "tag": "c:nuggets/plutonium"
+    }
+  ],
+  "result": {
+    "id": "hbm:rod_plutonium",
+    "count": 1
+  }
+}

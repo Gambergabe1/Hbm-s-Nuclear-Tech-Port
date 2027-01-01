@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:nuggets/zirconium"
+    },
+    {
+      "tag": "c:nuggets/zirconium"
+    },
+    {
+      "tag": "c:nuggets/zirconium"
+    },
+    {
+      "tag": "c:nuggets/uranium"
+    },
+    {
+      "tag": "c:nuggets/plutonium241"
+    },
+    {
+      "tag": "hbm:nuggets/any_bismoid"
+    }
+  ],
+  "result": {
+    "id": "hbm:billet_zfb_bismuth",
+    "count": 1
+  }
+}

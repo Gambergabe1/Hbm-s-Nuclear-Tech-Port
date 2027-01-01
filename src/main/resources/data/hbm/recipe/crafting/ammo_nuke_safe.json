@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "N": {
+      "item": "hbm:ammo_nuke_low"
+    }
+  },
+  "pattern": [
+    "G",
+    "N"
+  ],
+  "result": {
+    "id": "hbm:ammo_nuke_safe",
+    "count": 1
+  }
+}

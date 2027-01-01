@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "W": {
+      "item": "hbm:wire_schrabidium"
+    },
+    "C": {
+      "item": "hbm:circuit_advanced"
+    },
+    "E": {
+      "tag": "c:ingots/euphemium"
+    }
+  },
+  "pattern": [
+    " W",
+    "SC",
+    "CE"
+  ],
+  "result": {
+    "id": "hbm:igniter",
+    "count": 1
+  }
+}

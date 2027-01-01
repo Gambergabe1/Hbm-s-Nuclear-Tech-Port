@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "item": "hbm:wire_dense_advancedalloy"
+    },
+    "G": {
+      "item": "hbm:wire_dense_gold"
+    }
+  },
+  "pattern": [
+    "WG",
+    "GW"
+  ],
+  "result": {
+    "id": "hbm:hadron_coil_gold",
+    "count": 1
+  }
+}

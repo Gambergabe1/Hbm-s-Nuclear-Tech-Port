@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/cobalt"
+    },
+    "A": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "pattern": [
+    "IAI",
+    "III",
+    " I "
+  ],
+  "result": {
+    "id": "hbm:cobalt_shield",
+    "count": 1
+  }
+}

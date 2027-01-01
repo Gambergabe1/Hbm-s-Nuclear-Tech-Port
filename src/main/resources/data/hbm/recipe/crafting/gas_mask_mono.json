@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "hbm:ingots/any_rubber"
+    },
+    "F": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    " P ",
+    "PPP",
+    " F "
+  ],
+  "result": {
+    "id": "hbm:gas_mask_mono",
+    "count": 1
+  }
+}

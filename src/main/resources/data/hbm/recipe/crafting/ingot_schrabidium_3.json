@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:billets/schrabidium"
+    },
+    {
+      "tag": "c:billets/schrabidium"
+    },
+    {
+      "tag": "c:billets/schrabidium"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_schrabidium",
+    "count": 2
+  }
+}

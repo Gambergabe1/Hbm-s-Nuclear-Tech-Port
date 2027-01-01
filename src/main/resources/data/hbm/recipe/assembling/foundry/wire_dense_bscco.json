@@ -1,0 +1,14 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/bscco",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:wire_dense_bscco",
+    "count": 1
+  },
+  "duration": 50
+}

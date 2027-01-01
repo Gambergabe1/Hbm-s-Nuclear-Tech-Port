@@ -1,0 +1,13 @@
+{
+  "type": "hbm:pressing",
+  "ingredient": {
+    "item": "hbm:assembly_desh"
+  },
+  "stamp": {
+    "tag": "hbm:stamps/357"
+  },
+  "result": {
+    "id": "hbm:ammo_357_desh",
+    "count": 1
+  }
+}

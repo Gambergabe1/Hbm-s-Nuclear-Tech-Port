@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:grenade_if_generic"
+    },
+    {
+      "item": "hbm:singularity_counter_resonant"
+    }
+  ],
+  "result": {
+    "id": "hbm:grenade_if_hopwire",
+    "count": 1
+  }
+}

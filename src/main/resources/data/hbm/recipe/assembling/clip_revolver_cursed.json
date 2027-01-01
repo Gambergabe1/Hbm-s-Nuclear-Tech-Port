@@ -1,0 +1,18 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:plate_polymer",
+      "count": 1
+    },
+    {
+      "item": "hbm:gun_revolver_cursed_ammo",
+      "count": 17
+    }
+  ],
+  "result": {
+    "id": "hbm:clip_revolver_cursed",
+    "count": 1
+  },
+  "duration": 40
+}

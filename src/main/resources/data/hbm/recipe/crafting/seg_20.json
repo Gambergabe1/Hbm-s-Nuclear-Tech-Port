@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "G": {
+      "tag": "c:plates/gold"
+    },
+    "S": {
+      "item": "hbm:steel_scaffold"
+    },
+    "B": {
+      "item": "hbm:steel_beam"
+    }
+  },
+  "pattern": [
+    "PGP",
+    "SSS",
+    "BBB"
+  ],
+  "result": {
+    "id": "hbm:seg_20",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": {
+      "item": "hbm:heart_piece"
+    },
+    "A": {
+      "tag": "c:ingots/aluminium"
+    },
+    "C": {
+      "item": "hbm:coin_creeper"
+    }
+  },
+  "pattern": [
+    "HAH",
+    "ACA",
+    "HAH"
+  ],
+  "result": {
+    "id": "hbm:heart_container",
+    "count": 1
+  }
+}

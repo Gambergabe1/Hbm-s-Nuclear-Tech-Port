@@ -1,0 +1,14 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:cast_plates/cd_alloy",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:plate_welded_cdalloy",
+    "count": 1
+  },
+  "duration": 200
+}

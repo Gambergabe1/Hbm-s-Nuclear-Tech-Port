@@ -1,0 +1,32 @@
+{
+  "values": [
+    "#c:crystals/aluminium",
+    "#c:crystals/asbestos",
+    "#c:crystals/beryllium",
+    "#c:crystals/cinnabar",
+    "#c:crystals/coal",
+    "#c:crystals/cobalt",
+    "#c:crystals/copper",
+    "#c:crystals/diamond",
+    "#c:crystals/fluorite",
+    "#c:crystals/gold",
+    "#c:crystals/iron",
+    "#c:crystals/lapis",
+    "#c:crystals/lead",
+    "#c:crystals/lithium",
+    "#c:crystals/osmiridium",
+    "#c:crystals/plutonium",
+    "#c:crystals/rare_earth",
+    "#c:crystals/red_phosphorus",
+    "#c:crystals/redstone",
+    "#c:crystals/saltpeter",
+    "#c:crystals/schrabidium",
+    "#c:crystals/schraranium",
+    "#c:crystals/starmetal",
+    "#c:crystals/sulfur",
+    "#c:crystals/thorium",
+    "#c:crystals/titanium",
+    "#c:crystals/tungsten",
+    "#c:crystals/uranium"
+  ]
+}

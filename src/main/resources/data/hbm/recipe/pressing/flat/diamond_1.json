@@ -1,0 +1,13 @@
+{
+  "type": "hbm:pressing",
+  "ingredient": {
+    "item": "hbm:pellet_coal"
+  },
+  "stamp": {
+    "tag": "hbm:stamps/flat"
+  },
+  "result": {
+    "id": "minecraft:diamond",
+    "count": 1
+  }
+}

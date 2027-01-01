@@ -1,0 +1,14 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:nuggets/lead",
+      "count": 6
+    }
+  ],
+  "result": {
+    "id": "hbm:pellet_buckshot",
+    "count": 1
+  },
+  "duration": 50
+}

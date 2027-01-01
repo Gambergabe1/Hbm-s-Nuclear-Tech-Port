@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:clip_revolver_nightmare"
+    }
+  ],
+  "result": {
+    "id": "hbm:gun_revolver_nightmare_ammo",
+    "count": 6
+  }
+}

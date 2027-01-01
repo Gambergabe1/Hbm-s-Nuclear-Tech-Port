@@ -2,6 +2,10 @@ package com.hbm.registry;
 
 import java.util.function.Function;
 
+import com.hbm.block.GrateBlock;
+import com.hbm.block.BlastFurnaceExtensionBlock;
+import com.hbm.block.BlastFurnaceBlock;
+import com.hbm.block.AssemblerBlock;
 import com.hbm.block.HorizontalDecoBlock;
 import com.hbm.HbmNuclearTech;
 import com.hbm.block.BatteryStorageBlock;
@@ -417,6 +421,49 @@ public final class HbmBlocks {
                 .sound(SoundType.METAL)
         )
     );
+    public static final DeferredBlock<BlastFurnaceBlock> MACHINE_DIFURNACE = BLOCKS.register(
+        "machine_difurnace_off",
+        () -> new BlastFurnaceBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.STONE)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.STONE)
+                .lightLevel(state -> state.getValue(BlastFurnaceBlock.LIT) ? 15 : 0)
+        )
+    );
+    public static final DeferredBlock<BlastFurnaceExtensionBlock> MACHINE_DIFURNACE_EXT = BLOCKS.register(
+        "machine_difurnace_ext",
+        () -> new BlastFurnaceExtensionBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.STONE)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.STONE)
+                .noOcclusion()
+        )
+    );
+    public static final DeferredBlock<GrateBlock> STEEL_GRATE = BLOCKS.register(
+        "steel_grate",
+        () -> new GrateBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(2.0F, 5.0F)
+                .sound(SoundType.METAL)
+                .noOcclusion()
+        )
+    );
+    public static final DeferredBlock<AssemblerBlock> MACHINE_ASSEMBLER = BLOCKS.register(
+        "machine_assembler",
+        () -> new AssemblerBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 100.0F)
+                .sound(SoundType.METAL)
+        )
+    );
     public static final DeferredBlock<ShredderBlock> MACHINE_SHREDDER = BLOCKS.register(
         "machine_shredder",
         () -> new ShredderBlock(
@@ -708,6 +755,8 @@ public final class HbmBlocks {
     public static final DeferredBlock<Block> STONE_DEPTH_NETHER = registerStoneBlock("stone_depth_nether", MapColor.STONE, 5.0F, 10.0F);
     public static final DeferredBlock<Block> STEEL_WALL = registerHorizontalDecoBlock("steel_wall", 5.0F, 15.0F, HorizontalDecoBlock::wallShape);
     public static final DeferredBlock<Block> STEEL_CORNER = registerHorizontalDecoBlock("steel_corner", 15.0F, 15.0F, direction -> Shapes.block());
+    public static final DeferredBlock<Block> STEEL_BEAM = registerHorizontalDecoBlock("steel_beam", 5.0F, 15.0F, HorizontalDecoBlock::beamShape);
+    public static final DeferredBlock<Block> STEEL_SCAFFOLD = registerHorizontalDecoBlock("steel_scaffold", 5.0F, 15.0F, HorizontalDecoBlock::scaffoldShape);
     public static final DeferredBlock<Block> STEEL_ROOF = registerHorizontalDecoBlock("steel_roof", 5.0F, 15.0F, HorizontalDecoBlock::roofShape);
     public static final DeferredBlock<Block> DEPTH_BRICK = registerStoneBlock("depth_brick", MapColor.STONE, 5.0F, 10.0F);
     public static final DeferredBlock<Block> DEPTH_TILES = registerStoneBlock("depth_tiles", MapColor.STONE, 5.0F, 10.0F);

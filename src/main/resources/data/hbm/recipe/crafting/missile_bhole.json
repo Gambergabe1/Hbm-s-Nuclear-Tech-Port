@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:missile_assembly"
+    },
+    {
+      "item": "hbm:ducttape"
+    },
+    {
+      "item": "hbm:grenade_black_hole"
+    }
+  ],
+  "result": {
+    "id": "hbm:missile_bhole",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Q": {
+      "item": "hbm:glass_quartz"
+    },
+    "U": {
+      "tag": "c:ingots/uranium"
+    },
+    "T": {
+      "tag": "c:ingots/thorium"
+    },
+    "B": {
+      "tag": "hbm:nuggets/any_bismoid"
+    },
+    "C": {
+      "item": "hbm:crystal_rare"
+    }
+  },
+  "pattern": [
+    "QUQ",
+    "BCB",
+    "QTQ"
+  ],
+  "result": {
+    "id": "hbm:laser_crystal_bismuth",
+    "count": 1
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/tc_alloy",
+      "count": 20
+    },
+    {
+      "tag": "c:ingots/desh",
+      "count": 12
+    },
+    {
+      "tag": "c:ingots/rubber",
+      "count": 8
+    }
+  ],
+  "result": {
+    "id": "hbm:drillbit_tcalloy",
+    "count": 1
+  },
+  "duration": 200
+}

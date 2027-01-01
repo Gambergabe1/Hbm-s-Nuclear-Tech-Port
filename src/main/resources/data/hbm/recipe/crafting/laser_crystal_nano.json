@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Q": {
+      "item": "hbm:glass_quartz"
+    },
+    "P": {
+      "tag": "c:ingots/graphite"
+    },
+    "A": {
+      "tag": "hbm:dusts/any_plastic"
+    },
+    "C": {
+      "item": "hbm:filter_coal"
+    }
+  },
+  "pattern": [
+    "QPQ",
+    "ACA",
+    "QPQ"
+  ],
+  "result": {
+    "id": "hbm:laser_crystal_nano",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:billets/uranium238"
+    },
+    {
+      "tag": "c:billets/uranium238"
+    },
+    {
+      "tag": "c:billets/plutonium_rg"
+    }
+  ],
+  "result": {
+    "id": "hbm:billet_plutonium_fuel",
+    "count": 3
+  }
+}

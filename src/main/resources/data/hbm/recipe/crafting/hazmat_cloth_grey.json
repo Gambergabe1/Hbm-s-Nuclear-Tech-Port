@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "hbm:hazmat_cloth_red"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "L": {
+      "tag": "c:plates/lead"
+    },
+    "I": {
+      "tag": "hbm:ingots/any_rubber"
+    },
+    "D": {
+      "tag": "c:tiny_dusts/iodine"
+    }
+  },
+  "pattern": [
+    "DPD",
+    "ICI",
+    "DLD"
+  ],
+  "result": {
+    "id": "hbm:hazmat_cloth_grey",
+    "count": 1
+  }
+}

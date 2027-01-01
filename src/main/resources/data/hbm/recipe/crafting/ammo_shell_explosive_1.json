@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": {
+      "tag": "hbm:ingots/any_plasticexplosive"
+    },
+    "G": {
+      "item": "hbm:ballistite"
+    },
+    "H": {
+      "item": "hbm:hull_small_steel"
+    },
+    "C": {
+      "tag": "c:ingots/copper"
+    }
+  },
+  "pattern": [
+    " T ",
+    "GHG",
+    "CCC"
+  ],
+  "result": {
+    "id": "hbm:ammo_shell_explosive",
+    "count": 5
+  }
+}

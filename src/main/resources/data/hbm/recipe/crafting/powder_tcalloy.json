@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dusts/steel"
+    },
+    {
+      "tag": "c:nuggets/technetium99"
+    }
+  ],
+  "result": {
+    "id": "hbm:powder_tcalloy",
+    "count": 1
+  }
+}

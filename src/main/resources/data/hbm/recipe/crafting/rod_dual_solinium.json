@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_dual_empty"
+    },
+    {
+      "tag": "c:ingots/solinium"
+    },
+    {
+      "tag": "c:nuggets/solinium"
+    },
+    {
+      "tag": "c:nuggets/solinium"
+    },
+    {
+      "tag": "c:nuggets/solinium"
+    }
+  ],
+  "result": {
+    "id": "hbm:rod_dual_solinium",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:shells/steel"
+    },
+    "R": {
+      "item": "hbm:rbmk_blank"
+    }
+  },
+  "pattern": [
+    "C",
+    "R",
+    "C"
+  ],
+  "result": {
+    "id": "hbm:rbmk_rod",
+    "count": 1
+  }
+}

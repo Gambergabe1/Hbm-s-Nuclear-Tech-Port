@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "hbm:grenade_generic"
+    },
+    "C": {
+      "item": "hbm:pellet_gas"
+    }
+  },
+  "pattern": [
+    " G ",
+    "CGC",
+    " C "
+  ],
+  "result": {
+    "id": "hbm:grenade_gas",
+    "count": 2
+  }
+}

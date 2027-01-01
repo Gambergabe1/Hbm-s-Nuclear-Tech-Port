@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/titanium"
+    },
+    "I": {
+      "tag": "c:ingots/titanium"
+    }
+  },
+  "pattern": [
+    "PIP",
+    "I I",
+    "PIP"
+  ],
+  "result": {
+    "id": "hbm:factory_titanium_hull",
+    "count": 1
+  }
+}

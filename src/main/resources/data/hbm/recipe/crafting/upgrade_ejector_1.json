@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "hbm:plate_copper"
+    },
+    "P": {
+      "item": "hbm:motor"
+    },
+    "U": {
+      "item": "hbm:upgrade_template"
+    }
+  },
+  "pattern": [
+    " C ",
+    "PUP",
+    " C "
+  ],
+  "result": {
+    "id": "hbm:upgrade_ejector_1",
+    "count": 1
+  }
+}

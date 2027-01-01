@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:block_magnetized_tungsten",
+      "count": 4
+    },
+    {
+      "item": "hbm:brick_concrete",
+      "count": 4
+    },
+    {
+      "item": "hbm:cmb_brick",
+      "count": 1
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:cmb_brick_reinforced",
+    "count": 8
+  },
+  "duration": 200
+}

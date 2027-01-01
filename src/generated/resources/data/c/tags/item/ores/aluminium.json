@@ -1,6 +1,6 @@
 {
-  "replace": false,
   "values": [
-    "hbm:ore_aluminium"
+    "hbm:ore_aluminium",
+    "hbm:ore_meteor_aluminium"
   ]
 }

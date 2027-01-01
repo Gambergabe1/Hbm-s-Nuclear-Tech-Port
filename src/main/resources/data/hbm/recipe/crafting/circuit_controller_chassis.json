@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "hbm:ingots/any_plastic"
+    },
+    "C": {
+      "item": "hbm:circuit_crt_tube"
+    },
+    "B": {
+      "item": "hbm:circuit_pcb"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "CBB",
+    "PPP"
+  ],
+  "result": {
+    "id": "hbm:circuit_controller_chassis",
+    "count": 1
+  }
+}

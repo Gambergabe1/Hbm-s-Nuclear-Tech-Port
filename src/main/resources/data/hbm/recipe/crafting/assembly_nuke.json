@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "item": "hbm:wire_aluminum"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "S": {
+      "item": "hbm:hull_small_steel"
+    },
+    "E": {
+      "tag": "hbm:ingots/any_highexplosive"
+    },
+    "C": {
+      "item": "hbm:circuit_controller"
+    }
+  },
+  "pattern": [
+    " WP",
+    "SEC",
+    " WP"
+  ],
+  "result": {
+    "id": "hbm:assembly_nuke",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/beryllium"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_beryllium",
+    "count": 9
+  }
+}

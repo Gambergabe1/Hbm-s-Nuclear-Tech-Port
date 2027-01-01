@@ -1,0 +1,167 @@
+package com.hbm.block;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Vec3i;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * A machine that fills a box of blocks. Every block of it knows its place in the box; the one at the origin, where the
+ * player clicked, holds the block entity.
+ */
+public abstract class AbstractMultiblockMachineBlock extends AbstractMachineBlock {
+    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+
+    protected AbstractMultiblockMachineBlock(Properties properties) {
+        super(properties.noOcclusion().pushReaction(PushReaction.BLOCK));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(partProperty(), partAt(Vec3i.ZERO)));
+    }
+
+    /** The blocks the machine fills when it faces north, relative to the origin. */
+    protected abstract BoundingBox bounds();
+
+    /** Has to cover one value for each block in {@link #bounds()}. */
+    protected abstract IntegerProperty partProperty();
+
+    protected static IntegerProperty createPartProperty(BoundingBox bounds) {
+        return IntegerProperty.create("part", 0, bounds.getXSpan() * bounds.getYSpan() * bounds.getZSpan() - 1);
+    }
+
+    private int partAt(Vec3i offset) {
+        BoundingBox box = bounds();
+        return ((offset.getY() - box.minY()) * box.getZSpan() + offset.getZ() - box.minZ()) * box.getXSpan() + offset.getX() - box.minX();
+    }
+
+    /** Where this block sits relative to the origin while the machine faces north. */
+    protected final Vec3i offsetOf(BlockState state) {
+        BoundingBox box = bounds();
+        int part = state.getValue(partProperty());
+        int layer = box.getXSpan() * box.getZSpan();
+        return new Vec3i(
+            part % box.getXSpan() + box.minX(),
+            part / layer + box.minY(),
+            part % layer / box.getXSpan() + box.minZ()
+        );
+    }
+
+    /** Turns an offset from the north-facing layout to the given direction. */
+    public static Vec3i rotate(Vec3i offset, Direction facing) {
+        return switch (facing) {
+            case EAST -> new Vec3i(-offset.getZ(), offset.getY(), offset.getX());
+            case SOUTH -> new Vec3i(-offset.getX(), offset.getY(), -offset.getZ());
+            case WEST -> new Vec3i(offset.getZ(), offset.getY(), -offset.getX());
+            default -> offset;
+        };
+    }
+
+    public final BlockPos originOf(BlockState state, BlockPos pos) {
+        return pos.subtract(rotate(offsetOf(state), state.getValue(FACING)));
+    }
+
+    public final boolean isOrigin(BlockState state) {
+        return offsetOf(state).equals(Vec3i.ZERO);
+    }
+
+    /** The machine's block entity, found from any of its blocks. */
+    @Nullable
+    public final BlockEntity machineAt(BlockGetter level, BlockState state, BlockPos pos) {
+        return state.is(this) ? level.getBlockEntity(originOf(state, pos)) : null;
+    }
+
+    private Iterable<BlockPos> offsets() {
+        BoundingBox box = bounds();
+        return BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ());
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING, partProperty());
+    }
+
+    @Nullable
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        Level level = context.getLevel();
+        Direction facing = context.getHorizontalDirection().getCounterClockWise();
+        BlockState state = defaultBlockState().setValue(FACING, facing);
+        CollisionContext collision = context.getPlayer() == null ? CollisionContext.empty() : CollisionContext.of(context.getPlayer());
+        for (BlockPos offset : offsets()) {
+            BlockPos pos = context.getClickedPos().offset(rotate(offset, facing));
+            if (level.isOutsideBuildHeight(pos)
+                || !level.getWorldBorder().isWithinBounds(pos)
+                || !level.getBlockState(pos).canBeReplaced(context)
+                || !level.isUnobstructed(state, pos, collision)) {
+                return null;
+            }
+        }
+        return state;
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        placeOtherParts(level, pos, state);
+    }
+
+    /** Fills the rest of the box around an origin block that is already in the world. */
+    public final void placeOtherParts(Level level, BlockPos origin, BlockState state) {
+        for (BlockPos offset : offsets()) {
+            if (!offset.equals(Vec3i.ZERO)) {
+                level.setBlock(origin.offset(rotate(offset, state.getValue(FACING))), state.setValue(partProperty(), partAt(offset)), UPDATE_ALL);
+            }
+        }
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
+        super.onRemove(state, level, pos, newState, isMoving);
+        if (state.is(newState.getBlock())) {
+            return;
+        }
+        BlockPos origin = originOf(state, pos);
+        for (BlockPos offset : offsets()) {
+            BlockPos otherPos = origin.offset(rotate(offset, state.getValue(FACING)));
+            if (level.getBlockState(otherPos) == state.setValue(partProperty(), partAt(offset))) {
+                level.setBlock(otherPos, Blocks.AIR.defaultBlockState(), UPDATE_ALL);
+            }
+        }
+    }
+
+    @Nullable
+    @Override
+    protected MenuProvider getMenuProvider(BlockState state, Level level, BlockPos pos) {
+        return machineAt(level, state, pos) instanceof MenuProvider provider ? provider : null;
+    }
+
+    /** The block entity renderer draws the whole machine. */
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.ENTITYBLOCK_ANIMATED;
+    }
+
+    @Nullable
+    @Override
+    public final BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return isOrigin(state) ? createMachine(pos, state) : null;
+    }
+
+    protected abstract BlockEntity createMachine(BlockPos pos, BlockState state);
+}

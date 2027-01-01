@@ -1,5 +1,7 @@
 package com.hbm.registry;
 
+import com.hbm.menu.BlastFurnaceMenu;
+import com.hbm.menu.AssemblerMenu;
 import com.hbm.HbmNuclearTech;
 import com.hbm.menu.BatteryStorageMenu;
 import com.hbm.menu.BurnerPressMenu;
@@ -54,6 +56,10 @@ public final class HbmMenuTypes {
         MENU_TYPES.register("rbmk_boiler", () -> new MenuType<>(RBMKBoilerMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<RBMKConsoleMenu>> RBMK_CONSOLE =
         MENU_TYPES.register("rbmk_console", () -> IMenuTypeExtension.create(RBMKConsoleMenu::new));
+    public static final DeferredHolder<MenuType<?>, MenuType<BlastFurnaceMenu>> MACHINE_DIFURNACE =
+        MENU_TYPES.register("machine_difurnace", () -> new MenuType<>(BlastFurnaceMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<AssemblerMenu>> MACHINE_ASSEMBLER =
+        MENU_TYPES.register("machine_assembler", () -> new MenuType<>(AssemblerMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
     private HbmMenuTypes() {
     }

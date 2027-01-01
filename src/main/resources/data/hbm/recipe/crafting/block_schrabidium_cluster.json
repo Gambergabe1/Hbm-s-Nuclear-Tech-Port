@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "tag": "c:ingots/schrabidium"
+    },
+    "A": {
+      "tag": "c:ingots/schrabidate"
+    },
+    "S": {
+      "tag": "c:ingots/starmetal"
+    }
+  },
+  "pattern": [
+    "#S#",
+    "SAS",
+    "#S#"
+  ],
+  "result": {
+    "id": "hbm:block_schrabidium_cluster",
+    "count": 1
+  }
+}

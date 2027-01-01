@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "tag": "c:ingots/starmetal"
+    },
+    "C": {
+      "item": "hbm:cobalt_plate"
+    }
+  },
+  "pattern": [
+    "ECE",
+    "EEE",
+    "EEE"
+  ],
+  "result": {
+    "id": "hbm:starmetal_plate",
+    "count": 1
+  }
+}

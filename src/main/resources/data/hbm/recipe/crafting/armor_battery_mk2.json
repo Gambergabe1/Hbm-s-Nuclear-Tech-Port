@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "tag": "c:wires/gold"
+    },
+    "P": {
+      "tag": "c:cast_plates/steel"
+    },
+    "C": {
+      "item": "hbm:machine_saturnite_battery"
+    }
+  },
+  "pattern": [
+    "W W",
+    "PCP",
+    "PCP"
+  ],
+  "result": {
+    "id": "hbm:armor_battery_mk2",
+    "count": 1
+  }
+}

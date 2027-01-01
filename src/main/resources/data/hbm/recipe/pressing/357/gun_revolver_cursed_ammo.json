@@ -1,0 +1,13 @@
+{
+  "type": "hbm:pressing",
+  "ingredient": {
+    "tag": "c:ingots/steel"
+  },
+  "stamp": {
+    "tag": "hbm:stamps/357"
+  },
+  "result": {
+    "id": "hbm:gun_revolver_cursed_ammo",
+    "count": 1
+  }
+}

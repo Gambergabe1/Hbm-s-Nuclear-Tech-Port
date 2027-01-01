@@ -1,0 +1,15 @@
+{
+  "values": [
+    "#c:welded_plates/aluminium",
+    "#c:welded_plates/cd_alloy",
+    "#c:welded_plates/combine_steel",
+    "#c:welded_plates/copper",
+    "#c:welded_plates/iron",
+    "#c:welded_plates/osmiridium",
+    "#c:welded_plates/steel",
+    "#c:welded_plates/tc_alloy",
+    "#c:welded_plates/titanium",
+    "#c:welded_plates/tungsten",
+    "#c:welded_plates/zirconium"
+  ]
+}

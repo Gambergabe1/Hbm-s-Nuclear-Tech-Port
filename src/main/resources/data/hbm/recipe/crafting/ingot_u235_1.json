@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/uranium235"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_u235",
+    "count": 9
+  }
+}

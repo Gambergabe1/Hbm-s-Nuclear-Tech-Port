@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "hbm:ammo_5mm"
+    },
+    "A": {
+      "tag": "hbm:ingots/any_plasticexplosive"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "BAB",
+    "BBB"
+  ],
+  "result": {
+    "id": "hbm:ammo_5mm_explosive",
+    "count": 8
+  }
+}

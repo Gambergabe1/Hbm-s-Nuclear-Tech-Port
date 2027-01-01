@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/solinium"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_solinium",
+    "count": 9
+  }
+}

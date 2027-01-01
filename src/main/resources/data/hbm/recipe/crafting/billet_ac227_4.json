@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/actinium227"
+    },
+    {
+      "tag": "c:ingots/actinium227"
+    }
+  ],
+  "result": {
+    "id": "hbm:billet_ac227",
+    "count": 3
+  }
+}

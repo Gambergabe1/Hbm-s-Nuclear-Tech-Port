@@ -1,17 +1,23 @@
 {
-  "keys": [
-    {
-      "name": "result",
-      "role": "output",
-      "type": "item_stack"
-    },
-    {
-      "name": "ingredient",
-      "role": "input",
-      "type": "ingredient"
-    }
-  ],
-  "unique": [
-    "result"
-  ]
+	"keys": [
+		{
+			"name": "result",
+			"role": "output",
+			"type": "item_stack"
+		},
+		{
+			"name": "ingredient",
+			"role": "input",
+			"type": "ingredient"
+		},
+		{
+			"name": "stamp",
+			"role": "other",
+			"type": "optional_ingredient",
+			"optional": []
+		}
+	],
+	"unique": [
+		"result"
+	]
 }

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_dual_empty"
+    },
+    {
+      "tag": "c:ingots/cobalt"
+    },
+    {
+      "tag": "c:nuggets/cobalt"
+    },
+    {
+      "tag": "c:nuggets/cobalt"
+    },
+    {
+      "tag": "c:nuggets/cobalt"
+    }
+  ],
+  "result": {
+    "id": "hbm:rod_dual_cobalt",
+    "count": 1
+  }
+}

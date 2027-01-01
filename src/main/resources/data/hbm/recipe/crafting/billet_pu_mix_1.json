@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:nuggets/plutonium239"
+    },
+    {
+      "tag": "c:nuggets/plutonium239"
+    },
+    {
+      "tag": "c:nuggets/plutonium239"
+    },
+    {
+      "tag": "c:nuggets/plutonium239"
+    },
+    {
+      "tag": "c:nuggets/plutonium240"
+    },
+    {
+      "tag": "c:nuggets/plutonium240"
+    }
+  ],
+  "result": {
+    "id": "hbm:billet_pu_mix",
+    "count": 1
+  }
+}

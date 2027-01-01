@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": {
+      "tag": "hbm:ingots/any_rubber"
+    },
+    "C": {
+      "tag": "c:dusts/coal"
+    },
+    "D": {
+      "item": "hbm:ducttape"
+    }
+  },
+  "pattern": [
+    "RCR",
+    "CDC",
+    "RCR"
+  ],
+  "result": {
+    "id": "hbm:cladding_rubber",
+    "count": 1
+  }
+}

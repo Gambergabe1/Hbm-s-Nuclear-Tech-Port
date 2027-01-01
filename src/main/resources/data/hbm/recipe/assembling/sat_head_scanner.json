@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:shells/steel",
+      "count": 3
+    },
+    {
+      "tag": "c:cast_plates/titanium",
+      "count": 8
+    },
+    {
+      "item": "hbm:plate_desh",
+      "count": 4
+    },
+    {
+      "item": "hbm:magnetron",
+      "count": 8
+    },
+    {
+      "item": "hbm:circuit_advanced",
+      "count": 8
+    }
+  ],
+  "result": {
+    "id": "hbm:sat_head_scanner",
+    "count": 1
+  },
+  "duration": 400
+}

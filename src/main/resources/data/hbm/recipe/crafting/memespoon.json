@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "hbm:powder_cloud"
+    },
+    "G": {
+      "item": "hbm:block_thorium"
+    },
+    "P": {
+      "item": "hbm:photo_panel"
+    },
+    "S": {
+      "item": "hbm:steel_shovel"
+    },
+    "I": {
+      "item": "hbm:plate_polymer"
+    },
+    "A": {
+      "tag": "c:ingots/australium"
+    }
+  },
+  "pattern": [
+    "CGC",
+    "PSP",
+    "IAI"
+  ],
+  "result": {
+    "id": "hbm:memespoon",
+    "count": 1
+  }
+}

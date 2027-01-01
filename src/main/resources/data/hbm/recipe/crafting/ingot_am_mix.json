@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/americium241"
+    },
+    {
+      "tag": "c:ingots/americium242"
+    },
+    {
+      "tag": "c:ingots/americium242"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_am_mix",
+    "count": 3
+  }
+}

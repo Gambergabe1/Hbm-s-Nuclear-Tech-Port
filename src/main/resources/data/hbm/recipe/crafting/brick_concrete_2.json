@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:brick_concrete_cracked"
+    },
+    {
+      "item": "hbm:brick_concrete_cracked"
+    },
+    {
+      "item": "hbm:brick_concrete_cracked"
+    },
+    {
+      "item": "hbm:brick_concrete_cracked"
+    },
+    {
+      "item": "hbm:brick_concrete_cracked"
+    },
+    {
+      "item": "hbm:brick_concrete_cracked"
+    }
+  ],
+  "result": {
+    "id": "hbm:brick_concrete",
+    "count": 4
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "hbm:ammo_4gauge"
+    },
+    "A": {
+      "item": "hbm:pellet_charged"
+    }
+  },
+  "pattern": [
+    " B ",
+    "BAB",
+    " B "
+  ],
+  "result": {
+    "id": "hbm:ammo_4gauge_void",
+    "count": 4
+  }
+}

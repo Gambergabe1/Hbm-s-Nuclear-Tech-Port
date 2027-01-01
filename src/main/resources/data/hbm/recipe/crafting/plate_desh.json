@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "hbm:dusts/any_plastic"
+    },
+    "I": {
+      "tag": "c:ingots/desh"
+    },
+    "D": {
+      "tag": "c:ingots/dura_steel"
+    }
+  },
+  "pattern": [
+    "PIP",
+    "IDI",
+    "PIP"
+  ],
+  "result": {
+    "id": "hbm:plate_desh",
+    "count": 4
+  }
+}

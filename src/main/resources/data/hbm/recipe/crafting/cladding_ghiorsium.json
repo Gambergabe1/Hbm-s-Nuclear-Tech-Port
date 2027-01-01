@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": {
+      "item": "hbm:cladding_paa"
+    },
+    "P": {
+      "tag": "c:ingots/ghiorsium336"
+    },
+    "D": {
+      "item": "hbm:ducttape"
+    }
+  },
+  "pattern": [
+    "DPD",
+    "PRP",
+    "DPD"
+  ],
+  "result": {
+    "id": "hbm:cladding_ghiorsium",
+    "count": 1
+  }
+}

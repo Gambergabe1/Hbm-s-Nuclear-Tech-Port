@@ -1,0 +1,113 @@
+package com.hbm.client.model;
+
+import com.hbm.HbmNuclearTech;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/** A Wavefront model drawn by a block entity renderer with a texture of its own, outside the block atlas. */
+public final class ObjModel {
+    private static final Map<ResourceLocation, ObjModel> CACHE = new HashMap<>();
+    /** Position, texture coordinates and normal. */
+    private static final int STRIDE = 8;
+
+    private final float[] vertices;
+
+    private ObjModel(float[] vertices) {
+        this.vertices = vertices;
+    }
+
+    /** Loads {@code assets/hbm/models/<name>.obj} on first use. */
+    public static ObjModel get(ResourceLocation location) {
+        return CACHE.computeIfAbsent(location, ObjModel::load);
+    }
+
+    public static ResourceLocation location(String name) {
+        return ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "models/" + name + ".obj");
+    }
+
+    public static void onResourceReload(ResourceManager resources) {
+        CACHE.clear();
+    }
+
+    public void render(PoseStack.Pose pose, VertexConsumer buffer, int light) {
+        for (int i = 0; i < vertices.length; i += STRIDE) {
+            buffer.addVertex(pose, vertices[i], vertices[i + 1], vertices[i + 2])
+                .setColor(-1)
+                .setUv(vertices[i + 3], vertices[i + 4])
+                .setOverlay(OverlayTexture.NO_OVERLAY)
+                .setLight(light)
+                .setNormal(pose, vertices[i + 5], vertices[i + 6], vertices[i + 7]);
+        }
+    }
+
+    private static ObjModel load(ResourceLocation location) {
+        try (BufferedReader reader = Minecraft.getInstance().getResourceManager().openAsReader(location)) {
+            return new ObjModel(parse(reader));
+        } catch (IOException | RuntimeException exception) {
+            HbmNuclearTech.LOGGER.error("Could not load model {}", location, exception);
+            return new ObjModel(new float[0]);
+        }
+    }
+
+    private static float[] parse(BufferedReader reader) throws IOException {
+        List<float[]> positions = new ArrayList<>();
+        List<float[]> textures = new ArrayList<>();
+        List<float[]> normals = new ArrayList<>();
+        List<float[]> corners = new ArrayList<>();
+        for (String line = reader.readLine(); line != null; line = reader.readLine()) {
+            String[] parts = line.trim().split("\\s+");
+            switch (parts[0]) {
+                case "v" -> positions.add(numbers(parts, 3));
+                case "vt" -> textures.add(numbers(parts, 2));
+                case "vn" -> normals.add(numbers(parts, 3));
+                case "f" -> {
+                    float[][] face = new float[parts.length - 1][];
+                    for (int i = 0; i < face.length; i++) {
+                        face[i] = corner(parts[i + 1].split("/"), positions, textures, normals);
+                    }
+                    // The buffer takes quads, so the last corner of a triangle is repeated.
+                    for (int i = 1; i + 1 < face.length; i += 2) {
+                        corners.add(face[0]);
+                        corners.add(face[i]);
+                        corners.add(face[i + 1]);
+                        corners.add(face[Math.min(i + 2, face.length - 1)]);
+                    }
+                }
+                default -> {
+                }
+            }
+        }
+        float[] result = new float[corners.size() * STRIDE];
+        for (int i = 0; i < corners.size(); i++) {
+            System.arraycopy(corners.get(i), 0, result, i * STRIDE, STRIDE);
+        }
+        return result;
+    }
+
+    private static float[] numbers(String[] parts, int count) {
+        float[] values = new float[count];
+        for (int i = 0; i < count; i++) {
+            values[i] = Float.parseFloat(parts[i + 1]);
+        }
+        return values;
+    }
+
+    private static float[] corner(String[] indices, List<float[]> positions, List<float[]> textures, List<float[]> normals) {
+        float[] position = positions.get(Integer.parseInt(indices[0]) - 1);
+        float[] texture = indices.length > 1 && !indices[1].isEmpty() ? textures.get(Integer.parseInt(indices[1]) - 1) : new float[2];
+        float[] normal = indices.length > 2 ? normals.get(Integer.parseInt(indices[2]) - 1) : new float[] {0.0F, 1.0F, 0.0F};
+        return new float[] {position[0], position[1], position[2], texture[0], 1.0F - texture[1], normal[0], normal[1], normal[2]};
+    }
+}

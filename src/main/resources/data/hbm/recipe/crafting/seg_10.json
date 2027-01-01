@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/aluminium"
+    },
+    "S": {
+      "item": "hbm:steel_scaffold"
+    },
+    "B": {
+      "item": "hbm:steel_beam"
+    }
+  },
+  "pattern": [
+    "P",
+    "S",
+    "B"
+  ],
+  "result": {
+    "id": "hbm:seg_10",
+    "count": 1
+  }
+}

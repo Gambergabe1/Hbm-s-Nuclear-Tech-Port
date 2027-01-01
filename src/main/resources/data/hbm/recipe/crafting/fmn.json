@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dusts/coal"
+    },
+    {
+      "tag": "c:dusts/polonium"
+    },
+    {
+      "tag": "c:dusts/strontium"
+    }
+  ],
+  "result": {
+    "id": "hbm:fmn",
+    "count": 1
+  }
+}

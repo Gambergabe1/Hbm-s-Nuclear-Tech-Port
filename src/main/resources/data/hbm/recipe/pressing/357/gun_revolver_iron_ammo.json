@@ -1,0 +1,13 @@
+{
+  "type": "hbm:pressing",
+  "ingredient": {
+    "item": "hbm:assembly_iron"
+  },
+  "stamp": {
+    "tag": "hbm:stamps/357"
+  },
+  "result": {
+    "id": "hbm:gun_revolver_iron_ammo",
+    "count": 1
+  }
+}

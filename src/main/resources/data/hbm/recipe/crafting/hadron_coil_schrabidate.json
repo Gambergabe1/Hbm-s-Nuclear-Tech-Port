@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "item": "hbm:wire_dense_schrabidate"
+    },
+    "G": {
+      "item": "hbm:wire_dense_schrabidium"
+    }
+  },
+  "pattern": [
+    "WG",
+    "GW"
+  ],
+  "result": {
+    "id": "hbm:hadron_coil_schrabidate",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dusts/lead209"
+    }
+  ],
+  "result": {
+    "id": "hbm:powder_pb209_tiny",
+    "count": 9
+  }
+}

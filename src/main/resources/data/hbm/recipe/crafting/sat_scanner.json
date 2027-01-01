@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:deco_sat_scanner"
+    }
+  ],
+  "result": {
+    "id": "hbm:sat_scanner",
+    "count": 1
+  }
+}

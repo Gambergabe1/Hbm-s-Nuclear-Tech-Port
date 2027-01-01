@@ -1,0 +1,14 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/steel",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "hbm:plate_steel",
+    "count": 2
+  },
+  "duration": 30
+}

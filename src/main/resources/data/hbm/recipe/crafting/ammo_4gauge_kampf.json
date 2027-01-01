@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "hbm:ammo_rocket"
+    },
+    "R": {
+      "item": "hbm:ammo_4gauge_explosive"
+    }
+  },
+  "pattern": [
+    "G",
+    "R"
+  ],
+  "result": {
+    "id": "hbm:ammo_4gauge_kampf",
+    "count": 2
+  }
+}

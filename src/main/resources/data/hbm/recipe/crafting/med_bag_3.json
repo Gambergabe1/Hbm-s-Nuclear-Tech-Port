@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "tag": "hbm:ingots/any_rubber"
+    },
+    "S": {
+      "item": "hbm:syringe_metal_stimpak"
+    },
+    "I": {
+      "item": "hbm:syringe_antidote"
+    }
+  },
+  "pattern": [
+    "LLL",
+    "SIS",
+    "LLL"
+  ],
+  "result": {
+    "id": "hbm:med_bag",
+    "count": 1
+  }
+}

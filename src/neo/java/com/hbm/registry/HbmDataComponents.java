@@ -1,5 +1,6 @@
 package com.hbm.registry;
 
+import net.minecraft.resources.ResourceLocation;
 import com.hbm.HbmNuclearTech;
 import com.hbm.rbmk.RBMKFuelState;
 import com.mojang.serialization.Codec;
@@ -23,6 +24,8 @@ public final class HbmDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<RBMKFuelState>> RBMK_FUEL = register("rbmk_fuel", builder -> builder.persistent(RBMKFuelState.CODEC).networkSynchronized(RBMKFuelState.STREAM_CODEC));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> RBMK_PELLET_GRADE = register("rbmk_pellet_grade", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<BlockPos>> RBMK_LINK = register("rbmk_link", builder -> builder.persistent(BlockPos.CODEC).networkSynchronized(BlockPos.STREAM_CODEC));
+    /** The recipe an assembly template stands for. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ResourceLocation>> ASSEMBLY_RECIPE = register("assembly_recipe", builder -> builder.persistent(ResourceLocation.CODEC).networkSynchronized(ResourceLocation.STREAM_CODEC));
 
     private static <T> DeferredHolder<DataComponentType<?>, DataComponentType<T>> register(String name, UnaryOperator<DataComponentType.Builder<T>> builder) {
         return COMPONENTS.register(name, () -> builder.apply(DataComponentType.builder()).build());

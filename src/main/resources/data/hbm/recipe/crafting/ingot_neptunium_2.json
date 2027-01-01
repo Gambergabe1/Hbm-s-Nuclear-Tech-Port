@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:billets/neptunium"
+    },
+    {
+      "tag": "c:billets/neptunium"
+    },
+    {
+      "tag": "c:billets/neptunium"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_neptunium",
+    "count": 2
+  }
+}

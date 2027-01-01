@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "minecraft:ice"
+    },
+    "T": {
+      "item": "hbm:thermo_unit_empty"
+    }
+  },
+  "pattern": [
+    "EEE",
+    "ETE",
+    "EEE"
+  ],
+  "result": {
+    "id": "hbm:thermo_unit_endo",
+    "count": 1
+  }
+}

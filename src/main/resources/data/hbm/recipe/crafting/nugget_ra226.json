@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/radium226"
+    }
+  ],
+  "result": {
+    "id": "hbm:nugget_ra226",
+    "count": 9
+  }
+}

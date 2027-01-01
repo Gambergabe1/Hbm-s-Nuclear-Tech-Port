@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_quad_empty"
+    },
+    {
+      "tag": "c:ingots/cobalt60"
+    },
+    {
+      "tag": "c:ingots/cobalt60"
+    },
+    {
+      "tag": "c:nuggets/cobalt60"
+    },
+    {
+      "tag": "c:nuggets/cobalt60"
+    },
+    {
+      "tag": "c:nuggets/cobalt60"
+    },
+    {
+      "tag": "c:nuggets/cobalt60"
+    },
+    {
+      "tag": "c:nuggets/cobalt60"
+    },
+    {
+      "tag": "c:nuggets/cobalt60"
+    }
+  ],
+  "result": {
+    "id": "hbm:rod_quad_co60",
+    "count": 1
+  }
+}

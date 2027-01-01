@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_quad_empty"
+    },
+    {
+      "tag": "c:ingots/uranium_fuel"
+    },
+    {
+      "tag": "c:ingots/uranium_fuel"
+    },
+    {
+      "tag": "c:nuggets/uranium_fuel"
+    },
+    {
+      "tag": "c:nuggets/uranium_fuel"
+    },
+    {
+      "tag": "c:nuggets/uranium_fuel"
+    },
+    {
+      "tag": "c:nuggets/uranium_fuel"
+    },
+    {
+      "tag": "c:nuggets/uranium_fuel"
+    },
+    {
+      "tag": "c:nuggets/uranium_fuel"
+    }
+  ],
+  "result": {
+    "id": "hbm:rod_quad_uranium_fuel",
+    "count": 1
+  }
+}

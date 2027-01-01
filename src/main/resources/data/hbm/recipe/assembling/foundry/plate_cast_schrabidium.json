@@ -1,0 +1,14 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/schrabidium",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "hbm:plate_cast_schrabidium",
+    "count": 1
+  },
+  "duration": 100
+}

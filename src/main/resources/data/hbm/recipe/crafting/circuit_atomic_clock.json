@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "hbm:plate_polymer"
+    },
+    "C": {
+      "item": "hbm:circuit_chip"
+    },
+    "S": {
+      "tag": "c:dusts/caesium"
+    }
+  },
+  "pattern": [
+    "ICI",
+    "CSC",
+    "ICI"
+  ],
+  "result": {
+    "id": "hbm:circuit_atomic_clock",
+    "count": 1
+  }
+}

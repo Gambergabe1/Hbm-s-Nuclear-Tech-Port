@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "hbm:concrete_purple"
+    }
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "id": "hbm:concrete_purple_slab",
+    "count": 6
+  }
+}

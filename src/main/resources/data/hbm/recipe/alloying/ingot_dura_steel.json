@@ -1,0 +1,25 @@
+{
+  "type": "hbm:alloying",
+  "ingredients": [
+    [
+      {
+        "tag": "c:ingots/steel"
+      },
+      {
+        "tag": "c:dusts/steel"
+      }
+    ],
+    [
+      {
+        "tag": "c:ingots/tungsten"
+      },
+      {
+        "tag": "c:dusts/tungsten"
+      }
+    ]
+  ],
+  "result": {
+    "id": "hbm:ingot_dura_steel",
+    "count": 2
+  }
+}

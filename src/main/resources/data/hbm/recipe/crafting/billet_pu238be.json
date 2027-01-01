@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:nuggets/plutonium238"
+    },
+    {
+      "tag": "c:nuggets/plutonium238"
+    },
+    {
+      "tag": "c:nuggets/plutonium238"
+    },
+    {
+      "tag": "c:nuggets/beryllium"
+    },
+    {
+      "tag": "c:nuggets/beryllium"
+    },
+    {
+      "tag": "c:nuggets/beryllium"
+    }
+  ],
+  "result": {
+    "id": "hbm:billet_pu238be",
+    "count": 1
+  }
+}

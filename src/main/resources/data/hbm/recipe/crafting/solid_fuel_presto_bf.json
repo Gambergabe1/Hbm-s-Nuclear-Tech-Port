@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:block_solid_fuel_presto_bf"
+    }
+  ],
+  "result": {
+    "id": "hbm:solid_fuel_presto_bf",
+    "count": 9
+  }
+}

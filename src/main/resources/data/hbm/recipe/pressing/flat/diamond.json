@@ -1,0 +1,13 @@
+{
+  "type": "hbm:pressing",
+  "ingredient": {
+    "tag": "c:dusts/diamond"
+  },
+  "stamp": {
+    "tag": "hbm:stamps/flat"
+  },
+  "result": {
+    "id": "minecraft:diamond",
+    "count": 1
+  }
+}

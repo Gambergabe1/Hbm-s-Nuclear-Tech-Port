@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "I": {
+      "tag": "c:ingots/steel"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    },
+    "M": {
+      "item": "hbm:mechanism_rifle_2"
+    }
+  },
+  "pattern": [
+    "IIM",
+    " SW",
+    " S "
+  ],
+  "result": {
+    "id": "hbm:gun_mp40",
+    "count": 1
+  }
+}

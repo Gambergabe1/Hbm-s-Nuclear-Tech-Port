@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "item": "hbm:plate_polymer"
+    },
+    "R": {
+      "item": "hbm:wire_mingrade"
+    }
+  },
+  "pattern": [
+    " W ",
+    "RRR",
+    " W "
+  ],
+  "result": {
+    "id": "hbm:red_cable",
+    "count": 16
+  }
+}

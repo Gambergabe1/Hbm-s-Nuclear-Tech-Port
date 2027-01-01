@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:clip_mp40"
+    }
+  ],
+  "result": {
+    "id": "hbm:ammo_9mm",
+    "count": 32
+  }
+}

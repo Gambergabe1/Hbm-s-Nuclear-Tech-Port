@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dusts/astatine209"
+    }
+  ],
+  "result": {
+    "id": "hbm:powder_at209_tiny",
+    "count": 9
+  }
+}

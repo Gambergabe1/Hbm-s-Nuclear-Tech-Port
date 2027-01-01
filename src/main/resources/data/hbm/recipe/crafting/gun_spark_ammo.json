@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:clip_spark"
+    }
+  ],
+  "result": {
+    "id": "hbm:gun_spark_ammo",
+    "count": 4
+  }
+}

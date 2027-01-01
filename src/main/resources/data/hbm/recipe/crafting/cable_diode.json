@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Q": {
+      "tag": "c:gems/quartz"
+    },
+    "C": {
+      "item": "hbm:red_cable"
+    },
+    "A": {
+      "tag": "c:ingots/aluminium"
+    }
+  },
+  "pattern": [
+    " Q ",
+    "CAC",
+    " Q "
+  ],
+  "result": {
+    "id": "hbm:cable_diode",
+    "count": 1
+  }
+}

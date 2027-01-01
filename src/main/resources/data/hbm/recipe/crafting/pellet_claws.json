@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    " X ",
+    "X X",
+    " XX"
+  ],
+  "result": {
+    "id": "hbm:pellet_claws",
+    "count": 1
+  }
+}

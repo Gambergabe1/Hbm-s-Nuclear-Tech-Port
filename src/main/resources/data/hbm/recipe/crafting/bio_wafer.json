@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:biomass_compressed"
+    },
+    {
+      "item": "hbm:biomass_compressed"
+    }
+  ],
+  "result": {
+    "id": "hbm:bio_wafer",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "hbm:powder_coltan_ore"
+  },
+  "result": {
+    "id": "hbm:fragment_coltan",
+    "count": 1
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "tag": "c:ingots/euphemium"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "I": {
+      "tag": "c:ingots/steel"
+    },
+    "M": {
+      "item": "hbm:mechanism_rifle_2"
+    }
+  },
+  "pattern": [
+    "EEE",
+    "SSM",
+    "III"
+  ],
+  "result": {
+    "id": "hbm:gun_mp",
+    "count": 1
+  }
+}

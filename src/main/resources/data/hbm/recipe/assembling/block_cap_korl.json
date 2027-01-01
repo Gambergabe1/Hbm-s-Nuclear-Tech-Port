@@ -1,0 +1,18 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:cap_korl",
+      "count": 64
+    },
+    {
+      "item": "hbm:cap_korl",
+      "count": 64
+    }
+  ],
+  "result": {
+    "id": "hbm:block_cap_korl",
+    "count": 1
+  },
+  "duration": 10
+}

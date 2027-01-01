@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_quad_empty"
+    },
+    {
+      "item": "hbm:billet_plutonium_fuel"
+    },
+    {
+      "item": "hbm:billet_plutonium_fuel"
+    },
+    {
+      "item": "hbm:billet_plutonium_fuel"
+    },
+    {
+      "item": "hbm:billet_plutonium_fuel"
+    }
+  ],
+  "result": {
+    "id": "hbm:rod_quad_plutonium_fuel",
+    "count": 1
+  }
+}

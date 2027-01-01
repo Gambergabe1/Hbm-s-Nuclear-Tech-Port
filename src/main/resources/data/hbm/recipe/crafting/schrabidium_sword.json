@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:storage_blocks/schrabidium"
+    },
+    "W": {
+      "item": "hbm:starmetal_sword"
+    },
+    "S": {
+      "tag": "c:ingots/polymer"
+    }
+  },
+  "pattern": [
+    "I",
+    "W",
+    "S"
+  ],
+  "result": {
+    "id": "hbm:schrabidium_sword",
+    "count": 1
+  }
+}

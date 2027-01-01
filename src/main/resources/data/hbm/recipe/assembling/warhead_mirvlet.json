@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/tungsten",
+      "count": 1
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 3
+    },
+    {
+      "tag": "c:ingots/plutonium239",
+      "count": 1
+    },
+    {
+      "tag": "hbm:ingots/any_plasticexplosive",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:warhead_mirvlet",
+    "count": 1
+  },
+  "duration": 100
+}

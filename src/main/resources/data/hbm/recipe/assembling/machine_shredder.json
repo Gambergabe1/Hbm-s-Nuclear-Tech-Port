@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/steel",
+      "count": 8
+    },
+    {
+      "item": "hbm:motor",
+      "count": 2
+    },
+    {
+      "item": "hbm:steel_beam",
+      "count": 2
+    },
+    {
+      "item": "minecraft:iron_bars",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_shredder",
+    "count": 1
+  },
+  "duration": 200
+}

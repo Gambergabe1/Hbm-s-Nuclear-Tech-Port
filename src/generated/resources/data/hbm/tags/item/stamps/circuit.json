@@ -1,0 +1,11 @@
+{
+  "values": [
+    "hbm:stamp_desh_circuit",
+    "hbm:stamp_iron_circuit",
+    "hbm:stamp_obsidian_circuit",
+    "hbm:stamp_schrabidium_circuit",
+    "hbm:stamp_steel_circuit",
+    "hbm:stamp_stone_circuit",
+    "hbm:stamp_titanium_circuit"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/steel",
+      "count": 3
+    },
+    {
+      "tag": "c:wires/aluminium",
+      "count": 4
+    },
+    {
+      "tag": "c:dusts/redstone",
+      "count": 2
+    },
+    {
+      "item": "hbm:steel_roof",
+      "count": 5
+    }
+  ],
+  "result": {
+    "id": "hbm:seal_frame",
+    "count": 1
+  },
+  "duration": 50
+}

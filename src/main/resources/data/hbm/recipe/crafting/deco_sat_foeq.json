@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:sat_foeq"
+    }
+  ],
+  "result": {
+    "id": "hbm:deco_sat_foeq",
+    "count": 1
+  }
+}

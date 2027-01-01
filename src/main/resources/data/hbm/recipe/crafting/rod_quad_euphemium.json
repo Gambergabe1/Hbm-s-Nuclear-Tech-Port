@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_quad_empty"
+    },
+    {
+      "tag": "c:nuggets/euphemium"
+    }
+  ],
+  "result": {
+    "id": "hbm:rod_quad_euphemium",
+    "count": 1
+  }
+}

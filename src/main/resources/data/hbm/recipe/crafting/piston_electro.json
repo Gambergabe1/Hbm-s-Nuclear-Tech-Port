@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "hbm:ingots/any_resistant_alloy"
+    },
+    "C": {
+      "tag": "hbm:ingots/any_plastic"
+    },
+    "P": {
+      "item": "hbm:motor"
+    }
+  },
+  "pattern": [
+    " I ",
+    "CPC",
+    " I "
+  ],
+  "result": {
+    "id": "hbm:piston_electro",
+    "count": 4
+  }
+}

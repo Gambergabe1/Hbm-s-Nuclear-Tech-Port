@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "tag": "c:ingots/schrabidium"
+    },
+    "S": {
+      "item": "hbm:starmetal_legs"
+    },
+    "P": {
+      "item": "hbm:pellet_charged"
+    }
+  },
+  "pattern": [
+    "EEE",
+    "ESE",
+    "EPE"
+  ],
+  "result": {
+    "id": "hbm:schrabidium_legs",
+    "count": 1
+  }
+}

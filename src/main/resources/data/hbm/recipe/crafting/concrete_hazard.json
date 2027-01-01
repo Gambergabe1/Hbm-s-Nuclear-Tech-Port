@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "hbm:concrete_smooth"
+    },
+    "1": {
+      "tag": "c:dyes/yellow"
+    },
+    "2": {
+      "tag": "c:dyes/black"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "1 2",
+    "CCC"
+  ],
+  "result": {
+    "id": "hbm:concrete_hazard",
+    "count": 6
+  }
+}

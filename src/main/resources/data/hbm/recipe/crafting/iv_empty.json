@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "hbm:ingots/any_rubber"
+    },
+    "B": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "A",
+    "B",
+    "A"
+  ],
+  "result": {
+    "id": "hbm:iv_empty",
+    "count": 4
+  }
+}

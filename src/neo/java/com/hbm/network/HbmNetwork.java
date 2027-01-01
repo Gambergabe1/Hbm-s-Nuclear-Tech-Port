@@ -1,5 +1,6 @@
 package com.hbm.network;
 
+import com.hbm.network.payload.TemplatePayload;
 import com.hbm.attachment.HbmAttachmentAccess;
 import com.hbm.network.payload.BarrelModePayload;
 import com.hbm.network.payload.BarrelStatePayload;
@@ -41,6 +42,7 @@ public final class HbmNetwork {
         registrar.playToServer(KeybindStatePayload.TYPE, KeybindStatePayload.STREAM_CODEC, KeybindStatePayload::handle);
         registrar.playToServer(BarrelModePayload.TYPE, BarrelModePayload.STREAM_CODEC, BarrelModePayload::handle);
         registrar.playToServer(RBMKConsolePayload.TYPE, RBMKConsolePayload.STREAM_CODEC, RBMKConsolePayload::handle);
+        registrar.playToServer(TemplatePayload.TYPE, TemplatePayload.STREAM_CODEC, TemplatePayload::handle);
     }
 
     public static void syncPlayerAttachment(ServerPlayer player) {

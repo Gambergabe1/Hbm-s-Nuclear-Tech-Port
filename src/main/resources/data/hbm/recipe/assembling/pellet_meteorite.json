@@ -1,0 +1,18 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:powder_meteorite",
+      "count": 1
+    },
+    {
+      "tag": "c:nuggets/lead",
+      "count": 12
+    }
+  ],
+  "result": {
+    "id": "hbm:pellet_meteorite",
+    "count": 2
+  },
+  "duration": 50
+}

@@ -1,0 +1,38 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/steel",
+      "count": 2
+    },
+    {
+      "tag": "c:plates/copper",
+      "count": 1
+    },
+    {
+      "item": "hbm:primer_50",
+      "count": 5
+    },
+    {
+      "item": "hbm:casing_50",
+      "count": 5
+    },
+    {
+      "tag": "hbm:ingots/any_highexplosive",
+      "count": 5
+    },
+    {
+      "item": "hbm:cordite",
+      "count": 5
+    },
+    {
+      "tag": "c:dusts/redstone",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "hbm:ammo_75bolt",
+    "count": 2
+  },
+  "duration": 60
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "hbm:powder_poison"
+    },
+    "F": {
+      "tag": "c:dusts/fluorite"
+    }
+  },
+  "pattern": [
+    "PFP"
+  ],
+  "result": {
+    "id": "hbm:plan_c",
+    "count": 1
+  }
+}

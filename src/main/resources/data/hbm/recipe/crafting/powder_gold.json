@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:sand_gold"
+    }
+  ],
+  "result": {
+    "id": "hbm:powder_gold",
+    "count": 9
+  }
+}

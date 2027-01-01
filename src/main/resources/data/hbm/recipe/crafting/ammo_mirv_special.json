@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "hbm:canned_jizz"
+    },
+    "B": {
+      "item": "hbm:gun_bf_ammo"
+    },
+    "M": {
+      "item": "hbm:ammo_mirv"
+    }
+  },
+  "pattern": [
+    "CBC",
+    "MCM",
+    "CBC"
+  ],
+  "result": {
+    "id": "hbm:ammo_mirv_special",
+    "count": 1
+  }
+}

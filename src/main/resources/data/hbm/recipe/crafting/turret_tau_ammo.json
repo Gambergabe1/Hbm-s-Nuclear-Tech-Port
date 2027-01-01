@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "hbm:gun_xvl1456_ammo"
+    },
+    "U": {
+      "tag": "c:storage_blocks/uranium238"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "AUA",
+    "AAA"
+  ],
+  "result": {
+    "id": "hbm:turret_tau_ammo",
+    "count": 1
+  }
+}

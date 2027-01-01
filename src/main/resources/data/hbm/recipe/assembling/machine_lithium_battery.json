@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/polymer",
+      "count": 6
+    },
+    {
+      "tag": "c:dusts/cobalt",
+      "count": 12
+    },
+    {
+      "tag": "c:dusts/lithium",
+      "count": 12
+    },
+    {
+      "tag": "c:ingots/advanced_alloy",
+      "count": 3
+    },
+    {
+      "item": "hbm:wire_mingrade",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_lithium_battery",
+    "count": 1
+  },
+  "duration": 300
+}

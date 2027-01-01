@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "hbm:ammo_4gauge_kampf"
+    },
+    "A": {
+      "item": "hbm:pellet_canister"
+    }
+  },
+  "pattern": [
+    " B ",
+    "BAB",
+    " B "
+  ],
+  "result": {
+    "id": "hbm:ammo_4gauge_canister",
+    "count": 4
+  }
+}

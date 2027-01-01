@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:ingots/saturnite"
+    },
+    "M": {
+      "item": "hbm:mechanism_rifle_2"
+    },
+    "P": {
+      "tag": "c:plates/saturnite"
+    },
+    "B": {
+      "item": "hbm:bolt_steel"
+    }
+  },
+  "pattern": [
+    "SMS",
+    " PB",
+    " P "
+  ],
+  "result": {
+    "id": "hbm:gun_uzi_saturnite",
+    "count": 1
+  }
+}

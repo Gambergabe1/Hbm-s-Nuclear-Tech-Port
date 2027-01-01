@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/schraranium"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_schraranium",
+    "count": 9
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:ammo_12gauge"
+    },
+    {
+      "item": "hbm:ammo_12gauge"
+    },
+    {
+      "item": "hbm:ammo_12gauge"
+    },
+    {
+      "item": "hbm:ammo_12gauge"
+    }
+  ],
+  "result": {
+    "id": "hbm:gun_jack_ammo",
+    "count": 1
+  }
+}

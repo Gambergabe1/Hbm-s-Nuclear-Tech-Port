@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "tag": "c:wires/gold"
+    },
+    "P": {
+      "tag": "c:cast_plates/aluminium"
+    },
+    "C": {
+      "item": "hbm:machine_desh_battery"
+    }
+  },
+  "pattern": [
+    "W W",
+    "PCP",
+    "PCP"
+  ],
+  "result": {
+    "id": "hbm:armor_battery",
+    "count": 1
+  }
+}

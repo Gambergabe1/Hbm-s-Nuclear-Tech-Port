@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "tag": "c:plates/lead"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "G": {
+      "item": "minecraft:gunpowder"
+    }
+  },
+  "pattern": [
+    "LLL",
+    "GGG",
+    "IGI"
+  ],
+  "result": {
+    "id": "hbm:turret_cwis_ammo",
+    "count": 1
+  }
+}

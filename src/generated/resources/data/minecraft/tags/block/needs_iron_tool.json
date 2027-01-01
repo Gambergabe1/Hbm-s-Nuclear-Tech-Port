@@ -27,6 +27,7 @@
     "hbm:machine_radspice_battery",
     "hbm:machine_dineutronium_battery",
     "hbm:machine_electronium_battery",
+    "hbm:machine_assembler",
     "hbm:machine_shredder",
     "hbm:red_cable",
     "hbm:cable_switch",

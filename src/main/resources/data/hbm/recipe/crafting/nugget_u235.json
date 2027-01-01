@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/uranium235"
+    }
+  ],
+  "result": {
+    "id": "hbm:nugget_u235",
+    "count": 9
+  }
+}

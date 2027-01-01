@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Q": {
+      "item": "hbm:glass_quartz"
+    },
+    "D": {
+      "tag": "c:ingots/desh"
+    },
+    "N": {
+      "tag": "c:ingots/niobium"
+    },
+    "C": {
+      "item": "hbm:part_carbon"
+    }
+  },
+  "pattern": [
+    "QDQ",
+    "NCN",
+    "QDQ"
+  ],
+  "result": {
+    "id": "hbm:laser_crystal_co2",
+    "count": 1
+  }
+}

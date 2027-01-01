@@ -11,16 +11,47 @@ This replaces the 2026-11-03 section, which was written without a compiler.
 - The client starts, loads a world and renders the ported blocks (checked with
   an in-game screenshot of 453 blocks).
 - There are no automated tests in the repository. Checked by scripted runs on a
-  live server and client: shredder, both presses, electric furnace, and the
-  RBMK reactor with its GUIs. Armor, mobs, batteries, cables and most other
+  live server and client: shredder, both presses, electric furnace, assembler,
+  blast furnace, template folder, and the RBMK reactor with its GUIs. Armor, mobs, batteries, cables and most other
   GUIs have **not** been exercised in game.
 
-**Coverage:** 1,877 / 2,322 legacy item declarations (80.8%) and 468 / 990
-block declarations (47.3%) have a registered counterpart. Earlier updates said
+**Coverage:** 1,879 / 2,322 legacy item declarations (80.9%) and 474 / 990
+block declarations (47.9%) have a registered counterpart. Earlier updates said
 81.2% of 2,204 items; that count missed 118 declarations. On the same basis it
 was 1,789 / 2,322 (77.0%). **Registered does not mean working:** most
 bulk-ported items are inert, and the large systems (guns, missiles, most
 machines, worldgen, 3D rendering) are still missing.
+
+**Survival progression (new):** 589 of 2,456 mod items can now be obtained in
+survival, up from 205, according to a script that follows ores, drops and
+recipes. It is a static check, not a playthrough. 1,112 items have a recipe but
+are still out of reach, mostly because the centrifuges, chemical plant and
+other machines that make their ingredients are missing.
+- **Assembler:** 4x4x2 multiblock with power and item ports, templates, speed
+  and power upgrades, chest input and output, and the animated model. 207
+  recipes. Its running sound has not been heard: the test machine has no audio.
+- **Blast furnace** with its chimney extension (three times the speed) and 20
+  alloy recipes. Fuels are a data map, `hbm:blast_furnace_fuels`.
+- **Template folder**, and stamps that now decide what a press makes.
+- **Recipes:** about 1,900 crafting and 151 smelting recipes were converted
+  from the 1.12 code. About 880 recipes of all kinds were skipped, nearly all because an ingredient
+  or result is not ported.
+- **Ores:** uranium, thorium, rare earth, lignite, asbestos, coltan, malachite,
+  five Nether ores and the End's tikite never generated. They now do, checked
+  by counting blocks in new chunks. Depths are scaled to the 1.21 world height.
+  Existing chunks do not change.
+- **Drops:** 34 blocks dropped nothing when mined. They now drop themselves.
+- 72 cast plates, shells, pipes, bolts, wires and similar parts, plus steel
+  beams, scaffolds and grates.
+
+**Stand-in recipes, not in the original.** They replace machines that are not
+ported and should be removed when those are:
+- Blast furnace: crafting table instead of the anvil
+  (`crafting/interim/machine_difurnace_off`).
+- Concrete and asbestos concrete: crafted by hand with a water bucket instead
+  of the chemical plant (`crafting/interim/`).
+- Cast plates, shells, pipes, bolts, dense wire, welded plates and heavy
+  components: assembler instead of the foundry (`assembling/foundry/`).
 
 **RBMK reactor (ported and run):** the placeholder is gone. Columns are four
 blocks tall and carry flux, heat, lids, control rods, steam channels, all 32
@@ -29,9 +60,9 @@ meltdown with corium and cooling debris. On a test server a core without
 cooling heated up and melted down, and inserting the rods shut flux down.
 - Not ported: automatic control rods, ReaSim channels, outgasser, fluid heater,
   cooler, storage, crane, steam inlet/outlet.
-- **No survival path yet:** `rbmk_blank` is made in the assembler, which is not
-  ported. `rbmk_rod`, `rbmk_boiler` and `rbmk_fuel_drx` also lack ingredients.
-  Use creative mode or add the recipes with KubeJS.
+- Blank columns, fuel channels and boilers can be built in survival. Control
+  rods, the console and fuel cannot yet: they need boron, graphite, zirconium
+  and analog circuits, whose machines are missing.
 - Simplified: debris flies as items rather than as its own entity, and leaking
   radiation hits nearby entities directly instead of contaminating chunks.
 - Block ids are the legacy ones again (`rbmk_rod`, `rbmk_control`); the ids of

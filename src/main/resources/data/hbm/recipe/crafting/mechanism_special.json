@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "hbm:plate_desh"
+    },
+    "C": {
+      "item": "hbm:coil_advanced_alloy"
+    },
+    "I": {
+      "tag": "c:ingots/starmetal"
+    },
+    "S": {
+      "item": "hbm:circuit_advanced"
+    }
+  },
+  "pattern": [
+    "PCI",
+    "ISS",
+    "PCI"
+  ],
+  "result": {
+    "id": "hbm:mechanism_special",
+    "count": 1
+  }
+}

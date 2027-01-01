@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:concrete_lime_stairs"
+    },
+    {
+      "item": "hbm:concrete_lime_stairs"
+    },
+    {
+      "item": "hbm:concrete_lime_stairs"
+    },
+    {
+      "item": "hbm:concrete_lime_stairs"
+    }
+  ],
+  "result": {
+    "id": "hbm:concrete_lime",
+    "count": 3
+  }
+}

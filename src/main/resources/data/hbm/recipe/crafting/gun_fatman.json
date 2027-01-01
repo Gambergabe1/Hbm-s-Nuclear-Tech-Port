@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "I": {
+      "tag": "c:ingots/steel"
+    },
+    "W": {
+      "item": "hbm:wire_aluminum"
+    },
+    "H": {
+      "item": "hbm:hull_small_steel"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "M": {
+      "item": "hbm:mechanism_launcher_2"
+    }
+  },
+  "pattern": [
+    "SSI",
+    "IIM",
+    "WPH"
+  ],
+  "result": {
+    "id": "hbm:gun_fatman",
+    "count": 1
+  }
+}

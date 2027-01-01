@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:plates/gold"
+    },
+    "W": {
+      "tag": "c:ingots/gold"
+    },
+    "R": {
+      "item": "hbm:wire_gold"
+    },
+    "M": {
+      "item": "hbm:mechanism_revolver_1"
+    }
+  },
+  "pattern": [
+    "SSM",
+    " RW"
+  ],
+  "result": {
+    "id": "hbm:gun_revolver_gold",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:plates/copper"
+    },
+    "L": {
+      "tag": "c:plates/lead"
+    },
+    "U": {
+      "tag": "c:ingots/uranium235"
+    }
+  },
+  "pattern": [
+    " C ",
+    "LUL",
+    "LUL"
+  ],
+  "result": {
+    "id": "hbm:custom_nuke",
+    "count": 1
+  }
+}

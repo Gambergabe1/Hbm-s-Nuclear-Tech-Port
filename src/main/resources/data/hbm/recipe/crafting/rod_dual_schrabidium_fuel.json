@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_dual_empty"
+    },
+    {
+      "tag": "c:ingots/medium_enriched_schrabidium"
+    },
+    {
+      "tag": "c:nuggets/medium_enriched_schrabidium"
+    },
+    {
+      "tag": "c:nuggets/medium_enriched_schrabidium"
+    },
+    {
+      "tag": "c:nuggets/medium_enriched_schrabidium"
+    }
+  ],
+  "result": {
+    "id": "hbm:rod_dual_schrabidium_fuel",
+    "count": 1
+  }
+}

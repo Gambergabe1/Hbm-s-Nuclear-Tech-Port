@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:nuggets/schrabidium"
+    },
+    {
+      "tag": "c:nuggets/neptunium"
+    },
+    {
+      "tag": "c:nuggets/neptunium"
+    },
+    {
+      "tag": "c:nuggets/neptunium"
+    },
+    {
+      "tag": "c:nuggets/neptunium"
+    },
+    {
+      "tag": "c:nuggets/beryllium"
+    },
+    {
+      "tag": "c:nuggets/beryllium"
+    },
+    {
+      "tag": "c:nuggets/beryllium"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_les",
+    "count": 1
+  }
+}

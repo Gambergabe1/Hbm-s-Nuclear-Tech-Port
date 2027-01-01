@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/aluminium"
+    }
+  },
+  "pattern": [
+    "III",
+    "   ",
+    "III"
+  ],
+  "result": {
+    "id": "hbm:hull_big_aluminium",
+    "count": 1
+  }
+}

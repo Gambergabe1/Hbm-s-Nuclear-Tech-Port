@@ -1,0 +1,18 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:plate_polymer",
+      "count": 1
+    },
+    {
+      "item": "hbm:gun_cryolator_ammo",
+      "count": 64
+    }
+  ],
+  "result": {
+    "id": "hbm:clip_cryolator",
+    "count": 1
+  },
+  "duration": 40
+}

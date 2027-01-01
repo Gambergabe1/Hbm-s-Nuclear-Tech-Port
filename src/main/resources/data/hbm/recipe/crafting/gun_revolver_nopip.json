@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "P": {
+      "item": "hbm:mechanism_revolver_2"
+    },
+    "T": {
+      "item": "hbm:wire_tungsten"
+    },
+    "I": {
+      "tag": "hbm:ingots/any_plastic"
+    }
+  },
+  "pattern": [
+    "SSP",
+    " TI"
+  ],
+  "result": {
+    "id": "hbm:gun_revolver_nopip",
+    "count": 1
+  }
+}

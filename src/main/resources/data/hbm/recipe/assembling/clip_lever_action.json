@@ -1,0 +1,18 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:plate_polymer",
+      "count": 1
+    },
+    {
+      "item": "hbm:ammo_20gauge",
+      "count": 24
+    }
+  ],
+  "result": {
+    "id": "hbm:clip_lever_action",
+    "count": 1
+  },
+  "duration": 40
+}

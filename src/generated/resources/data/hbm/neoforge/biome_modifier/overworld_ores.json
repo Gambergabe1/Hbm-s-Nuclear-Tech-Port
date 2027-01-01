@@ -3,16 +3,23 @@
   "biomes": "#minecraft:is_overworld",
   "features": [
     "hbm:ore_aluminium",
+    "hbm:ore_asbestos",
     "hbm:ore_beryllium",
     "hbm:ore_cinnebar",
     "hbm:ore_cobalt",
+    "hbm:ore_coltan",
     "hbm:ore_copper",
     "hbm:ore_fluorite",
     "hbm:ore_lead",
+    "hbm:ore_lignite",
+    "hbm:ore_malachite",
     "hbm:ore_niter",
+    "hbm:ore_rare",
     "hbm:ore_sulfur",
+    "hbm:ore_thorium",
     "hbm:ore_titanium",
-    "hbm:ore_tungsten"
+    "hbm:ore_tungsten",
+    "hbm:ore_uranium"
   ],
   "step": "underground_ores"
 }

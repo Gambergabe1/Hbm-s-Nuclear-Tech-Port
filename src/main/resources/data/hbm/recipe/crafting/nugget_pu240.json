@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/plutonium240"
+    }
+  ],
+  "result": {
+    "id": "hbm:nugget_pu240",
+    "count": 9
+  }
+}

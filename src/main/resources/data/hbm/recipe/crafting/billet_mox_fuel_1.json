@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:nuggets/uranium_fuel"
+    },
+    {
+      "tag": "c:nuggets/uranium_fuel"
+    },
+    {
+      "tag": "c:nuggets/uranium_fuel"
+    },
+    {
+      "tag": "c:nuggets/uranium_fuel"
+    },
+    {
+      "tag": "c:nuggets/plutonium_rg"
+    },
+    {
+      "tag": "c:nuggets/plutonium_rg"
+    }
+  ],
+  "result": {
+    "id": "hbm:billet_mox_fuel",
+    "count": 1
+  }
+}

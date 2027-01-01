@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/ferrouranium",
+      "count": 24
+    },
+    {
+      "tag": "c:ingots/cd_alloy",
+      "count": 12
+    },
+    {
+      "tag": "hbm:ingots/any_bismoid",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:drillbit_ferro",
+    "count": 1
+  },
+  "duration": 200
+}

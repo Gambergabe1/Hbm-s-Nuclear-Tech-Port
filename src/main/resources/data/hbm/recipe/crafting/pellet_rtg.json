@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:billets/plutonium238"
+    },
+    {
+      "tag": "c:billets/plutonium238"
+    },
+    {
+      "tag": "c:billets/plutonium238"
+    },
+    {
+      "tag": "c:plates/iron"
+    }
+  ],
+  "result": {
+    "id": "hbm:pellet_rtg",
+    "count": 1
+  }
+}

@@ -1,6 +1,8 @@
 {
-  "replace": false,
   "values": [
-    "hbm:ore_sulfur"
+    "hbm:ore_sulfur",
+    "hbm:ore_nether_sulfur",
+    "hbm:basalt_sulfur",
+    "hbm:ore_meteor_sulfur"
   ]
 }

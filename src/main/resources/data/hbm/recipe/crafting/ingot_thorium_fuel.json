@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/uranium233"
+    },
+    {
+      "tag": "c:ingots/thorium"
+    },
+    {
+      "tag": "c:ingots/thorium"
+    },
+    {
+      "tag": "c:ingots/thorium"
+    },
+    {
+      "tag": "c:ingots/thorium"
+    },
+    {
+      "tag": "c:ingots/thorium"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_thorium_fuel",
+    "count": 6
+  }
+}

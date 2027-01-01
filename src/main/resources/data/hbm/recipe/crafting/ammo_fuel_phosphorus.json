@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:dusts/coal"
+    },
+    "P": {
+      "tag": "c:ingots/white_phosphorus"
+    },
+    "D": {
+      "item": "hbm:ammo_fuel"
+    }
+  },
+  "pattern": [
+    "CPC",
+    "CDC",
+    "CPC"
+  ],
+  "result": {
+    "id": "hbm:ammo_fuel_phosphorus",
+    "count": 1
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dusts/desh"
+    },
+    {
+      "tag": "c:dusts/euphemium"
+    },
+    {
+      "item": "hbm:powder_meteorite"
+    },
+    {
+      "item": "hbm:powder_power"
+    },
+    {
+      "item": "hbm:powder_nitan_mix"
+    }
+  ],
+  "result": {
+    "id": "hbm:powder_spark_mix",
+    "count": 5
+  }
+}

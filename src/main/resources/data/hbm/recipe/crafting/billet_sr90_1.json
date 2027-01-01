@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/strontium90"
+    },
+    {
+      "tag": "c:ingots/strontium90"
+    }
+  ],
+  "result": {
+    "id": "hbm:billet_sr90",
+    "count": 3
+  }
+}

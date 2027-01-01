@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:screwdriver"
+    },
+    {
+      "tag": "c:dusts/strontium"
+    },
+    {
+      "tag": "c:dusts/bromine"
+    },
+    {
+      "tag": "c:dusts/cobalt"
+    },
+    {
+      "tag": "c:dusts/tennessine"
+    },
+    {
+      "tag": "c:dusts/niobium"
+    },
+    {
+      "tag": "c:welded_plates/copper"
+    },
+    {
+      "item": "hbm:singularity_spark"
+    },
+    {
+      "tag": "c:dusts/cerium"
+    }
+  ],
+  "result": {
+    "id": "hbm:overfuse",
+    "count": 1
+  }
+}

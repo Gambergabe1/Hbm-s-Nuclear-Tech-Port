@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:upgrade_speed_3",
+      "count": 1
+    },
+    {
+      "item": "hbm:upgrade_effect_3",
+      "count": 1
+    },
+    {
+      "tag": "c:ingots/saturnite",
+      "count": 16
+    },
+    {
+      "tag": "hbm:ingots/any_hard_plastic",
+      "count": 16
+    },
+    {
+      "item": "hbm:circuit_advanced",
+      "count": 16
+    }
+  ],
+  "result": {
+    "id": "hbm:upgrade_overdrive_1",
+    "count": 1
+  },
+  "duration": 200
+}

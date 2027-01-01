@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:ams_catalyst_blank"
+    },
+    {
+      "item": "hbm:rune_jera"
+    },
+    {
+      "item": "hbm:rune_jera"
+    },
+    {
+      "item": "hbm:rune_jera"
+    },
+    {
+      "item": "hbm:rune_jera"
+    },
+    {
+      "tag": "c:dusts/dineutronium"
+    },
+    {
+      "tag": "c:dusts/dineutronium"
+    },
+    {
+      "tag": "c:dusts/dineutronium"
+    },
+    {
+      "tag": "c:dusts/dineutronium"
+    }
+  ],
+  "result": {
+    "id": "hbm:ams_catalyst_dineutronium",
+    "count": 1
+  }
+}

@@ -1,5 +1,7 @@
 package com.hbm.registry;
 
+import com.hbm.recipe.AlloyRecipe;
+import com.hbm.recipe.AssemblerRecipe;
 import com.hbm.HbmNuclearTech;
 import com.hbm.recipe.PressRecipe;
 import com.hbm.recipe.RBMKPelletRecipe;
@@ -28,6 +30,20 @@ public final class HbmRecipeSerializers {
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, PressRecipe.Serializer> PRESSING_SERIALIZER =
         RECIPE_SERIALIZERS.register("pressing", PressRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<AlloyRecipe>> ALLOYING_TYPE =
+        RECIPE_TYPES.register("alloying", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "alloying")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, AlloyRecipe.Serializer> ALLOYING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("alloying", AlloyRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<AssemblerRecipe>> ASSEMBLING_TYPE =
+        RECIPE_TYPES.register("assembling", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "assembling")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, AssemblerRecipe.Serializer> ASSEMBLING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("assembling", AssemblerRecipe.Serializer::new);
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<RBMKPelletRecipe>> RBMK_PELLET_SERIALIZER =
         RECIPE_SERIALIZERS.register("rbmk_pellets", () -> new net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<>(RBMKPelletRecipe::new));

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "hbm:powder_advanced_alloy"
+  },
+  "result": {
+    "id": "hbm:ingot_advanced_alloy",
+    "count": 1
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

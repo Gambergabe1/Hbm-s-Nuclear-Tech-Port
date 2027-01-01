@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_quad_schrabidium_fuel_depleted"
+    }
+  ],
+  "result": {
+    "id": "hbm:waste_schrabidium_hot",
+    "count": 4
+  }
+}

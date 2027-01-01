@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "hbm:powder_spark_mix"
+    },
+    "I": {
+      "tag": "c:ingots/dineutronium"
+    },
+    "D": {
+      "tag": "c:ingots/desh"
+    }
+  },
+  "pattern": [
+    "PIP",
+    "IDI",
+    "PIP"
+  ],
+  "result": {
+    "id": "hbm:plate_dineutronium",
+    "count": 4
+  }
+}

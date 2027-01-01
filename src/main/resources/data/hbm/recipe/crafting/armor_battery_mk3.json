@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "tag": "c:wires/gold"
+    },
+    "P": {
+      "tag": "c:cast_plates/gold"
+    },
+    "C": {
+      "item": "hbm:machine_schrabidium_battery"
+    }
+  },
+  "pattern": [
+    "W W",
+    "PCP",
+    "PCP"
+  ],
+  "result": {
+    "id": "hbm:armor_battery_mk3",
+    "count": 1
+  }
+}

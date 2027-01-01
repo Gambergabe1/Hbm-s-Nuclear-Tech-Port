@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/combine_steel"
+    },
+    "I": {
+      "tag": "c:ingots/combine_steel"
+    }
+  },
+  "pattern": [
+    " P ",
+    "PIP",
+    " P "
+  ],
+  "result": {
+    "id": "hbm:blades_combine_steel",
+    "count": 1
+  }
+}

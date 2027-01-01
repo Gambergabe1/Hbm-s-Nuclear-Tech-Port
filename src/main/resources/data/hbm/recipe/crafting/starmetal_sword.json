@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/starmetal"
+    },
+    "S": {
+      "tag": "c:ingots/cobalt"
+    },
+    "B": {
+      "item": "hbm:cobalt_decorated_sword"
+    }
+  },
+  "pattern": [
+    " I ",
+    " I ",
+    "SBS"
+  ],
+  "result": {
+    "id": "hbm:starmetal_sword",
+    "count": 1
+  }
+}

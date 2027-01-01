@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:ams_catalyst_blank"
+    },
+    {
+      "item": "hbm:rune_isa"
+    },
+    {
+      "item": "hbm:rune_isa"
+    },
+    {
+      "item": "hbm:rune_isa"
+    },
+    {
+      "item": "hbm:rune_dagaz"
+    },
+    {
+      "tag": "c:dusts/beryllium"
+    },
+    {
+      "tag": "c:dusts/beryllium"
+    },
+    {
+      "tag": "c:dusts/beryllium"
+    },
+    {
+      "tag": "c:dusts/beryllium"
+    }
+  ],
+  "result": {
+    "id": "hbm:ams_catalyst_beryllium",
+    "count": 1
+  }
+}

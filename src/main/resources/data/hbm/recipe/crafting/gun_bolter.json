@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:plates/saturnite"
+    },
+    "I": {
+      "tag": "c:ingots/saturnite"
+    },
+    "M": {
+      "item": "hbm:mechanism_special"
+    },
+    "P": {
+      "tag": "hbm:ingots/any_plastic"
+    }
+  },
+  "pattern": [
+    "SSM",
+    "PIP",
+    " I "
+  ],
+  "result": {
+    "id": "hbm:gun_bolter",
+    "count": 1
+  }
+}

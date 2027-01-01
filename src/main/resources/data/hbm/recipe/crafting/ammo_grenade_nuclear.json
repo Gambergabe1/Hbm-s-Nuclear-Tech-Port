@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "hbm:ammo_grenade"
+    },
+    "I": {
+      "item": "hbm:neutron_reflector"
+    },
+    "P": {
+      "tag": "c:nuggets/plutonium239"
+    }
+  },
+  "pattern": [
+    " P ",
+    "GIG",
+    " P "
+  ],
+  "result": {
+    "id": "hbm:ammo_grenade_nuclear",
+    "count": 2
+  }
+}

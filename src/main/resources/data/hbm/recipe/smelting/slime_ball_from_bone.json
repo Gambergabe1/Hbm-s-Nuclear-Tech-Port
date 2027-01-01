@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "minecraft:bone"
+  },
+  "result": {
+    "id": "minecraft:slime_ball",
+    "count": 3
+  },
+  "experience": 0.0,
+  "cookingtime": 200
+}

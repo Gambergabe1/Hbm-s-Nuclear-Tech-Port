@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:plates/advanced_alloy"
+    },
+    "C": {
+      "tag": "c:ingots/dura_steel"
+    },
+    "A": {
+      "tag": "c:ingots/tungsten"
+    },
+    "M": {
+      "item": "hbm:mechanism_revolver_2"
+    }
+  },
+  "pattern": [
+    "ICI",
+    "CMA",
+    "IAM"
+  ],
+  "result": {
+    "id": "hbm:mechanism_rifle_2",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:billets/schrabidium"
+    },
+    {
+      "tag": "c:billets/neptunium"
+    },
+    {
+      "tag": "c:billets/beryllium"
+    }
+  ],
+  "result": {
+    "id": "hbm:billet_schrabidium_fuel",
+    "count": 3
+  }
+}

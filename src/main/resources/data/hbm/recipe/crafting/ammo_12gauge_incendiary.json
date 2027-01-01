@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "hbm:ammo_12gauge"
+    },
+    "A": {
+      "tag": "c:dusts/red_phosphorus"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "BAB",
+    "BBB"
+  ],
+  "result": {
+    "id": "hbm:ammo_12gauge_incendiary",
+    "count": 8
+  }
+}

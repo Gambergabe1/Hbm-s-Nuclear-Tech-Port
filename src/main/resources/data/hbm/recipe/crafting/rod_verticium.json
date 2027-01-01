@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_empty"
+    },
+    {
+      "tag": "c:nuggets/verticium"
+    },
+    {
+      "tag": "c:nuggets/verticium"
+    },
+    {
+      "tag": "c:nuggets/verticium"
+    },
+    {
+      "tag": "c:nuggets/verticium"
+    },
+    {
+      "tag": "c:nuggets/verticium"
+    },
+    {
+      "tag": "c:nuggets/verticium"
+    }
+  ],
+  "result": {
+    "id": "hbm:rod_verticium",
+    "count": 1
+  }
+}

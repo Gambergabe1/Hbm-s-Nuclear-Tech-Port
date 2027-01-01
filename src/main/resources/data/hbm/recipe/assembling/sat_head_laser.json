@@ -1,0 +1,38 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:shells/steel",
+      "count": 6
+    },
+    {
+      "tag": "c:cast_plates/copper",
+      "count": 24
+    },
+    {
+      "tag": "hbm:ingots/any_hard_plastic",
+      "count": 16
+    },
+    {
+      "item": "hbm:circuit_controller_advanced",
+      "count": 8
+    },
+    {
+      "item": "hbm:circuit_capacitor_board",
+      "count": 16
+    },
+    {
+      "item": "hbm:crystal_diamond",
+      "count": 8
+    },
+    {
+      "item": "hbm:glass_quartz",
+      "count": 8
+    }
+  ],
+  "result": {
+    "id": "hbm:sat_head_laser",
+    "count": 1
+  },
+  "duration": 450
+}

@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/plutonium238"
+    },
+    {
+      "tag": "c:ingots/plutonium239"
+    },
+    {
+      "tag": "c:ingots/plutonium239"
+    },
+    {
+      "tag": "c:ingots/plutonium239"
+    },
+    {
+      "tag": "c:ingots/plutonium239"
+    },
+    {
+      "tag": "c:ingots/plutonium239"
+    },
+    {
+      "tag": "c:ingots/plutonium240"
+    },
+    {
+      "tag": "c:ingots/plutonium240"
+    },
+    {
+      "tag": "c:ingots/plutonium240"
+    }
+  ],
+  "result": {
+    "id": "hbm:block_plutonium_fuel",
+    "count": 1
+  }
+}

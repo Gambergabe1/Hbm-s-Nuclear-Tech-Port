@@ -1,0 +1,13 @@
+{
+  "type": "hbm:pressing",
+  "ingredient": {
+    "tag": "c:ingots/magnetized_tungsten"
+  },
+  "stamp": {
+    "tag": "hbm:stamps/wire"
+  },
+  "result": {
+    "id": "hbm:wire_magnetizedtungsten",
+    "count": 8
+  }
+}

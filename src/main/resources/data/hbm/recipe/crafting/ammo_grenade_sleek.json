@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "hbm:ammo_grenade"
+    },
+    "R": {
+      "item": "hbm:coin_maskman"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "GRG",
+    "GGG"
+  ],
+  "result": {
+    "id": "hbm:ammo_grenade_sleek",
+    "count": 64
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/combine_steel",
+      "count": 4
+    },
+    {
+      "item": "minecraft:redstone",
+      "count": 7
+    },
+    {
+      "item": "hbm:powder_power",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "hbm:gun_osipr_ammo2",
+    "count": 1
+  },
+  "duration": 200
+}

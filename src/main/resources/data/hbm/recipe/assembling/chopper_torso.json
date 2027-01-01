@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/combine_steel",
+      "count": 26
+    },
+    {
+      "item": "hbm:fwatz_computer",
+      "count": 1
+    },
+    {
+      "item": "hbm:wire_magnetizedtungsten",
+      "count": 4
+    },
+    {
+      "item": "hbm:motor",
+      "count": 2
+    },
+    {
+      "item": "hbm:chopper_blades",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:chopper_torso",
+    "count": 1
+  },
+  "duration": 350
+}

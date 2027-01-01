@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "C": {
+      "item": "hbm:circuit_basic"
+    },
+    "T": {
+      "item": "minecraft:tnt"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    }
+  },
+  "pattern": [
+    "CP ",
+    "PTP",
+    " PR"
+  ],
+  "result": {
+    "id": "hbm:turret_spitfire_ammo",
+    "count": 1
+  }
+}

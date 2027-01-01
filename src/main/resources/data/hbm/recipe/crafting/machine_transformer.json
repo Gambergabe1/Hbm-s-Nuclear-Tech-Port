@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:ingots/iron"
+    },
+    "D": {
+      "tag": "c:ingots/mingrade"
+    },
+    "M": {
+      "item": "hbm:coil_advanced_alloy"
+    },
+    "C": {
+      "item": "hbm:circuit_capacitor"
+    }
+  },
+  "pattern": [
+    "SDS",
+    "MCM",
+    "MCM"
+  ],
+  "result": {
+    "id": "hbm:machine_transformer",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "hbm:pressing",
+  "ingredient": {
+    "tag": "c:ingots/schrabidium"
+  },
+  "stamp": {
+    "tag": "hbm:stamps/wire"
+  },
+  "result": {
+    "id": "hbm:wire_schrabidium",
+    "count": 8
+  }
+}

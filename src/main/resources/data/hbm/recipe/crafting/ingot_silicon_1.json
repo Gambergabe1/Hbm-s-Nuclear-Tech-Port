@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:billets/silicon"
+    },
+    {
+      "tag": "c:billets/silicon"
+    },
+    {
+      "tag": "c:billets/silicon"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_silicon",
+    "count": 2
+  }
+}

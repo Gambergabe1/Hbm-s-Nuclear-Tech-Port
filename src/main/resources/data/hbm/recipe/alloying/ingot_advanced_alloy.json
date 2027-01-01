@@ -1,0 +1,25 @@
+{
+  "type": "hbm:alloying",
+  "ingredients": [
+    [
+      {
+        "tag": "c:ingots/mingrade"
+      },
+      {
+        "tag": "c:dusts/mingrade"
+      }
+    ],
+    [
+      {
+        "tag": "c:ingots/steel"
+      },
+      {
+        "tag": "c:dusts/steel"
+      }
+    ]
+  ],
+  "result": {
+    "id": "hbm:ingot_advanced_alloy",
+    "count": 2
+  }
+}

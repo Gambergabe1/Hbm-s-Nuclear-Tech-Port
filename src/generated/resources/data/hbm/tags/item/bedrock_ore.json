@@ -1,0 +1,16 @@
+{
+  "values": [
+    "hbm:ore_bedrock",
+    "hbm:ore_bedrock_centrifuged",
+    "hbm:ore_bedrock_cleaned",
+    "hbm:ore_bedrock_separated",
+    "hbm:ore_bedrock_deepcleaned",
+    "hbm:ore_bedrock_purified",
+    "hbm:ore_bedrock_nitrated",
+    "hbm:ore_bedrock_nitrocrystalline",
+    "hbm:ore_bedrock_seared",
+    "hbm:ore_bedrock_exquisite",
+    "hbm:ore_bedrock_perfect",
+    "hbm:ore_bedrock_enriched"
+  ]
+}

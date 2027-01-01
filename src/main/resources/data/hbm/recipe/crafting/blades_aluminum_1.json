@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/aluminium"
+    },
+    "I": {
+      "item": "hbm:blades_aluminum"
+    }
+  },
+  "pattern": [
+    "PIP"
+  ],
+  "result": {
+    "id": "hbm:blades_aluminum",
+    "count": 1
+  }
+}

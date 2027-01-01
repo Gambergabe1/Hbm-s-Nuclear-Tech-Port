@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:plate_paa",
+      "count": 3
+    },
+    {
+      "tag": "c:plates/tung_car",
+      "count": 1
+    },
+    {
+      "item": "hbm:coil_magnetized_tungsten",
+      "count": 3
+    },
+    {
+      "item": "hbm:powder_power",
+      "count": 3
+    },
+    {
+      "item": "hbm:nugget_radspice",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:grenade_zomg",
+    "count": 1
+  },
+  "duration": 300
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "hbm:ducttape"
+    },
+    "K": {
+      "item": "hbm:plate_dineutronium"
+    },
+    "S": {
+      "item": "hbm:insert_ghiorsium"
+    }
+  },
+  "pattern": [
+    "PKP",
+    "KSK",
+    "PKP"
+  ],
+  "result": {
+    "id": "hbm:insert_di",
+    "count": 1
+  }
+}

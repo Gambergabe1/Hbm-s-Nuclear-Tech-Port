@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:cast_plates/advanced_alloy",
+      "count": 64
+    },
+    {
+      "tag": "c:cast_plates/advanced_alloy",
+      "count": 64
+    },
+    {
+      "tag": "c:cast_plates/advanced_alloy",
+      "count": 64
+    },
+    {
+      "tag": "c:cast_plates/advanced_alloy",
+      "count": 64
+    }
+  ],
+  "result": {
+    "id": "hbm:heavy_component_advancedalloy",
+    "count": 1
+  },
+  "duration": 12000
+}

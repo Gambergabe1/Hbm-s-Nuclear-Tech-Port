@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "hbm:asbestos_cloth"
+    },
+    "I": {
+      "tag": "c:plates/gold"
+    }
+  },
+  "pattern": [
+    "EEE",
+    "EIE"
+  ],
+  "result": {
+    "id": "hbm:asbestos_helmet",
+    "count": 1
+  }
+}

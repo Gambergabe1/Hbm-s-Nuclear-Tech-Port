@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:ducttape"
+    },
+    {
+      "item": "hbm:gun_ks23"
+    },
+    {
+      "item": "minecraft:lever"
+    },
+    {
+      "item": "hbm:gun_ks23"
+    }
+  ],
+  "result": {
+    "id": "hbm:gun_sauer",
+    "count": 1
+  }
+}

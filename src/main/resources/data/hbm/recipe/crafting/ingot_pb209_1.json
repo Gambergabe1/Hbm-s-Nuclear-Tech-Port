@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:billets/lead209"
+    },
+    {
+      "tag": "c:billets/lead209"
+    },
+    {
+      "tag": "c:billets/lead209"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_pb209",
+    "count": 2
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "hbm:alloying",
+  "ingredients": [
+    [
+      {
+        "tag": "c:ingots/steel"
+      },
+      {
+        "tag": "c:dusts/steel"
+      }
+    ],
+    {
+      "tag": "c:nuggets/technetium99"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_tcalloy",
+    "count": 1
+  }
+}

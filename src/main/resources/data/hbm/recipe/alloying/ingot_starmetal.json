@@ -1,0 +1,15 @@
+{
+  "type": "hbm:alloying",
+  "ingredients": [
+    {
+      "tag": "c:ingots/saturnite"
+    },
+    {
+      "item": "hbm:powder_meteorite"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_starmetal",
+    "count": 2
+  }
+}

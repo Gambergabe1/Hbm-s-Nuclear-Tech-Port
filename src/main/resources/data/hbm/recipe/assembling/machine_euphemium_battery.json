@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/euphemium",
+      "count": 24
+    },
+    {
+      "tag": "c:dusts/xenon135",
+      "count": 16
+    },
+    {
+      "tag": "c:dusts/schrabidate",
+      "count": 16
+    },
+    {
+      "tag": "c:ingots/starmetal",
+      "count": 12
+    },
+    {
+      "tag": "c:nuggets/ghiorsium336",
+      "count": 8
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_euphemium_battery",
+    "count": 1
+  },
+  "duration": 1600
+}

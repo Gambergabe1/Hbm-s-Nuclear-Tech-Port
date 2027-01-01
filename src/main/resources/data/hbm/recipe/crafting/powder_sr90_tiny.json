@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dusts/strontium90"
+    }
+  ],
+  "result": {
+    "id": "hbm:powder_sr90_tiny",
+    "count": 9
+  }
+}

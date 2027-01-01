@@ -1,0 +1,13 @@
+{
+  "type": "hbm:pressing",
+  "ingredient": {
+    "tag": "c:billets/silicon"
+  },
+  "stamp": {
+    "tag": "hbm:stamps/circuit"
+  },
+  "result": {
+    "id": "hbm:circuit_silicon",
+    "count": 1
+  }
+}

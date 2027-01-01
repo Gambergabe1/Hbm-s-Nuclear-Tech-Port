@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/schrabidium"
+    },
+    {
+      "tag": "c:storage_blocks/neptunium"
+    },
+    {
+      "tag": "c:storage_blocks/beryllium"
+    }
+  ],
+  "result": {
+    "id": "hbm:block_schrabidium_fuel",
+    "count": 3
+  }
+}

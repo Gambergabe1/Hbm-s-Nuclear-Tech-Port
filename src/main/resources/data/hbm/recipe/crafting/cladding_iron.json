@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "O": {
+      "tag": "c:plates/iron"
+    },
+    "P": {
+      "tag": "hbm:ingots/any_rubber"
+    },
+    "D": {
+      "item": "hbm:ducttape"
+    }
+  },
+  "pattern": [
+    "OOO",
+    "PDP",
+    "OOO"
+  ],
+  "result": {
+    "id": "hbm:cladding_iron",
+    "count": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "hbm:hazmat_cloth"
+    },
+    "I": {
+      "tag": "c:glass_panes"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "F": {
+      "item": "hbm:filter_coal"
+    }
+  },
+  "pattern": [
+    "EEE",
+    "EIE",
+    "FPF"
+  ],
+  "result": {
+    "id": "hbm:hazmat_helmet",
+    "count": 1
+  }
+}

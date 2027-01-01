@@ -1,0 +1,14 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/osmiridium",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "hbm:plate_cast_osmiridium",
+    "count": 1
+  },
+  "duration": 100
+}

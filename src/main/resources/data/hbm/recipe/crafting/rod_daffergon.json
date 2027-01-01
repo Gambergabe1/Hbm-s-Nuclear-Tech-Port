@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_empty"
+    },
+    {
+      "tag": "c:nuggets/daffergon"
+    },
+    {
+      "tag": "c:nuggets/daffergon"
+    },
+    {
+      "tag": "c:nuggets/daffergon"
+    },
+    {
+      "tag": "c:nuggets/daffergon"
+    },
+    {
+      "tag": "c:nuggets/daffergon"
+    },
+    {
+      "tag": "c:nuggets/daffergon"
+    }
+  ],
+  "result": {
+    "id": "hbm:rod_daffergon",
+    "count": 1
+  }
+}

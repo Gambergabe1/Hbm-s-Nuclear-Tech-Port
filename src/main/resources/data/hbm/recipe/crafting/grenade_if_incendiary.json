@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "hbm:grenade_if_generic"
+    },
+    "A": {
+      "tag": "c:dusts/red_phosphorus"
+    }
+  },
+  "pattern": [
+    "G",
+    "A"
+  ],
+  "result": {
+    "id": "hbm:grenade_if_incendiary",
+    "count": 1
+  }
+}

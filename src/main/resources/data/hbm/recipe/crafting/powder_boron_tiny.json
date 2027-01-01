@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dusts/boron"
+    }
+  ],
+  "result": {
+    "id": "hbm:powder_boron_tiny",
+    "count": 9
+  }
+}

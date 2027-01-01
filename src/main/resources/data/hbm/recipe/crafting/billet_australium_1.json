@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/australium"
+    },
+    {
+      "tag": "c:ingots/australium"
+    }
+  ],
+  "result": {
+    "id": "hbm:billet_australium",
+    "count": 3
+  }
+}

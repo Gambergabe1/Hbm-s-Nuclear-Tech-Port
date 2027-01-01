@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "hbm:lodestone"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "pattern": [
+    "L L",
+    "I I",
+    "ILI"
+  ],
+  "result": {
+    "id": "hbm:horseshoe_magnet",
+    "count": 1
+  }
+}

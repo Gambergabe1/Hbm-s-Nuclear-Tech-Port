@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "item": "hbm:wire_mingrade"
+    },
+    "C": {
+      "item": "hbm:circuit_advanced"
+    },
+    "I": {
+      "tag": "hbm:ingots/any_plastic"
+    }
+  },
+  "pattern": [
+    "WWW",
+    "CIC",
+    "WWW"
+  ],
+  "result": {
+    "id": "hbm:sat_chip",
+    "count": 1
+  }
+}

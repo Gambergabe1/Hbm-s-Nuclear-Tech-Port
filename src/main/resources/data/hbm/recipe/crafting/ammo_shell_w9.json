@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:nuggets/plutonium239"
+    },
+    "N": {
+      "tag": "c:plates/tung_car"
+    },
+    "S": {
+      "item": "hbm:ammo_shell_explosive"
+    }
+  },
+  "pattern": [
+    " P ",
+    "NSN",
+    " P "
+  ],
+  "result": {
+    "id": "hbm:ammo_shell_w9",
+    "count": 1
+  }
+}

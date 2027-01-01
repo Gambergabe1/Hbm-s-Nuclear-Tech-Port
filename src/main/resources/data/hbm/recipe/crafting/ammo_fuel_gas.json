@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "B": {
+      "item": "hbm:bolt_steel"
+    },
+    "D": {
+      "item": "hbm:pellet_gas"
+    }
+  },
+  "pattern": [
+    "PDP",
+    "BDB",
+    "PDP"
+  ],
+  "result": {
+    "id": "hbm:ammo_fuel_gas",
+    "count": 1
+  }
+}

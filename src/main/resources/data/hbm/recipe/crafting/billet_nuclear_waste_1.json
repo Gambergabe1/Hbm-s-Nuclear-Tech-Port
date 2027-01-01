@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:nuclear_waste"
+    },
+    {
+      "item": "hbm:nuclear_waste"
+    }
+  ],
+  "result": {
+    "id": "hbm:billet_nuclear_waste",
+    "count": 3
+  }
+}

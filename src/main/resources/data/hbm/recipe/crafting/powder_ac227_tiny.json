@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dusts/actinium227"
+    }
+  ],
+  "result": {
+    "id": "hbm:powder_ac227_tiny",
+    "count": 9
+  }
+}

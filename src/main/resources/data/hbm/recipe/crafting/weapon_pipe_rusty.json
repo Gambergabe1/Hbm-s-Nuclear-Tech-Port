@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "pattern": [
+    "II",
+    " I",
+    " I"
+  ],
+  "result": {
+    "id": "hbm:weapon_pipe_rusty",
+    "count": 1
+  }
+}

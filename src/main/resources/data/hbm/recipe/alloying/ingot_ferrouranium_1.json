@@ -1,0 +1,15 @@
+{
+  "type": "hbm:alloying",
+  "ingredients": [
+    {
+      "tag": "c:dusts/steel"
+    },
+    {
+      "tag": "c:ingots/uranium238"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_ferrouranium",
+    "count": 1
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:billets/radium226"
+    },
+    {
+      "tag": "c:billets/radium226"
+    },
+    {
+      "tag": "c:billets/radium226"
+    },
+    {
+      "tag": "c:plates/iron"
+    }
+  ],
+  "result": {
+    "id": "hbm:pellet_rtg_radium",
+    "count": 1
+  }
+}

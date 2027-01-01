@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/uranium233"
+    },
+    {
+      "tag": "c:storage_blocks/uranium238"
+    },
+    {
+      "tag": "c:storage_blocks/uranium238"
+    },
+    {
+      "tag": "c:storage_blocks/uranium238"
+    },
+    {
+      "tag": "c:storage_blocks/uranium238"
+    },
+    {
+      "tag": "c:storage_blocks/uranium238"
+    }
+  ],
+  "result": {
+    "id": "hbm:block_uranium_fuel",
+    "count": 6
+  }
+}

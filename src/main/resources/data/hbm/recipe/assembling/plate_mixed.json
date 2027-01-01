@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:cast_plates/advanced_alloy",
+      "count": 1
+    },
+    {
+      "tag": "c:plates/tung_car",
+      "count": 1
+    },
+    {
+      "tag": "c:plates/saturnite",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:plate_mixed",
+    "count": 4
+  },
+  "duration": 50
+}

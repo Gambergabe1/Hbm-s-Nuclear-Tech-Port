@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:billets/beryllium"
+    },
+    {
+      "tag": "c:billets/beryllium"
+    },
+    {
+      "tag": "c:billets/beryllium"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_beryllium",
+    "count": 2
+  }
+}

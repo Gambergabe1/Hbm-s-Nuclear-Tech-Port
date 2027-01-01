@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "tag": "c:plates/lead"
+    },
+    "A": {
+      "tag": "c:plates/advanced_alloy"
+    },
+    "C": {
+      "item": "hbm:crate_steel"
+    }
+  },
+  "pattern": [
+    "LAL",
+    "ACA",
+    "LAL"
+  ],
+  "result": {
+    "id": "hbm:safe",
+    "count": 1
+  }
+}

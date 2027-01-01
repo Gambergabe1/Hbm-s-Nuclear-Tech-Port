@@ -1,0 +1,18 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:plate_polymer",
+      "count": 1
+    },
+    {
+      "item": "hbm:ammo_22lr",
+      "count": 32
+    }
+  ],
+  "result": {
+    "id": "hbm:clip_uzi",
+    "count": 1
+  },
+  "duration": 40
+}

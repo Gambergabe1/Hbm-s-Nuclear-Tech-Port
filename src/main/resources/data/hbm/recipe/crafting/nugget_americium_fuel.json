@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:nuggets/uranium238"
+    },
+    {
+      "tag": "c:nuggets/uranium238"
+    },
+    {
+      "tag": "c:nuggets/americium_rg"
+    }
+  ],
+  "result": {
+    "id": "hbm:nugget_americium_fuel",
+    "count": 3
+  }
+}

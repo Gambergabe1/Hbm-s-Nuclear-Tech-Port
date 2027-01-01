@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/dura_steel",
+      "count": 32
+    },
+    {
+      "tag": "c:ingots/boron",
+      "count": 8
+    },
+    {
+      "tag": "c:plates/lead",
+      "count": 16
+    },
+    {
+      "item": "hbm:pipes_steel",
+      "count": 1
+    },
+    {
+      "item": "hbm:circuit_controller_advanced",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:thruster_nuclear",
+    "count": 1
+  },
+  "duration": 600
+}

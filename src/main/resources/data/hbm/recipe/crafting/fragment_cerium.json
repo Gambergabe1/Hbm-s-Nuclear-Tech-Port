@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/cerium"
+    }
+  ],
+  "result": {
+    "id": "hbm:fragment_cerium",
+    "count": 9
+  }
+}

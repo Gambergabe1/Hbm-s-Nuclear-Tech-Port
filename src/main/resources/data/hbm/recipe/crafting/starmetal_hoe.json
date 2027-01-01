@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/starmetal"
+    },
+    "S": {
+      "tag": "c:ingots/cobalt"
+    },
+    "B": {
+      "item": "hbm:cobalt_decorated_hoe"
+    }
+  },
+  "pattern": [
+    "II",
+    " B",
+    " S"
+  ],
+  "result": {
+    "id": "hbm:starmetal_hoe",
+    "count": 1
+  }
+}

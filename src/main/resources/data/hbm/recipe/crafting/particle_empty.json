@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:cast_plates/lead"
+    },
+    "T": {
+      "item": "hbm:coil_gold"
+    },
+    "G": {
+      "tag": "c:glass_panes"
+    }
+  },
+  "pattern": [
+    "STS",
+    "G G",
+    "STS"
+  ],
+  "result": {
+    "id": "hbm:particle_empty",
+    "count": 2
+  }
+}

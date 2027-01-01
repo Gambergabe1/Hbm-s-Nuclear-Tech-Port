@@ -1,0 +1,13 @@
+{
+  "type": "hbm:pressing",
+  "ingredient": {
+    "tag": "c:ingots/gold"
+  },
+  "stamp": {
+    "tag": "hbm:stamps/plate"
+  },
+  "result": {
+    "id": "hbm:plate_gold",
+    "count": 1
+  }
+}

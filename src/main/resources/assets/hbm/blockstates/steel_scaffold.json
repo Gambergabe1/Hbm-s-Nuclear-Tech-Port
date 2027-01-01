@@ -1,14 +1,19 @@
 {
-	"forge_marker": 1,
-	"defaults": {
-		"textures": {},
-		"model": "hbm:scaffold.obj"
-	},
-	"variants": {
-		"facing=north": [{ "y": 270 }],
-		"facing=south": [{ "y": 90 }],
-		"facing=west": [{ "y": 180 }],
-		"facing=east": [{}],
-		"inventory": [{ "transform": "forge:default-block" }]
-	}
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/steel_scaffold",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "hbm:block/steel_scaffold",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "hbm:block/steel_scaffold",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "hbm:block/steel_scaffold"
+    }
+  }
 }

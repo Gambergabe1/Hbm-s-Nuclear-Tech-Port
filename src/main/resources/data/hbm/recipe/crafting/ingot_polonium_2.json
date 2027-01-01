@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:billets/polonium"
+    },
+    {
+      "tag": "c:billets/polonium"
+    },
+    {
+      "tag": "c:billets/polonium"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_polonium",
+    "count": 2
+  }
+}

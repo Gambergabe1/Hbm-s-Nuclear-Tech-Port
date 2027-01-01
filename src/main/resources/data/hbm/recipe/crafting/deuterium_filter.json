@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": {
+      "tag": "hbm:ingots/any_resistant_alloy"
+    },
+    "S": {
+      "tag": "c:dusts/sulfur"
+    },
+    "C": {
+      "item": "hbm:catalyst_clay"
+    }
+  },
+  "pattern": [
+    "TST",
+    "SCS",
+    "TST"
+  ],
+  "result": {
+    "id": "hbm:deuterium_filter",
+    "count": 1
+  }
+}

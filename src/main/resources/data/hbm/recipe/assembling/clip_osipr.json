@@ -1,0 +1,18 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:plate_polymer",
+      "count": 1
+    },
+    {
+      "item": "hbm:gun_osipr_ammo",
+      "count": 30
+    }
+  ],
+  "result": {
+    "id": "hbm:clip_osipr",
+    "count": 1
+  },
+  "duration": 40
+}

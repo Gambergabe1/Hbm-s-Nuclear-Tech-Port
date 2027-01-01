@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:lemon"
+    },
+    {
+      "item": "hbm:grenade_strong"
+    }
+  ],
+  "result": {
+    "id": "hbm:grenade_lemon",
+    "count": 1
+  }
+}

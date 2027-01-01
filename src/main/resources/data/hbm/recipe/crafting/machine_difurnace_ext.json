@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:plates/copper"
+    },
+    "B": {
+      "item": "hbm:ingot_firebrick"
+    },
+    "G": {
+      "item": "hbm:steel_grate"
+    }
+  },
+  "pattern": [
+    " C ",
+    "BGB",
+    "BGB"
+  ],
+  "result": {
+    "id": "hbm:machine_difurnace_ext",
+    "count": 1
+  }
+}

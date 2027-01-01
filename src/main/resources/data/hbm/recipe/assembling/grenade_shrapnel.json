@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:grenade_frag",
+      "count": 1
+    },
+    {
+      "item": "hbm:pellet_buckshot",
+      "count": 1
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:grenade_shrapnel",
+    "count": 1
+  },
+  "duration": 150
+}

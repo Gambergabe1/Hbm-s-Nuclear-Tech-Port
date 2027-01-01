@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/combine_steel",
+      "count": 4
+    },
+    {
+      "tag": "c:ingots/combine_steel",
+      "count": 2
+    },
+    {
+      "item": "hbm:wire_tungsten",
+      "count": 6
+    },
+    {
+      "item": "hbm:coil_magnetized_tungsten",
+      "count": 1
+    },
+    {
+      "item": "hbm:motor",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:chopper_gun",
+    "count": 1
+  },
+  "duration": 150
+}

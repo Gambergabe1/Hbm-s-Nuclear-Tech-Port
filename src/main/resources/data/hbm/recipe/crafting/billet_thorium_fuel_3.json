@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/thorium_fuel"
+    },
+    {
+      "tag": "c:ingots/thorium_fuel"
+    }
+  ],
+  "result": {
+    "id": "hbm:billet_thorium_fuel",
+    "count": 3
+  }
+}

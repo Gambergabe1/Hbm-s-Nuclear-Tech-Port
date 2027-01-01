@@ -1,0 +1,54 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:hull_big_steel",
+      "count": 2
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 32
+    },
+    {
+      "tag": "c:plates/titanium",
+      "count": 18
+    },
+    {
+      "item": "hbm:plate_desh",
+      "count": 12
+    },
+    {
+      "item": "hbm:pipes_steel",
+      "count": 4
+    },
+    {
+      "item": "hbm:circuit_advanced",
+      "count": 8
+    },
+    {
+      "item": "hbm:circuit_controller_advanced",
+      "count": 2
+    },
+    {
+      "tag": "c:ingots/starmetal",
+      "count": 14
+    },
+    {
+      "item": "hbm:plate_dalekanium",
+      "count": 5
+    },
+    {
+      "item": "hbm:powder_magic",
+      "count": 16
+    },
+    {
+      "item": "hbm:fwatz_computer",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "hbm:component_limiter",
+    "count": 1
+  },
+  "duration": 2500
+}

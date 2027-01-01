@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "item": "hbm:wire_magnetizedtungsten"
+    },
+    "P": {
+      "tag": "c:plates/tung_car"
+    },
+    "I": {
+      "item": "hbm:plate_armor_hev"
+    }
+  },
+  "pattern": [
+    "NPN",
+    "PIP",
+    "NPN"
+  ],
+  "result": {
+    "id": "hbm:plate_armor_lunar",
+    "count": 1
+  }
+}

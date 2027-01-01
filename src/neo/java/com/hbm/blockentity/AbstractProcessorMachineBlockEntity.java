@@ -37,7 +37,7 @@ public abstract class AbstractProcessorMachineBlockEntity extends AbstractEnergy
             && canProcessResult(result);
 
         if (canProcess) {
-            energyStorage.extractEnergy(getPowerPerTick(), false);
+            energyStorage.consumeEnergy(getPowerPerTick());
             progress = Math.min(getMaxProgress(), progress + getProgressPerTick());
             changed = true;
             if (progress >= getMaxProgress()) {

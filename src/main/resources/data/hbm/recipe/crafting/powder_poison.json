@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:spider_eye"
+    },
+    {
+      "tag": "c:dusts/redstone"
+    },
+    {
+      "tag": "c:gems/quartz"
+    },
+    {
+      "tag": "c:nuggets/polonium"
+    }
+  ],
+  "result": {
+    "id": "hbm:powder_poison",
+    "count": 4
+  }
+}

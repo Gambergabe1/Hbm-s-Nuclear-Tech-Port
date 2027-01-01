@@ -1,0 +1,18 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:nugget_mercury",
+      "count": 1
+    },
+    {
+      "tag": "c:nuggets/lead",
+      "count": 12
+    }
+  ],
+  "result": {
+    "id": "hbm:pellet_mercury",
+    "count": 2
+  },
+  "duration": 50
+}

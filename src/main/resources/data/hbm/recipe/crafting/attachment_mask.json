@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "hbm:ducttape"
+    },
+    "I": {
+      "tag": "hbm:ingots/any_rubber"
+    },
+    "G": {
+      "tag": "c:glass_panes"
+    },
+    "F": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "DID",
+    "IGI",
+    " F "
+  ],
+  "result": {
+    "id": "hbm:attachment_mask",
+    "count": 1
+  }
+}

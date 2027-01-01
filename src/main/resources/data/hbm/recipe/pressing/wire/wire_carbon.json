@@ -1,0 +1,13 @@
+{
+  "type": "hbm:pressing",
+  "ingredient": {
+    "tag": "c:ingots/graphite"
+  },
+  "stamp": {
+    "tag": "hbm:stamps/wire"
+  },
+  "result": {
+    "id": "hbm:wire_carbon",
+    "count": 8
+  }
+}

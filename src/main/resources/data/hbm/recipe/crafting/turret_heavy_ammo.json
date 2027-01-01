@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "tag": "c:plates/lead"
+    },
+    "C": {
+      "tag": "c:plates/copper"
+    },
+    "G": {
+      "item": "minecraft:gunpowder"
+    }
+  },
+  "pattern": [
+    "LGC",
+    "LGC",
+    "LGC"
+  ],
+  "result": {
+    "id": "hbm:turret_heavy_ammo",
+    "count": 1
+  }
+}

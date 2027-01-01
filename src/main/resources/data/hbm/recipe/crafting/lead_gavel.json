@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "hbm:pellet_buckshot"
+    },
+    "I": {
+      "tag": "c:ingots/lead"
+    },
+    "G": {
+      "item": "hbm:wood_gavel"
+    }
+  },
+  "pattern": [
+    "PIP",
+    "IGI",
+    "PIP"
+  ],
+  "result": {
+    "id": "hbm:lead_gavel",
+    "count": 1
+  }
+}

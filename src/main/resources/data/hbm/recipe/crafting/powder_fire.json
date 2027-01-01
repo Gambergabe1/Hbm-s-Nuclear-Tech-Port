@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/red_phosphorus"
+    }
+  ],
+  "result": {
+    "id": "hbm:powder_fire",
+    "count": 9
+  }
+}

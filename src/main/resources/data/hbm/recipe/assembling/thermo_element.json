@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/steel",
+      "count": 1
+    },
+    {
+      "tag": "c:wires/mingrade",
+      "count": 2
+    },
+    {
+      "tag": "c:dusts/quartz",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:thermo_element",
+    "count": 1
+  },
+  "duration": 60
+}

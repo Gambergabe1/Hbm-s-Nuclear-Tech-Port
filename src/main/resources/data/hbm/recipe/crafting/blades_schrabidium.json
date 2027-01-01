@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/schrabidium"
+    },
+    "I": {
+      "tag": "c:ingots/schrabidium"
+    }
+  },
+  "pattern": [
+    " P ",
+    "PIP",
+    " P "
+  ],
+  "result": {
+    "id": "hbm:blades_schrabidium",
+    "count": 1
+  }
+}

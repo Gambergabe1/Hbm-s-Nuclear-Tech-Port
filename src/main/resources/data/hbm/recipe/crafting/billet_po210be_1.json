@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:billets/polonium"
+    },
+    {
+      "tag": "c:billets/beryllium"
+    }
+  ],
+  "result": {
+    "id": "hbm:billet_po210be",
+    "count": 2
+  }
+}

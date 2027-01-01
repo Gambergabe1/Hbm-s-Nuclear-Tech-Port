@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "hbm:grenade_generic"
+    },
+    "P": {
+      "item": "hbm:powder_poison"
+    }
+  },
+  "pattern": [
+    " G ",
+    "PGP",
+    " P "
+  ],
+  "result": {
+    "id": "hbm:grenade_poison",
+    "count": 2
+  }
+}

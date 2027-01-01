@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "hbm:ingots/any_plastic"
+    },
+    "K": {
+      "item": "hbm:insert_sapi"
+    },
+    "D": {
+      "item": "hbm:ducttape"
+    },
+    "S": {
+      "tag": "c:plates/saturnite"
+    }
+  },
+  "pattern": [
+    "PKP",
+    "DSD",
+    "PKP"
+  ],
+  "result": {
+    "id": "hbm:insert_esapi",
+    "count": 1
+  }
+}

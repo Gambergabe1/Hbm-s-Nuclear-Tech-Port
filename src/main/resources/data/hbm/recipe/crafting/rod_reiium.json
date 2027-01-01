@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_empty"
+    },
+    {
+      "tag": "c:nuggets/reiium"
+    },
+    {
+      "tag": "c:nuggets/reiium"
+    },
+    {
+      "tag": "c:nuggets/reiium"
+    },
+    {
+      "tag": "c:nuggets/reiium"
+    },
+    {
+      "tag": "c:nuggets/reiium"
+    },
+    {
+      "tag": "c:nuggets/reiium"
+    }
+  ],
+  "result": {
+    "id": "hbm:rod_reiium",
+    "count": 1
+  }
+}

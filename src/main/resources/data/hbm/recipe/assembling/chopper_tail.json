@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/combine_steel",
+      "count": 8
+    },
+    {
+      "tag": "c:ingots/combine_steel",
+      "count": 5
+    },
+    {
+      "item": "hbm:wire_magnetizedtungsten",
+      "count": 4
+    },
+    {
+      "item": "hbm:motor",
+      "count": 1
+    },
+    {
+      "item": "hbm:chopper_blades",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:chopper_tail",
+    "count": 1
+  },
+  "duration": 200
+}

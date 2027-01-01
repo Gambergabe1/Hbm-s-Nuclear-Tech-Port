@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:nuggets/zirconium"
+    },
+    {
+      "tag": "c:nuggets/zirconium"
+    },
+    {
+      "tag": "c:nuggets/zirconium"
+    },
+    {
+      "tag": "c:nuggets/uranium235"
+    },
+    {
+      "tag": "c:nuggets/plutonium240"
+    },
+    {
+      "tag": "c:nuggets/plutonium241"
+    }
+  ],
+  "result": {
+    "id": "hbm:billet_zfb_pu241",
+    "count": 1
+  }
+}

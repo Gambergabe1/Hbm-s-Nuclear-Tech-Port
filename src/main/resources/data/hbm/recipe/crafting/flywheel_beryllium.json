@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:storage_blocks/beryllium"
+    },
+    "I": {
+      "tag": "c:cast_plates/iron"
+    },
+    "T": {
+      "tag": "c:pipes/dura_steel"
+    }
+  },
+  "pattern": [
+    "IBI",
+    "BTB",
+    "IBI"
+  ],
+  "result": {
+    "id": "hbm:flywheel_beryllium",
+    "count": 1
+  }
+}

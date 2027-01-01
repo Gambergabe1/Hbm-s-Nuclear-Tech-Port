@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "I": {
+      "tag": "c:ingots/steel"
+    },
+    "R": {
+      "item": "hbm:wire_mingrade"
+    },
+    "T": {
+      "tag": "c:plates/titanium"
+    },
+    "M": {
+      "item": "hbm:mechanism_revolver_2"
+    }
+  },
+  "pattern": [
+    "TTM",
+    "SRI"
+  ],
+  "result": {
+    "id": "hbm:gun_revolver_cursed",
+    "count": 1
+  }
+}

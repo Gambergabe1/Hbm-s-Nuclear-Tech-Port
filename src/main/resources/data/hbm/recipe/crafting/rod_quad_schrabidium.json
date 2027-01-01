@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_quad_empty"
+    },
+    {
+      "tag": "c:ingots/schrabidium"
+    },
+    {
+      "tag": "c:ingots/schrabidium"
+    },
+    {
+      "tag": "c:nuggets/schrabidium"
+    },
+    {
+      "tag": "c:nuggets/schrabidium"
+    },
+    {
+      "tag": "c:nuggets/schrabidium"
+    },
+    {
+      "tag": "c:nuggets/schrabidium"
+    },
+    {
+      "tag": "c:nuggets/schrabidium"
+    },
+    {
+      "tag": "c:nuggets/schrabidium"
+    }
+  ],
+  "result": {
+    "id": "hbm:rod_quad_schrabidium",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "T": {
+      "tag": "c:ingots/tungsten"
+    },
+    "D": {
+      "item": "hbm:bolt_durasteel"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "STS",
+    " D "
+  ],
+  "result": {
+    "id": "hbm:piston_selenium",
+    "count": 1
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_empty"
+    },
+    {
+      "tag": "c:nuggets/thorium_fuel"
+    },
+    {
+      "tag": "c:nuggets/thorium_fuel"
+    },
+    {
+      "tag": "c:nuggets/thorium_fuel"
+    },
+    {
+      "tag": "c:nuggets/thorium_fuel"
+    },
+    {
+      "tag": "c:nuggets/thorium_fuel"
+    },
+    {
+      "tag": "c:nuggets/thorium_fuel"
+    }
+  ],
+  "result": {
+    "id": "hbm:rod_thorium_fuel",
+    "count": 1
+  }
+}

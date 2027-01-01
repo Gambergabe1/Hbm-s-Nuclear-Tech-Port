@@ -76,6 +76,11 @@ public class HbmEnergyStorage extends EnergyStorage {
         return received;
     }
 
+    /** Uses up energy inside the machine; unlike {@link #extractEnergy}, this is not bound by the output rate. */
+    public void consumeEnergy(int amount) {
+        setEnergyStored(energy - amount);
+    }
+
     @Override
     public int extractEnergy(int toExtract, boolean simulate) {
         int extracted = super.extractEnergy(toExtract, simulate);

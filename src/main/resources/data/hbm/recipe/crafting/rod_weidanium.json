@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_empty"
+    },
+    {
+      "tag": "c:nuggets/weidanium"
+    },
+    {
+      "tag": "c:nuggets/weidanium"
+    },
+    {
+      "tag": "c:nuggets/weidanium"
+    },
+    {
+      "tag": "c:nuggets/weidanium"
+    },
+    {
+      "tag": "c:nuggets/weidanium"
+    },
+    {
+      "tag": "c:nuggets/weidanium"
+    }
+  ],
+  "result": {
+    "id": "hbm:rod_weidanium",
+    "count": 1
+  }
+}

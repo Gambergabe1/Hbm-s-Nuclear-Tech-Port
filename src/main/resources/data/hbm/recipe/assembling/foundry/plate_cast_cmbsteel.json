@@ -1,0 +1,14 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/combine_steel",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "hbm:plate_cast_cmbsteel",
+    "count": 1
+  },
+  "duration": 100
+}

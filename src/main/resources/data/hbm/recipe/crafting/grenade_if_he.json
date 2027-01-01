@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "hbm:grenade_if_generic"
+    },
+    "A": {
+      "item": "minecraft:gunpowder"
+    }
+  },
+  "pattern": [
+    "A",
+    "G",
+    "A"
+  ],
+  "result": {
+    "id": "hbm:grenade_if_he",
+    "count": 1
+  }
+}

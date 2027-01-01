@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:grenade_flare",
+      "count": 1
+    },
+    {
+      "tag": "c:dusts/schrabidium",
+      "count": 1
+    },
+    {
+      "tag": "c:plates/tung_car",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:grenade_schrabidium",
+    "count": 1
+  },
+  "duration": 300
+}

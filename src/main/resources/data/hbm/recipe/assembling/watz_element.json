@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:cast_plates/steel",
+      "count": 2
+    },
+    {
+      "tag": "c:ingots/zirconium",
+      "count": 2
+    },
+    {
+      "tag": "c:ingots/saturnite",
+      "count": 2
+    },
+    {
+      "tag": "hbm:ingots/any_hard_plastic",
+      "count": 4
+    },
+    {
+      "tag": "c:pipes/lead",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:watz_element",
+    "count": 3
+  },
+  "duration": 200
+}

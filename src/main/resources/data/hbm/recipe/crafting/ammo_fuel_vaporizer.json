@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:ingots/white_phosphorus"
+    },
+    "S": {
+      "item": "hbm:crystal_sulfur"
+    },
+    "N": {
+      "item": "hbm:ammo_fuel_napalm"
+    }
+  },
+  "pattern": [
+    "PSP",
+    "SNS",
+    "PSP"
+  ],
+  "result": {
+    "id": "hbm:ammo_fuel_vaporizer",
+    "count": 1
+  }
+}

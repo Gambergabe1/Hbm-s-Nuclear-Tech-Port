@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "hbm:ingots/any_resistant_alloy",
+      "count": 4
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 4
+    },
+    {
+      "tag": "c:wires/gold",
+      "count": 12
+    },
+    {
+      "item": "hbm:motor",
+      "count": 4
+    },
+    {
+      "item": "hbm:circuit_capacitor_board",
+      "count": 16
+    }
+  ],
+  "result": {
+    "id": "hbm:multitool_hit",
+    "count": 1
+  },
+  "duration": 100
+}

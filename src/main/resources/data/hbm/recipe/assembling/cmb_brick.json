@@ -1,0 +1,18 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "hbm:concrete",
+      "count": 4
+    },
+    {
+      "tag": "c:plates/combine_steel",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:cmb_brick",
+    "count": 8
+  },
+  "duration": 100
+}

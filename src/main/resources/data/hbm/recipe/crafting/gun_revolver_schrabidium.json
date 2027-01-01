@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:storage_blocks/schrabidium"
+    },
+    "W": {
+      "tag": "c:ingots/tungsten"
+    },
+    "R": {
+      "item": "hbm:wire_schrabidium"
+    },
+    "M": {
+      "item": "hbm:mechanism_special"
+    }
+  },
+  "pattern": [
+    "SSM",
+    " RW"
+  ],
+  "result": {
+    "id": "hbm:gun_revolver_schrabidium",
+    "count": 1
+  }
+}

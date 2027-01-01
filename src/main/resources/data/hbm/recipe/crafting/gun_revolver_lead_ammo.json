@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:clip_revolver_lead"
+    }
+  ],
+  "result": {
+    "id": "hbm:gun_revolver_lead_ammo",
+    "count": 12
+  }
+}

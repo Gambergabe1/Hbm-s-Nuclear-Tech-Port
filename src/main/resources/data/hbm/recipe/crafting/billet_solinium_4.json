@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/solinium"
+    },
+    {
+      "tag": "c:ingots/solinium"
+    }
+  ],
+  "result": {
+    "id": "hbm:billet_solinium",
+    "count": 3
+  }
+}

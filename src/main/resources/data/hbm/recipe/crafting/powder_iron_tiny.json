@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dusts/iron"
+    }
+  ],
+  "result": {
+    "id": "hbm:powder_iron_tiny",
+    "count": 9
+  }
+}

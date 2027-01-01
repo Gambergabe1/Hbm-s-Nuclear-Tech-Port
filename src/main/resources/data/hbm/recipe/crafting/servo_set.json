@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "hbm:motor"
+    },
+    "B": {
+      "item": "hbm:bolt_steel"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "MBM",
+    "PBP",
+    "MBM"
+  ],
+  "result": {
+    "id": "hbm:servo_set",
+    "count": 1
+  }
+}

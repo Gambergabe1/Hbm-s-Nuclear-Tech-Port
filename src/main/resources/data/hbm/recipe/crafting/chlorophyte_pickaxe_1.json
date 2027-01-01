@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "hbm:blades_steel"
+    },
+    "D": {
+      "item": "hbm:powder_chlorophyte"
+    },
+    "A": {
+      "tag": "c:ingots/fiberglass"
+    },
+    "P": {
+      "item": "hbm:volcanic_pickaxe"
+    },
+    "F": {
+      "item": "hbm:bolt_durasteel"
+    }
+  },
+  "pattern": [
+    " SD",
+    "APS",
+    "FA "
+  ],
+  "result": {
+    "id": "hbm:chlorophyte_pickaxe",
+    "count": 1
+  }
+}

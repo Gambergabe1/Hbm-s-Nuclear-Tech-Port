@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:plates/saturnite"
+    },
+    "P": {
+      "item": "hbm:coil_advanced_torus"
+    }
+  },
+  "pattern": [
+    "IPI",
+    "IPI",
+    "IPI"
+  ],
+  "result": {
+    "id": "hbm:barrel_antimatter",
+    "count": 1
+  }
+}

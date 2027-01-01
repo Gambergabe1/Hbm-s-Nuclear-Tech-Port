@@ -1,5 +1,7 @@
 package com.hbm.registry;
 
+import com.hbm.blockentity.BlastFurnaceBlockEntity;
+import com.hbm.blockentity.AssemblerBlockEntity;
 import com.hbm.HbmNuclearTech;
 import com.hbm.blockentity.BatteryStorageBlockEntity;
 import com.hbm.blockentity.BurnerPressBlockEntity;
@@ -113,6 +115,16 @@ public final class HbmBlockEntityTypes {
         BLOCK_ENTITY_TYPES.register(
             "machine_shredder",
             () -> BlockEntityType.Builder.of(ShredderBlockEntity::new, HbmBlocks.MACHINE_SHREDDER.get()).build(null)
+        );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlastFurnaceBlockEntity>> MACHINE_DIFURNACE =
+        BLOCK_ENTITY_TYPES.register(
+            "machine_difurnace",
+            () -> BlockEntityType.Builder.of(BlastFurnaceBlockEntity::new, HbmBlocks.MACHINE_DIFURNACE.get()).build(null)
+        );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AssemblerBlockEntity>> MACHINE_ASSEMBLER =
+        BLOCK_ENTITY_TYPES.register(
+            "machine_assembler",
+            () -> BlockEntityType.Builder.of(AssemblerBlockEntity::new, HbmBlocks.MACHINE_ASSEMBLER.get()).build(null)
         );
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidBarrelBlockEntity>> BARREL =
         BLOCK_ENTITY_TYPES.register(

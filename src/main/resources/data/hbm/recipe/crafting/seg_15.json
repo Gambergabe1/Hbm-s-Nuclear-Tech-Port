@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/titanium"
+    },
+    "S": {
+      "item": "hbm:steel_scaffold"
+    },
+    "B": {
+      "item": "hbm:steel_beam"
+    }
+  },
+  "pattern": [
+    "PP",
+    "SS",
+    "BB"
+  ],
+  "result": {
+    "id": "hbm:seg_15",
+    "count": 1
+  }
+}

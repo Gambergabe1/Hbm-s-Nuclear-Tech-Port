@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_empty"
+    },
+    {
+      "item": "hbm:billet_u233"
+    }
+  ],
+  "result": {
+    "id": "hbm:rod_u233",
+    "count": 1
+  }
+}

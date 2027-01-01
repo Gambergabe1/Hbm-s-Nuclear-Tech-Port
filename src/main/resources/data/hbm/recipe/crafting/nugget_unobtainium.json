@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:rod_unobtainium"
+    }
+  ],
+  "result": {
+    "id": "hbm:nugget_unobtainium",
+    "count": 6
+  }
+}

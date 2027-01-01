@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:concrete_orange_stairs"
+    },
+    {
+      "item": "hbm:concrete_orange_stairs"
+    },
+    {
+      "item": "hbm:concrete_orange_stairs"
+    },
+    {
+      "item": "hbm:concrete_orange_stairs"
+    }
+  ],
+  "result": {
+    "id": "hbm:concrete_orange",
+    "count": 3
+  }
+}

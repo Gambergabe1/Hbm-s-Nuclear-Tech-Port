@@ -1,0 +1,14 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/lead",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "hbm:pipe_lead",
+    "count": 1
+  },
+  "duration": 100
+}

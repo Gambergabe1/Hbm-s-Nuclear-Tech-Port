@@ -1,0 +1,14 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/magnetized_tungsten",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:wire_dense_magnetizedtungsten",
+    "count": 1
+  },
+  "duration": 50
+}

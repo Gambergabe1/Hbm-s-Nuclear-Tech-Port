@@ -1,0 +1,16 @@
+{
+  "values": [
+    "#c:plates/advanced_alloy",
+    "#c:plates/aluminium",
+    "#c:plates/combine_steel",
+    "#c:plates/copper",
+    "#c:plates/gold",
+    "#c:plates/iron",
+    "#c:plates/lead",
+    "#c:plates/saturnite",
+    "#c:plates/schrabidium",
+    "#c:plates/steel",
+    "#c:plates/titanium",
+    "#c:plates/tung_car"
+  ]
+}

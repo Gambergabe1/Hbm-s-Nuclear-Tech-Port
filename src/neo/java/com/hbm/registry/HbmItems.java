@@ -8,6 +8,8 @@ import java.util.List;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
+import com.hbm.item.machine.TemplateFolderItem;
+import com.hbm.item.machine.AssemblyTemplateItem;
 import com.hbm.item.BottledDrinkItem;
 import com.hbm.armor.ArmorModSlot;
 import com.hbm.HbmNuclearTech;
@@ -635,9 +637,9 @@ public final class HbmItems {
     public static final DeferredItem<Item> FUEL_TANK_LARGE = registerSimplePartItem("fuel_tank_large");
     public static final DeferredItem<Item> TANK_STEEL = registerSimplePartItem("tank_steel");
     public static final DeferredItem<Item> COMBINE_SCRAP = registerSimplePartItem("combine_scrap");
-    public static final DeferredItem<Item> ROD_EMPTY = registerSingleStackControlItem("rod_empty");
-    public static final DeferredItem<Item> ROD_DUAL_EMPTY = registerSingleStackControlItem("rod_dual_empty");
-    public static final DeferredItem<Item> ROD_QUAD_EMPTY = registerSingleStackControlItem("rod_quad_empty");
+    public static final DeferredItem<Item> ROD_EMPTY = registerSimpleControlItem("rod_empty");
+    public static final DeferredItem<Item> ROD_DUAL_EMPTY = registerSimpleControlItem("rod_dual_empty");
+    public static final DeferredItem<Item> ROD_QUAD_EMPTY = registerSimpleControlItem("rod_quad_empty");
     public static final DeferredItem<Item> ROD_TH232 = registerRemainderLoreControlItem("rod_th232", ROD_EMPTY, 1);
     public static final DeferredItem<Item> ROD_DUAL_TH232 = registerRemainderLoreControlItem("rod_dual_th232", ROD_DUAL_EMPTY, 1);
     public static final DeferredItem<Item> ROD_QUAD_TH232 = registerRemainderLoreControlItem("rod_quad_th232", ROD_QUAD_EMPTY, 1);
@@ -1509,6 +1511,14 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> FLUID_DUCT_MK2 = ITEMS.registerSimpleBlockItem("fluid_duct_mk2", HbmBlocks.FLUID_DUCT_MK2);
     public static final DeferredItem<BlockItem> FLUID_DUCT_SOLID = ITEMS.registerSimpleBlockItem("fluid_duct_solid", HbmBlocks.FLUID_DUCT_SOLID);
     public static final DeferredItem<BlockItem> FLUID_DUCT_SOLID_SEALED = ITEMS.registerSimpleBlockItem("fluid_duct_solid_sealed", HbmBlocks.FLUID_DUCT_SOLID_SEALED);
+    public static final DeferredItem<BlockItem> MACHINE_DIFURNACE = ITEMS.registerSimpleBlockItem("machine_difurnace_off", HbmBlocks.MACHINE_DIFURNACE);
+    public static final DeferredItem<BlockItem> MACHINE_DIFURNACE_EXT = ITEMS.registerSimpleBlockItem("machine_difurnace_ext", HbmBlocks.MACHINE_DIFURNACE_EXT);
+    public static final DeferredItem<BlockItem> STEEL_GRATE = ITEMS.registerSimpleBlockItem("steel_grate", HbmBlocks.STEEL_GRATE);
+    public static final DeferredItem<BlockItem> STEEL_BEAM = ITEMS.registerSimpleBlockItem("steel_beam", HbmBlocks.STEEL_BEAM);
+    public static final DeferredItem<BlockItem> STEEL_SCAFFOLD = ITEMS.registerSimpleBlockItem("steel_scaffold", HbmBlocks.STEEL_SCAFFOLD);
+    public static final DeferredItem<BlockItem> MACHINE_ASSEMBLER = ITEMS.registerSimpleBlockItem("machine_assembler", HbmBlocks.MACHINE_ASSEMBLER);
+    public static final DeferredItem<AssemblyTemplateItem> ASSEMBLY_TEMPLATE = ITEMS.register("assembly_template", () -> new AssemblyTemplateItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<TemplateFolderItem> TEMPLATE_FOLDER = ITEMS.register("template_folder", () -> new TemplateFolderItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<BlockItem> MACHINE_SHREDDER = ITEMS.registerSimpleBlockItem("machine_shredder", HbmBlocks.MACHINE_SHREDDER);
     public static final DeferredItem<BlockItem> PRESS_PREHEATER = ITEMS.registerSimpleBlockItem("press_preheater", HbmBlocks.PRESS_PREHEATER);
     public static final DeferredItem<BlockItem> BRICK_CONCRETE = ITEMS.registerSimpleBlockItem("brick_concrete", HbmBlocks.BRICK_CONCRETE);
@@ -3505,6 +3515,10 @@ public final class HbmItems {
         HbmSoundEvents.ITEM_SYRINGE
     );
 
+    static {
+        registerMaterialParts();
+    }
+
     private HbmItems() {
     }
 
@@ -3546,6 +3560,86 @@ public final class HbmItems {
 
     public static Iterable<Supplier<? extends Item>> getDynamicPartsTabItems() {
         return Collections.unmodifiableList(PARTS_TAB_DYNAMIC_ITEMS);
+    }
+
+    /** Parts cast, drawn or welded from one material; the suffix is the material's legacy name. */
+    private static void registerMaterialParts() {
+        for (String name : new String[] {
+            "bolt_durasteel",
+            "bolt_steel",
+            "bolt_tungsten",
+            "heavy_component_advancedalloy",
+            "heavy_component_aluminum",
+            "heavy_component_cdalloy",
+            "heavy_component_copper",
+            "heavy_component_lead",
+            "heavy_component_steel",
+            "heavy_component_tcalloy",
+            "heavy_component_titanium",
+            "heavy_component_tungsten",
+            "heavy_component_workersalloy",
+            "pipe_aluminum",
+            "pipe_copper",
+            "pipe_durasteel",
+            "pipe_iron",
+            "pipe_lead",
+            "pipe_steel",
+            "plate_cast_advancedalloy",
+            "plate_cast_aluminum",
+            "plate_cast_cdalloy",
+            "plate_cast_cmbsteel",
+            "plate_cast_copper",
+            "plate_cast_gold",
+            "plate_cast_iron",
+            "plate_cast_lead",
+            "plate_cast_osmiridium",
+            "plate_cast_saturnite",
+            "plate_cast_schrabidium",
+            "plate_cast_steel",
+            "plate_cast_tcalloy",
+            "plate_cast_titanium",
+            "plate_cast_tungsten",
+            "plate_cast_workersalloy",
+            "plate_cast_zirconium",
+            "plate_welded_aluminum",
+            "plate_welded_cdalloy",
+            "plate_welded_cmbsteel",
+            "plate_welded_copper",
+            "plate_welded_iron",
+            "plate_welded_osmiridium",
+            "plate_welded_steel",
+            "plate_welded_tcalloy",
+            "plate_welded_titanium",
+            "plate_welded_tungsten",
+            "plate_welded_zirconium",
+            "shell_aluminum",
+            "shell_copper",
+            "shell_steel",
+            "shell_titanium",
+            "wire_advancedalloy",
+            "wire_aluminum",
+            "wire_carbon",
+            "wire_copper",
+            "wire_dense_advancedalloy",
+            "wire_dense_bscco",
+            "wire_dense_dineutronium",
+            "wire_dense_gold",
+            "wire_dense_magnetizedtungsten",
+            "wire_dense_neodymium",
+            "wire_dense_schrabidate",
+            "wire_dense_schrabidium",
+            "wire_dense_starmetal",
+            "wire_dense_tungsten",
+            "wire_gold",
+            "wire_lead",
+            "wire_magnetizedtungsten",
+            "wire_mingrade",
+            "wire_schrabidium",
+            "wire_steel",
+            "wire_tungsten"
+        }) {
+            registerSimplePartItem(name);
+        }
     }
 
     private static DeferredItem<Item> registerSimplePartItem(String name) {

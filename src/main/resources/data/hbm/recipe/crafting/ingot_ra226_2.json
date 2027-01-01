@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:billets/radium226"
+    },
+    {
+      "tag": "c:billets/radium226"
+    },
+    {
+      "tag": "c:billets/radium226"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_ra226",
+    "count": 2
+  }
+}

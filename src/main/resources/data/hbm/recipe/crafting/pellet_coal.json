@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:dusts/coal"
+    },
+    "F": {
+      "item": "minecraft:flint"
+    },
+    "O": {
+      "item": "hbm:gravel_obsidian"
+    }
+  },
+  "pattern": [
+    "PFP",
+    "FOF",
+    "PFP"
+  ],
+  "result": {
+    "id": "hbm:pellet_coal",
+    "count": 1
+  }
+}

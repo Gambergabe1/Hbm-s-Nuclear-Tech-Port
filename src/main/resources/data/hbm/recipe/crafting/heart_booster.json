@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "H": {
+      "item": "hbm:heart_container"
+    },
+    "M": {
+      "item": "hbm:morning_glory"
+    },
+    "C": {
+      "item": "hbm:coin_maskman"
+    }
+  },
+  "pattern": [
+    "GHG",
+    "MCM",
+    "GHG"
+  ],
+  "result": {
+    "id": "hbm:heart_booster",
+    "count": 1
+  }
+}

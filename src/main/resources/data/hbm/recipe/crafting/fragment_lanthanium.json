@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/lanthanium"
+    }
+  ],
+  "result": {
+    "id": "hbm:fragment_lanthanium",
+    "count": 9
+  }
+}

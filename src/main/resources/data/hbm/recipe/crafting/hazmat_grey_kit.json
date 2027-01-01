@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:gas_mask_filter_combo"
+    },
+    {
+      "item": "hbm:hazmat_helmet_grey"
+    },
+    {
+      "item": "hbm:hazmat_plate_grey"
+    },
+    {
+      "item": "hbm:hazmat_legs_grey"
+    },
+    {
+      "item": "hbm:hazmat_boots_grey"
+    }
+  ],
+  "result": {
+    "id": "hbm:hazmat_grey_kit",
+    "count": 1
+  }
+}

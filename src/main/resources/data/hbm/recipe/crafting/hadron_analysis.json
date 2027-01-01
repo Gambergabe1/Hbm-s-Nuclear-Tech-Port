@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/titanium"
+    },
+    "P": {
+      "tag": "c:plates/tung_car"
+    },
+    "C": {
+      "item": "hbm:circuit_advanced"
+    }
+  },
+  "pattern": [
+    "IPI",
+    "PCP",
+    "IPI"
+  ],
+  "result": {
+    "id": "hbm:hadron_analysis",
+    "count": 1
+  }
+}

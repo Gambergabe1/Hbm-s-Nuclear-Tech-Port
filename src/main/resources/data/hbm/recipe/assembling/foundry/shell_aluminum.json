@@ -1,0 +1,14 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/aluminium",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:shell_aluminum",
+    "count": 1
+  },
+  "duration": 100
+}

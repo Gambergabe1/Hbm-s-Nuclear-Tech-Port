@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:ammo_mirv_high"
+    }
+  ],
+  "result": {
+    "id": "hbm:ammo_nuke_high",
+    "count": 6
+  }
+}

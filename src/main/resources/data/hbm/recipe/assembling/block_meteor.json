@@ -1,0 +1,18 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:fragment_meteorite",
+      "count": 64
+    },
+    {
+      "item": "hbm:fragment_meteorite",
+      "count": 36
+    }
+  ],
+  "result": {
+    "id": "hbm:block_meteor",
+    "count": 1
+  },
+  "duration": 500
+}

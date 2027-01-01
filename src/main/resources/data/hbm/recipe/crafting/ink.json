@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "minecraft:poppy"
+    },
+    "P": {
+      "item": "hbm:armor_polish"
+    },
+    "I": {
+      "tag": "c:dyes/black"
+    }
+  },
+  "pattern": [
+    "FPF",
+    "PIP",
+    "FPF"
+  ],
+  "result": {
+    "id": "hbm:ink",
+    "count": 1
+  }
+}

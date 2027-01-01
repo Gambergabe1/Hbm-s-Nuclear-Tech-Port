@@ -1,0 +1,18 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:warhead_generic_medium",
+      "count": 1
+    },
+    {
+      "item": "hbm:pellet_cluster",
+      "count": 8
+    }
+  ],
+  "result": {
+    "id": "hbm:warhead_cluster_medium",
+    "count": 1
+  },
+  "duration": 150
+}

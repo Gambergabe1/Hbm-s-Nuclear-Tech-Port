@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:water_bucket"
+    },
+    {
+      "tag": "c:dusts/glowstone"
+    },
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "item": "hbm:ingot_iodine"
+    }
+  ],
+  "result": {
+    "id": "hbm:pellet_gas",
+    "count": 2
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "values": [
+    "#c:dense_wires/advanced_alloy",
+    "#c:dense_wires/bscco",
+    "#c:dense_wires/dineutronium",
+    "#c:dense_wires/gold",
+    "#c:dense_wires/magnetized_tungsten",
+    "#c:dense_wires/neodymium",
+    "#c:dense_wires/schrabidate",
+    "#c:dense_wires/schrabidium",
+    "#c:dense_wires/starmetal",
+    "#c:dense_wires/tungsten"
+  ]
+}

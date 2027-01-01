@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:clip_defabricator"
+    }
+  ],
+  "result": {
+    "id": "hbm:gun_defabricator_ammo",
+    "count": 16
+  }
+}

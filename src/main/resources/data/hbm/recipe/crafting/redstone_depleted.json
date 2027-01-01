@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:battery_su"
+    }
+  ],
+  "result": {
+    "id": "hbm:redstone_depleted",
+    "count": 1
+  }
+}
