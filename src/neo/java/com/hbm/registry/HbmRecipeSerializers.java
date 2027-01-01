@@ -1,24 +1,24 @@
 package com.hbm.registry;
 
-import com.hbm.recipe.CrystallizingRecipe;
-import com.hbm.recipe.BoilingRecipe;
-import com.hbm.recipe.FluidProcessRecipe;
+import com.hbm.HbmNuclearTech;
 import com.hbm.recipe.AlloyRecipe;
 import com.hbm.recipe.AnvilConstructionRecipe;
 import com.hbm.recipe.AnvilSmithingRecipe;
 import com.hbm.recipe.AssemblerRecipe;
+import com.hbm.recipe.BoilingRecipe;
 import com.hbm.recipe.CastingRecipe;
 import com.hbm.recipe.CentrifugeRecipe;
 import com.hbm.recipe.ChemistryRecipe;
 import com.hbm.recipe.CrucibleAlloyingRecipe;
 import com.hbm.recipe.CrucibleSmeltingRecipe;
+import com.hbm.recipe.CrystallizingRecipe;
+import com.hbm.recipe.FluidEnergyRecipe;
+import com.hbm.recipe.FluidProcessRecipe;
 import com.hbm.recipe.GasCentrifugeRecipe;
-import com.hbm.recipe.HeatExchangeRecipe;
-import com.hbm.recipe.SolderingRecipe;
-import com.hbm.HbmNuclearTech;
 import com.hbm.recipe.PressRecipe;
 import com.hbm.recipe.RBMKPelletRecipe;
 import com.hbm.recipe.ShredderRecipe;
+import com.hbm.recipe.SolderingRecipe;
 import com.hbm.recipe.WeldingRecipe;
 
 import net.minecraft.core.registries.Registries;
@@ -115,12 +115,26 @@ public final class HbmRecipeSerializers {
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, BoilingRecipe.Serializer> BOILING_SERIALIZER =
         RECIPE_SERIALIZERS.register("boiling", BoilingRecipe.Serializer::new);
 
-    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<HeatExchangeRecipe>> HEAT_EXCHANGING_TYPE =
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<FluidEnergyRecipe>> HEAT_EXCHANGING_TYPE =
         RECIPE_TYPES.register("heat_exchanging", () -> net.minecraft.world.item.crafting.RecipeType.simple(
             net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "heat_exchanging")));
 
-    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, HeatExchangeRecipe.Serializer> HEAT_EXCHANGING_SERIALIZER =
-        RECIPE_SERIALIZERS.register("heat_exchanging", HeatExchangeRecipe.Serializer::new);
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, FluidEnergyRecipe.Serializer> HEAT_EXCHANGING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("heat_exchanging", () -> new FluidEnergyRecipe.Serializer(FluidEnergyRecipe.Kind.HEAT_EXCHANGING));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<FluidEnergyRecipe>> HEAT_BOILING_TYPE =
+        RECIPE_TYPES.register("heat_boiling", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "heat_boiling")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, FluidEnergyRecipe.Serializer> HEAT_BOILING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("heat_boiling", () -> new FluidEnergyRecipe.Serializer(FluidEnergyRecipe.Kind.HEAT_BOILING));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<FluidEnergyRecipe>> TURBINE_TYPE =
+        RECIPE_TYPES.register("turbine", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "turbine")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, FluidEnergyRecipe.Serializer> TURBINE_SERIALIZER =
+        RECIPE_SERIALIZERS.register("turbine", () -> new FluidEnergyRecipe.Serializer(FluidEnergyRecipe.Kind.TURBINE));
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<AnvilConstructionRecipe>> ANVIL_CONSTRUCTION_TYPE =
         RECIPE_TYPES.register("anvil_construction", () -> net.minecraft.world.item.crafting.RecipeType.simple(

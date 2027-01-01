@@ -31,9 +31,16 @@ import org.jetbrains.annotations.Nullable;
 public abstract class AbstractMultiblockMachineBlock extends AbstractMachineBlock {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 
+    /**
+     * Origin of the machine that is being taken down. Its first part removes all the others; if each of them did the same,
+     * the largest machines would run out of stack. Only the server thread removes blocks with their side effects.
+     */
+    @Nullable
+    private BlockPos removing;
+
     protected AbstractMultiblockMachineBlock(Properties properties) {
         super(properties.noOcclusion().pushReaction(PushReaction.BLOCK));
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(partProperty(), partAt(Vec3i.ZERO)));
+        registerDefaultState(withPart(stateDefinition.any().setValue(FACING, Direction.NORTH), Vec3i.ZERO));
     }
 
     /** The blocks the machine fills when it faces north, relative to the origin. */
@@ -49,8 +56,19 @@ public abstract class AbstractMultiblockMachineBlock extends AbstractMachineBloc
         return Vec3i.ZERO;
     }
 
-    /** Has to cover one value for each block in {@link #bounds()}. */
-    protected abstract IntegerProperty partProperty();
+    /** Has to cover one value for each block in {@link #bounds()}. Not used if there are {@link #coordinates()}. */
+    protected IntegerProperty partProperty() {
+        throw new IllegalStateException(getClass().getSimpleName() + " has no part property");
+    }
+
+    /**
+     * Machines of several hundred blocks tell them apart by three properties instead: every block state keeps a list of
+     * all values of its properties, which would be very long otherwise.
+     */
+    @Nullable
+    protected PartCoordinates coordinates() {
+        return null;
+    }
 
     protected static IntegerProperty createPartProperty(BoundingBox bounds) {
         return IntegerProperty.create("part", 0, bounds.getXSpan() * bounds.getYSpan() * bounds.getZSpan() - 1);
@@ -61,8 +79,17 @@ public abstract class AbstractMultiblockMachineBlock extends AbstractMachineBloc
         return ((offset.getY() - box.minY()) * box.getZSpan() + offset.getZ() - box.minZ()) * box.getXSpan() + offset.getX() - box.minX();
     }
 
+    private BlockState withPart(BlockState state, Vec3i offset) {
+        PartCoordinates coordinates = coordinates();
+        return coordinates != null ? coordinates.set(state, offset) : state.setValue(partProperty(), partAt(offset));
+    }
+
     /** Where this block sits relative to the origin while the machine faces north. */
     protected final Vec3i offsetOf(BlockState state) {
+        PartCoordinates coordinates = coordinates();
+        if (coordinates != null) {
+            return coordinates.get(state);
+        }
         BoundingBox box = bounds();
         int part = state.getValue(partProperty());
         int layer = box.getXSpan() * box.getZSpan();
@@ -117,7 +144,12 @@ public abstract class AbstractMultiblockMachineBlock extends AbstractMachineBloc
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, partProperty());
+        PartCoordinates coordinates = coordinates();
+        if (coordinates != null) {
+            builder.add(FACING, coordinates.x(), coordinates.y(), coordinates.z());
+        } else {
+            builder.add(FACING, partProperty());
+        }
     }
 
     protected Direction facingForPlacement(BlockPlaceContext context) {
@@ -129,7 +161,7 @@ public abstract class AbstractMultiblockMachineBlock extends AbstractMachineBloc
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         Level level = context.getLevel();
         Direction facing = facingForPlacement(context);
-        BlockState state = defaultBlockState().setValue(FACING, facing).setValue(partProperty(), partAt(anchor()));
+        BlockState state = withPart(defaultBlockState().setValue(FACING, facing), anchor());
         BlockPos origin = originOf(state, context.getClickedPos());
         CollisionContext collision = context.getPlayer() == null ? CollisionContext.empty() : CollisionContext.of(context.getPlayer());
         for (BlockPos offset : offsets()) {
@@ -156,7 +188,7 @@ public abstract class AbstractMultiblockMachineBlock extends AbstractMachineBloc
         for (BlockPos offset : offsets()) {
             BlockPos pos = origin.offset(rotate(offset, state.getValue(FACING)));
             if (!pos.equals(placed)) {
-                level.setBlock(pos, state.setValue(partProperty(), partAt(offset)), UPDATE_ALL);
+                level.setBlock(pos, withPart(state, offset), UPDATE_ALL);
             }
         }
     }
@@ -168,11 +200,20 @@ public abstract class AbstractMultiblockMachineBlock extends AbstractMachineBloc
             return;
         }
         BlockPos origin = originOf(state, pos);
-        for (BlockPos offset : offsets()) {
-            BlockPos otherPos = origin.offset(rotate(offset, state.getValue(FACING)));
-            if (level.getBlockState(otherPos) == state.setValue(partProperty(), partAt(offset))) {
-                level.setBlock(otherPos, Blocks.AIR.defaultBlockState(), UPDATE_ALL);
+        if (origin.equals(removing)) {
+            return;
+        }
+        BlockPos outer = removing;
+        removing = origin;
+        try {
+            for (BlockPos offset : offsets()) {
+                BlockPos otherPos = origin.offset(rotate(offset, state.getValue(FACING)));
+                if (level.getBlockState(otherPos) == withPart(state, offset)) {
+                    level.setBlock(otherPos, Blocks.AIR.defaultBlockState(), UPDATE_ALL);
+                }
             }
+        } finally {
+            removing = outer;
         }
     }
 

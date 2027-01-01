@@ -1,9 +1,9 @@
 package com.hbm.block;
 
 import com.hbm.blockentity.CatalyticCrackerBlockEntity;
+
 import com.mojang.serialization.MapCodec;
 
-import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -11,7 +11,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
-public final class CatalyticCrackerBlock extends AbstractFluidTowerBlock {
+import java.util.List;
+
+public final class CatalyticCrackerBlock extends AbstractTankMachineBlock {
     public static final MapCodec<CatalyticCrackerBlock> CODEC = simpleCodec(CatalyticCrackerBlock::new);
     private static final BoundingBox BOUNDS = new BoundingBox(-3, 0, -3, 2, 14, 3);
     /** The base, the two halves of the tower, its head and the machinery at its foot. */

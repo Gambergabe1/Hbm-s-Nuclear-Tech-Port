@@ -1,0 +1,12 @@
+{
+  "type": "hbm:turbine",
+  "fluid": {
+    "fluid": "hbm:superhotsteam",
+    "amount": 5
+  },
+  "result": {
+    "id": "hbm:hotsteam",
+    "amount": 50
+  },
+  "energy": 150.0
+}

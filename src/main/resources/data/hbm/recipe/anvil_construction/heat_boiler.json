@@ -1,0 +1,24 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "tag": "c:ingots/steel",
+      "count": 4
+    },
+    {
+      "tag": "c:plates/copper",
+      "count": 16
+    },
+    {
+      "item": "hbm:plate_polymer",
+      "count": 8
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:heat_boiler",
+      "count": 1
+    }
+  ],
+  "tier": 2
+}

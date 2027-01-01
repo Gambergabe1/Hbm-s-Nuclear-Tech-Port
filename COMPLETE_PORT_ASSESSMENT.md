@@ -13,22 +13,31 @@ This replaces the 2026-11-03 section, which was written without a compiler.
 - There are no automated tests in the repository. Checked by scripted runs on a
   live server and client: shredder, both presses, electric furnace, assembler,
   chemical plant, both centrifuges, soldering station, blast furnace, foundry,
-  arc welder, anvils, heaters, template folder, the oil machines and fluid containers below, and the RBMK reactor with
+  arc welder, anvils, heaters, steam power, template folder, the oil machines and fluid containers below, and the RBMK reactor with
   its GUIs. Armor, mobs, cables, fluid ducts and most other GUIs have **not**
   been exercised in game.
 
-**Coverage:** 1,895 / 2,322 legacy item declarations (81.6%) and 517 / 990
-block declarations (52.2%) have a registered counterpart. **Registered does not
+**Coverage:** 1,895 / 2,322 legacy item declarations (81.6%) and 526 / 990
+block declarations (53.1%) have a registered counterpart. **Registered does not
 mean working:** most bulk-ported items are inert, and the large systems (guns,
 missiles, most machines, worldgen structures) are still missing.
 
-**Survival progression:** 1,195 of 2,558 mod items can now be obtained in
+**Survival progression:** 1,210 of 2,567 mod items can now be obtained in
 survival, up from 205 at the start of this session, according to a script that
 follows ores, drops and recipes. It is a static check, not a playthrough. 942
 items have a recipe but are still out of reach. Silicon, microchips, the gas
 centrifuge and enriched uranium can now be made. What holds back most of the
 rest is schrabidium, neptunium and the other products of reactors and
 particle machines.
+- **Steam power:** large boiler (sits on a heater), steam turbine, industrial
+  and Leviathan turbines, steam condenser and its powered version, both cooling
+  towers and the 256-bucket tank. In a scripted run a heated boiler turned water
+  into steam, the turbine made power from it, and the condenser turned the spent
+  steam back into water. 9 boiling and 4 turbine recipes, all data. The turbines
+  and the tank have no fluid identifier slots. Not ported: solar boiler, RTG
+  generators, diesel and combustion generators.
+- Breaking a very large machine could leave some of its blocks behind, because
+  every part removed all the others again. Only the first one does so now.
 - **Ore acidizer** (crystallizer): 68 recipes, among them mercury and six
   chemical dyes, from which the other ten are mixed. Like the centrifuge and shredder it also takes raw iron, gold and
   copper, since those ores no longer drop themselves. The bedrock ore chain is

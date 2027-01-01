@@ -1,0 +1,24 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:machine_turbine"
+  },
+  "results": [
+    {
+      "material": "hbm:titanium",
+      "amount": 2880
+    },
+    {
+      "material": "hbm:steel",
+      "amount": 1008
+    },
+    {
+      "material": "hbm:iron",
+      "amount": 180
+    },
+    {
+      "material": "hbm:mingrade",
+      "amount": 112
+    }
+  ]
+}

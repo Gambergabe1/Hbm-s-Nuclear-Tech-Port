@@ -1,6 +1,7 @@
 package com.hbm.client.model;
 
 import com.hbm.HbmNuclearTech;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -52,8 +53,12 @@ public final class ObjModel {
     }
 
     public void render(PoseStack.Pose pose, VertexConsumer buffer, int light) {
+        render(pose, buffer, light, -1);
+    }
+
+    public void render(PoseStack.Pose pose, VertexConsumer buffer, int light, int color) {
         for (int i = 0; i < vertices.length; i += STRIDE) {
-            addVertex(pose, buffer, i, vertices[i + 3], vertices[i + 4], light, -1);
+            addVertex(pose, buffer, i, vertices[i + 3], vertices[i + 4], light, color);
         }
     }
 

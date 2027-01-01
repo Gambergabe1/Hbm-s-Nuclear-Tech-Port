@@ -1,0 +1,12 @@
+{
+  "type": "hbm:heat_boiling",
+  "fluid": {
+    "fluid": "minecraft:water",
+    "amount": 1
+  },
+  "result": {
+    "id": "hbm:steam",
+    "amount": 100
+  },
+  "heat": 100.0
+}

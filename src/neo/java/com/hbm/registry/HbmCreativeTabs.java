@@ -1,17 +1,9 @@
 package com.hbm.registry;
 
+import com.hbm.HbmNuclearTech;
 import com.hbm.foundry.FoundryMaterial;
 import com.hbm.foundry.FoundryUnits;
 import com.hbm.item.ScrapsItem;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-import java.util.function.Consumer;
-import java.util.function.Supplier;
-
-import com.hbm.HbmNuclearTech;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -21,8 +13,16 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 public final class HbmCreativeTabs {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
@@ -482,6 +482,15 @@ public final class HbmCreativeTabs {
         HbmBlocks.MACHINE_GASCENT,
         HbmBlocks.MACHINE_SOLDERING_STATION,
         HbmBlocks.MACHINE_ARC_WELDER,
+        HbmBlocks.MACHINE_FLUIDTANK,
+        HbmBlocks.MACHINE_TOWER_LARGE,
+        HbmBlocks.MACHINE_TOWER_SMALL,
+        HbmBlocks.MACHINE_CONDENSER_POWERED,
+        HbmBlocks.MACHINE_CONDENSER,
+        HbmBlocks.MACHINE_CHUNGUS,
+        HbmBlocks.MACHINE_LARGE_TURBINE,
+        HbmBlocks.MACHINE_TURBINE,
+        HbmBlocks.HEAT_BOILER,
         HbmBlocks.MACHINE_CRYSTALLIZER,
         HbmBlocks.MACHINE_CRUCIBLE,
         HbmBlocks.FOUNDRY_MOLD,

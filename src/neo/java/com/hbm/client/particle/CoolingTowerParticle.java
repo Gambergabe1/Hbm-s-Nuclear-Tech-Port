@@ -1,0 +1,70 @@
+package com.hbm.client.particle;
+
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.particle.ParticleProvider;
+import net.minecraft.client.particle.ParticleRenderType;
+import net.minecraft.client.particle.SpriteSet;
+import net.minecraft.client.particle.TextureSheetParticle;
+import net.minecraft.core.particles.SimpleParticleType;
+
+/** Steam that rises from a cooling tower, grows, fades and drifts away. */
+public final class CoolingTowerParticle extends TextureSheetParticle {
+    private static final float ALPHA = 0.25F;
+
+    private final float baseSize;
+    private final float growth;
+    private final float lift;
+
+    private CoolingTowerParticle(ClientLevel level, double x, double y, double z, float baseSize, float growth, float lift, int lifetime) {
+        super(level, x, y, z);
+        this.baseSize = baseSize;
+        this.growth = growth;
+        this.lift = lift;
+        this.lifetime = lifetime;
+        quadSize = baseSize;
+        hasPhysics = false;
+        alpha = ALPHA;
+        float brightness = 0.9F + random.nextFloat() * 0.05F;
+        setColor(brightness, brightness, brightness);
+    }
+
+    /** Steam from the small tower shoots up, that from the large one drifts for longer and gets larger. */
+    public static ParticleProvider<SimpleParticleType> provider(SpriteSet sprites, boolean large) {
+        return (type, level, x, y, z, speedX, speedY, speedZ) -> {
+            CoolingTowerParticle particle = large
+                ? new CoolingTowerParticle(level, x, y, z, 1.0F, 5.0F, 1.0F, 750 + level.random.nextInt(750))
+                : new CoolingTowerParticle(level, x, y, z, 0.5F, 3.0F, 1.5F, 250 + level.random.nextInt(250));
+            particle.pickSprite(sprites);
+            return particle;
+        };
+    }
+
+    @Override
+    public void tick() {
+        xo = x;
+        yo = y;
+        zo = z;
+        if (age++ >= lifetime) {
+            remove();
+            return;
+        }
+        float ageScale = (float) age / lifetime;
+        alpha = ALPHA - ageScale * ALPHA;
+        quadSize = baseSize + growth * ageScale * growth * ageScale;
+        if (yd < lift) {
+            yd += 0.01D;
+        }
+        xd += random.nextGaussian() * 0.075D * ageScale + 0.02D * ageScale;
+        yd -= 0.01D * ageScale;
+        zd += random.nextGaussian() * 0.075D * ageScale;
+        move(xd, yd, zd);
+        xd *= 0.925D;
+        yd *= 0.925D;
+        zd *= 0.925D;
+    }
+
+    @Override
+    public ParticleRenderType getRenderType() {
+        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+    }
+}

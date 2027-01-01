@@ -1,0 +1,24 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "item": "hbm:machine_turbine",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:turbine_titanium",
+      "count": 1
+    },
+    {
+      "id": "hbm:coil_copper",
+      "count": 2
+    },
+    {
+      "id": "hbm:ingot_steel",
+      "count": 4
+    }
+  ],
+  "tier": 3
+}

@@ -1,0 +1,41 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:welded_plates/steel",
+      "count": 8
+    },
+    {
+      "tag": "hbm:welded_plates/any_resistant_alloy",
+      "count": 4
+    },
+    {
+      "tag": "c:plates/copper",
+      "count": 16
+    },
+    {
+      "item": "hbm:motor_desh",
+      "count": 3
+    },
+    {
+      "tag": "c:pipes/steel",
+      "count": 24
+    },
+    {
+      "type": "neoforge:components",
+      "items": "hbm:canister_fuel",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:lubricant",
+          "amount": 1000
+        }
+      },
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_condenser_powered",
+    "count": 1
+  },
+  "duration": 600
+}

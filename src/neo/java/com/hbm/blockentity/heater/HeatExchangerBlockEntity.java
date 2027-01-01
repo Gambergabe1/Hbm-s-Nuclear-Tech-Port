@@ -1,13 +1,11 @@
 package com.hbm.blockentity.heater;
 
-import java.util.List;
-
 import com.hbm.api.fluid.HbmFluidTank;
 import com.hbm.api.fluid.MachineFluidHandler;
 import com.hbm.block.AbstractMultiblockMachineBlock;
 import com.hbm.machine.MachinePort;
 import com.hbm.menu.heater.HeatExchangerMenu;
-import com.hbm.recipe.HeatExchangeRecipe;
+import com.hbm.recipe.FluidEnergyRecipe;
 import com.hbm.registry.HbmBlockEntityTypes;
 
 import net.minecraft.core.BlockPos;
@@ -19,10 +17,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
-/** Runs {@link HeatExchangeRecipe heat exchange recipes}, as often at once and as rarely as the player set it. */
+import java.util.List;
+
+/** Runs {@link FluidEnergyRecipe heat exchange recipes}, as often at once and as rarely as the player set it. */
 public final class HeatExchangerBlockEntity extends AbstractHeaterBlockEntity {
     public static final int VALUE_HOT = FIRST_OWN_VALUE;
     public static final int VALUE_COLD = FIRST_OWN_VALUE + 2;
@@ -37,7 +36,7 @@ public final class HeatExchangerBlockEntity extends AbstractHeaterBlockEntity {
         new MachinePort(-1, 0, 2, Direction.SOUTH), new MachinePort(1, 0, 2, Direction.SOUTH)
     );
 
-    private final HbmFluidTank hot = new HbmFluidTank(TANK_CAPACITY, fluid -> HeatExchangeRecipe.find(level, fluid) != null)
+    private final HbmFluidTank hot = new HbmFluidTank(TANK_CAPACITY, fluid -> FluidEnergyRecipe.Kind.HEAT_EXCHANGING.find(level, fluid) != null)
         .setRemainder(REMAINDER).setChangeListener(this::setChanged);
     private final HbmFluidTank cold = new HbmFluidTank(TANK_CAPACITY).setChangeListener(this::setChanged);
     private final IFluidHandler fluidHandler = new MachineFluidHandler(List.of(hot), List.of(cold));
@@ -70,24 +69,8 @@ public final class HeatExchangerBlockEntity extends AbstractHeaterBlockEntity {
     }
 
     private int exchange() {
-        HeatExchangeRecipe recipe = HeatExchangeRecipe.find(level, hot.getFluid());
-        if (recipe == null) {
-            return 0;
-        }
-        FluidStack result = recipe.result();
-        if (!cold.isEmpty() && !FluidStack.isSameFluidSameComponents(cold.getFluid(), result)) {
-            return 0;
-        }
-        int operations = Math.min(cycles, Math.min(
-            hot.getFluidAmount() / recipe.fluid().amount(),
-            cold.getSpace() / result.getAmount()
-        ));
-        if (operations <= 0) {
-            return 0;
-        }
-        hot.drain(operations * recipe.fluid().amount(), IFluidHandler.FluidAction.EXECUTE);
-        cold.fill(result.copyWithAmount(operations * result.getAmount()), IFluidHandler.FluidAction.EXECUTE);
-        return (int) (operations * recipe.heat());
+        FluidEnergyRecipe recipe = FluidEnergyRecipe.Kind.HEAT_EXCHANGING.find(level, hot.getFluid());
+        return recipe == null ? 0 : (int) (recipe.run(hot, cold, cycles) * recipe.energy());
     }
 
     @Override

@@ -1,34 +1,36 @@
 package com.hbm.registry;
 
-import com.hbm.menu.CrystallizerMenu;
+import com.hbm.HbmNuclearTech;
+import com.hbm.menu.AnvilMenu;
 import com.hbm.menu.ArcWelderMenu;
-import com.hbm.menu.CrucibleMenu;
+import com.hbm.menu.AssemblerMenu;
+import com.hbm.menu.BatteryStorageMenu;
+import com.hbm.menu.BlastFurnaceMenu;
 import com.hbm.menu.BoilerMenu;
+import com.hbm.menu.BurnerPressMenu;
+import com.hbm.menu.CentrifugeMenu;
+import com.hbm.menu.ChemicalPlantMenu;
+import com.hbm.menu.CrateDeshMenu;
+import com.hbm.menu.CrateIronMenu;
+import com.hbm.menu.CrateSteelMenu;
+import com.hbm.menu.CrucibleMenu;
+import com.hbm.menu.CrystallizerMenu;
+import com.hbm.menu.ElectricFurnaceMenu;
+import com.hbm.menu.ElectricPressMenu;
+import com.hbm.menu.FluidBarrelMenu;
+import com.hbm.menu.FluidTankMenu;
+import com.hbm.menu.GasCentrifugeMenu;
 import com.hbm.menu.GasFlareMenu;
+import com.hbm.menu.OilDrillMenu;
+import com.hbm.menu.RefineryMenu;
+import com.hbm.menu.SafeMenu;
+import com.hbm.menu.ShredderMenu;
+import com.hbm.menu.SolderingStationMenu;
+import com.hbm.menu.TurbineMenu;
 import com.hbm.menu.heater.FireboxMenu;
 import com.hbm.menu.heater.HeatExchangerMenu;
 import com.hbm.menu.heater.OilburnerMenu;
 import com.hbm.menu.heater.RadioThermalHeaterMenu;
-import com.hbm.menu.OilDrillMenu;
-import com.hbm.menu.RefineryMenu;
-import com.hbm.menu.BlastFurnaceMenu;
-import com.hbm.menu.AnvilMenu;
-import com.hbm.menu.AssemblerMenu;
-import com.hbm.menu.CentrifugeMenu;
-import com.hbm.menu.ChemicalPlantMenu;
-import com.hbm.menu.GasCentrifugeMenu;
-import com.hbm.menu.SolderingStationMenu;
-import com.hbm.HbmNuclearTech;
-import com.hbm.menu.BatteryStorageMenu;
-import com.hbm.menu.BurnerPressMenu;
-import com.hbm.menu.CrateDeshMenu;
-import com.hbm.menu.CrateIronMenu;
-import com.hbm.menu.CrateSteelMenu;
-import com.hbm.menu.ElectricFurnaceMenu;
-import com.hbm.menu.ElectricPressMenu;
-import com.hbm.menu.FluidBarrelMenu;
-import com.hbm.menu.SafeMenu;
-import com.hbm.menu.ShredderMenu;
 import com.hbm.menu.rbmk.RBMKBoilerMenu;
 import com.hbm.menu.rbmk.RBMKConsoleMenu;
 import com.hbm.menu.rbmk.RBMKControlMenu;
@@ -84,6 +86,12 @@ public final class HbmMenuTypes {
         MENU_TYPES.register("machine_gascent", () -> new MenuType<>(GasCentrifugeMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<CrystallizerMenu>> MACHINE_CRYSTALLIZER =
         MENU_TYPES.register("machine_crystallizer", () -> new MenuType<>(CrystallizerMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<TurbineMenu>> MACHINE_TURBINE =
+        MENU_TYPES.register("machine_turbine", () -> new MenuType<>((id, inventory) -> new TurbineMenu(TurbineMenu.Kind.SMALL, id, inventory), FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<TurbineMenu>> MACHINE_LARGE_TURBINE =
+        MENU_TYPES.register("machine_large_turbine", () -> new MenuType<>((id, inventory) -> new TurbineMenu(TurbineMenu.Kind.LARGE, id, inventory), FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<FluidTankMenu>> MACHINE_FLUIDTANK =
+        MENU_TYPES.register("machine_fluidtank", () -> new MenuType<>(FluidTankMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<ArcWelderMenu>> MACHINE_ARC_WELDER =
         MENU_TYPES.register("machine_arc_welder", () -> new MenuType<>(ArcWelderMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<SolderingStationMenu>> MACHINE_SOLDERING_STATION =

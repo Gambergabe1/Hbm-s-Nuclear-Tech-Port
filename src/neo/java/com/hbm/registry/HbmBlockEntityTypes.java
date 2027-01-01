@@ -1,46 +1,55 @@
 package com.hbm.registry;
 
-import com.hbm.blockentity.CrystallizerBlockEntity;
+import com.hbm.HbmNuclearTech;
 import com.hbm.blockentity.ArcWelderBlockEntity;
+import com.hbm.blockentity.AssemblerBlockEntity;
+import com.hbm.blockentity.BatteryStorageBlockEntity;
+import com.hbm.blockentity.BlastFurnaceBlockEntity;
+import com.hbm.blockentity.BoilerBlockEntity;
+import com.hbm.blockentity.BurnerPressBlockEntity;
+import com.hbm.blockentity.CatalyticCrackerBlockEntity;
+import com.hbm.blockentity.CentrifugeBlockEntity;
+import com.hbm.blockentity.ChemicalPlantBlockEntity;
+import com.hbm.blockentity.CondenserBlockEntity;
+import com.hbm.blockentity.CoolingTowerBlockEntity;
+import com.hbm.blockentity.CrystallizerBlockEntity;
+import com.hbm.blockentity.DeshCrateBlockEntity;
+import com.hbm.blockentity.ElectricBoilerBlockEntity;
+import com.hbm.blockentity.ElectricFurnaceBlockEntity;
+import com.hbm.blockentity.ElectricPressBlockEntity;
+import com.hbm.blockentity.EnergyCableBlockEntity;
+import com.hbm.blockentity.FluidBarrelBlockEntity;
+import com.hbm.blockentity.FluidDuctBlockEntity;
+import com.hbm.blockentity.FluidTankBlockEntity;
+import com.hbm.blockentity.FractionSpacerBlockEntity;
+import com.hbm.blockentity.FractionTowerBlockEntity;
+import com.hbm.blockentity.GasCentrifugeBlockEntity;
+import com.hbm.blockentity.GasFlareBlockEntity;
+import com.hbm.blockentity.HeatBoilerBlockEntity;
+import com.hbm.blockentity.IronCrateBlockEntity;
+import com.hbm.blockentity.LargeCoolingTowerBlockEntity;
+import com.hbm.blockentity.LargeTurbineBlockEntity;
+import com.hbm.blockentity.LeviathanTurbineBlockEntity;
+import com.hbm.blockentity.OilDerrickBlockEntity;
+import com.hbm.blockentity.PoweredCondenserBlockEntity;
+import com.hbm.blockentity.PumpjackBlockEntity;
+import com.hbm.blockentity.RefineryBlockEntity;
+import com.hbm.blockentity.SafeBlockEntity;
+import com.hbm.blockentity.ShredderBlockEntity;
+import com.hbm.blockentity.SolderingStationBlockEntity;
+import com.hbm.blockentity.SteelCrateBlockEntity;
+import com.hbm.blockentity.TransformerChargerBlockEntity;
+import com.hbm.blockentity.TurbineBlockEntity;
 import com.hbm.blockentity.foundry.CrucibleBlockEntity;
 import com.hbm.blockentity.foundry.FoundryChannelBlockEntity;
 import com.hbm.blockentity.foundry.FoundryMoldBlockEntity;
 import com.hbm.blockentity.foundry.FoundryOutletBlockEntity;
-import com.hbm.blockentity.BoilerBlockEntity;
-import com.hbm.blockentity.CatalyticCrackerBlockEntity;
-import com.hbm.blockentity.ElectricBoilerBlockEntity;
-import com.hbm.blockentity.FractionSpacerBlockEntity;
-import com.hbm.blockentity.FractionTowerBlockEntity;
-import com.hbm.blockentity.GasFlareBlockEntity;
-import com.hbm.blockentity.heater.FireboxBlockEntity;
-import com.hbm.blockentity.heater.HeatingOvenBlockEntity;
 import com.hbm.blockentity.heater.ElectricHeaterBlockEntity;
-import com.hbm.blockentity.heater.OilburnerBlockEntity;
+import com.hbm.blockentity.heater.FireboxBlockEntity;
 import com.hbm.blockentity.heater.HeatExchangerBlockEntity;
+import com.hbm.blockentity.heater.HeatingOvenBlockEntity;
+import com.hbm.blockentity.heater.OilburnerBlockEntity;
 import com.hbm.blockentity.heater.RadioThermalHeaterBlockEntity;
-import com.hbm.blockentity.OilDerrickBlockEntity;
-import com.hbm.blockentity.PumpjackBlockEntity;
-import com.hbm.blockentity.RefineryBlockEntity;
-import com.hbm.blockentity.BlastFurnaceBlockEntity;
-import com.hbm.blockentity.AssemblerBlockEntity;
-import com.hbm.blockentity.CentrifugeBlockEntity;
-import com.hbm.blockentity.ChemicalPlantBlockEntity;
-import com.hbm.blockentity.GasCentrifugeBlockEntity;
-import com.hbm.blockentity.SolderingStationBlockEntity;
-import com.hbm.HbmNuclearTech;
-import com.hbm.blockentity.BatteryStorageBlockEntity;
-import com.hbm.blockentity.BurnerPressBlockEntity;
-import com.hbm.blockentity.DeshCrateBlockEntity;
-import com.hbm.blockentity.EnergyCableBlockEntity;
-import com.hbm.blockentity.ElectricFurnaceBlockEntity;
-import com.hbm.blockentity.ElectricPressBlockEntity;
-import com.hbm.blockentity.FluidBarrelBlockEntity;
-import com.hbm.blockentity.FluidDuctBlockEntity;
-import com.hbm.blockentity.IronCrateBlockEntity;
-import com.hbm.blockentity.SafeBlockEntity;
-import com.hbm.blockentity.ShredderBlockEntity;
-import com.hbm.blockentity.SteelCrateBlockEntity;
-import com.hbm.blockentity.TransformerChargerBlockEntity;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -168,6 +177,24 @@ public final class HbmBlockEntityTypes {
         );
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrystallizerBlockEntity>> MACHINE_CRYSTALLIZER =
         BLOCK_ENTITY_TYPES.register("machine_crystallizer", () -> BlockEntityType.Builder.of(CrystallizerBlockEntity::new, HbmBlocks.MACHINE_CRYSTALLIZER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HeatBoilerBlockEntity>> HEAT_BOILER =
+        BLOCK_ENTITY_TYPES.register("heat_boiler", () -> BlockEntityType.Builder.of(HeatBoilerBlockEntity::new, HbmBlocks.HEAT_BOILER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TurbineBlockEntity>> MACHINE_TURBINE =
+        BLOCK_ENTITY_TYPES.register("machine_turbine", () -> BlockEntityType.Builder.of(TurbineBlockEntity::new, HbmBlocks.MACHINE_TURBINE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LargeTurbineBlockEntity>> MACHINE_LARGE_TURBINE =
+        BLOCK_ENTITY_TYPES.register("machine_large_turbine", () -> BlockEntityType.Builder.of(LargeTurbineBlockEntity::new, HbmBlocks.MACHINE_LARGE_TURBINE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LeviathanTurbineBlockEntity>> MACHINE_CHUNGUS =
+        BLOCK_ENTITY_TYPES.register("machine_chungus", () -> BlockEntityType.Builder.of(LeviathanTurbineBlockEntity::new, HbmBlocks.MACHINE_CHUNGUS.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CondenserBlockEntity>> MACHINE_CONDENSER =
+        BLOCK_ENTITY_TYPES.register("machine_condenser", () -> BlockEntityType.Builder.of(CondenserBlockEntity::new, HbmBlocks.MACHINE_CONDENSER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PoweredCondenserBlockEntity>> MACHINE_CONDENSER_POWERED =
+        BLOCK_ENTITY_TYPES.register("machine_condenser_powered", () -> BlockEntityType.Builder.of(PoweredCondenserBlockEntity::new, HbmBlocks.MACHINE_CONDENSER_POWERED.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoolingTowerBlockEntity>> MACHINE_TOWER_SMALL =
+        BLOCK_ENTITY_TYPES.register("machine_tower_small", () -> BlockEntityType.Builder.of(CoolingTowerBlockEntity::new, HbmBlocks.MACHINE_TOWER_SMALL.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LargeCoolingTowerBlockEntity>> MACHINE_TOWER_LARGE =
+        BLOCK_ENTITY_TYPES.register("machine_tower_large", () -> BlockEntityType.Builder.of(LargeCoolingTowerBlockEntity::new, HbmBlocks.MACHINE_TOWER_LARGE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidTankBlockEntity>> MACHINE_FLUIDTANK =
+        BLOCK_ENTITY_TYPES.register("machine_fluidtank", () -> BlockEntityType.Builder.of(FluidTankBlockEntity::new, HbmBlocks.MACHINE_FLUIDTANK.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ArcWelderBlockEntity>> MACHINE_ARC_WELDER =
         BLOCK_ENTITY_TYPES.register("machine_arc_welder", () -> BlockEntityType.Builder.of(ArcWelderBlockEntity::new, HbmBlocks.MACHINE_ARC_WELDER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolderingStationBlockEntity>> MACHINE_SOLDERING_STATION =

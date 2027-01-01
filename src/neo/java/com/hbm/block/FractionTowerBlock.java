@@ -1,6 +1,7 @@
 package com.hbm.block;
 
 import com.hbm.blockentity.FractionTowerBlockEntity;
+
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
@@ -10,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
-public final class FractionTowerBlock extends AbstractFluidTowerBlock {
+public final class FractionTowerBlock extends AbstractTankMachineBlock {
     public static final MapCodec<FractionTowerBlock> CODEC = simpleCodec(FractionTowerBlock::new);
     public static final int HEIGHT = 3;
     private static final BoundingBox BOUNDS = new BoundingBox(-1, 0, -1, 1, HEIGHT - 1, 1);

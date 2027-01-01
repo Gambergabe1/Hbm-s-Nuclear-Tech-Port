@@ -1,6 +1,6 @@
 package com.hbm.block;
 
-import com.hbm.blockentity.AbstractFluidTowerBlockEntity;
+import com.hbm.blockentity.AbstractTankMachineBlockEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -15,9 +15,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
-/** A machine that only deals with fluids and has no menu. */
-public abstract class AbstractFluidTowerBlock extends AbstractMultiblockMachineBlock {
-    protected AbstractFluidTowerBlock(Properties properties) {
+/** A large machine that only has tanks and no menu. */
+public abstract class AbstractTankMachineBlock extends AbstractMultiblockMachineBlock {
+    protected AbstractTankMachineBlock(Properties properties) {
         super(properties);
     }
 
@@ -30,16 +30,20 @@ public abstract class AbstractFluidTowerBlock extends AbstractMultiblockMachineB
     }
 
     @Override
-    protected final InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         return InteractionResult.PASS;
     }
 
     @Nullable
     @Override
     public final <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : (serverLevel, pos, serverState, blockEntity) -> {
-            if (blockEntity instanceof AbstractFluidTowerBlockEntity tower) {
-                tower.serverTick();
+        return (tickingLevel, pos, tickingState, blockEntity) -> {
+            if (blockEntity instanceof AbstractTankMachineBlockEntity machine) {
+                if (tickingLevel.isClientSide) {
+                    machine.clientTick();
+                } else {
+                    machine.tick();
+                }
             }
         };
     }

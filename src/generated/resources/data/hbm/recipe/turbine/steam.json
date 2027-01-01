@@ -1,0 +1,12 @@
+{
+  "type": "hbm:turbine",
+  "fluid": {
+    "fluid": "hbm:steam",
+    "amount": 500
+  },
+  "result": {
+    "id": "hbm:spentsteam",
+    "amount": 5
+  },
+  "energy": 50.0
+}

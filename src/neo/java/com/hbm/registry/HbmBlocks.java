@@ -1,66 +1,71 @@
 package com.hbm.registry;
 
-import com.hbm.block.DeadPlantBlock;
-import com.hbm.block.CrystallizerBlock;
-import java.util.function.Function;
-
-import com.hbm.block.BoilerBlock;
-import com.hbm.block.CatalyticCrackerBlock;
-import com.hbm.block.FractionSpacerBlock;
-import com.hbm.block.FractionTowerBlock;
-import com.hbm.block.GasFlareBlock;
-import com.hbm.block.foundry.CrucibleBlock;
-import com.hbm.block.foundry.FoundryChannelBlock;
-import com.hbm.block.foundry.FoundryMoldBlock;
-import com.hbm.block.foundry.FoundryOutletBlock;
-import com.hbm.block.heater.FireboxBlock;
-import com.hbm.block.heater.HeatingOvenBlock;
-import com.hbm.block.heater.ElectricHeaterBlock;
-import com.hbm.block.heater.OilburnerBlock;
-import com.hbm.block.heater.HeatExchangerBlock;
-import com.hbm.block.heater.RadioThermalHeaterBlock;
-import com.hbm.block.OilDerrickBlock;
-import com.hbm.block.PumpjackBlock;
-import com.hbm.block.RefineryBlock;
-import com.hbm.block.GrateBlock;
-import com.hbm.block.BlastFurnaceExtensionBlock;
-import com.hbm.block.BlastFurnaceBlock;
+import com.hbm.HbmNuclearTech;
+import com.hbm.armor.HbmHazardClass;
 import com.hbm.block.AnvilBlock;
 import com.hbm.block.ArcWelderBlock;
 import com.hbm.block.AssemblerBlock;
+import com.hbm.block.BatteryStorageBlock;
+import com.hbm.block.BlastFurnaceBlock;
+import com.hbm.block.BlastFurnaceExtensionBlock;
+import com.hbm.block.BoilerBlock;
+import com.hbm.block.BurnerPressBlock;
+import com.hbm.block.CatalyticCrackerBlock;
 import com.hbm.block.CentrifugeBlock;
 import com.hbm.block.ChemicalPlantBlock;
-import com.hbm.block.GasCentrifugeBlock;
-import com.hbm.block.SolderingStationBlock;
-import com.hbm.block.HorizontalDecoBlock;
-import com.hbm.HbmNuclearTech;
-import com.hbm.block.BatteryStorageBlock;
-import com.hbm.block.BurnerPressBlock;
+import com.hbm.block.CondenserBlock;
+import com.hbm.block.CoolingTowerBlock;
+import com.hbm.block.CrystallizerBlock;
+import com.hbm.block.DeadPlantBlock;
 import com.hbm.block.DeshCrateBlock;
+import com.hbm.block.ElectricFurnaceBlock;
+import com.hbm.block.ElectricPressBlock;
 import com.hbm.block.EnergyCableBlock;
 import com.hbm.block.EnergyCableDetectorBlock;
 import com.hbm.block.EnergyCableDiodeBlock;
 import com.hbm.block.EnergyCableGaugeBlock;
 import com.hbm.block.EnergyCableSwitchBlock;
-import com.hbm.block.ElectricFurnaceBlock;
-import com.hbm.block.ElectricPressBlock;
 import com.hbm.block.FluidBarrelBlock;
 import com.hbm.block.FluidDuctBlock;
+import com.hbm.block.FluidTankBlock;
+import com.hbm.block.FractionSpacerBlock;
+import com.hbm.block.FractionTowerBlock;
 import com.hbm.block.GasBlock;
+import com.hbm.block.GasCentrifugeBlock;
+import com.hbm.block.GasFlareBlock;
+import com.hbm.block.GrateBlock;
+import com.hbm.block.HeatBoilerBlock;
+import com.hbm.block.HorizontalDecoBlock;
 import com.hbm.block.IronCrateBlock;
+import com.hbm.block.LargeCoolingTowerBlock;
+import com.hbm.block.LargeTurbineBlock;
+import com.hbm.block.LeviathanTurbineBlock;
+import com.hbm.block.OilDerrickBlock;
+import com.hbm.block.PoweredCondenserBlock;
+import com.hbm.block.PumpjackBlock;
+import com.hbm.block.RefineryBlock;
 import com.hbm.block.SafeBlock;
 import com.hbm.block.ShredderBlock;
+import com.hbm.block.SolderingStationBlock;
 import com.hbm.block.SteelCrateBlock;
 import com.hbm.block.TransformerChargerBlock;
-import com.hbm.armor.HbmHazardClass;
+import com.hbm.block.TurbineBlock;
+import com.hbm.block.foundry.CrucibleBlock;
+import com.hbm.block.foundry.FoundryChannelBlock;
+import com.hbm.block.foundry.FoundryMoldBlock;
+import com.hbm.block.foundry.FoundryOutletBlock;
+import com.hbm.block.heater.ElectricHeaterBlock;
+import com.hbm.block.heater.FireboxBlock;
+import com.hbm.block.heater.HeatExchangerBlock;
+import com.hbm.block.heater.HeatingOvenBlock;
+import com.hbm.block.heater.OilburnerBlock;
+import com.hbm.block.heater.RadioThermalHeaterBlock;
 
-import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.core.Direction;
-import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
@@ -70,8 +75,12 @@ import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.function.Function;
 
 public final class HbmBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(HbmNuclearTech.MODID);
@@ -544,6 +553,96 @@ public final class HbmBlocks {
     public static final DeferredBlock<CrystallizerBlock> MACHINE_CRYSTALLIZER = BLOCKS.register(
         "machine_crystallizer",
         () -> new CrystallizerBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 30.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<HeatBoilerBlock> HEAT_BOILER = BLOCKS.register(
+        "heat_boiler",
+        () -> new HeatBoilerBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 30.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<TurbineBlock> MACHINE_TURBINE = BLOCKS.register(
+        "machine_turbine",
+        () -> new TurbineBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 30.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<LargeTurbineBlock> MACHINE_LARGE_TURBINE = BLOCKS.register(
+        "machine_large_turbine",
+        () -> new LargeTurbineBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 30.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<LeviathanTurbineBlock> MACHINE_CHUNGUS = BLOCKS.register(
+        "machine_chungus",
+        () -> new LeviathanTurbineBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 30.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<CondenserBlock> MACHINE_CONDENSER = BLOCKS.register(
+        "machine_condenser",
+        () -> new CondenserBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 30.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<PoweredCondenserBlock> MACHINE_CONDENSER_POWERED = BLOCKS.register(
+        "machine_condenser_powered",
+        () -> new PoweredCondenserBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 30.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<CoolingTowerBlock> MACHINE_TOWER_SMALL = BLOCKS.register(
+        "machine_tower_small",
+        () -> new CoolingTowerBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 30.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<LargeCoolingTowerBlock> MACHINE_TOWER_LARGE = BLOCKS.register(
+        "machine_tower_large",
+        () -> new LargeCoolingTowerBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 30.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<FluidTankBlock> MACHINE_FLUIDTANK = BLOCKS.register(
+        "machine_fluidtank",
+        () -> new FluidTankBlock(
             BlockBehaviour.Properties.of()
                 .mapColor(MapColor.METAL)
                 .requiresCorrectToolForDrops()

@@ -1,16 +1,16 @@
 package com.hbm.bootstrap;
 
-import com.hbm.registry.HbmCreativeTabs;
-import com.hbm.foundry.FoundryMaterial;
-import com.hbm.registry.HbmDataMaps;
 import com.hbm.HbmNuclearTech;
 import com.hbm.client.HbmClientEvents;
 import com.hbm.client.HbmClientInput;
 import com.hbm.entity.HbmEntityEvents;
 import com.hbm.event.HbmArmorEvents;
 import com.hbm.event.HbmCapabilityEvents;
+import com.hbm.foundry.FoundryMaterial;
 import com.hbm.network.HbmNetwork;
 import com.hbm.network.HbmNetworkEvents;
+import com.hbm.registry.HbmCreativeTabs;
+import com.hbm.registry.HbmDataMaps;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -43,6 +43,7 @@ public final class HbmBootstrap {
             modEventBus.addListener(HbmClientEvents::registerEntityRenderers);
             modEventBus.addListener(HbmClientEvents::registerLayerDefinitions);
             modEventBus.addListener(HbmClientEvents::registerGuiLayers);
+            modEventBus.addListener(HbmClientEvents::registerParticles);
             modEventBus.addListener(HbmClientEvents::registerKeyMappings);
             modEventBus.addListener(HbmClientEvents::registerMenuScreens);
             modEventBus.addListener(HbmClientEvents::registerClientExtensions);

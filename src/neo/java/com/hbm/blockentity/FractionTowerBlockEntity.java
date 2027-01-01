@@ -24,7 +24,7 @@ public final class FractionTowerBlockEntity extends AbstractFluidTowerBlockEntit
     }
 
     @Override
-    public void serverTick() {
+    protected void serverTick() {
         if (level.getBlockEntity(worldPosition.above(FractionTowerBlock.HEIGHT)) instanceof FractionTowerBlockEntity above) {
             move(input, above.input);
             for (int i = 0; i < outputs.size(); i++) {

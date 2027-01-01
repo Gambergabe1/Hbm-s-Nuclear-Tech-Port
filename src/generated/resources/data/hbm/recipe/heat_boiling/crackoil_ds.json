@@ -1,0 +1,12 @@
+{
+  "type": "hbm:heat_boiling",
+  "fluid": {
+    "fluid": "hbm:crackoil_ds",
+    "amount": 1
+  },
+  "result": {
+    "id": "hbm:hotcrackoil_ds",
+    "amount": 1
+  },
+  "heat": 300.0
+}

@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:machine_condenser"
+  },
+  "results": [
+    {
+      "material": "hbm:iron",
+      "amount": 288
+    },
+    {
+      "material": "hbm:steel",
+      "amount": 288
+    },
+    {
+      "material": "hbm:copper",
+      "amount": 216
+    }
+  ]
+}

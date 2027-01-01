@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/titanium"
+    },
+    "T": {
+      "item": "hbm:turbine_titanium"
+    },
+    "B": {
+      "item": "hbm:tank_steel"
+    },
+    "M": {
+      "item": "hbm:motor"
+    }
+  },
+  "pattern": [
+    "PTP",
+    "BMB",
+    "PTP"
+  ],
+  "result": {
+    "id": "hbm:machine_turbine",
+    "count": 1
+  }
+}

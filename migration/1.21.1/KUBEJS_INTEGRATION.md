@@ -7,7 +7,7 @@ KubeJS is optional. HBM has no compile-time dependency on it and runs without it
 Checked on a dedicated server with KubeJS 2101.7.2-build.382:
 
 - KubeJS loads alongside HBM.
-- Scripts can add recipes to all 20 HBM recipe types, and the recipes are present
+- Scripts can add recipes to all 22 HBM recipe types, and the recipes are present
   in the recipe manager afterwards:
 
   ```js
@@ -74,8 +74,11 @@ HBM recipe type needs one more JSON file there.
   the electric boiler uses and defaults to 400.
 
 - `heat_exchanging`: result, fluid, heat in TU given off per run.
+- `heat_boiling`: result, fluid, heat in TU used per run. For the large boiler.
+- `turbine`: result, fluid, energy in HE made per run. For all steam turbines; the
+  Leviathan only takes the four kinds of steam its lever can be set to.
 
-The fluid is the key of these five types: a second recipe for the same fluid
+The fluid is the key of these seven types: a second recipe for the same fluid
 does not run, so remove the HBM one first.
 
 - `anvil_construction`: up to 12 results and 12 ingredients. `.tier(n)` and

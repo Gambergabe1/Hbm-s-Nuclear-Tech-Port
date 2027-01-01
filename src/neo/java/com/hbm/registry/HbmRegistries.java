@@ -22,6 +22,7 @@ public final class HbmRegistries {
         HbmMenuTypes.MENU_TYPES.register(modEventBus);
         HbmEntityTypes.ENTITY_TYPES.register(modEventBus);
         HbmCreativeTabs.CREATIVE_MODE_TABS.register(modEventBus);
+        HbmParticleTypes.PARTICLE_TYPES.register(modEventBus);
         HbmFeatures.FEATURES.register(modEventBus);
         HbmRecipeSerializers.register(modEventBus);
     }
