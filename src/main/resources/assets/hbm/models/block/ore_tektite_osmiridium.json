@@ -1,6 +1,7 @@
 {
-	"parent": "block/cube_all",
-	"textures": {
-		"all": "hbm:blocks/ore_tektite_osmiridium"
-	}
+  "parent": "hbm:block/ore_overlay",
+  "textures": {
+    "base": "hbm:blocks/tektite",
+    "overlay": "hbm:blocks/ore_tektite_osmiridium"
+  }
 }

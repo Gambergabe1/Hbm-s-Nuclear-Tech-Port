@@ -1,6 +1,7 @@
 {
-	"parent": "block/cube_all",
-	"textures": {
-		"all": "hbm:blocks/ore_gneiss_gold"
-	}
+  "parent": "hbm:block/ore_overlay",
+  "textures": {
+    "base": "hbm:blocks/stone_gneiss",
+    "overlay": "hbm:blocks/ore_gneiss_gold"
+  }
 }

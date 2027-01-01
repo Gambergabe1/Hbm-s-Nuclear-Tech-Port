@@ -1,6 +1,7 @@
 {
-	"parent": "block/cube_all",
-	"textures": {
-		"all": "hbm:blocks/ore_bedrock_coltan"
-	}
+  "parent": "hbm:block/ore_overlay",
+  "textures": {
+    "base": "minecraft:block/bedrock",
+    "overlay": "hbm:blocks/ore_bedrock_coltan"
+  }
 }

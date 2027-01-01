@@ -1,8 +1,10 @@
 # NeoForge 1.21.1 Port - Completion Summary
 
-## Port Status: ✅ COMPLETE
+## Port Status: NOT COMPLETE
 
-The port of HBM's Nuclear Tech Mod from Forge 1.12.2 to NeoForge 1.21.1 has been successfully completed.
+This page describes the build migration only. The mod builds and runs, but
+large systems are still missing. See `COMPLETE_PORT_ASSESSMENT.md` for the
+current state.
 
 ## Build Information
 

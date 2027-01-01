@@ -10,17 +10,43 @@ This replaces the 2026-11-03 section, which was written without a compiler.
   errors, both with and without KubeJS.
 - The client starts, loads a world and renders the ported blocks (checked with
   an in-game screenshot of 453 blocks).
-- There are no automated tests in the repository. Machines, GUIs, armor, mobs
-  and the RBMK simulation have **not** been exercised in game.
+- There are no automated tests in the repository. Checked by scripted runs on a
+  live server and client: shredder, both presses, electric furnace, and the
+  RBMK reactor with its GUIs. Armor, mobs, batteries, cables and most other
+  GUIs have **not** been exercised in game.
 
-**Coverage:** 1,808 / 2,322 legacy item declarations (77.9%) and 455 / 990
-block declarations (46.0%) have a registered counterpart. Earlier updates said
+**Coverage:** 1,877 / 2,322 legacy item declarations (80.8%) and 468 / 990
+block declarations (47.3%) have a registered counterpart. Earlier updates said
 81.2% of 2,204 items; that count missed 118 declarations. On the same basis it
 was 1,789 / 2,322 (77.0%). **Registered does not mean working:** most
 bulk-ported items are inert, and the large systems (guns, missiles, most
 machines, worldgen, 3D rendering) are still missing.
 
+**RBMK reactor (ported and run):** the placeholder is gone. Columns are four
+blocks tall and carry flux, heat, lids, control rods, steam channels, all 32
+fuels with xenon and depletion, pellet recycling, the console with AZ-5, and
+meltdown with corium and cooling debris. On a test server a core without
+cooling heated up and melted down, and inserting the rods shut flux down.
+- Not ported: automatic control rods, ReaSim channels, outgasser, fluid heater,
+  cooler, storage, crane, steam inlet/outlet.
+- **No survival path yet:** `rbmk_blank` is made in the assembler, which is not
+  ported. `rbmk_rod`, `rbmk_boiler` and `rbmk_fuel_drx` also lack ingredients.
+  Use creative mode or add the recipes with KubeJS.
+- Simplified: debris flies as items rather than as its own entity, and leaking
+  radiation hits nearby entities directly instead of contaminating chunks.
+- Block ids are the legacy ones again (`rbmk_rod`, `rbmk_control`); the ids of
+  earlier builds are aliased. Settings are in `hbm-rbmk-server.toml`.
+
+**Textures:** all mod textures were restyled. The ores, plain metal blocks and
+about 370 ingots, powders, nuggets, billets, plates and crystals were redrawn;
+the rest keep their shapes with new shading and colour. Ores are now a mineral
+layer over the real base block, so they follow resource packs.
+
 **Bugs found by running the mod, now fixed:**
+- All 94 advancements were in the 1.12 format: none was visible, and the 66
+  with item criteria were granted (with XP) for picking up anything. 33 of them
+  need items that are not ported, so they are hidden and unobtainable for now.
+- All 21 non-English translations were double-encoded and showed as garbage.
 - Dedicated servers crashed at startup: packet classes loaded client-only code.
 - Nearly all hand-migrated blocks (430) had no model, and no HBM texture
   outside `textures/block` and `textures/item` was loaded: blockstates used
@@ -45,7 +71,7 @@ facing for 11 decoration blocks.
 **Known gaps:**
 - Ability effects on tools and swords (vein mining, on-hit effects) are missing.
 - Radioactive blocks do not emit radiation.
-- Placeholder looks: RBMK columns are plain cubes; satellites, `boxcar` and
+- Placeholder looks: satellites, `boxcar` and
   `boat` need their 3D models. Six guns have no icon and three ammo items have
   no model.
 - Not registered: `chocolate_milk`, 7 special `ItemSyringe` items, 7
@@ -225,7 +251,7 @@ Work done this session (see git log on `claude/brave-carson-unvk0j`):
 
 ### 🔴 CRITICAL SYSTEMS (Core Gameplay)
 
-#### 1. RBMK Reactor Multiblock System (0% ported)
+#### 1. RBMK Reactor Multiblock System (core ported, see the session update)
 **Legacy Files**: 120+ files in `tileentity/machine/rbmk/`, `blocks/machine/rbmk/`
 
 **Missing Components**:

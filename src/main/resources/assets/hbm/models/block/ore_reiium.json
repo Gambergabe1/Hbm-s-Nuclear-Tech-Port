@@ -1,6 +1,7 @@
 {
-	"parent": "block/cube_all",
-	"textures": {
-		"all": "hbm:blocks/ore_reiium"
-	}
+  "parent": "hbm:block/ore_overlay",
+  "textures": {
+    "base": "minecraft:block/stone",
+    "overlay": "hbm:blocks/ore_reiium"
+  }
 }

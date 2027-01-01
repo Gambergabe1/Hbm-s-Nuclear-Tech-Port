@@ -1,6 +1,7 @@
 {
-	"parent": "block/cube_all",
-	"textures": {
-		"all": "hbm:blocks/ore_oil_sand_alt"
-	}
+  "parent": "hbm:block/ore_overlay",
+  "textures": {
+    "base": "minecraft:block/sand",
+    "overlay": "hbm:blocks/ore_oil_sand_alt"
+  }
 }

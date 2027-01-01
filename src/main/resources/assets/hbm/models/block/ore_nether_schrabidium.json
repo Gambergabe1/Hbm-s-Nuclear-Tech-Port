@@ -1,6 +1,7 @@
 {
-	"parent": "block/cube_all",
-	"textures": {
-		"all": "hbm:blocks/ore_nether_schrabidium"
-	}
+  "parent": "hbm:block/ore_overlay",
+  "textures": {
+    "base": "minecraft:block/netherrack",
+    "overlay": "hbm:blocks/ore_nether_schrabidium"
+  }
 }

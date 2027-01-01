@@ -1,4 +1,7 @@
-# RBMK Reactor System Port - COMPLETED ✅
+# RBMK Reactor System Port (outdated)
+
+> This page describes the first placeholder. It was replaced on 2027-01-01 by a
+> port of the real reactor; see `COMPLETE_PORT_ASSESSMENT.md`.
 
 **Date**: April 12, 2026  
 **Status**: ✅ **BUILD SUCCESSFUL**  

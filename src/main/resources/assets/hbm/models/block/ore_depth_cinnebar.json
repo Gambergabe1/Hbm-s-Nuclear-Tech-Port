@@ -1,6 +1,7 @@
 {
-	"parent": "block/cube_all",
-	"textures": {
-		"all": "hbm:blocks/ore_depth_cinnebar"
-	}
+  "parent": "hbm:block/ore_overlay",
+  "textures": {
+    "base": "hbm:blocks/stone_depth",
+    "overlay": "hbm:blocks/ore_depth_cinnebar"
+  }
 }
