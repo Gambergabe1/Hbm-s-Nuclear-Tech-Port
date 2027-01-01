@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:fusion_core_block" }
+		"": { "model": "hbm:block/fusion_core_block" }
 	}
 }

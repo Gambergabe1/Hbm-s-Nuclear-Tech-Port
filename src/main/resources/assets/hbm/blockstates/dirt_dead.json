@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:dirt_dead" }
+		"": { "model": "hbm:block/dirt_dead" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_fel" }
+		"": { "model": "hbm:block/machine_fel" }
 	}
 }

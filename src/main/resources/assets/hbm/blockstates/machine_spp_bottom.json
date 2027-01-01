@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_spp_bottom" }
+		"": { "model": "hbm:block/machine_spp_bottom" }
 	}
 }

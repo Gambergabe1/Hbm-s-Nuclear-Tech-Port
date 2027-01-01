@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_mixer" }
+		"": { "model": "hbm:block/machine_mixer" }
 	}
 }

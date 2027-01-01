@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:cluster_depth_tungsten" }
+		"": { "model": "hbm:block/cluster_depth_tungsten" }
 	}
 }

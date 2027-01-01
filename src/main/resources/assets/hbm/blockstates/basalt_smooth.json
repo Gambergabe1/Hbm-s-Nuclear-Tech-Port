@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:basalt_smooth" }
+		"": { "model": "hbm:block/basalt_smooth" }
 	}
 }

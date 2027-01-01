@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_cadmium" }
+		"": { "model": "hbm:block/block_cadmium" }
 	}
 }

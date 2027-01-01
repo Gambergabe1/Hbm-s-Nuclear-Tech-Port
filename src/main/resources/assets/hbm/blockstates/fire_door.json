@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:fire_door" }
+		"": { "model": "hbm:block/fire_door" }
 	}
 }

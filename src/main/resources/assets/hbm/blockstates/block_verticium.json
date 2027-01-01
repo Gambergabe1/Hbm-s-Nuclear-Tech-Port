@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_verticium" }
+		"": { "model": "hbm:block/block_verticium" }
 	}
 }

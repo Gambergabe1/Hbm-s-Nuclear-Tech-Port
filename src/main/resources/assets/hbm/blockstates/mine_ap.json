@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:mine_ap" }
+		"": { "model": "hbm:block/mine_ap" }
 	}
 }

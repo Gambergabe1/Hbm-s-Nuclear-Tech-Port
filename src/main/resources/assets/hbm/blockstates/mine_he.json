@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:mine_he" }
+		"": { "model": "hbm:block/mine_he" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:brick_jungle_circle" }
+		"": { "model": "hbm:block/brick_jungle_circle" }
 	}
 }

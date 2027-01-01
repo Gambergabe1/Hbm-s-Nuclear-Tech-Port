@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_meteor" }
+		"": { "model": "hbm:block/block_meteor" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_schrabidium_fuel" }
+		"": { "model": "hbm:block/block_schrabidium_fuel" }
 	}
 }

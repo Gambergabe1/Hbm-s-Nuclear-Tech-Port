@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_red_copper" }
+		"": { "model": "hbm:block/block_red_copper" }
 	}
 }

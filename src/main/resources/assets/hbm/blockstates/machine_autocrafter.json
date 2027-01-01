@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_autocrafter" }
+		"": { "model": "hbm:block/machine_autocrafter" }
 	}
 }

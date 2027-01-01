@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:launch_pad" }
+		"": { "model": "hbm:block/launch_pad" }
 	}
 }

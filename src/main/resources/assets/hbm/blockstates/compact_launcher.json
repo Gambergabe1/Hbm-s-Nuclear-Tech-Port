@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:compact_launcher" }
+		"": { "model": "hbm:block/compact_launcher" }
 	}
 }

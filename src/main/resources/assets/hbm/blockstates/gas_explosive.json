@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:gas_explosive" }
+		"": { "model": "hbm:block/gas_explosive" }
 	}
 }

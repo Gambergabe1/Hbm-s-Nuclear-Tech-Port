@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:frozen_planks" }
+		"": { "model": "hbm:block/frozen_planks" }
 	}
 }

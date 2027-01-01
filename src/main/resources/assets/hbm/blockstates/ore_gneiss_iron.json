@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:ore_gneiss_iron" }
+		"": { "model": "hbm:block/ore_gneiss_iron" }
 	}
 }

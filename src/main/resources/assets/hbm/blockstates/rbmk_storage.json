@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:rbmk_storage" }
+		"": { "model": "hbm:block/rbmk_storage" }
 	}
 }

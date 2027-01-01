@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_strand_caster" }
+		"": { "model": "hbm:block/machine_strand_caster" }
 	}
 }

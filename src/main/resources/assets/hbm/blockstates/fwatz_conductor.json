@@ -1,6 +1,6 @@
 {
 	"variants": {
-		"activated=true": { "model": "hbm:fwatz_conductor" },
-     	   	"activated=false": { "model": "hbm:fwatz_conductor" }
+		"activated=true": { "model": "hbm:block/fwatz_conductor" },
+     	   	"activated=false": { "model": "hbm:block/fwatz_conductor" }
 	}
 }

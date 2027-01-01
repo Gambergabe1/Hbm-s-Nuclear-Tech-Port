@@ -1,5 +1,5 @@
 {
     "variants": {
-	   "": { "model": "hbm:radio_torch_sender" }
+	   "": { "model": "hbm:block/radio_torch_sender" }
     }
 }

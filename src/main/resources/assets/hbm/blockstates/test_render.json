@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:test_render" }
+		"": { "model": "hbm:block/test_render" }
 	}
 }

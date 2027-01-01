@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:vent_cloud" }
+		"": { "model": "hbm:block/vent_cloud" }
 	}
 }

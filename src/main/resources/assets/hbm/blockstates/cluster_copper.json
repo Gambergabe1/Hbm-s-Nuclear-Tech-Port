@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:cluster_copper" }
+		"": { "model": "hbm:block/cluster_copper" }
 	}
 }

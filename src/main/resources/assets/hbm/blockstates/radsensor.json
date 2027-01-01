@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:radsensor" }
+		"": { "model": "hbm:block/radsensor" }
 	}
 }

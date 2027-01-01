@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_daffergon" }
+		"": { "model": "hbm:block/block_daffergon" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:glass_boron" }
+		"": { "model": "hbm:block/glass_boron" }
 	}
 }

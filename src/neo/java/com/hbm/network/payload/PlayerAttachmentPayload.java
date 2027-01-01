@@ -4,7 +4,6 @@ import com.hbm.HbmNuclearTech;
 import com.hbm.attachment.HbmAttachmentAccess;
 import com.hbm.client.state.HbmClientState;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -37,16 +36,12 @@ public record PlayerAttachmentPayload(int entityId, CompoundTag data) implements
 
     public static void handle(PlayerAttachmentPayload payload, IPayloadContext context) {
         context.enqueueWork(() -> {
-            Minecraft minecraft = Minecraft.getInstance();
-            if (minecraft.level == null) {
-                return;
-            }
-
-            var entity = minecraft.level.getEntity(payload.entityId());
+            Player localPlayer = context.player();
+            var entity = localPlayer.level().getEntity(payload.entityId());
             if (entity instanceof Player player) {
-                HbmAttachmentAccess.player(player).deserializeNBT(minecraft.level.registryAccess(), payload.data().copy());
-                if (minecraft.player != null && player.getId() == minecraft.player.getId()) {
-                    HbmClientState.updateLocalHud(minecraft.player);
+                HbmAttachmentAccess.player(player).deserializeNBT(localPlayer.registryAccess(), payload.data().copy());
+                if (player == localPlayer) {
+                    HbmClientState.updateLocalHud(localPlayer);
                 }
             }
         });

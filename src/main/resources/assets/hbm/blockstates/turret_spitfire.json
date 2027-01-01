@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:turret_spitfire" }
+		"": { "model": "hbm:block/turret_spitfire" }
 	}
 }

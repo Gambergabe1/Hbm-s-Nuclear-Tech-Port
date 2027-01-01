@@ -3,10 +3,10 @@
 	"textures": {
 		"particle": "hbm:blocks/geysir_nether",
 		"up": "hbm:blocks/geysir_nether",
-		"down": "blocks/netherrack",
-		"east": "blocks/netherrack",
-		"west": "blocks/netherrack",
-		"north": "blocks/netherrack",
-		"south": "blocks/netherrack"
+		"down": "block/netherrack",
+		"east": "block/netherrack",
+		"west": "block/netherrack",
+		"north": "block/netherrack",
+		"south": "block/netherrack"
 	}
 }

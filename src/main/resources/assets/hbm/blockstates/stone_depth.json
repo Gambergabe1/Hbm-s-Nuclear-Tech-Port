@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:stone_depth" }
+		"": { "model": "hbm:block/stone_depth" }
 	}
 }

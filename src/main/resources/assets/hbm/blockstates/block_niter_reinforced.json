@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_niter_reinforced" }
+		"": { "model": "hbm:block/block_niter_reinforced" }
 	}
 }

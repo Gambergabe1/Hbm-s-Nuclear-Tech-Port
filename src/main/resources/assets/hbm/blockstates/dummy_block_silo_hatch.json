@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:dummy_block_silo_hatch" }
+		"": { "model": "hbm:block/dummy_block_silo_hatch" }
 	}
 }

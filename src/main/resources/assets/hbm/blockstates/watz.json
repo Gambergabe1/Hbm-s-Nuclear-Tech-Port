@@ -1,5 +1,5 @@
 {
     "variants": {
-        "": { "model": "hbm:watz" }
+        "": { "model": "hbm:block/watz" }
     }
 }

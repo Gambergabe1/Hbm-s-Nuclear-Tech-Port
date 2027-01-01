@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:reinforced_stone" }
+		"": { "model": "hbm:block/reinforced_stone" }
 	}
 }

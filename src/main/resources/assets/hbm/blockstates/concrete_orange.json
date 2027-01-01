@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:concrete_orange" }
+		"": { "model": "hbm:block/concrete_orange" }
 	}
 }

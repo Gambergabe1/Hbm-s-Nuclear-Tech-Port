@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_vacuum_distill" }
+		"": { "model": "hbm:block/machine_vacuum_distill" }
 	}
 }

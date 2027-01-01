@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:turret_tau" }
+		"": { "model": "hbm:block/turret_tau" }
 	}
 }

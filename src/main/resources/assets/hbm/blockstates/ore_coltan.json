@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:ore_coltan" }
+		"": { "model": "hbm:block/ore_coltan" }
 	}
 }

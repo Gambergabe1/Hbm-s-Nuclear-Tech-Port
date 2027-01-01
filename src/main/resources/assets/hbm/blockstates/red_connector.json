@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:red_connector" }
+		"": { "model": "hbm:block/red_connector" }
 	}
 }

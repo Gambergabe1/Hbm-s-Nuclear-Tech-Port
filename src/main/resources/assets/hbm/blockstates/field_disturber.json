@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:field_disturber" }
+		"": { "model": "hbm:block/field_disturber" }
 	}
 }

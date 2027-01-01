@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:seal_hatch" }
+		"": { "model": "hbm:block/seal_hatch" }
 	}
 }

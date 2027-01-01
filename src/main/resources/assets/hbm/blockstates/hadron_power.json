@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:hadron_power" }
+		"": { "model": "hbm:block/hadron_power" }
 	}
 }

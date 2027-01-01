@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:brick_dungeon" }
+		"": { "model": "hbm:block/brick_dungeon" }
 	}
 }

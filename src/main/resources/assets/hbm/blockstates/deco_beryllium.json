@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:deco_beryllium" }
+		"": { "model": "hbm:block/deco_beryllium" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:flame_war" }
+		"": { "model": "hbm:block/flame_war" }
 	}
 }

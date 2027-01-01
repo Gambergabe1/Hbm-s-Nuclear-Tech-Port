@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:reinforced_light" }
+		"": { "model": "hbm:block/reinforced_light" }
 	}
 }

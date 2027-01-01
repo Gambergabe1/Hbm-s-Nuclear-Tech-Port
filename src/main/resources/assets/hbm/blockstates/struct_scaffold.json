@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:struct_scaffold" }
+		"": { "model": "hbm:block/struct_scaffold" }
 	}
 }

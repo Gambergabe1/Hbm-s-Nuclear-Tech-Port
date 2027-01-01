@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_aluminium" }
+		"": { "model": "hbm:block/block_aluminium" }
 	}
 }

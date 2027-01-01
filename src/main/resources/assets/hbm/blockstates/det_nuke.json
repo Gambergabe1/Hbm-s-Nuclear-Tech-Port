@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:det_nuke" }
+		"": { "model": "hbm:block/det_nuke" }
 	}
 }

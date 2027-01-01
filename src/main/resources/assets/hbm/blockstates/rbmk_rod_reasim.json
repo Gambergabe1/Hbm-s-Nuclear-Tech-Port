@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:rbmk_rod_reasim" }
+		"": { "model": "hbm:block/rbmk_rod_reasim" }
 	}
 }

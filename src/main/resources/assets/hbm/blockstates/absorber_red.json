@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:absorber_red" }
+		"": { "model": "hbm:block/absorber_red" }
 	}
 }

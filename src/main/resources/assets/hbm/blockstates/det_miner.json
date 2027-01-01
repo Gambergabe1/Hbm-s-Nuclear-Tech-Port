@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:det_miner" }
+		"": { "model": "hbm:block/det_miner" }
 	}
 }

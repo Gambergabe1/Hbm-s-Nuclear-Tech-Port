@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:ore_hematite" }
+		"": { "model": "hbm:block/ore_hematite" }
 	}
 }

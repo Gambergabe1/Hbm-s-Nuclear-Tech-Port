@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:iter" }
+		"": { "model": "hbm:block/iter" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:ash_digamma" }
+		"": { "model": "hbm:block/ash_digamma" }
 	}
 }

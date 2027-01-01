@@ -1,10 +1,10 @@
 {
 	"variants": {
-		"facing=north": { "model": "hbm:marker_structure" },
-		"facing=south": { "model": "hbm:marker_structure", "y": 180 },
-		"facing=west": { "model": "hbm:marker_structure", "y": 270 },
-		"facing=east": { "model": "hbm:marker_structure", "y": 90 },
-		"facing=up": { "model": "hbm:marker_structure" },
-		"facing=down": { "model": "hbm:marker_structure" }
+		"facing=north": { "model": "hbm:block/marker_structure" },
+		"facing=south": { "model": "hbm:block/marker_structure", "y": 180 },
+		"facing=west": { "model": "hbm:block/marker_structure", "y": 270 },
+		"facing=east": { "model": "hbm:block/marker_structure", "y": 90 },
+		"facing=up": { "model": "hbm:block/marker_structure" },
+		"facing=down": { "model": "hbm:block/marker_structure" }
 	}
 }

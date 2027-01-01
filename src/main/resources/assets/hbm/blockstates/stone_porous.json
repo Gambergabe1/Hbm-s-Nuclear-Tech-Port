@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:stone_porous" }
+		"": { "model": "hbm:block/stone_porous" }
 	}
 }

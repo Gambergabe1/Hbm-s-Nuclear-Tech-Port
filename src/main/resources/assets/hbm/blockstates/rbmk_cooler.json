@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:rbmk_cooler" }
+		"": { "model": "hbm:block/rbmk_cooler" }
 	}
 }

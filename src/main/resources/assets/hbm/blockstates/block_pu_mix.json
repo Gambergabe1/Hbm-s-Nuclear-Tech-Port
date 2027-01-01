@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_pu_mix" }
+		"": { "model": "hbm:block/block_pu_mix" }
 	}
 }

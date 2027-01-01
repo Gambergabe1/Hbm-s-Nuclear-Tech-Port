@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:volcano_core" }
+		"": { "model": "hbm:block/volcano_core" }
 	}
 }

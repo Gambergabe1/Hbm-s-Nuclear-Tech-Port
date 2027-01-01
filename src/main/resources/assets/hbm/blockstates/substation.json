@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:substation" }
+		"": { "model": "hbm:block/substation" }
 	}
 }

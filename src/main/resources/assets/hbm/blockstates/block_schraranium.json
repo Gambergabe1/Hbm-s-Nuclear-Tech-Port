@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_schraranium" }
+		"": { "model": "hbm:block/block_schraranium" }
 	}
 }

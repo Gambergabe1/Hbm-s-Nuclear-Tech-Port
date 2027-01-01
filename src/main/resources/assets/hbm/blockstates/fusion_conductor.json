@@ -1,6 +1,6 @@
 {
 	"variants": {
-		"activated=true": { "model": "hbm:fusion_conductor" },
-     	   	"activated=false": { "model": "hbm:fusion_conductor" }
+		"activated=true": { "model": "hbm:block/fusion_conductor" },
+     	   	"activated=false": { "model": "hbm:block/fusion_conductor" }
 	}
 }

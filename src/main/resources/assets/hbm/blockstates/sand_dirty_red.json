@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:sand_dirty_red" }
+		"": { "model": "hbm:block/sand_dirty_red" }
 	}
 }

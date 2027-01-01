@@ -1,20 +1,20 @@
 {
 	"variants": {
-		"taintage=0": { "model": "hbm:taint_0"},
-		"taintage=1": { "model": "hbm:taint_1"},
-		"taintage=2": { "model": "hbm:taint_2"},
-		"taintage=3": { "model": "hbm:taint_3"},
-		"taintage=4": { "model": "hbm:taint_4"},
-		"taintage=5": { "model": "hbm:taint_5"},
-		"taintage=6": { "model": "hbm:taint_6"},
-		"taintage=7": { "model": "hbm:taint_7"},
-		"taintage=8": { "model": "hbm:taint_8"},
-		"taintage=9": { "model": "hbm:taint_9"},
-		"taintage=10": { "model": "hbm:taint_10"},
-		"taintage=11": { "model": "hbm:taint_11"},
-		"taintage=12": { "model": "hbm:taint_12"},
-		"taintage=13": { "model": "hbm:taint_13"},
-		"taintage=14": { "model": "hbm:taint_14"},
-		"taintage=15": { "model": "hbm:taint_15"}
+		"taintage=0": { "model": "hbm:block/taint_0"},
+		"taintage=1": { "model": "hbm:block/taint_1"},
+		"taintage=2": { "model": "hbm:block/taint_2"},
+		"taintage=3": { "model": "hbm:block/taint_3"},
+		"taintage=4": { "model": "hbm:block/taint_4"},
+		"taintage=5": { "model": "hbm:block/taint_5"},
+		"taintage=6": { "model": "hbm:block/taint_6"},
+		"taintage=7": { "model": "hbm:block/taint_7"},
+		"taintage=8": { "model": "hbm:block/taint_8"},
+		"taintage=9": { "model": "hbm:block/taint_9"},
+		"taintage=10": { "model": "hbm:block/taint_10"},
+		"taintage=11": { "model": "hbm:block/taint_11"},
+		"taintage=12": { "model": "hbm:block/taint_12"},
+		"taintage=13": { "model": "hbm:block/taint_13"},
+		"taintage=14": { "model": "hbm:block/taint_14"},
+		"taintage=15": { "model": "hbm:block/taint_15"}
 	}
 }

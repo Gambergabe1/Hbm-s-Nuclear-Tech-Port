@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:dummy_plate_launch_table" }
+		"": { "model": "hbm:block/dummy_plate_launch_table" }
 	}
 }

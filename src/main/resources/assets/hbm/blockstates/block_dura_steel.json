@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_dura_steel" }
+		"": { "model": "hbm:block/block_dura_steel" }
 	}
 }

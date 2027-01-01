@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:dummy_port_compact_launcher" }
+		"": { "model": "hbm:block/dummy_port_compact_launcher" }
 	}
 }

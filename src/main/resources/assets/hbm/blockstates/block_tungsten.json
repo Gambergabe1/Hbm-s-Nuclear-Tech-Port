@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_tungsten" }
+		"": { "model": "hbm:block/block_tungsten" }
 	}
 }

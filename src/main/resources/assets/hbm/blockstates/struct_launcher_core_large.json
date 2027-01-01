@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:struct_launcher_core_large" }
+		"": { "model": "hbm:block/struct_launcher_core_large" }
 	}
 }

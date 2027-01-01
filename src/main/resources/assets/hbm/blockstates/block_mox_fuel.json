@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_mox_fuel" }
+		"": { "model": "hbm:block/block_mox_fuel" }
 	}
 }

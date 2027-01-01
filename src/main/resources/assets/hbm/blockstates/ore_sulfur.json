@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:ore_sulfur" }
+		"": { "model": "hbm:block/ore_sulfur" }
 	}
 }

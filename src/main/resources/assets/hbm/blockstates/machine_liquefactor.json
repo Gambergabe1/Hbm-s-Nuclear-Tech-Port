@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_liquefactor" }
+		"": { "model": "hbm:block/machine_liquefactor" }
 	}
 }

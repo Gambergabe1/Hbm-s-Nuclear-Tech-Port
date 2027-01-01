@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:glass_quartz" }
+		"": { "model": "hbm:block/glass_quartz" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:gas_flammable" }
+		"": { "model": "hbm:block/gas_flammable" }
 	}
 }

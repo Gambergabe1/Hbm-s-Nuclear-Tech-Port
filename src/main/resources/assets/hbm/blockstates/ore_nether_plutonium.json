@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:ore_nether_plutonium" }
+		"": { "model": "hbm:block/ore_nether_plutonium" }
 	}
 }

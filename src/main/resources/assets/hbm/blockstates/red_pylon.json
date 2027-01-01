@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:red_pylon" }
+		"": { "model": "hbm:block/red_pylon" }
 	}
 }

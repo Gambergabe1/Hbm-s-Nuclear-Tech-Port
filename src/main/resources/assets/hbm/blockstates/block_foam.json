@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_foam" }
+		"": { "model": "hbm:block/block_foam" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_u233" }
+		"": { "model": "hbm:block/block_u233" }
 	}
 }

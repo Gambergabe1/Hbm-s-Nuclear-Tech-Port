@@ -1,8 +1,8 @@
 {
 	"variants": {
-		"facing=north": { "model": "hbm:blast_door" },
-     	   	"facing=south": { "model": "hbm:blast_door", "y": 180 },
-      	  	"facing=west":  { "model": "hbm:blast_door", "y": 270 },
-      		"facing=east":  { "model": "hbm:blast_door", "y": 90 }
+		"facing=north": { "model": "hbm:block/blast_door" },
+     	   	"facing=south": { "model": "hbm:block/blast_door", "y": 180 },
+      	  	"facing=west":  { "model": "hbm:block/blast_door", "y": 270 },
+      		"facing=east":  { "model": "hbm:block/blast_door", "y": 90 }
 	}
 }

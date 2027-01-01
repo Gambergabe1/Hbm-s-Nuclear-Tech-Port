@@ -1,5 +1,5 @@
 {
     "variants": {
-        "": { "model": "hbm:plant_dead_generic" }
+        "": { "model": "hbm:block/plant_dead_generic" }
     }
 }

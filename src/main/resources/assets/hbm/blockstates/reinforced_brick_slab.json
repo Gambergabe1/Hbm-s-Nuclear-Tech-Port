@@ -1,13 +1,13 @@
-﻿{
+{
     "variants":  {
                      "type=bottom":  {
-                                         "model":  "hbm:half_slab_reinforced_brick"
+                                         "model":  "hbm:block/half_slab_reinforced_brick"
                                      },
                      "type=top":  {
-                                      "model":  "hbm:upper_slab_reinforced_brick"
+                                      "model":  "hbm:block/upper_slab_reinforced_brick"
                                   },
                      "type=double":  {
-                                         "model":  "hbm:reinforced_brick"
+                                         "model":  "hbm:block/reinforced_brick"
                                      }
                  }
 }

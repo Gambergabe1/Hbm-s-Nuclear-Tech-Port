@@ -40,6 +40,9 @@ public final class HbmToolTiers {
     public static final Tier BOTTLE_OPENER = simple(250, 1.5F, 0.5F, Tiers.STONE, 200, null);
     public static final Tier SLEDGE = unbreakable(25.0F, 26.0F, Tiers.STONE, 200, null);
     public static final Tier SCHRABIDIUM = simple(10000, 50.0F, 100.0F, Tiers.NETHERITE, 200, () -> HbmItems.INGOT_SCHRABIDIUM.get());
+    public static final Tier CHAINSAW = simple(1500, 50.0F, 22.0F, Tiers.DIAMOND, 0, null);
+    public static final Tier BISMUTH = unbreakable(50.0F, 0.0F, Tiers.NETHERITE, 200, () -> HbmItems.INGOT_BISMUTH.get());
+    public static final Tier CHLOROPHYTE = unbreakable(50.0F, 0.0F, Tiers.NETHERITE, 200, () -> HbmItems.POWDER_CHLOROPHYTE.get());
     public static final Tier METEORITE = unbreakable(50.0F, 0.0F, Tiers.NETHERITE, 200, () -> HbmItems.PLATE_PAA.get());
     public static final Tier MESE_GAVEL = unbreakable(50.0F, 0.0F, Tiers.NETHERITE, 200, () -> HbmItems.PLATE_PAA.get());
 

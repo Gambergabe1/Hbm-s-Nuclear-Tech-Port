@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_solid_fuel_presto" }
+		"": { "model": "hbm:block/block_solid_fuel_presto" }
 	}
 }

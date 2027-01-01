@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:railgun_plasma" }
+		"": { "model": "hbm:block/railgun_plasma" }
 	}
 }

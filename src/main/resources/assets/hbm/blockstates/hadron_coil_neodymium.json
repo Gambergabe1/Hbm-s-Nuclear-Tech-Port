@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:hadron_coil_neodymium" }
+		"": { "model": "hbm:block/hadron_coil_neodymium" }
 	}
 }

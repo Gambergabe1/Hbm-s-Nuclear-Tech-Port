@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:turret_flamer" }
+		"": { "model": "hbm:block/turret_flamer" }
 	}
 }

@@ -1,6 +1,6 @@
 {
 	"variants": {
-		"activated=true": { "model": "hbm:reactor_control" },
-     	   	"activated=false": { "model": "hbm:reactor_control" }
+		"activated=true": { "model": "hbm:block/reactor_control" },
+     	   	"activated=false": { "model": "hbm:block/reactor_control" }
 	}
 }

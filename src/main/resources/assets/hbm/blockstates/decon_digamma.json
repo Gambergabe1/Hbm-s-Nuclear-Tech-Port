@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:decon_digamma" }
+		"": { "model": "hbm:block/decon_digamma" }
 	}
 }

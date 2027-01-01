@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:gravel_obsidian" }
+		"": { "model": "hbm:block/gravel_obsidian" }
 	}
 }

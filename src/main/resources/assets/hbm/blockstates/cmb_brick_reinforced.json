@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:cmb_brick_reinforced" }
+		"": { "model": "hbm:block/cmb_brick_reinforced" }
 	}
 }

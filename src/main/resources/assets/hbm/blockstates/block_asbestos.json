@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_asbestos" }
+		"": { "model": "hbm:block/block_asbestos" }
 	}
 }

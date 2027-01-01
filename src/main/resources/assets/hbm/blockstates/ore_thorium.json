@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:ore_thorium" }
+		"": { "model": "hbm:block/ore_thorium" }
 	}
 }

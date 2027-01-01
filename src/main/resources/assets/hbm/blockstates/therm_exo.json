@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:therm_exo" }
+		"": { "model": "hbm:block/therm_exo" }
 	}
 }

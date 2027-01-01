@@ -1,15 +1,15 @@
 {
 	"forge_marker": 1,
 	"defaults": {
-		"model": "hbm:dungeon_chain",
+		"model": "hbm:block/dungeon_chain",
 		"textures": {
 			"chain": "hbm:blocks/chain"
 		}
 	},
 	"variants": {
 		"wall": {
-			"true": { "model": "hbm:dungeon_chain_wall" },
-			"false": { "model": "hbm:dungeon_chain" }
+			"true": { "model": "hbm:block/dungeon_chain_wall" },
+			"false": { "model": "hbm:block/dungeon_chain" }
 		},
 		"end": {
 			"true": { "textures": { "chain": "hbm:blocks/chain_end" } },

@@ -28,7 +28,7 @@ description="${mod_description}"
 [[dependencies.${mod_id}]]
     modId="kubejs"
     type="optional"
-    versionRange=""
+    versionRange="[2101,)"
     ordering="NONE"
     side="BOTH"
 

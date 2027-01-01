@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:fusion_hatch" }
+		"": { "model": "hbm:block/fusion_hatch" }
 	}
 }

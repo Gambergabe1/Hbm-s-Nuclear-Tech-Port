@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_turbofan" }
+		"": { "model": "hbm:block/machine_turbofan" }
 	}
 }

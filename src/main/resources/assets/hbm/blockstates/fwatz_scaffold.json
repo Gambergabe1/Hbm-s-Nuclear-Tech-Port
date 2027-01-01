@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:fwatz_scaffold" }
+		"": { "model": "hbm:block/fwatz_scaffold" }
 	}
 }

@@ -1,7 +1,7 @@
 {
     "variants": {
-        "type=bottom": { "model": "hbm:half_slab_concrete_magenta" },
-        "type=top": { "model": "hbm:upper_slab_concrete_magenta" },
-        "type=double": { "model": "hbm:concrete_magenta" }
+        "type=bottom": { "model": "hbm:block/half_slab_concrete_magenta" },
+        "type=top": { "model": "hbm:block/upper_slab_concrete_magenta" },
+        "type=double": { "model": "hbm:block/concrete_magenta" }
     }
 }

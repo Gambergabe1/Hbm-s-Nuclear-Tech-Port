@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_fallout" }
+		"": { "model": "hbm:block/block_fallout" }
 	}
 }

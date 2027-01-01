@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:fwatz_tank" }
+		"": { "model": "hbm:block/fwatz_tank" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:turret_fritz" }
+		"": { "model": "hbm:block/turret_fritz" }
 	}
 }

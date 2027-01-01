@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:depth_nether_tiles" }
+		"": { "model": "hbm:block/depth_nether_tiles" }
 	}
 }

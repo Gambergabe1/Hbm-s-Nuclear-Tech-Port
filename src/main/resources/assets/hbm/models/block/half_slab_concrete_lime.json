@@ -1,5 +1,5 @@
 {
-    "parent": "block/half_slab",
+    "parent": "block/slab",
     "textures": {
         "bottom": "hbm:blocks/concrete_lime",
         "top": "hbm:blocks/concrete_lime",

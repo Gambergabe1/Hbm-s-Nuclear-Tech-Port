@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:pink_planks" }
+		"": { "model": "hbm:block/pink_planks" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:meteor_brick_cracked" }
+		"": { "model": "hbm:block/meteor_brick_cracked" }
 	}
 }

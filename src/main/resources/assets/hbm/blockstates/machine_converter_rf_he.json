@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_converter_rf_he" }
+		"": { "model": "hbm:block/machine_converter_rf_he" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_catalytic_cracker" }
+		"": { "model": "hbm:block/machine_catalytic_cracker" }
 	}
 }

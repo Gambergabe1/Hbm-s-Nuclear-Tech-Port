@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_transformer_dnt" }
+		"": { "model": "hbm:block/machine_transformer_dnt" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_unobtainium" }
+		"": { "model": "hbm:block/block_unobtainium" }
 	}
 }

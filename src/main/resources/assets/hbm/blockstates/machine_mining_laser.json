@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_mining_laser" }
+		"": { "model": "hbm:block/machine_mining_laser" }
 	}
 }

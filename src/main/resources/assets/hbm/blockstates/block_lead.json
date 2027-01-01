@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_lead" }
+		"": { "model": "hbm:block/block_lead" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:sand_gold198" }
+		"": { "model": "hbm:block/sand_gold198" }
 	}
 }

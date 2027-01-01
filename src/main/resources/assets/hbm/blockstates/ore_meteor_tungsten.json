@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:ore_meteor_tungsten" }
+		"": { "model": "hbm:block/ore_meteor_tungsten" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:factory_titanium_conductor" }
+		"": { "model": "hbm:block/factory_titanium_conductor" }
 	}
 }

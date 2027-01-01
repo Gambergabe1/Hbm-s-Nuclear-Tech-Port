@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:reactor_computer" }
+		"": { "model": "hbm:block/reactor_computer" }
 	}
 }

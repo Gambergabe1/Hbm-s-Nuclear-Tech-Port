@@ -1,8 +1,8 @@
 {
 	"variants": {
-		"facing=north": { "model": "hbm:control_panel_custom" },
-		"facing=south": { "model": "hbm:control_panel_custom" },
-		"facing=east": { "model": "hbm:control_panel_custom" },
-		"facing=west": { "model": "hbm:control_panel_custom" }
+		"facing=north": { "model": "hbm:block/control_panel_custom" },
+		"facing=south": { "model": "hbm:block/control_panel_custom" },
+		"facing=east": { "model": "hbm:block/control_panel_custom" },
+		"facing=west": { "model": "hbm:block/control_panel_custom" }
 	}
 }

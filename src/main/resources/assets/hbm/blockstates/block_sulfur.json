@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_sulfur" }
+		"": { "model": "hbm:block/block_sulfur" }
 	}
 }

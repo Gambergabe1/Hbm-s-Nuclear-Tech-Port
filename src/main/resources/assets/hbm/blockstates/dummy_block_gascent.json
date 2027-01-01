@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:dummy_block_gascent" }
+		"": { "model": "hbm:block/dummy_block_gascent" }
 	}
 }

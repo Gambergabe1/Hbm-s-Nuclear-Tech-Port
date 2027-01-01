@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_soldering_station" }
+		"": { "model": "hbm:block/machine_soldering_station" }
 	}
 }

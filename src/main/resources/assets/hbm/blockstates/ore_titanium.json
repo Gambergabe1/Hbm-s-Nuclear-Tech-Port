@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:ore_titanium" }
+		"": { "model": "hbm:block/ore_titanium" }
 	}
 }

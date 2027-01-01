@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:drill_pipe" }
+		"": { "model": "hbm:block/drill_pipe" }
 	}
 }

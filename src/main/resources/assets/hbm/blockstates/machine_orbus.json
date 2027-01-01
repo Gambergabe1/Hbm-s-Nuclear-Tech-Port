@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_orbus" }
+		"": { "model": "hbm:block/machine_orbus" }
 	}
 }

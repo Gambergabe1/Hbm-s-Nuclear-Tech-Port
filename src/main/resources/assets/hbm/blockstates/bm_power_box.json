@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:bm_power_box" }
+		"": { "model": "hbm:block/bm_power_box" }
 	}
 }

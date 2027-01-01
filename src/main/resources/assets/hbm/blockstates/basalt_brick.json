@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:basalt_brick" }
+		"": { "model": "hbm:block/basalt_brick" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:hadron_coil_schrabidium" }
+		"": { "model": "hbm:block/hadron_coil_schrabidium" }
 	}
 }

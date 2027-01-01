@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:sliding_blast_door_2" }
+		"": { "model": "hbm:block/sliding_blast_door_2" }
 	}
 }

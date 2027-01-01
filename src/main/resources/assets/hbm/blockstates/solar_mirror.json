@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:solar_mirror" }
+		"": { "model": "hbm:block/solar_mirror" }
 	}
 }

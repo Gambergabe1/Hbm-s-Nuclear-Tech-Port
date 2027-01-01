@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:lamp_demon" }
+		"": { "model": "hbm:block/lamp_demon" }
 	}
 }

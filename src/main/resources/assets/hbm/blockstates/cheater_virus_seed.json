@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:cheater_virus_seed" }
+		"": { "model": "hbm:block/cheater_virus_seed" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_schrabidium_transmutator" }
+		"": { "model": "hbm:block/machine_schrabidium_transmutator" }
 	}
 }

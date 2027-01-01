@@ -1,8 +1,8 @@
 {
 	"variants": {
-		"facing=north": { "model": "hbm:radiorec" },
-		"facing=south": { "model": "hbm:radiorec", "y": 180 },
-		"facing=west": { "model": "hbm:radiorec", "y": 270 },
-		"facing=east": { "model": "hbm:radiorec", "y": 90 }
+		"facing=north": { "model": "hbm:block/radiorec" },
+		"facing=south": { "model": "hbm:block/radiorec", "y": 180 },
+		"facing=west": { "model": "hbm:block/radiorec", "y": 270 },
+		"facing=east": { "model": "hbm:block/radiorec", "y": 90 }
 	}
 }

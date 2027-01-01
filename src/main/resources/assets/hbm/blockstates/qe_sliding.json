@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:qe_sliding" }
+		"": { "model": "hbm:block/qe_sliding" }
 	}
 }

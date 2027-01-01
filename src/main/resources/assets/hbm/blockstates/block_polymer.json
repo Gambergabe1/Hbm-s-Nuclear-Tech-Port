@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_polymer" }
+		"": { "model": "hbm:block/block_polymer" }
 	}
 }

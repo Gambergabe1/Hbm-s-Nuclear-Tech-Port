@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:dummy_port_reactor_small" }
+		"": { "model": "hbm:block/dummy_port_reactor_small" }
 	}
 }

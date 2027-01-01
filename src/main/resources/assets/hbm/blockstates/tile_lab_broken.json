@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:tile_lab_broken" }
+		"": { "model": "hbm:block/tile_lab_broken" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:mush_block" }
+		"": { "model": "hbm:block/mush_block" }
 	}
 }

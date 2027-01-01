@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:watz_cooler" }
+		"": { "model": "hbm:block/watz_cooler" }
 	}
 }

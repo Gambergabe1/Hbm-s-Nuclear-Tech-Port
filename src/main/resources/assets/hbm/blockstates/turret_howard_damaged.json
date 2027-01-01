@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:turret_howard_damaged" }
+		"": { "model": "hbm:block/turret_howard_damaged" }
 	}
 }

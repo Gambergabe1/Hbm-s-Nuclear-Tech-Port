@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:ore_beryllium" }
+		"": { "model": "hbm:block/ore_beryllium" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_waste" }
+		"": { "model": "hbm:block/block_waste" }
 	}
 }

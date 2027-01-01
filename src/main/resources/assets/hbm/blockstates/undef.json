@@ -1,8 +1,8 @@
 {
 	"variants": {
-		"facing=north": { "model": "hbm:undef" },
-     	   	"facing=south": { "model": "hbm:undef", "y": 180 },
-      	  	"facing=west":  { "model": "hbm:undef", "y": 270 },
-      		"facing=east":  { "model": "hbm:undef", "y": 90 }
+		"facing=north": { "model": "hbm:block/undef" },
+     	   	"facing=south": { "model": "hbm:block/undef", "y": 180 },
+      	  	"facing=west":  { "model": "hbm:block/undef", "y": 270 },
+      		"facing=east":  { "model": "hbm:block/undef", "y": 90 }
 	}
 }

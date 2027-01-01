@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:ore_lignite" }
+		"": { "model": "hbm:block/ore_lignite" }
 	}
 }

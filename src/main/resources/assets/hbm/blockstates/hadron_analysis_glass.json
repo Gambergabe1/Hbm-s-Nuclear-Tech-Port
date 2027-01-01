@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:hadron_analysis_glass" }
+		"": { "model": "hbm:block/hadron_analysis_glass" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_plutonium_fuel" }
+		"": { "model": "hbm:block/block_plutonium_fuel" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:sand_uranium" }
+		"": { "model": "hbm:block/sand_uranium" }
 	}
 }

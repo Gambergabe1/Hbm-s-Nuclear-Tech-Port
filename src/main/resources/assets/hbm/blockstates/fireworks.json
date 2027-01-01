@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:fireworks" }
+		"": { "model": "hbm:block/fireworks" }
 	}
 }

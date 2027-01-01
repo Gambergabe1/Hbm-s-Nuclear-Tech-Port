@@ -3,10 +3,10 @@
 	"textures": {
 		"particle": "hbm:blocks/geysir_stone",
 		"up": "hbm:blocks/geysir_stone",
-		"down": "blocks/stone",
-		"east": "blocks/stone",
-		"west": "blocks/stone",
-		"north": "blocks/stone",
-		"south": "blocks/stone"
+		"down": "block/stone",
+		"east": "block/stone",
+		"west": "block/stone",
+		"north": "block/stone",
+		"south": "block/stone"
 	}
 }

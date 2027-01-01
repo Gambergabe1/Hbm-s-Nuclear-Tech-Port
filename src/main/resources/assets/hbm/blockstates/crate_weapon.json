@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:crate_weapon" }
+		"": { "model": "hbm:block/crate_weapon" }
 	}
 }

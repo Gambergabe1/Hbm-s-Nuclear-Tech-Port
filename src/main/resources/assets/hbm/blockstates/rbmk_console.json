@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:rbmk_console" }
+		"": { "model": "hbm:block/rbmk_console" }
 	}
 }

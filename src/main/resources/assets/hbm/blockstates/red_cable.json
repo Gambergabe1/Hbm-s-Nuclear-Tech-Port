@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:red_cable" }
+		"": { "model": "hbm:block/red_cable" }
 	}
 }

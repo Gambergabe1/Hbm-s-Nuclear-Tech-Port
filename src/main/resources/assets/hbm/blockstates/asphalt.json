@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:asphalt" }
+		"": { "model": "hbm:block/asphalt" }
 	}
 }

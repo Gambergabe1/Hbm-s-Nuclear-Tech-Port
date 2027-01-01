@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:red_wire_coated" }
+		"": { "model": "hbm:block/red_wire_coated" }
 	}
 }

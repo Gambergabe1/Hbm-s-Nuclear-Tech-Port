@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_starmetal" }
+		"": { "model": "hbm:block/block_starmetal" }
 	}
 }

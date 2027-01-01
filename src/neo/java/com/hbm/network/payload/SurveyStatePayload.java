@@ -3,7 +3,6 @@ package com.hbm.network.payload;
 import com.hbm.HbmNuclearTech;
 import com.hbm.client.state.HbmClientState;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -33,10 +32,7 @@ public record SurveyStatePayload(int rbmkHeight) implements CustomPacketPayload 
     public static void handle(SurveyStatePayload payload, IPayloadContext context) {
         context.enqueueWork(() -> {
             HbmClientState.setRbmkColumnHeight(payload.rbmkHeight());
-            var player = Minecraft.getInstance().player;
-            if (player != null) {
-                HbmClientState.updateLocalHud(player);
-            }
+            HbmClientState.updateLocalHud(context.player());
         });
     }
 }

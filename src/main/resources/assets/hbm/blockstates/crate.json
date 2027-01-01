@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:crate" }
+		"": { "model": "hbm:block/crate" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_solar_boiler" }
+		"": { "model": "hbm:block/machine_solar_boiler" }
 	}
 }

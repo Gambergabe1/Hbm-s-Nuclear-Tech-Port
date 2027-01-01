@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_arc_welder" }
+		"": { "model": "hbm:block/machine_arc_welder" }
 	}
 }

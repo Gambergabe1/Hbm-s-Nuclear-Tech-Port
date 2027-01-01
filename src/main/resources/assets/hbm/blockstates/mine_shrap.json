@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:mine_shrap" }
+		"": { "model": "hbm:block/mine_shrap" }
 	}
 }

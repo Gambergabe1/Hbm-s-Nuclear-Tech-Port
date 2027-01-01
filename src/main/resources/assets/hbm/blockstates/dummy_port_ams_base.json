@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:dummy_port_ams_base" }
+		"": { "model": "hbm:block/dummy_port_ams_base" }
 	}
 }

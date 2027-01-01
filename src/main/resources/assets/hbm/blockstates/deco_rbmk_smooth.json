@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:deco_rbmk_smooth" }
+		"": { "model": "hbm:block/deco_rbmk_smooth" }
 	}
 }

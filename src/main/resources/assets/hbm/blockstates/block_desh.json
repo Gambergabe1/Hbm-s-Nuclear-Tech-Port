@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_desh" }
+		"": { "model": "hbm:block/block_desh" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:ore_depth_nether_neodymium" }
+		"": { "model": "hbm:block/ore_depth_nether_neodymium" }
 	}
 }

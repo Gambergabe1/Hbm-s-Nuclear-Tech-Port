@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:soyuz_launcher" }
+		"": { "model": "hbm:block/soyuz_launcher" }
 	}
 }

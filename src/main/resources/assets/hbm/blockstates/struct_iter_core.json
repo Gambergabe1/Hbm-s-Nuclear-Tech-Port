@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:struct_iter_core" }
+		"": { "model": "hbm:block/struct_iter_core" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_slag" }
+		"": { "model": "hbm:block/block_slag" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:rbmk_outgasser" }
+		"": { "model": "hbm:block/rbmk_outgasser" }
 	}
 }

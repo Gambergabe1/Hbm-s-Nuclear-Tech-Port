@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:digamma_matter" }
+		"": { "model": "hbm:block/digamma_matter" }
 	}
 }

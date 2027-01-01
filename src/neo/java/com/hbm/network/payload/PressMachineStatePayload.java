@@ -3,7 +3,6 @@ package com.hbm.network.payload;
 import com.hbm.HbmNuclearTech;
 import com.hbm.client.state.HbmClientState;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -20,9 +19,9 @@ public record PressMachineStatePayload(BlockPos pos, ItemStack input, ItemStack 
     public static final StreamCodec<RegistryFriendlyByteBuf, PressMachineStatePayload> STREAM_CODEC = StreamCodec.composite(
         BlockPos.STREAM_CODEC,
         PressMachineStatePayload::pos,
-        ItemStack.STREAM_CODEC,
+        ItemStack.OPTIONAL_STREAM_CODEC,
         PressMachineStatePayload::input,
-        ItemStack.STREAM_CODEC,
+        ItemStack.OPTIONAL_STREAM_CODEC,
         PressMachineStatePayload::stamp,
         ByteBufCodecs.VAR_INT,
         PressMachineStatePayload::progress,

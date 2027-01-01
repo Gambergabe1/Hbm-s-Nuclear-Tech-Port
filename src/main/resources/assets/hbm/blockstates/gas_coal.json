@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:gas_coal" }
+		"": { "model": "hbm:block/gas_coal" }
 	}
 }

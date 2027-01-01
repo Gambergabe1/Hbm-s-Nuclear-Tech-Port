@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:tesla" }
+		"": { "model": "hbm:block/tesla" }
 	}
 }

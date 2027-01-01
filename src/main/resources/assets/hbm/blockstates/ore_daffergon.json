@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:ore_daffergon" }
+		"": { "model": "hbm:block/ore_daffergon" }
 	}
 }

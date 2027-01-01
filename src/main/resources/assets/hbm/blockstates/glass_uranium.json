@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:glass_uranium" }
+		"": { "model": "hbm:block/glass_uranium" }
 	}
 }

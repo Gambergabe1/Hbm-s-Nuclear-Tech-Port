@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:seal_frame" }
+		"": { "model": "hbm:block/seal_frame" }
 	}
 }

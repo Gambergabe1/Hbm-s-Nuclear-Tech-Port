@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_armor_table" }
+		"": { "model": "hbm:block/machine_armor_table" }
 	}
 }

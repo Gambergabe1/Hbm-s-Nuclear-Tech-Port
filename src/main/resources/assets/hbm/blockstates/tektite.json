@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:tektite" }
+		"": { "model": "hbm:block/tektite" }
 	}
 }

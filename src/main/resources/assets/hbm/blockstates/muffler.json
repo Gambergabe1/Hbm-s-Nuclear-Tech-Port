@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:muffler" }
+		"": { "model": "hbm:block/muffler" }
 	}
 }

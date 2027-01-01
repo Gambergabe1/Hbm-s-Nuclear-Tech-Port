@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_silex" }
+		"": { "model": "hbm:block/machine_silex" }
 	}
 }

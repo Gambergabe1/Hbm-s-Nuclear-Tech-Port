@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:ore_tikite" }
+		"": { "model": "hbm:block/ore_tikite" }
 	}
 }

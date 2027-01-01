@@ -1,7 +1,7 @@
 {
     "variants": {
-        "type=bottom": { "model": "hbm:half_slab_concrete_smooth" },
-        "type=top": { "model": "hbm:upper_slab_concrete_smooth" },
-        "type=double": { "model": "hbm:concrete_smooth" }
+        "type=bottom": { "model": "hbm:block/half_slab_concrete_smooth" },
+        "type=top": { "model": "hbm:block/upper_slab_concrete_smooth" },
+        "type=double": { "model": "hbm:block/concrete_smooth" }
     }
 }

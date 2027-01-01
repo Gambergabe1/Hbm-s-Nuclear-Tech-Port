@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:emp_bomb" }
+		"": { "model": "hbm:block/emp_bomb" }
 	}
 }

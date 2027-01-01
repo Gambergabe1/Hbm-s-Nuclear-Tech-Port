@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:fwatz_core" }
+		"": { "model": "hbm:block/fwatz_core" }
 	}
 }

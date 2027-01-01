@@ -1,13 +1,13 @@
-﻿{
+{
     "variants":  {
                      "type=bottom":  {
-                                         "model":  "hbm:half_slab_ducrete_reinforced"
+                                         "model":  "hbm:block/half_slab_ducrete_reinforced"
                                      },
                      "type=top":  {
-                                      "model":  "hbm:upper_slab_ducrete_reinforced"
+                                      "model":  "hbm:block/upper_slab_ducrete_reinforced"
                                   },
                      "type=double":  {
-                                         "model":  "hbm:ducrete_reinforced"
+                                         "model":  "hbm:block/ducrete_reinforced"
                                      }
                  }
 }

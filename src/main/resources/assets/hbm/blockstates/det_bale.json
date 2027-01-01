@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:det_bale" }
+		"": { "model": "hbm:block/det_bale" }
 	}
 }

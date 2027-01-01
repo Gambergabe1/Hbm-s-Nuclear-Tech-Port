@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:dummy_block_ams_base" }
+		"": { "model": "hbm:block/dummy_block_ams_base" }
 	}
 }

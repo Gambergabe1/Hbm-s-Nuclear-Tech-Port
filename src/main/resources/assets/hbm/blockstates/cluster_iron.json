@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:cluster_iron" }
+		"": { "model": "hbm:block/cluster_iron" }
 	}
 }

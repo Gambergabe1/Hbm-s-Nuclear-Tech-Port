@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_storage_drum" }
+		"": { "model": "hbm:block/machine_storage_drum" }
 	}
 }

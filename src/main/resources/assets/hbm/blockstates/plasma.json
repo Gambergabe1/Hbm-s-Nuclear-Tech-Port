@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:plasma" }
+		"": { "model": "hbm:block/plasma" }
 	}
 }

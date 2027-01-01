@@ -1,13 +1,13 @@
-﻿{
+{
     "variants":  {
                      "type=bottom":  {
-                                         "model":  "hbm:half_slab_cmb_brick_reinforced"
+                                         "model":  "hbm:block/half_slab_cmb_brick_reinforced"
                                      },
                      "type=top":  {
-                                      "model":  "hbm:upper_slab_cmb_brick_reinforced"
+                                      "model":  "hbm:block/upper_slab_cmb_brick_reinforced"
                                   },
                      "type=double":  {
-                                         "model":  "hbm:cmb_brick_reinforced"
+                                         "model":  "hbm:block/cmb_brick_reinforced"
                                      }
                  }
 }

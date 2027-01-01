@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:fraction_spacer" }
+		"": { "model": "hbm:block/fraction_spacer" }
 	}
 }

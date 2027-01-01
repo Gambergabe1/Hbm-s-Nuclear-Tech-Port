@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:factory_advanced_hull" }
+		"": { "model": "hbm:block/factory_advanced_hull" }
 	}
 }

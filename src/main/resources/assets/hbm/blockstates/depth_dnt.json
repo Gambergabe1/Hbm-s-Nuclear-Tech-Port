@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:depth_dnt" }
+		"": { "model": "hbm:block/depth_dnt" }
 	}
 }

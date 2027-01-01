@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:stone_depth_nether" }
+		"": { "model": "hbm:block/stone_depth_nether" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:heat_boiler" }
+		"": { "model": "hbm:block/heat_boiler" }
 	}
 }

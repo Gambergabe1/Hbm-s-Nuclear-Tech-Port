@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:deco_titanium" }
+		"": { "model": "hbm:block/deco_titanium" }
 	}
 }

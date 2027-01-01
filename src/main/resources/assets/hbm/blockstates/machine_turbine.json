@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_turbine" }
+		"": { "model": "hbm:block/machine_turbine" }
 	}
 }

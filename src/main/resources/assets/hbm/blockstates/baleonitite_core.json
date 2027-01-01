@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:baleonitite_core" }
+		"": { "model": "hbm:block/baleonitite_core" }
 	}
 }

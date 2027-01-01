@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_industrial_generator" }
+		"": { "model": "hbm:block/machine_industrial_generator" }
 	}
 }

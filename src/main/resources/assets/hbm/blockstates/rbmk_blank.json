@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:rbmk_blank" }
+		"": { "model": "hbm:block/rbmk_blank" }
 	}
 }

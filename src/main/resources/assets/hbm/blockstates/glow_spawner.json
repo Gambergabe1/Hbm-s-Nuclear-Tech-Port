@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:glow_spawner" }
+		"": { "model": "hbm:block/glow_spawner" }
 	}
 }

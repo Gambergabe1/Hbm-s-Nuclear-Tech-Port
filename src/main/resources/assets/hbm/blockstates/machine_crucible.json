@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_crucible" }
+		"": { "model": "hbm:block/machine_crucible" }
 	}
 }

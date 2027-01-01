@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:rbmk_moderator" }
+		"": { "model": "hbm:block/rbmk_moderator" }
 	}
 }

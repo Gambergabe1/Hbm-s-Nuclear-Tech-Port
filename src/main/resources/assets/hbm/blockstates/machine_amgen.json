@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_amgen" }
+		"": { "model": "hbm:block/machine_amgen" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:sat_dock" }
+		"": { "model": "hbm:block/sat_dock" }
 	}
 }

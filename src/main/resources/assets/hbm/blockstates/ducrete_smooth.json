@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:ducrete_smooth" }
+		"": { "model": "hbm:block/ducrete_smooth" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_fensu" }
+		"": { "model": "hbm:block/machine_fensu" }
 	}
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:rbmk_steam_inlet" }
+		"": { "model": "hbm:block/rbmk_steam_inlet" }
 	}
 }

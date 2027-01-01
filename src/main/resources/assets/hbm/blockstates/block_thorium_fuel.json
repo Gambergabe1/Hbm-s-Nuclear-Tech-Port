@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_thorium_fuel" }
+		"": { "model": "hbm:block/block_thorium_fuel" }
 	}
 }

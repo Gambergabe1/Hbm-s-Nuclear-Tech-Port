@@ -1,13 +1,13 @@
-﻿{
+{
     "variants":  {
                      "type=bottom":  {
-                                         "model":  "hbm:half_slab_tile_lab"
+                                         "model":  "hbm:block/half_slab_tile_lab"
                                      },
                      "type=top":  {
-                                      "model":  "hbm:upper_slab_tile_lab"
+                                      "model":  "hbm:block/upper_slab_tile_lab"
                                   },
                      "type=double":  {
-                                         "model":  "hbm:tile_lab"
+                                         "model":  "hbm:block/tile_lab"
                                      }
                  }
 }

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:rbmk_steam_outlet" }
+		"": { "model": "hbm:block/rbmk_steam_outlet" }
 	}
 }

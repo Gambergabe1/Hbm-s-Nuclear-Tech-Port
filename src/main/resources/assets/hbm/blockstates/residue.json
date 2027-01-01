@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:residue" }
+		"": { "model": "hbm:block/residue" }
 	}
 }

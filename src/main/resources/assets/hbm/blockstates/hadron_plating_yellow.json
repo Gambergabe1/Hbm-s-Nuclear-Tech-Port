@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:hadron_plating_yellow" }
+		"": { "model": "hbm:block/hadron_plating_yellow" }
 	}
 }

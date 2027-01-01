@@ -1,5 +1,6 @@
 package com.hbm.registry;
 
+import java.util.function.Function;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -38,6 +39,18 @@ import com.hbm.item.SurveyLensArmorModItem;
 import com.hbm.item.TooltipArmorModItem;
 import com.hbm.util.HbmEffectUtil;
 
+import net.minecraft.world.item.HoeItem;
+import net.minecraft.world.item.DiggerItem;
+import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.PickaxeItem;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.Tiers;
+import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
@@ -2932,9 +2945,9 @@ public final class HbmItems {
     public static final DeferredItem<Item> WRENCH = registerSwordItem("wrench", HbmToolTiers.STEEL);
     public static final DeferredItem<Item> WRENCH_FLIPPED = registerSwordItem("wrench_flipped", HbmToolTiers.ELEC);
     public static final DeferredItem<Item> MEMESPOON = registerSwordItem("memespoon", HbmToolTiers.STEEL);
-    public static final DeferredItem<Item> WOOD_GAVEL = registerSwordItem("wood_gavel", net.minecraft.world.item.Tiers.WOOD);
+    public static final DeferredItem<Item> WOOD_GAVEL = registerSwordItem("wood_gavel", Tiers.WOOD);
     public static final DeferredItem<Item> LEAD_GAVEL = registerSwordItem("lead_gavel", HbmToolTiers.STEEL);
-    public static final DeferredItem<Item> DIAMOND_GAVEL = registerSwordItem("diamond_gavel", net.minecraft.world.item.Tiers.DIAMOND);
+    public static final DeferredItem<Item> DIAMOND_GAVEL = registerSwordItem("diamond_gavel", Tiers.DIAMOND);
     public static final DeferredItem<Item> SHIMMER_SLEDGE = registerSwordItem("shimmer_sledge", HbmToolTiers.SLEDGE);
     public static final DeferredItem<Item> SHIMMER_AXE = registerSwordItem("shimmer_axe", HbmToolTiers.SLEDGE);
     public static final DeferredItem<Item> STOPSIGN = registerSwordItem("stopsign", HbmToolTiers.ALLOY);
@@ -2943,47 +2956,47 @@ public final class HbmItems {
 
     // --- Bulk-ported ItemSwordAbility items (tiered swords/gavels; on-hit ability
     //     effects from WeaponAbility not yet ported, same caveat as WeaponSpecial) ---
-    public static final DeferredItem<Item> TITANIUM_SWORD = registerSwordItem("titanium_sword", HbmToolTiers.TITANIUM);
-    public static final DeferredItem<Item> STEEL_SWORD = registerSwordItem("steel_sword", HbmToolTiers.STEEL);
-    public static final DeferredItem<Item> ALLOY_SWORD = registerSwordItem("alloy_sword", HbmToolTiers.ALLOY);
-    public static final DeferredItem<Item> DESH_SWORD = registerSwordItem("desh_sword", HbmToolTiers.DESH);
-    public static final DeferredItem<Item> COBALT_SWORD = registerSwordItem("cobalt_sword", HbmToolTiers.COBALT);
-    public static final DeferredItem<Item> COBALT_DECORATED_SWORD = registerSwordItem("cobalt_decorated_sword", HbmToolTiers.COBALT_DECORATED);
-    public static final DeferredItem<Item> STARMETAL_SWORD = registerSwordItem("starmetal_sword", HbmToolTiers.STARMETAL);
-    public static final DeferredItem<Item> CMB_SWORD = registerSwordItem("cmb_sword", HbmToolTiers.CMB);
-    public static final DeferredItem<Item> SCHRABIDIUM_SWORD = registerSwordItem("schrabidium_sword", HbmToolTiers.SCHRABIDIUM);
-    public static final DeferredItem<Item> MESE_GAVEL = registerSwordItem("mese_gavel", HbmToolTiers.MESE_GAVEL);
+    public static final DeferredItem<Item> TITANIUM_SWORD = registerSwordItem("titanium_sword", HbmToolTiers.TITANIUM, 6.5D, 0.0D);
+    public static final DeferredItem<Item> STEEL_SWORD = registerSwordItem("steel_sword", HbmToolTiers.STEEL, 6.0D, 0.0D);
+    public static final DeferredItem<Item> ALLOY_SWORD = registerSwordItem("alloy_sword", HbmToolTiers.ALLOY, 9.0D, 0.0D);
+    public static final DeferredItem<Item> DESH_SWORD = registerSwordItem("desh_sword", HbmToolTiers.DESH, 15.0D, 0.0D);
+    public static final DeferredItem<Item> COBALT_SWORD = registerSwordItem("cobalt_sword", HbmToolTiers.COBALT, 12.0D, 0.0D);
+    public static final DeferredItem<Item> COBALT_DECORATED_SWORD = registerSwordItem("cobalt_decorated_sword", HbmToolTiers.COBALT_DECORATED, 15.0D, 0.0D);
+    public static final DeferredItem<Item> STARMETAL_SWORD = registerSwordItem("starmetal_sword", HbmToolTiers.STARMETAL, 25.0D, 0.0D);
+    public static final DeferredItem<Item> CMB_SWORD = registerSwordItem("cmb_sword", HbmToolTiers.CMB, 50.0D, 0.0D);
+    public static final DeferredItem<Item> SCHRABIDIUM_SWORD = registerSwordItem("schrabidium_sword", HbmToolTiers.SCHRABIDIUM, 150.0D, 0.0D);
+    public static final DeferredItem<Item> MESE_GAVEL = registerSwordItem("mese_gavel", HbmToolTiers.MESE_GAVEL, 250.0D, 1.5D);
 
     // --- Bulk-ported ItemToolAbility items (tiered pickaxes/axes/shovels; break
     //     abilities like RecursionAbility from ToolAbility not ported yet, same
     //     caveat as ItemSwordAbility above) ---
-    public static final DeferredItem<Item> TITANIUM_PICKAXE = registerPickaxeItem("titanium_pickaxe", HbmToolTiers.TITANIUM);
-    public static final DeferredItem<Item> TITANIUM_AXE = registerAxeItem("titanium_axe", HbmToolTiers.TITANIUM);
-    public static final DeferredItem<Item> TITANIUM_SHOVEL = registerShovelItem("titanium_shovel", HbmToolTiers.TITANIUM);
-    public static final DeferredItem<Item> STEEL_PICKAXE = registerPickaxeItem("steel_pickaxe", HbmToolTiers.STEEL);
-    public static final DeferredItem<Item> STEEL_AXE = registerAxeItem("steel_axe", HbmToolTiers.STEEL);
-    public static final DeferredItem<Item> STEEL_SHOVEL = registerShovelItem("steel_shovel", HbmToolTiers.STEEL);
-    public static final DeferredItem<Item> ALLOY_PICKAXE = registerPickaxeItem("alloy_pickaxe", HbmToolTiers.ALLOY);
-    public static final DeferredItem<Item> ALLOY_AXE = registerAxeItem("alloy_axe", HbmToolTiers.ALLOY);
-    public static final DeferredItem<Item> ALLOY_SHOVEL = registerShovelItem("alloy_shovel", HbmToolTiers.ALLOY);
-    public static final DeferredItem<Item> DESH_PICKAXE = registerPickaxeItem("desh_pickaxe", HbmToolTiers.DESH);
-    public static final DeferredItem<Item> DESH_AXE = registerAxeItem("desh_axe", HbmToolTiers.DESH);
-    public static final DeferredItem<Item> DESH_SHOVEL = registerShovelItem("desh_shovel", HbmToolTiers.DESH);
-    public static final DeferredItem<Item> COBALT_PICKAXE = registerPickaxeItem("cobalt_pickaxe", HbmToolTiers.COBALT);
-    public static final DeferredItem<Item> COBALT_AXE = registerAxeItem("cobalt_axe", HbmToolTiers.COBALT);
-    public static final DeferredItem<Item> COBALT_SHOVEL = registerShovelItem("cobalt_shovel", HbmToolTiers.COBALT);
-    public static final DeferredItem<Item> COBALT_DECORATED_PICKAXE = registerPickaxeItem("cobalt_decorated_pickaxe", HbmToolTiers.COBALT_DECORATED);
-    public static final DeferredItem<Item> COBALT_DECORATED_AXE = registerAxeItem("cobalt_decorated_axe", HbmToolTiers.COBALT_DECORATED);
-    public static final DeferredItem<Item> COBALT_DECORATED_SHOVEL = registerShovelItem("cobalt_decorated_shovel", HbmToolTiers.COBALT_DECORATED);
-    public static final DeferredItem<Item> STARMETAL_PICKAXE = registerPickaxeItem("starmetal_pickaxe", HbmToolTiers.STARMETAL);
-    public static final DeferredItem<Item> STARMETAL_AXE = registerAxeItem("starmetal_axe", HbmToolTiers.STARMETAL);
-    public static final DeferredItem<Item> STARMETAL_SHOVEL = registerShovelItem("starmetal_shovel", HbmToolTiers.STARMETAL);
-    public static final DeferredItem<Item> CMB_PICKAXE = registerPickaxeItem("cmb_pickaxe", HbmToolTiers.CMB);
-    public static final DeferredItem<Item> CMB_AXE = registerAxeItem("cmb_axe", HbmToolTiers.CMB);
-    public static final DeferredItem<Item> CMB_SHOVEL = registerShovelItem("cmb_shovel", HbmToolTiers.CMB);
-    public static final DeferredItem<Item> SCHRABIDIUM_PICKAXE = registerPickaxeItem("schrabidium_pickaxe", HbmToolTiers.SCHRABIDIUM);
-    public static final DeferredItem<Item> SCHRABIDIUM_AXE = registerAxeItem("schrabidium_axe", HbmToolTiers.SCHRABIDIUM);
-    public static final DeferredItem<Item> SCHRABIDIUM_SHOVEL = registerShovelItem("schrabidium_shovel", HbmToolTiers.SCHRABIDIUM);
+    public static final DeferredItem<Item> TITANIUM_PICKAXE = registerPickaxeItem("titanium_pickaxe", HbmToolTiers.TITANIUM, 4.5D, 0.0D);
+    public static final DeferredItem<Item> TITANIUM_AXE = registerAxeItem("titanium_axe", HbmToolTiers.TITANIUM, 5.5D, 0.0D);
+    public static final DeferredItem<Item> TITANIUM_SHOVEL = registerShovelItem("titanium_shovel", HbmToolTiers.TITANIUM, 3.5D, 0.0D);
+    public static final DeferredItem<Item> STEEL_PICKAXE = registerPickaxeItem("steel_pickaxe", HbmToolTiers.STEEL, 4.0D, 0.0D);
+    public static final DeferredItem<Item> STEEL_AXE = registerAxeItem("steel_axe", HbmToolTiers.STEEL, 5.0D, 0.0D);
+    public static final DeferredItem<Item> STEEL_SHOVEL = registerShovelItem("steel_shovel", HbmToolTiers.STEEL, 3.0D, 0.0D);
+    public static final DeferredItem<Item> ALLOY_PICKAXE = registerPickaxeItem("alloy_pickaxe", HbmToolTiers.ALLOY, 6.0D, 0.0D);
+    public static final DeferredItem<Item> ALLOY_AXE = registerAxeItem("alloy_axe", HbmToolTiers.ALLOY, 7.0D, 0.0D);
+    public static final DeferredItem<Item> ALLOY_SHOVEL = registerShovelItem("alloy_shovel", HbmToolTiers.ALLOY, 5.0D, 0.0D);
+    public static final DeferredItem<Item> DESH_PICKAXE = registerPickaxeItem("desh_pickaxe", HbmToolTiers.DESH, 5.0D, -0.05D);
+    public static final DeferredItem<Item> DESH_AXE = registerAxeItem("desh_axe", HbmToolTiers.DESH, 6.5D, -0.05D);
+    public static final DeferredItem<Item> DESH_SHOVEL = registerShovelItem("desh_shovel", HbmToolTiers.DESH, 4.0D, -0.05D);
+    public static final DeferredItem<Item> COBALT_PICKAXE = registerPickaxeItem("cobalt_pickaxe", HbmToolTiers.COBALT, 4.0D, 0.0D);
+    public static final DeferredItem<Item> COBALT_AXE = registerAxeItem("cobalt_axe", HbmToolTiers.COBALT, 6.0D, 0.0D);
+    public static final DeferredItem<Item> COBALT_SHOVEL = registerShovelItem("cobalt_shovel", HbmToolTiers.COBALT, 3.5D, 0.0D);
+    public static final DeferredItem<Item> COBALT_DECORATED_PICKAXE = registerPickaxeItem("cobalt_decorated_pickaxe", HbmToolTiers.COBALT_DECORATED, 6.0D, 0.0D);
+    public static final DeferredItem<Item> COBALT_DECORATED_AXE = registerAxeItem("cobalt_decorated_axe", HbmToolTiers.COBALT_DECORATED, 8.0D, 0.0D);
+    public static final DeferredItem<Item> COBALT_DECORATED_SHOVEL = registerShovelItem("cobalt_decorated_shovel", HbmToolTiers.COBALT_DECORATED, 5.0D, 0.0D);
+    public static final DeferredItem<Item> STARMETAL_PICKAXE = registerPickaxeItem("starmetal_pickaxe", HbmToolTiers.STARMETAL, 8.0D, 0.0D);
+    public static final DeferredItem<Item> STARMETAL_AXE = registerAxeItem("starmetal_axe", HbmToolTiers.STARMETAL, 12.0D, 0.0D);
+    public static final DeferredItem<Item> STARMETAL_SHOVEL = registerShovelItem("starmetal_shovel", HbmToolTiers.STARMETAL, 7.0D, 0.0D);
+    public static final DeferredItem<Item> CMB_PICKAXE = registerPickaxeItem("cmb_pickaxe", HbmToolTiers.CMB, 10.0D, 0.0D);
+    public static final DeferredItem<Item> CMB_AXE = registerAxeItem("cmb_axe", HbmToolTiers.CMB, 12.5D, 0.0D);
+    public static final DeferredItem<Item> CMB_SHOVEL = registerShovelItem("cmb_shovel", HbmToolTiers.CMB, 8.0D, 0.0D);
+    public static final DeferredItem<Item> SCHRABIDIUM_PICKAXE = registerPickaxeItem("schrabidium_pickaxe", HbmToolTiers.SCHRABIDIUM, 20.0D, 0.0D);
+    public static final DeferredItem<Item> SCHRABIDIUM_AXE = registerAxeItem("schrabidium_axe", HbmToolTiers.SCHRABIDIUM, 25.0D, 0.0D);
+    public static final DeferredItem<Item> SCHRABIDIUM_SHOVEL = registerShovelItem("schrabidium_shovel", HbmToolTiers.SCHRABIDIUM, 15.0D, 0.0D);
 
     // --- Bulk-ported ItemRTGPellet/ItemCatalyst/ItemFWatzCore/ItemBedrockOre as inert items
     //     (decay, catalyst stats, reactor core and bedrock-ore processing logic not ported) ---
@@ -3140,20 +3153,20 @@ public final class HbmItems {
     public static final DeferredItem<Item> ROD_SCHRABIDIUM_FUEL = registerSingleStackControlItem("rod_schrabidium_fuel");
     public static final DeferredItem<Item> ROD_DUAL_SCHRABIDIUM_FUEL = registerSingleStackControlItem("rod_dual_schrabidium_fuel");
     public static final DeferredItem<Item> ROD_QUAD_SCHRABIDIUM_FUEL = registerSingleStackControlItem("rod_quad_schrabidium_fuel");
-    public static final DeferredItem<Item> METEORITE_SWORD = registerSwordItem("meteorite_sword", HbmToolTiers.METEORITE, 9);
-    public static final DeferredItem<Item> METEORITE_SWORD_SEARED = registerSwordItem("meteorite_sword_seared", HbmToolTiers.METEORITE, 14);
-    public static final DeferredItem<Item> METEORITE_SWORD_REFORGED = registerSwordItem("meteorite_sword_reforged", HbmToolTiers.METEORITE, 24);
-    public static final DeferredItem<Item> METEORITE_SWORD_HARDENED = registerSwordItem("meteorite_sword_hardened", HbmToolTiers.METEORITE, 34);
-    public static final DeferredItem<Item> METEORITE_SWORD_ALLOYED = registerSwordItem("meteorite_sword_alloyed", HbmToolTiers.METEORITE, 49);
-    public static final DeferredItem<Item> METEORITE_SWORD_MACHINED = registerSwordItem("meteorite_sword_machined", HbmToolTiers.METEORITE, 64);
-    public static final DeferredItem<Item> METEORITE_SWORD_TREATED = registerSwordItem("meteorite_sword_treated", HbmToolTiers.METEORITE, 79);
-    public static final DeferredItem<Item> METEORITE_SWORD_ETCHED = registerSwordItem("meteorite_sword_etched", HbmToolTiers.METEORITE, 99);
-    public static final DeferredItem<Item> METEORITE_SWORD_BRED = registerSwordItem("meteorite_sword_bred", HbmToolTiers.METEORITE, 124);
-    public static final DeferredItem<Item> METEORITE_SWORD_IRRADIATED = registerSwordItem("meteorite_sword_irradiated", HbmToolTiers.METEORITE, 174);
-    public static final DeferredItem<Item> METEORITE_SWORD_FUSED = registerSwordItem("meteorite_sword_fused", HbmToolTiers.METEORITE, 249);
-    public static final DeferredItem<Item> METEORITE_SWORD_BALEFUL = registerSwordItem("meteorite_sword_baleful", HbmToolTiers.METEORITE, 499);
-    public static final DeferredItem<Item> METEORITE_SWORD_WARPED = registerSwordItem("meteorite_sword_warped", HbmToolTiers.METEORITE, 2999);
-    public static final DeferredItem<Item> METEORITE_SWORD_DEMONIC = registerSwordItem("meteorite_sword_demonic", HbmToolTiers.METEORITE, 13665);
+    public static final DeferredItem<Item> METEORITE_SWORD = registerSwordItem("meteorite_sword", HbmToolTiers.METEORITE, 9.0D, 0.0D);
+    public static final DeferredItem<Item> METEORITE_SWORD_SEARED = registerSwordItem("meteorite_sword_seared", HbmToolTiers.METEORITE, 14.0D, 0.0D);
+    public static final DeferredItem<Item> METEORITE_SWORD_REFORGED = registerSwordItem("meteorite_sword_reforged", HbmToolTiers.METEORITE, 24.0D, 0.0D);
+    public static final DeferredItem<Item> METEORITE_SWORD_HARDENED = registerSwordItem("meteorite_sword_hardened", HbmToolTiers.METEORITE, 34.0D, 0.0D);
+    public static final DeferredItem<Item> METEORITE_SWORD_ALLOYED = registerSwordItem("meteorite_sword_alloyed", HbmToolTiers.METEORITE, 49.0D, 0.0D);
+    public static final DeferredItem<Item> METEORITE_SWORD_MACHINED = registerSwordItem("meteorite_sword_machined", HbmToolTiers.METEORITE, 64.0D, 0.0D);
+    public static final DeferredItem<Item> METEORITE_SWORD_TREATED = registerSwordItem("meteorite_sword_treated", HbmToolTiers.METEORITE, 79.0D, 0.0D);
+    public static final DeferredItem<Item> METEORITE_SWORD_ETCHED = registerSwordItem("meteorite_sword_etched", HbmToolTiers.METEORITE, 99.0D, 0.0D);
+    public static final DeferredItem<Item> METEORITE_SWORD_BRED = registerSwordItem("meteorite_sword_bred", HbmToolTiers.METEORITE, 124.0D, 0.0D);
+    public static final DeferredItem<Item> METEORITE_SWORD_IRRADIATED = registerSwordItem("meteorite_sword_irradiated", HbmToolTiers.METEORITE, 174.0D, 0.0D);
+    public static final DeferredItem<Item> METEORITE_SWORD_FUSED = registerSwordItem("meteorite_sword_fused", HbmToolTiers.METEORITE, 249.0D, 0.0D);
+    public static final DeferredItem<Item> METEORITE_SWORD_BALEFUL = registerSwordItem("meteorite_sword_baleful", HbmToolTiers.METEORITE, 499.0D, 0.0D);
+    public static final DeferredItem<Item> METEORITE_SWORD_WARPED = registerSwordItem("meteorite_sword_warped", HbmToolTiers.METEORITE, 2999.0D, 0.0D);
+    public static final DeferredItem<Item> METEORITE_SWORD_DEMONIC = registerSwordItem("meteorite_sword_demonic", HbmToolTiers.METEORITE, 13665.0D, 0.0D);
 
     public static final DeferredItem<BlockItem> STONE_DEPTH = ITEMS.registerSimpleBlockItem("stone_depth", HbmBlocks.STONE_DEPTH);
     public static final DeferredItem<BlockItem> STONE_DEPTH_NETHER = ITEMS.registerSimpleBlockItem("stone_depth_nether", HbmBlocks.STONE_DEPTH_NETHER);
@@ -3357,6 +3370,17 @@ public final class HbmItems {
         SoundEvents.HONEY_DRINK
     );
 
+    // --- Remaining ItemToolAbility tools. "Miner" tools dig everything a pickaxe or shovel can. ---
+    public static final DeferredItem<Item> CHAINSAW = registerAxeItem("chainsaw", HbmToolTiers.CHAINSAW, 25.0D, -0.05D);
+    public static final DeferredItem<Item> CENTRI_STICK = registerMinerItem("centri_stick", HbmToolTiers.ELEC, 3.0D, 0.0D);
+    public static final DeferredItem<Item> SMASHING_HAMMER = registerMinerItem("smashing_hammer", HbmToolTiers.STEEL, 12.0D, -0.1D);
+    public static final DeferredItem<Item> BISMUTH_PICKAXE = registerMinerItem("bismuth_pickaxe", HbmToolTiers.BISMUTH, 15.0D, 0.0D);
+    public static final DeferredItem<Item> VOLCANIC_PICKAXE = registerMinerItem("volcanic_pickaxe", HbmToolTiers.BISMUTH, 15.0D, 0.0D);
+    public static final DeferredItem<Item> CHLOROPHYTE_PICKAXE = registerMinerItem("chlorophyte_pickaxe", HbmToolTiers.CHLOROPHYTE, 20.0D, 0.0D);
+    public static final DeferredItem<Item> MESE_PICKAXE = registerMinerItem("mese_pickaxe", HbmToolTiers.MESE_GAVEL, 35.0D, 0.0D);
+
+    public static final DeferredItem<BlockItem> BLOCK_ZIRCONIUM = ITEMS.registerSimpleBlockItem("block_zirconium", HbmBlocks.BLOCK_ZIRCONIUM);
+
     private HbmItems() {
     }
 
@@ -3483,26 +3507,71 @@ public final class HbmItems {
         return item;
     }
 
-    private static DeferredItem<Item> registerSwordItem(String name, net.minecraft.world.item.Tier tier, int attackDamage) {
+    private static Item.Properties weaponProperties(double attackDamage, double attackSpeed, double movementSpeed) {
+        ItemAttributeModifiers.Builder modifiers = ItemAttributeModifiers.builder()
+            .add(
+                Attributes.ATTACK_DAMAGE,
+                new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, attackDamage, AttributeModifier.Operation.ADD_VALUE),
+                EquipmentSlotGroup.MAINHAND
+            )
+            .add(
+                Attributes.ATTACK_SPEED,
+                new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, attackSpeed, AttributeModifier.Operation.ADD_VALUE),
+                EquipmentSlotGroup.MAINHAND
+            );
+        if (movementSpeed != 0.0D) {
+            modifiers.add(
+                Attributes.MOVEMENT_SPEED,
+                new AttributeModifier(
+                    ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "tool_movement_speed"),
+                    movementSpeed,
+                    AttributeModifier.Operation.ADD_MULTIPLIED_BASE
+                ),
+                EquipmentSlotGroup.MAINHAND
+            );
+        }
+        return new Item.Properties().attributes(modifiers.build());
+    }
+
+    private static DeferredItem<Item> registerToolItem(String name, Function<Item.Properties, Item> factory, Supplier<Item.Properties> properties) {
+        DeferredItem<Item> item = ITEMS.register(name, () -> factory.apply(properties.get()));
+        WEAPON_TAB_DYNAMIC_ITEMS.add(item);
+        return item;
+    }
+
+    private static DeferredItem<Item> registerSwordItem(String name, Tier tier) {
+        return registerSwordItem(name, tier, 3.0D + tier.getAttackDamageBonus(), 0.0D);
+    }
+
+    private static DeferredItem<Item> registerSwordItem(String name, Tier tier, double attackDamage, double movementSpeed) {
+        return registerToolItem(name, properties -> new SwordItem(tier, properties), () -> weaponProperties(attackDamage, -2.4D, movementSpeed));
+    }
+
+    private static DeferredItem<Item> registerPickaxeItem(String name, Tier tier, double attackDamage, double movementSpeed) {
+        return registerToolItem(name, properties -> new PickaxeItem(tier, properties), () -> weaponProperties(attackDamage, -2.8D, movementSpeed));
+    }
+
+    private static DeferredItem<Item> registerAxeItem(String name, Tier tier, double attackDamage, double movementSpeed) {
+        return registerToolItem(name, properties -> new AxeItem(tier, properties), () -> weaponProperties(attackDamage, -2.8D, movementSpeed));
+    }
+
+    private static DeferredItem<Item> registerShovelItem(String name, Tier tier, double attackDamage, double movementSpeed) {
+        return registerToolItem(name, properties -> new ShovelItem(tier, properties), () -> weaponProperties(attackDamage, -2.8D, movementSpeed));
+    }
+
+    private static DeferredItem<Item> registerMinerItem(String name, Tier tier, double attackDamage, double movementSpeed) {
+        return registerToolItem(
+            name,
+            properties -> new DiggerItem(tier, HbmTags.modBlock("mineable/miner"), properties),
+            () -> weaponProperties(attackDamage, -2.8D, movementSpeed)
+        );
+    }
+
+    private static DeferredItem<Item> registerHoeItem(String name, Tier tier) {
         DeferredItem<Item> item = ITEMS.register(
             name,
-            () -> new net.minecraft.world.item.SwordItem(
-                tier,
-                new Item.Properties().attributes(net.minecraft.world.item.SwordItem.createAttributes(tier, attackDamage, -2.4F))
-            )
+            () -> new HoeItem(tier, weaponProperties(0.0D, tier.getAttackDamageBonus() - 3.0D, 0.0D))
         );
-        WEAPON_TAB_DYNAMIC_ITEMS.add(item);
-        return item;
-    }
-
-    private static DeferredItem<Item> registerSwordItem(String name, net.minecraft.world.item.Tier tier) {
-        DeferredItem<Item> item = ITEMS.register(name, () -> new net.minecraft.world.item.SwordItem(tier, new Item.Properties()));
-        WEAPON_TAB_DYNAMIC_ITEMS.add(item);
-        return item;
-    }
-
-    private static DeferredItem<Item> registerHoeItem(String name, net.minecraft.world.item.Tier tier) {
-        DeferredItem<Item> item = ITEMS.register(name, () -> new net.minecraft.world.item.HoeItem(tier, new Item.Properties()));
         CONTROL_TAB_DYNAMIC_ITEMS.add(item);
         return item;
     }
@@ -3512,24 +3581,6 @@ public final class HbmItems {
             name,
             () -> new net.minecraft.world.item.ShieldItem(new Item.Properties().durability(durability))
         );
-        WEAPON_TAB_DYNAMIC_ITEMS.add(item);
-        return item;
-    }
-
-    private static DeferredItem<Item> registerPickaxeItem(String name, net.minecraft.world.item.Tier tier) {
-        DeferredItem<Item> item = ITEMS.register(name, () -> new net.minecraft.world.item.PickaxeItem(tier, new Item.Properties()));
-        WEAPON_TAB_DYNAMIC_ITEMS.add(item);
-        return item;
-    }
-
-    private static DeferredItem<Item> registerAxeItem(String name, net.minecraft.world.item.Tier tier) {
-        DeferredItem<Item> item = ITEMS.register(name, () -> new net.minecraft.world.item.AxeItem(tier, new Item.Properties()));
-        WEAPON_TAB_DYNAMIC_ITEMS.add(item);
-        return item;
-    }
-
-    private static DeferredItem<Item> registerShovelItem(String name, net.minecraft.world.item.Tier tier) {
-        DeferredItem<Item> item = ITEMS.register(name, () -> new net.minecraft.world.item.ShovelItem(tier, new Item.Properties()));
         WEAPON_TAB_DYNAMIC_ITEMS.add(item);
         return item;
     }

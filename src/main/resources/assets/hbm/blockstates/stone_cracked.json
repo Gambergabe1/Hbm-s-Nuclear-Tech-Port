@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:stone_cracked" }
+		"": { "model": "hbm:block/stone_cracked" }
 	}
 }

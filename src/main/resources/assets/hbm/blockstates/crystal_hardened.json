@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:crystal_hardened" }
+		"": { "model": "hbm:block/crystal_hardened" }
 	}
 }

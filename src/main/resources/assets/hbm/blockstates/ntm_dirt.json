@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:ntm_dirt" }
+		"": { "model": "hbm:block/ntm_dirt" }
 	}
 }

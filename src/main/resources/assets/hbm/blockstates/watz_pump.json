@@ -1,5 +1,5 @@
 {
     "variants": {
-        "": { "model": "hbm:watz_pump" }
+        "": { "model": "hbm:block/watz_pump" }
     }
 }

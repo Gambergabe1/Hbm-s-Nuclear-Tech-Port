@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:waste_planks" }
+		"": { "model": "hbm:block/waste_planks" }
 	}
 }

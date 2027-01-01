@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:furnace_combination" }
+		"": { "model": "hbm:block/furnace_combination" }
 	}
 }

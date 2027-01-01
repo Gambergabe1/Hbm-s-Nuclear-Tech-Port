@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:fwatz_plasma" }
+		"": { "model": "hbm:block/fwatz_plasma" }
 	}
 }

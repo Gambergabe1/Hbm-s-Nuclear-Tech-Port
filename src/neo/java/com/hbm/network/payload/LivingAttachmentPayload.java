@@ -4,7 +4,6 @@ import com.hbm.HbmNuclearTech;
 import com.hbm.attachment.HbmAttachmentAccess;
 import com.hbm.client.state.HbmClientState;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -12,6 +11,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record LivingAttachmentPayload(int entityId, CompoundTag data) implements CustomPacketPayload {
@@ -37,16 +37,12 @@ public record LivingAttachmentPayload(int entityId, CompoundTag data) implements
 
     public static void handle(LivingAttachmentPayload payload, IPayloadContext context) {
         context.enqueueWork(() -> {
-            Minecraft minecraft = Minecraft.getInstance();
-            if (minecraft.level == null) {
-                return;
-            }
-
-            var entity = minecraft.level.getEntity(payload.entityId());
+            Player localPlayer = context.player();
+            var entity = localPlayer.level().getEntity(payload.entityId());
             if (entity instanceof LivingEntity livingEntity) {
-                HbmAttachmentAccess.living(livingEntity).deserializeNBT(minecraft.level.registryAccess(), payload.data().copy());
-                if (minecraft.player != null && livingEntity.getId() == minecraft.player.getId()) {
-                    HbmClientState.updateLocalHud(minecraft.player);
+                HbmAttachmentAccess.living(livingEntity).deserializeNBT(localPlayer.registryAccess(), payload.data().copy());
+                if (livingEntity == localPlayer) {
+                    HbmClientState.updateLocalHud(localPlayer);
                 }
             }
         });

@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_crystallizer" }
+		"": { "model": "hbm:block/machine_crystallizer" }
 	}
 }

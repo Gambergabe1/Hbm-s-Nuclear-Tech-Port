@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:vent_chlorine_seal" }
+		"": { "model": "hbm:block/vent_chlorine_seal" }
 	}
 }

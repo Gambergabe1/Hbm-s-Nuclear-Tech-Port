@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:ore_oil_sand" }
+		"": { "model": "hbm:block/ore_oil_sand" }
 	}
 }

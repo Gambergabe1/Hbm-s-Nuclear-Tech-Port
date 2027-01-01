@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:mine_fat" }
+		"": { "model": "hbm:block/mine_fat" }
 	}
 }

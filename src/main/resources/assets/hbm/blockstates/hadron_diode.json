@@ -1,7 +1,7 @@
 {
 	"forge_marker": 1,
 	"defaults": {
-		"model": "hbm:hadron_diode",
+		"model": "hbm:block/hadron_diode",
 		"textures": {
 			"north": "hbm:blocks/hadron_diode",
 			"south": "hbm:blocks/hadron_diode",

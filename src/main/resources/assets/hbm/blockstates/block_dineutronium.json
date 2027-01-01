@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:block_dineutronium" }
+		"": { "model": "hbm:block/block_dineutronium" }
 	}
 }

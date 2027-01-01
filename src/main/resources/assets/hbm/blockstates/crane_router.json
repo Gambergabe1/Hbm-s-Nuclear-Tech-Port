@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:crane_router" }
+		"": { "model": "hbm:block/crane_router" }
 	}
 }

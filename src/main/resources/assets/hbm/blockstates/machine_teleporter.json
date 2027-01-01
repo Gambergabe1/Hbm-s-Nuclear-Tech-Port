@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:machine_teleporter" }
+		"": { "model": "hbm:block/machine_teleporter" }
 	}
 }

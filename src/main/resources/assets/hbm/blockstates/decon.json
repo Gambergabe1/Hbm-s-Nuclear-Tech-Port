@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:decon" }
+		"": { "model": "hbm:block/decon" }
 	}
 }

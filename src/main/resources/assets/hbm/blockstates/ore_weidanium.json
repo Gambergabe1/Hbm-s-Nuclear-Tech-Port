@@ -1,5 +1,5 @@
 {
 	"variants": {
-		"": { "model": "hbm:ore_weidanium" }
+		"": { "model": "hbm:block/ore_weidanium" }
 	}
 }
