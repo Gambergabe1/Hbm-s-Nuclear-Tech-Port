@@ -1,0 +1,12 @@
+{
+  "type": "hbm:heat_exchanging",
+  "fluid": {
+    "fluid": "hbm:hotcrackoil_ds",
+    "amount": 1
+  },
+  "result": {
+    "id": "hbm:crackoil_ds",
+    "amount": 1
+  },
+  "heat": 150.0
+}

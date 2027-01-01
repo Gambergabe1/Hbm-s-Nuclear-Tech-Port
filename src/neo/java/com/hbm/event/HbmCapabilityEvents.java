@@ -6,6 +6,8 @@ import com.hbm.blockentity.AbstractFluidTowerBlockEntity;
 import com.hbm.blockentity.BlastFurnaceBlockEntity;
 import com.hbm.registry.HbmBlocks;
 import com.hbm.blockentity.AbstractPoweredMachineBlockEntity;
+import com.hbm.blockentity.heater.AbstractHeaterBlockEntity;
+import com.hbm.block.heater.AbstractHeaterBlock;
 import com.hbm.block.AbstractPoweredMachineBlock;
 import com.hbm.block.rbmk.RBMKColumnBlock;
 import com.hbm.blockentity.rbmk.RBMKBoilerBlockEntity;
@@ -104,6 +106,9 @@ public final class HbmCapabilityEvents {
         registerLargeMachine(event, HbmBlocks.MACHINE_PUMPJACK.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_REFINERY.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_FLARE.get());
+        for (var heater : List.of(HbmBlocks.HEATER_FIREBOX, HbmBlocks.HEATER_OVEN, HbmBlocks.HEATER_ELECTRIC, HbmBlocks.HEATER_OILBURNER, HbmBlocks.HEATER_HEATEX, HbmBlocks.HEATER_RT)) {
+            registerHeater(event, heater.get());
+        }
         registerTower(event, HbmBlocks.MACHINE_FRACTION_TOWER.get());
         registerTower(event, HbmBlocks.MACHINE_CATALYTIC_CRACKER.get());
         event.registerBlockEntity(
@@ -142,6 +147,27 @@ public final class HbmCapabilityEvents {
             (level, pos, state, blockEntity, side) ->
                 tower.isPort(state) && tower.machineAt(level, state, pos) instanceof AbstractFluidTowerBlockEntity found ? found.getFluidHandler() : null,
             tower
+        );
+    }
+
+    private static void registerHeater(RegisterCapabilitiesEvent event, AbstractHeaterBlock heater) {
+        event.registerBlock(
+            Capabilities.EnergyStorage.BLOCK,
+            (level, pos, state, blockEntity, side) ->
+                heater.isPort(state) && heater.machineAt(level, state, pos) instanceof AbstractHeaterBlockEntity found ? found.getEnergyStorage() : null,
+            heater
+        );
+        event.registerBlock(
+            Capabilities.FluidHandler.BLOCK,
+            (level, pos, state, blockEntity, side) ->
+                heater.isPort(state) && heater.machineAt(level, state, pos) instanceof AbstractHeaterBlockEntity found ? found.getFluidHandler() : null,
+            heater
+        );
+        event.registerBlock(
+            Capabilities.ItemHandler.BLOCK,
+            (level, pos, state, blockEntity, side) ->
+                heater.machineAt(level, state, pos) instanceof AbstractHeaterBlockEntity found ? found.getItemHandler() : null,
+            heater
         );
     }
 

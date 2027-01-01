@@ -1,5 +1,6 @@
 package com.hbm.block.rbmk;
 
+import com.hbm.api.block.Toolable;
 import com.hbm.blockentity.rbmk.AbstractRBMKBlockEntity;
 import com.hbm.blockentity.rbmk.RBMKBoilerBlockEntity;
 import com.hbm.blockentity.rbmk.RBMKColumnType;
@@ -39,7 +40,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 /** A reactor column: four blocks tall, with its block entity in the lowest one. */
-public class RBMKColumnBlock extends BaseEntityBlock {
+public class RBMKColumnBlock extends BaseEntityBlock implements Toolable {
     public static final int HEIGHT = 4;
     public static final IntegerProperty PART = IntegerProperty.create("part", 0, HEIGHT - 1);
     public static final EnumProperty<RBMKLid> LID = EnumProperty.create("lid", RBMKLid.class);
@@ -63,6 +64,19 @@ public class RBMKColumnBlock extends BaseEntityBlock {
         this.columnType = columnType;
         this.moderated = moderated;
         registerDefaultState(stateDefinition.any().setValue(PART, 0).setValue(LID, RBMKLid.NONE));
+    }
+
+    /** A screwdriver takes the lid off. */
+    @Override
+    public boolean onTool(Level level, BlockState state, BlockPos pos, @Nullable Player player, Tool tool) {
+        if (tool != Tool.SCREWDRIVER || state.getValue(LID) == RBMKLid.NONE) {
+            return false;
+        }
+        if (!level.isClientSide) {
+            popResource(level, basePos(state, pos).above(HEIGHT), lidItem(state.getValue(LID)));
+            setLid(level, state, pos, RBMKLid.NONE);
+        }
+        return true;
     }
 
     public RBMKColumnType columnType() {

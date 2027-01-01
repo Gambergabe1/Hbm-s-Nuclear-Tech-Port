@@ -9,6 +9,7 @@ import com.hbm.recipe.AssemblerRecipe;
 import com.hbm.recipe.CentrifugeRecipe;
 import com.hbm.recipe.ChemistryRecipe;
 import com.hbm.recipe.GasCentrifugeRecipe;
+import com.hbm.recipe.HeatExchangeRecipe;
 import com.hbm.recipe.SolderingRecipe;
 import com.hbm.HbmNuclearTech;
 import com.hbm.recipe.PressRecipe;
@@ -108,6 +109,13 @@ public final class HbmRecipeSerializers {
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, BoilingRecipe.Serializer> BOILING_SERIALIZER =
         RECIPE_SERIALIZERS.register("boiling", BoilingRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<HeatExchangeRecipe>> HEAT_EXCHANGING_TYPE =
+        RECIPE_TYPES.register("heat_exchanging", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "heat_exchanging")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, HeatExchangeRecipe.Serializer> HEAT_EXCHANGING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("heat_exchanging", HeatExchangeRecipe.Serializer::new);
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<AnvilConstructionRecipe>> ANVIL_CONSTRUCTION_TYPE =
         RECIPE_TYPES.register("anvil_construction", () -> net.minecraft.world.item.crafting.RecipeType.simple(

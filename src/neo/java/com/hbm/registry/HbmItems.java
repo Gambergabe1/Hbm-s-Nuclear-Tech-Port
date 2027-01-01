@@ -1549,6 +1549,12 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> FRACTION_SPACER = ITEMS.registerSimpleBlockItem("fraction_spacer", HbmBlocks.FRACTION_SPACER);
     public static final DeferredItem<BlockItem> MACHINE_CATALYTIC_CRACKER = ITEMS.registerSimpleBlockItem("machine_catalytic_cracker", HbmBlocks.MACHINE_CATALYTIC_CRACKER);
     public static final DeferredItem<BlockItem> MACHINE_FLARE = ITEMS.registerSimpleBlockItem("machine_flare", HbmBlocks.MACHINE_FLARE);
+    public static final DeferredItem<BlockItem> HEATER_FIREBOX = ITEMS.registerSimpleBlockItem("heater_firebox", HbmBlocks.HEATER_FIREBOX);
+    public static final DeferredItem<BlockItem> HEATER_OVEN = ITEMS.registerSimpleBlockItem("heater_oven", HbmBlocks.HEATER_OVEN);
+    public static final DeferredItem<BlockItem> HEATER_ELECTRIC = ITEMS.registerSimpleBlockItem("heater_electric", HbmBlocks.HEATER_ELECTRIC);
+    public static final DeferredItem<BlockItem> HEATER_OILBURNER = ITEMS.registerSimpleBlockItem("heater_oilburner", HbmBlocks.HEATER_OILBURNER);
+    public static final DeferredItem<BlockItem> HEATER_HEATEX = ITEMS.registerSimpleBlockItem("heater_heatex", HbmBlocks.HEATER_HEATEX);
+    public static final DeferredItem<BlockItem> HEATER_RT = ITEMS.registerSimpleBlockItem("heater_rt", HbmBlocks.HEATER_RT);
     public static final DeferredItem<BlockItem> MACHINE_BOILER = ITEMS.registerSimpleBlockItem("machine_boiler_off", HbmBlocks.MACHINE_BOILER);
     public static final DeferredItem<BlockItem> MACHINE_BOILER_ELECTRIC = ITEMS.registerSimpleBlockItem("machine_boiler_electric_off", HbmBlocks.MACHINE_BOILER_ELECTRIC);
     public static final DeferredItem<BlockItem> OIL_PIPE = ITEMS.registerSimpleBlockItem("oil_pipe", HbmBlocks.OIL_PIPE);
@@ -3057,17 +3063,17 @@ public final class HbmItems {
 
     // --- Bulk-ported ItemRTGPellet/ItemCatalyst/ItemFWatzCore/ItemBedrockOre as inert items
     //     (decay, catalyst stats, reactor core and bedrock-ore processing logic not ported) ---
-    public static final DeferredItem<Item> PELLET_RTG_RADIUM = registerSingleStackControlItem("pellet_rtg_radium");
-    public static final DeferredItem<Item> PELLET_RTG_WEAK = registerSingleStackControlItem("pellet_rtg_weak");
-    public static final DeferredItem<Item> PELLET_RTG = registerSingleStackControlItem("pellet_rtg");
-    public static final DeferredItem<Item> PELLET_RTG_STRONTIUM = registerSingleStackControlItem("pellet_rtg_strontium");
-    public static final DeferredItem<Item> PELLET_RTG_COBALT = registerSingleStackControlItem("pellet_rtg_cobalt");
-    public static final DeferredItem<Item> PELLET_RTG_ACTINIUM = registerSingleStackControlItem("pellet_rtg_actinium");
-    public static final DeferredItem<Item> PELLET_RTG_AMERICIUM = registerSingleStackControlItem("pellet_rtg_americium");
-    public static final DeferredItem<Item> PELLET_RTG_POLONIUM = registerSingleStackControlItem("pellet_rtg_polonium");
-    public static final DeferredItem<Item> PELLET_RTG_GOLD = registerSingleStackControlItem("pellet_rtg_gold");
-    public static final DeferredItem<Item> PELLET_RTG_LEAD = registerSingleStackControlItem("pellet_rtg_lead");
-    public static final DeferredItem<Item> PELLET_RTG_BALEFIRE = registerSingleStackControlItem("pellet_rtg_balefire");
+    public static final DeferredItem<Item> PELLET_RTG_RADIUM = registerPellet("pellet_rtg_radium", 3, PELLET_RTG_DEPLETED_LEAD, 14016000000L, 1);
+    public static final DeferredItem<Item> PELLET_RTG_WEAK = registerPellet("pellet_rtg_weak", 5, PELLET_RTG_DEPLETED_LEAD, 876000000L, 2);
+    public static final DeferredItem<Item> PELLET_RTG = registerPellet("pellet_rtg", 10, PELLET_RTG_DEPLETED_LEAD, 768252000L, 2);
+    public static final DeferredItem<Item> PELLET_RTG_STRONTIUM = registerPellet("pellet_rtg_strontium", 12, PELLET_RTG_DEPLETED_ZIRCONIUM, 252200400L, 2);
+    public static final DeferredItem<Item> PELLET_RTG_COBALT = registerPellet("pellet_rtg_cobalt", 16, PELLET_RTG_DEPLETED_ZIRCONIUM, 46176588L, 2);
+    public static final DeferredItem<Item> PELLET_RTG_ACTINIUM = registerPellet("pellet_rtg_actinium", 20, PELLET_RTG_DEPLETED_LEAD, 190705200L, 2);
+    public static final DeferredItem<Item> PELLET_RTG_AMERICIUM = registerPellet("pellet_rtg_americium", 25, PELLET_RTG_DEPLETED_NEPTUNIUM, 3786072000L, 2);
+    public static final DeferredItem<Item> PELLET_RTG_POLONIUM = registerPellet("pellet_rtg_polonium", 50, PELLET_RTG_DEPLETED_LEAD, 3321024L, 3);
+    public static final DeferredItem<Item> PELLET_RTG_GOLD = registerPellet("pellet_rtg_gold", 200, PELLET_RTG_DEPLETED_MERCURY, 64728L, 4);
+    public static final DeferredItem<Item> PELLET_RTG_LEAD = registerPellet("pellet_rtg_lead", 600, PELLET_RTG_DEPLETED_BISMUTH, 3253L, 6);
+    public static final DeferredItem<Item> PELLET_RTG_BALEFIRE = registerPellet("pellet_rtg_balefire", 6000, PELLET_RTG_DEPLETED_NEPTUNIUM, 1000L, 12);
     public static final DeferredItem<Item> AMS_CATALYST_IRON = registerSingleStackControlItem("ams_catalyst_iron");
     public static final DeferredItem<Item> AMS_CATALYST_COPPER = registerSingleStackControlItem("ams_catalyst_copper");
     public static final DeferredItem<Item> AMS_CATALYST_ALUMINIUM = registerSingleStackControlItem("ams_catalyst_aluminium");
@@ -3736,6 +3742,12 @@ public final class HbmItems {
 
     private static DeferredItem<Item> registerSimpleControlItem(String name) {
         return registerSimpleControlItem(name, UnaryOperator.identity());
+    }
+
+    private static DeferredItem<Item> registerPellet(String name, int heat, DeferredItem<Item> decayed, long halfLife, int halfLives) {
+        DeferredItem<Item> item = ITEMS.register(name, () -> new com.hbm.item.RTGPelletItem(new Item.Properties(), heat, decayed, halfLife, halfLives));
+        CONTROL_TAB_DYNAMIC_ITEMS.add(item);
+        return item;
     }
 
     private static DeferredItem<Item> registerSingleStackControlItem(String name) {

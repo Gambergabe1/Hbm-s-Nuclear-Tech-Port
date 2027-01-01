@@ -7,6 +7,12 @@ import com.hbm.block.CatalyticCrackerBlock;
 import com.hbm.block.FractionSpacerBlock;
 import com.hbm.block.FractionTowerBlock;
 import com.hbm.block.GasFlareBlock;
+import com.hbm.block.heater.FireboxBlock;
+import com.hbm.block.heater.HeatingOvenBlock;
+import com.hbm.block.heater.ElectricHeaterBlock;
+import com.hbm.block.heater.OilburnerBlock;
+import com.hbm.block.heater.HeatExchangerBlock;
+import com.hbm.block.heater.RadioThermalHeaterBlock;
 import com.hbm.block.OilDerrickBlock;
 import com.hbm.block.PumpjackBlock;
 import com.hbm.block.RefineryBlock;
@@ -598,6 +604,12 @@ public final class HbmBlocks {
                 .sound(SoundType.METAL)
         )
     );
+    public static final DeferredBlock<FireboxBlock> HEATER_FIREBOX = registerHeater("heater_firebox", FireboxBlock::new);
+    public static final DeferredBlock<HeatingOvenBlock> HEATER_OVEN = registerHeater("heater_oven", HeatingOvenBlock::new);
+    public static final DeferredBlock<ElectricHeaterBlock> HEATER_ELECTRIC = registerHeater("heater_electric", ElectricHeaterBlock::new);
+    public static final DeferredBlock<OilburnerBlock> HEATER_OILBURNER = registerHeater("heater_oilburner", OilburnerBlock::new);
+    public static final DeferredBlock<HeatExchangerBlock> HEATER_HEATEX = registerHeater("heater_heatex", HeatExchangerBlock::new);
+    public static final DeferredBlock<RadioThermalHeaterBlock> HEATER_RT = registerHeater("heater_rt", RadioThermalHeaterBlock::new);
     public static final DeferredBlock<BoilerBlock> MACHINE_BOILER = BLOCKS.register(
         "machine_boiler_off",
         () -> new BoilerBlock(
@@ -995,6 +1007,14 @@ public final class HbmBlocks {
     public static final DeferredBlock<Block> SAND_QUARTZ = registerFallingBlock("sand_quartz", MapColor.SAND, 0.5F, 0.5F, SoundType.SAND, false);
     public static final DeferredBlock<Block> SAND_GOLD = registerFallingBlock("sand_gold", MapColor.SAND, 0.5F, 0.5F, SoundType.SAND, false);
     public static final DeferredBlock<Block> SAND_GOLD198 = registerFallingBlock("sand_gold198", MapColor.SAND, 0.5F, 0.5F, SoundType.SAND, false);
+
+    private static <T extends Block> DeferredBlock<T> registerHeater(String name, java.util.function.Function<BlockBehaviour.Properties, T> factory) {
+        return BLOCKS.registerBlock(name, factory, BlockBehaviour.Properties.of()
+            .mapColor(MapColor.METAL)
+            .requiresCorrectToolForDrops()
+            .strength(5.0F, 10.0F)
+            .sound(SoundType.METAL));
+    }
 
     private HbmBlocks() {
     }

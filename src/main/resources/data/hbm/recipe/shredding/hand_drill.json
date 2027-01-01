@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:hand_drill"
+  },
+  "result": {
+    "id": "hbm:powder_dura_steel",
+    "count": 1
+  }
+}

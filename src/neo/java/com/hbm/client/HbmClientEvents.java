@@ -5,6 +5,10 @@ import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import com.hbm.client.renderer.blockentity.PumpjackRenderer;
 import com.hbm.client.screen.BoilerScreen;
 import com.hbm.client.screen.GasFlareScreen;
+import com.hbm.client.screen.heater.FireboxScreen;
+import com.hbm.client.screen.heater.HeatExchangerScreen;
+import com.hbm.client.screen.heater.OilburnerScreen;
+import com.hbm.client.screen.heater.RadioThermalHeaterScreen;
 import com.hbm.client.screen.OilDrillScreen;
 import com.hbm.client.screen.RefineryScreen;
 import com.hbm.client.screen.BlastFurnaceScreen;
@@ -23,6 +27,7 @@ import com.hbm.HbmNuclearTech;
 import com.hbm.client.model.CyberCrabModel;
 import com.hbm.client.overlay.HbmGuiLayers;
 import com.hbm.client.renderer.blockentity.FluidBarrelBlockEntityRenderer;
+import com.hbm.client.renderer.blockentity.FireboxRenderer;
 import com.hbm.client.renderer.blockentity.PressBlockEntityRenderer;
 import com.hbm.client.renderer.blockentity.RBMKControlRodRenderer;
 import com.hbm.client.screen.BurnerPressScreen;
@@ -99,6 +104,12 @@ public final class HbmClientEvents {
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_FRACTION_TOWER.get(), context -> new StaticMachineRenderer<>("machines/fraction_tower", "fraction_tower", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.FRACTION_SPACER.get(), context -> new StaticMachineRenderer<>("machines/fraction_spacer", "fraction_spacer", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_CATALYTIC_CRACKER.get(), context -> new StaticMachineRenderer<>("machines/cracking_tower", "cracking_tower", 90.0F));
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.HEATER_FIREBOX.get(), context -> FireboxRenderer.firebox());
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.HEATER_OVEN.get(), context -> FireboxRenderer.oven());
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.HEATER_ELECTRIC.get(), context -> new StaticMachineRenderer<>("machines/electric_heater", "electric_heater", 90.0F));
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.HEATER_OILBURNER.get(), context -> new StaticMachineRenderer<>("machines/oilburner", "oilburner", 0.0F));
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.HEATER_HEATEX.get(), context -> new StaticMachineRenderer<>("machines/heatex", "heater_heatex", 90.0F));
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.HEATER_RT.get(), context -> new StaticMachineRenderer<>("machines/oilburner", "radiothermal", 0.0F));
         event.registerBlockEntityRenderer(HbmRBMKBlocks.RBMK_CONTROL_BE.get(), RBMKControlRodRenderer::new);
     }
 
@@ -133,6 +144,11 @@ public final class HbmClientEvents {
         event.register(HbmMenuTypes.OIL_DRILL.get(), OilDrillScreen::new);
         event.register(HbmMenuTypes.MACHINE_REFINERY.get(), RefineryScreen::new);
         event.register(HbmMenuTypes.MACHINE_FLARE.get(), GasFlareScreen::new);
+        event.register(HbmMenuTypes.HEATER_FIREBOX.get(), FireboxScreen::firebox);
+        event.register(HbmMenuTypes.HEATER_OVEN.get(), FireboxScreen::oven);
+        event.register(HbmMenuTypes.HEATER_OILBURNER.get(), OilburnerScreen::new);
+        event.register(HbmMenuTypes.HEATER_HEATEX.get(), HeatExchangerScreen::new);
+        event.register(HbmMenuTypes.HEATER_RT.get(), RadioThermalHeaterScreen::new);
         event.register(HbmMenuTypes.ANVIL.get(), AnvilScreen::new);
         event.register(HbmMenuTypes.MACHINE_BOILER.get(), BoilerScreen::new);
         event.register(HbmMenuTypes.MACHINE_BOILER_ELECTRIC.get(), BoilerScreen::new);

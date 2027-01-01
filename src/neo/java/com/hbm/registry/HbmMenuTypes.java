@@ -2,6 +2,10 @@ package com.hbm.registry;
 
 import com.hbm.menu.BoilerMenu;
 import com.hbm.menu.GasFlareMenu;
+import com.hbm.menu.heater.FireboxMenu;
+import com.hbm.menu.heater.HeatExchangerMenu;
+import com.hbm.menu.heater.OilburnerMenu;
+import com.hbm.menu.heater.RadioThermalHeaterMenu;
 import com.hbm.menu.OilDrillMenu;
 import com.hbm.menu.RefineryMenu;
 import com.hbm.menu.BlastFurnaceMenu;
@@ -83,6 +87,16 @@ public final class HbmMenuTypes {
         MENU_TYPES.register("machine_refinery", () -> new MenuType<>(RefineryMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<GasFlareMenu>> MACHINE_FLARE =
         MENU_TYPES.register("machine_flare", () -> new MenuType<>(GasFlareMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<FireboxMenu>> HEATER_FIREBOX =
+        MENU_TYPES.register("heater_firebox", () -> new MenuType<>(FireboxMenu::firebox, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<FireboxMenu>> HEATER_OVEN =
+        MENU_TYPES.register("heater_oven", () -> new MenuType<>(FireboxMenu::oven, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<OilburnerMenu>> HEATER_OILBURNER =
+        MENU_TYPES.register("heater_oilburner", () -> new MenuType<>(OilburnerMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<HeatExchangerMenu>> HEATER_HEATEX =
+        MENU_TYPES.register("heater_heatex", () -> new MenuType<>(HeatExchangerMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<RadioThermalHeaterMenu>> HEATER_RT =
+        MENU_TYPES.register("heater_rt", () -> new MenuType<>(RadioThermalHeaterMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<AnvilMenu>> ANVIL =
         MENU_TYPES.register("anvil", () -> IMenuTypeExtension.create(AnvilMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<BoilerMenu>> MACHINE_BOILER =

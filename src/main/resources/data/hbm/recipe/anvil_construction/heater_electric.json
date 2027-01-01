@@ -1,0 +1,32 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "tag": "hbm:ingots/any_plastic",
+      "count": 4
+    },
+    {
+      "tag": "c:ingots/copper",
+      "count": 8
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 8
+    },
+    {
+      "item": "hbm:coil_tungsten",
+      "count": 8
+    },
+    {
+      "item": "hbm:circuit_basic",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:heater_electric",
+      "count": 1
+    }
+  ],
+  "tier": 3
+}

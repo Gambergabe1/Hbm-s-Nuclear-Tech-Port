@@ -1,0 +1,108 @@
+{
+  "values": {
+    "minecraft:coal": {
+      "time": 1.25,
+      "heat": 2.0
+    },
+    "minecraft:charcoal": {
+      "time": 1.25,
+      "heat": 2.0
+    },
+    "minecraft:coal_block": {
+      "time": 1.25,
+      "heat": 2.0
+    },
+    "hbm:powder_coal": {
+      "time": 1.25,
+      "heat": 2.0
+    },
+    "hbm:powder_coal_tiny": {
+      "time": 1.25,
+      "heat": 2.0
+    },
+    "hbm:pellet_coal": {
+      "time": 1.25,
+      "heat": 2.0
+    },
+    "hbm:coal_infernal": {
+      "time": 1.25,
+      "heat": 2.0
+    },
+    "hbm:block_coal_infernal": {
+      "time": 1.25,
+      "heat": 2.0
+    },
+    "hbm:briquette_lignite": {
+      "time": 1.25,
+      "heat": 2.0
+    },
+    "hbm:lignite": {
+      "time": 1.25,
+      "heat": 2.0
+    },
+    "hbm:block_lignite": {
+      "time": 1.25,
+      "heat": 2.0
+    },
+    "hbm:powder_lignite": {
+      "time": 1.25,
+      "heat": 2.0
+    },
+    "hbm:block_coke": {
+      "time": 1.25,
+      "heat": 2.0
+    },
+    "hbm:solid_fuel": {
+      "time": 1.5,
+      "heat": 3.0
+    },
+    "hbm:solid_fuel_bf": {
+      "time": 0.5,
+      "heat": 15.0
+    },
+    "hbm:block_solid_fuel": {
+      "time": 1.5,
+      "heat": 3.0
+    },
+    "hbm:block_solid_fuel_bf": {
+      "time": 0.5,
+      "heat": 15.0
+    },
+    "hbm:solid_fuel_presto": {
+      "time": 1.5,
+      "heat": 3.0
+    },
+    "hbm:solid_fuel_presto_bf": {
+      "time": 0.5,
+      "heat": 15.0
+    },
+    "hbm:block_solid_fuel_presto": {
+      "time": 1.5,
+      "heat": 3.0
+    },
+    "hbm:block_solid_fuel_presto_bf": {
+      "time": 0.5,
+      "heat": 15.0
+    },
+    "hbm:solid_fuel_presto_triplet": {
+      "time": 1.5,
+      "heat": 3.0
+    },
+    "hbm:solid_fuel_presto_triplet_bf": {
+      "time": 0.5,
+      "heat": 15.0
+    },
+    "hbm:block_solid_fuel_presto_triplet": {
+      "time": 1.5,
+      "heat": 3.0
+    },
+    "hbm:block_solid_fuel_presto_triplet_bf": {
+      "time": 0.5,
+      "heat": 15.0
+    },
+    "hbm:rocket_fuel": {
+      "time": 1.5,
+      "heat": 5.0
+    }
+  }
+}

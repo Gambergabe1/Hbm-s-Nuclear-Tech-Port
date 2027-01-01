@@ -5,7 +5,8 @@ import com.hbm.item.rbmk.RBMKFuelRodItem;
 import com.hbm.item.rbmk.RBMKLidItem;
 import com.hbm.item.rbmk.RBMKPelletItem;
 import com.hbm.item.rbmk.RBMKLinkToolItem;
-import com.hbm.item.rbmk.ScrewdriverItem;
+import com.hbm.api.block.Toolable;
+import com.hbm.item.ToolingItem;
 import com.hbm.block.rbmk.RBMKLid;
 import com.hbm.rbmk.NeutronType;
 import com.hbm.rbmk.RBMKFuel;
@@ -33,8 +34,10 @@ public class HbmRBMKItems {
     public static final DeferredItem<RBMKLidItem> RBMK_LID = ITEMS.registerItem("rbmk_lid", properties -> new RBMKLidItem(properties, RBMKLid.CONCRETE));
     public static final DeferredItem<RBMKLidItem> RBMK_LID_GLASS = ITEMS.registerItem("rbmk_lid_glass", properties -> new RBMKLidItem(properties, RBMKLid.GLASS));
     public static final DeferredItem<RBMKLinkToolItem> RBMK_TOOL = ITEMS.registerItem("rbmk_tool", RBMKLinkToolItem::new, new Item.Properties().stacksTo(1));
-    public static final DeferredItem<ScrewdriverItem> SCREWDRIVER = ITEMS.registerItem("screwdriver", ScrewdriverItem::new, new Item.Properties().durability(100));
-    public static final DeferredItem<ScrewdriverItem> SCREWDRIVER_DESH = ITEMS.registerItem("screwdriver_desh", ScrewdriverItem::new, new Item.Properties().stacksTo(1));
+    public static final DeferredItem<ToolingItem> SCREWDRIVER = ITEMS.registerItem("screwdriver", properties -> new ToolingItem(properties, Toolable.Tool.SCREWDRIVER), new Item.Properties().durability(100));
+    public static final DeferredItem<ToolingItem> SCREWDRIVER_DESH = ITEMS.registerItem("screwdriver_desh", properties -> new ToolingItem(properties, Toolable.Tool.SCREWDRIVER), new Item.Properties().stacksTo(1));
+    public static final DeferredItem<ToolingItem> HAND_DRILL = ITEMS.registerItem("hand_drill", properties -> new ToolingItem(properties, Toolable.Tool.HAND_DRILL), new Item.Properties().durability(100));
+    public static final DeferredItem<ToolingItem> HAND_DRILL_DESH = ITEMS.registerItem("hand_drill_desh", properties -> new ToolingItem(properties, Toolable.Tool.HAND_DRILL), new Item.Properties().stacksTo(1));
 
     public static final DeferredItem<RBMKFuelRodItem> RBMK_FUEL_UEU = fuel(
         "rbmk_fuel_ueu", "rbmk_pellet_ueu", "Unenriched Uranium",
@@ -186,6 +189,8 @@ public class HbmRBMKItems {
     public static void addControlTabItems(CreativeModeTab.Output output) {
         output.accept(SCREWDRIVER);
         output.accept(SCREWDRIVER_DESH);
+        output.accept(HAND_DRILL);
+        output.accept(HAND_DRILL_DESH);
         output.accept(RBMK_TOOL);
         output.accept(RBMK_LID);
         output.accept(RBMK_LID_GLASS);

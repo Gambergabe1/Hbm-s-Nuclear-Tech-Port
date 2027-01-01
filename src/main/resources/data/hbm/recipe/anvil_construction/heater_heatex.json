@@ -1,0 +1,28 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "tag": "c:ingots/rubber",
+      "count": 4
+    },
+    {
+      "tag": "c:ingots/copper",
+      "count": 16
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 16
+    },
+    {
+      "item": "hbm:pipes_steel",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:heater_heatex",
+      "count": 1
+    }
+  ],
+  "tier": 3
+}

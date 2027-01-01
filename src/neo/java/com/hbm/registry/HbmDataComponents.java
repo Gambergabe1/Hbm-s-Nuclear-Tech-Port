@@ -29,6 +29,8 @@ public final class HbmDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<BlockPos>> RBMK_LINK = register("rbmk_link", builder -> builder.persistent(BlockPos.CODEC).networkSynchronized(BlockPos.STREAM_CODEC));
     /** Ticks until a hot piece of metal is cold. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> HEAT = register("heat", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    /** When a pellet started to decay, in ticks of real time. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> DECAY_START = register("decay_start", builder -> builder.persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> TIMES_FORGED = register("times_forged", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
     /** Food that kills whoever eats it. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> POISONED = register("poisoned", builder -> builder.persistent(Unit.CODEC).networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));

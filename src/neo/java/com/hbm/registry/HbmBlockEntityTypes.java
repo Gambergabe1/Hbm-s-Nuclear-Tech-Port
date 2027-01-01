@@ -6,6 +6,12 @@ import com.hbm.blockentity.ElectricBoilerBlockEntity;
 import com.hbm.blockentity.FractionSpacerBlockEntity;
 import com.hbm.blockentity.FractionTowerBlockEntity;
 import com.hbm.blockentity.GasFlareBlockEntity;
+import com.hbm.blockentity.heater.FireboxBlockEntity;
+import com.hbm.blockentity.heater.HeatingOvenBlockEntity;
+import com.hbm.blockentity.heater.ElectricHeaterBlockEntity;
+import com.hbm.blockentity.heater.OilburnerBlockEntity;
+import com.hbm.blockentity.heater.HeatExchangerBlockEntity;
+import com.hbm.blockentity.heater.RadioThermalHeaterBlockEntity;
 import com.hbm.blockentity.OilDerrickBlockEntity;
 import com.hbm.blockentity.PumpjackBlockEntity;
 import com.hbm.blockentity.RefineryBlockEntity;
@@ -194,6 +200,18 @@ public final class HbmBlockEntityTypes {
             "machine_flare",
             () -> BlockEntityType.Builder.of(GasFlareBlockEntity::new, HbmBlocks.MACHINE_FLARE.get()).build(null)
         );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FireboxBlockEntity>> HEATER_FIREBOX =
+        BLOCK_ENTITY_TYPES.register("heater_firebox", () -> BlockEntityType.Builder.of(FireboxBlockEntity::new, HbmBlocks.HEATER_FIREBOX.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HeatingOvenBlockEntity>> HEATER_OVEN =
+        BLOCK_ENTITY_TYPES.register("heater_oven", () -> BlockEntityType.Builder.of(HeatingOvenBlockEntity::new, HbmBlocks.HEATER_OVEN.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ElectricHeaterBlockEntity>> HEATER_ELECTRIC =
+        BLOCK_ENTITY_TYPES.register("heater_electric", () -> BlockEntityType.Builder.of(ElectricHeaterBlockEntity::new, HbmBlocks.HEATER_ELECTRIC.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OilburnerBlockEntity>> HEATER_OILBURNER =
+        BLOCK_ENTITY_TYPES.register("heater_oilburner", () -> BlockEntityType.Builder.of(OilburnerBlockEntity::new, HbmBlocks.HEATER_OILBURNER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HeatExchangerBlockEntity>> HEATER_HEATEX =
+        BLOCK_ENTITY_TYPES.register("heater_heatex", () -> BlockEntityType.Builder.of(HeatExchangerBlockEntity::new, HbmBlocks.HEATER_HEATEX.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RadioThermalHeaterBlockEntity>> HEATER_RT =
+        BLOCK_ENTITY_TYPES.register("heater_rt", () -> BlockEntityType.Builder.of(RadioThermalHeaterBlockEntity::new, HbmBlocks.HEATER_RT.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BoilerBlockEntity>> MACHINE_BOILER =
         BLOCK_ENTITY_TYPES.register(
             "machine_boiler_off",

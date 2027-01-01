@@ -1,0 +1,12 @@
+{
+  "type": "hbm:heat_exchanging",
+  "fluid": {
+    "fluid": "hbm:hotcoolant",
+    "amount": 1
+  },
+  "result": {
+    "id": "hbm:coolant",
+    "amount": 1
+  },
+  "heat": 250.0
+}

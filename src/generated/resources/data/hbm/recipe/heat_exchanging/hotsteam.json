@@ -1,0 +1,12 @@
+{
+  "type": "hbm:heat_exchanging",
+  "fluid": {
+    "fluid": "hbm:hotsteam",
+    "amount": 1
+  },
+  "result": {
+    "id": "hbm:steam",
+    "amount": 10
+  },
+  "heat": 7.5
+}

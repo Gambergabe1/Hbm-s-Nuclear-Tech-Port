@@ -1,0 +1,12 @@
+{
+  "type": "hbm:heat_exchanging",
+  "fluid": {
+    "fluid": "hbm:hotoil",
+    "amount": 1
+  },
+  "result": {
+    "id": "hbm:oil",
+    "amount": 1
+  },
+  "heat": 150.0
+}
