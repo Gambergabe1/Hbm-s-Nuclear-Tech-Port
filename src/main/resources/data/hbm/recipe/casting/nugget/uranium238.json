@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_nugget"
+  },
+  "material": "hbm:uranium238",
+  "result": {
+    "id": "hbm:nugget_u238",
+    "count": 1
+  }
+}

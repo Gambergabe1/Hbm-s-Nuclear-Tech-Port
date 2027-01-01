@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:storage_blocks/plutonium239"
+  },
+  "results": [
+    {
+      "material": "hbm:plutonium239",
+      "amount": 648
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingots"
+  },
+  "material": "hbm:beryllium",
+  "result": {
+    "id": "hbm:ingot_beryllium",
+    "count": 9
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:billets/americium241"
+  },
+  "results": [
+    {
+      "material": "hbm:americium241",
+      "amount": 48
+    }
+  ]
+}

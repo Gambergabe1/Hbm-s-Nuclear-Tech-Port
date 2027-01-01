@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:steel_scaffold"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 63
+    }
+  ]
+}

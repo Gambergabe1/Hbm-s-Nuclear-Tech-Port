@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingot"
+  },
+  "material": "hbm:cd_alloy",
+  "result": {
+    "id": "hbm:ingot_cdalloy",
+    "count": 1
+  }
+}

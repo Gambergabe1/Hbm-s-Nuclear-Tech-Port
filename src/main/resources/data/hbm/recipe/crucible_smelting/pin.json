@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:pin"
+  },
+  "results": [
+    {
+      "material": "hbm:copper",
+      "amount": 27
+    }
+  ]
+}

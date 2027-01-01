@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:tiny_dusts/cobalt60"
+  },
+  "results": [
+    {
+      "material": "hbm:cobalt60",
+      "amount": 8
+    }
+  ]
+}

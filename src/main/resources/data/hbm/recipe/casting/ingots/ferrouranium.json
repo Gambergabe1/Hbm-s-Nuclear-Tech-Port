@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingots"
+  },
+  "material": "hbm:ferrouranium",
+  "result": {
+    "id": "hbm:ingot_ferrouranium",
+    "count": 9
+  }
+}

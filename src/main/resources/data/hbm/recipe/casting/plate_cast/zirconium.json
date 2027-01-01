@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_plate_cast"
+  },
+  "material": "hbm:zirconium",
+  "result": {
+    "id": "hbm:plate_cast_zirconium",
+    "count": 1
+  }
+}

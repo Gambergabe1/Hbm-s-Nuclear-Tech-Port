@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:storage_blocks/asbestos"
+  },
+  "results": [
+    {
+      "material": "hbm:silicon",
+      "amount": 324
+    }
+  ]
+}

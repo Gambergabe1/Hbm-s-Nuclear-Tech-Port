@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_nugget"
+  },
+  "material": "hbm:niobium",
+  "result": {
+    "id": "hbm:nugget_niobium",
+    "count": 1
+  }
+}

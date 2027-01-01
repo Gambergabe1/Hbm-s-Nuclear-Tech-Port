@@ -1,0 +1,21 @@
+{
+  "type": "hbm:crucible_alloying",
+  "ingredients": [
+    {
+      "material": "hbm:steel",
+      "amount": 8
+    },
+    {
+      "material": "hbm:mingrade",
+      "amount": 8
+    }
+  ],
+  "results": [
+    {
+      "material": "hbm:advanced_alloy",
+      "amount": 16
+    }
+  ],
+  "interval": 2,
+  "icon": "hbm:ingot_advanced_alloy"
+}

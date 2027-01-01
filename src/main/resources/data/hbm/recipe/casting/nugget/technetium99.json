@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_nugget"
+  },
+  "material": "hbm:technetium99",
+  "result": {
+    "id": "hbm:nugget_technetium",
+    "count": 1
+  }
+}

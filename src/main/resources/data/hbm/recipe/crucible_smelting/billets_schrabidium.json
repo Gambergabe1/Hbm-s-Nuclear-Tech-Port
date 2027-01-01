@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:billets/schrabidium"
+  },
+  "results": [
+    {
+      "material": "hbm:schrabidium",
+      "amount": 48
+    }
+  ]
+}

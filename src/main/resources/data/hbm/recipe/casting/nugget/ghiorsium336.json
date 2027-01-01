@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_nugget"
+  },
+  "material": "hbm:ghiorsium336",
+  "result": {
+    "id": "hbm:nugget_gh336",
+    "count": 1
+  }
+}

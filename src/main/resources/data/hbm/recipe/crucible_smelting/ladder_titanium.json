@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:ladder_titanium"
+  },
+  "results": [
+    {
+      "material": "hbm:titanium",
+      "amount": 9
+    }
+  ]
+}

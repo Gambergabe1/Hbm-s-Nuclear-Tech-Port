@@ -1,0 +1,23 @@
+{
+	"keys": [
+		{
+			"name": "result",
+			"role": "output",
+			"type": "item_stack"
+		},
+		{
+			"name": "mold",
+			"role": "input",
+			"type": "ingredient"
+		},
+		{
+			"name": "material",
+			"role": "other",
+			"type": "string"
+		}
+	],
+	"unique": [
+		"result",
+		"mold"
+	]
+}

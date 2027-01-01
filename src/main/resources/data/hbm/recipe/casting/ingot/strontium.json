@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingot"
+  },
+  "material": "hbm:strontium",
+  "result": {
+    "id": "hbm:ingot_strontium",
+    "count": 1
+  }
+}

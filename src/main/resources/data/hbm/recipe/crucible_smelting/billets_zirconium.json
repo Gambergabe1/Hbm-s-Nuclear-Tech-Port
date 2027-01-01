@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:billets/zirconium"
+  },
+  "results": [
+    {
+      "material": "hbm:zirconium",
+      "amount": 48
+    }
+  ]
+}

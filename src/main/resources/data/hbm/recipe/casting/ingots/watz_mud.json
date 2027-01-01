@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingots"
+  },
+  "material": "hbm:watz_mud",
+  "result": {
+    "id": "hbm:ingot_mud",
+    "count": 9
+  }
+}

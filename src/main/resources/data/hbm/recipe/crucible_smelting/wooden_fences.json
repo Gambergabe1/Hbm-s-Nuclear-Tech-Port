@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "minecraft:wooden_fences"
+  },
+  "results": [
+    {
+      "material": "hbm:carbon",
+      "amount": 8
+    }
+  ]
+}

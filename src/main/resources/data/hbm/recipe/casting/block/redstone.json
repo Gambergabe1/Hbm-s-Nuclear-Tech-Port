@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_block"
+  },
+  "material": "hbm:redstone",
+  "result": {
+    "id": "minecraft:redstone_block",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "minecraft:saplings"
+  },
+  "results": [
+    {
+      "material": "hbm:carbon",
+      "amount": 5
+    }
+  ]
+}

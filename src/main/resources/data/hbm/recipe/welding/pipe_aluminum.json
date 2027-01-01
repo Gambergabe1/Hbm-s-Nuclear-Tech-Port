@@ -1,0 +1,15 @@
+{
+  "type": "hbm:welding",
+  "ingredients": [
+    {
+      "tag": "c:plates/aluminium",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "hbm:pipe_aluminum",
+    "count": 1
+  },
+  "duration": 100,
+  "power": 1000
+}

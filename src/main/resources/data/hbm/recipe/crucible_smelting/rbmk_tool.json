@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:rbmk_tool"
+  },
+  "results": [
+    {
+      "material": "hbm:iron",
+      "amount": 144
+    },
+    {
+      "material": "hbm:lead",
+      "amount": 144
+    }
+  ]
+}

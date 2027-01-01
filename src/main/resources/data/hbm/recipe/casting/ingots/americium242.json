@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingots"
+  },
+  "material": "hbm:americium242",
+  "result": {
+    "id": "hbm:ingot_am242",
+    "count": 9
+  }
+}

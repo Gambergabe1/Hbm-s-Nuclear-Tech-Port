@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingot"
+  },
+  "material": "hbm:solinium",
+  "result": {
+    "id": "hbm:ingot_solinium",
+    "count": 1
+  }
+}

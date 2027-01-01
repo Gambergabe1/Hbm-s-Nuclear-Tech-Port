@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:ores/schrabidium"
+  },
+  "results": [
+    {
+      "material": "hbm:schrabidium",
+      "amount": 144
+    },
+    {
+      "material": "hbm:solinium",
+      "amount": 24
+    },
+    {
+      "material": "hbm:stone",
+      "amount": 162
+    }
+  ]
+}

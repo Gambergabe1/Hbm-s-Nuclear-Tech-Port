@@ -1,0 +1,34 @@
+{
+	"keys": [
+		{
+			"name": "results",
+			"role": "output",
+			"type": {
+				"type": "list",
+				"component": {
+					"type": "custom_object",
+					"keys": [
+						{
+							"name": "material",
+							"component": "string"
+						},
+						{
+							"name": "amount",
+							"component": "positive_int"
+						}
+					]
+				},
+				"min": 1,
+				"max": 64
+			}
+		},
+		{
+			"name": "ingredient",
+			"role": "input",
+			"type": "ingredient"
+		}
+	],
+	"unique": [
+		"ingredient"
+	]
+}

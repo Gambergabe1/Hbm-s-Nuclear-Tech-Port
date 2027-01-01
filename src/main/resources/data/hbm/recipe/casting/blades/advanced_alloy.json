@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_blades"
+  },
+  "material": "hbm:advanced_alloy",
+  "result": {
+    "id": "hbm:blades_advanced_alloy",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingot"
+  },
+  "material": "hbm:silicon",
+  "result": {
+    "id": "hbm:ingot_silicon",
+    "count": 1
+  }
+}

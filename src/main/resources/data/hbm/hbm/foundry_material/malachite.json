@@ -1,0 +1,9 @@
+{
+  "name": {
+    "translate": "hbmmat.malachite"
+  },
+  "light_color": "#A2F0C8",
+  "dark_color": "#227048",
+  "molten_color": "#1B693D",
+  "castable": false
+}

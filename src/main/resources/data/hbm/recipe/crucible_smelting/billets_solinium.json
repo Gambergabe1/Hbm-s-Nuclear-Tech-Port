@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:billets/solinium"
+  },
+  "results": [
+    {
+      "material": "hbm:solinium",
+      "amount": 48
+    }
+  ]
+}

@@ -1,15 +1,64 @@
 {
-	"forge_marker": 1,
-	"defaults": {
-		"textures": {},
-		"custom": { "flip-v": true },
-		"model": "hbm:foundry_outlet.obj"
-	},
-	"variants": {
-		"facing=north": [{ "y": 90}],
-		"facing=south": [{ "y": 270 }],
-		"facing=west": [{ }],
-		"facing=east": [{ "y": 180 }],
-		"inventory": [{ "transform": "forge:default-block" }]
-	}
+  "variants": {
+    "closed=false,facing=west,filtered=false": {
+      "model": "hbm:block/foundry_outlet"
+    },
+    "closed=false,facing=north,filtered=false": {
+      "model": "hbm:block/foundry_outlet",
+      "y": 90
+    },
+    "closed=false,facing=east,filtered=false": {
+      "model": "hbm:block/foundry_outlet",
+      "y": 180
+    },
+    "closed=false,facing=south,filtered=false": {
+      "model": "hbm:block/foundry_outlet",
+      "y": 270
+    },
+    "closed=false,facing=west,filtered=true": {
+      "model": "hbm:block/foundry_outlet_filtered"
+    },
+    "closed=false,facing=north,filtered=true": {
+      "model": "hbm:block/foundry_outlet_filtered",
+      "y": 90
+    },
+    "closed=false,facing=east,filtered=true": {
+      "model": "hbm:block/foundry_outlet_filtered",
+      "y": 180
+    },
+    "closed=false,facing=south,filtered=true": {
+      "model": "hbm:block/foundry_outlet_filtered",
+      "y": 270
+    },
+    "closed=true,facing=west,filtered=false": {
+      "model": "hbm:block/foundry_outlet_closed"
+    },
+    "closed=true,facing=north,filtered=false": {
+      "model": "hbm:block/foundry_outlet_closed",
+      "y": 90
+    },
+    "closed=true,facing=east,filtered=false": {
+      "model": "hbm:block/foundry_outlet_closed",
+      "y": 180
+    },
+    "closed=true,facing=south,filtered=false": {
+      "model": "hbm:block/foundry_outlet_closed",
+      "y": 270
+    },
+    "closed=true,facing=west,filtered=true": {
+      "model": "hbm:block/foundry_outlet_closed_filtered"
+    },
+    "closed=true,facing=north,filtered=true": {
+      "model": "hbm:block/foundry_outlet_closed_filtered",
+      "y": 90
+    },
+    "closed=true,facing=east,filtered=true": {
+      "model": "hbm:block/foundry_outlet_closed_filtered",
+      "y": 180
+    },
+    "closed=true,facing=south,filtered=true": {
+      "model": "hbm:block/foundry_outlet_closed_filtered",
+      "y": 270
+    }
+  }
 }

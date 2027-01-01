@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingot"
+  },
+  "material": "hbm:osmiridium",
+  "result": {
+    "id": "hbm:ingot_osmiridium",
+    "count": 1
+  }
+}

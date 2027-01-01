@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:dense_wires/schrabidate"
+  },
+  "results": [
+    {
+      "material": "hbm:schrabidate",
+      "amount": 72
+    }
+  ]
+}

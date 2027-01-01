@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "minecraft:crafting_table"
+  },
+  "results": [
+    {
+      "material": "hbm:carbon",
+      "amount": 28
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "hbm:crucible_alloying",
+  "ingredients": [
+    {
+      "material": "hbm:tungsten",
+      "amount": 72
+    },
+    {
+      "material": "hbm:carbon",
+      "amount": 72
+    }
+  ],
+  "results": [
+    {
+      "material": "hbm:tung_car",
+      "amount": 144
+    }
+  ],
+  "interval": 2,
+  "icon": "hbm:neutron_reflector"
+}

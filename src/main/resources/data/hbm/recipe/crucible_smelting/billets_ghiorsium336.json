@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:billets/ghiorsium336"
+  },
+  "results": [
+    {
+      "material": "hbm:ghiorsium336",
+      "amount": 48
+    }
+  ]
+}

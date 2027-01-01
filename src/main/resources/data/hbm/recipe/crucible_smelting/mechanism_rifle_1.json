@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:mechanism_rifle_1"
+  },
+  "results": [
+    {
+      "material": "hbm:iron",
+      "amount": 792
+    },
+    {
+      "material": "hbm:aluminium",
+      "amount": 288
+    },
+    {
+      "material": "hbm:copper",
+      "amount": 288
+    }
+  ]
+}

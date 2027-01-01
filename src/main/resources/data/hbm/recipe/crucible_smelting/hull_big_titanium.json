@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:hull_big_titanium"
+  },
+  "results": [
+    {
+      "material": "hbm:titanium",
+      "amount": 432
+    }
+  ]
+}

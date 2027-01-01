@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_block"
+  },
+  "material": "hbm:cadmium",
+  "result": {
+    "id": "hbm:block_cadmium",
+    "count": 1
+  }
+}

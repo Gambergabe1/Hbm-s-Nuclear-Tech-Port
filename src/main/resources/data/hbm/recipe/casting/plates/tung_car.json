@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_plates"
+  },
+  "material": "hbm:tung_car",
+  "result": {
+    "id": "hbm:neutron_reflector",
+    "count": 9
+  }
+}

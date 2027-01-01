@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_nugget"
+  },
+  "material": "hbm:cadmium",
+  "result": {
+    "id": "hbm:nugget_cadmium",
+    "count": 1
+  }
+}

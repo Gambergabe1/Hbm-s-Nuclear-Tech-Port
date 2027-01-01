@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingots"
+  },
+  "material": "hbm:niobium",
+  "result": {
+    "id": "hbm:ingot_niobium",
+    "count": 9
+  }
+}

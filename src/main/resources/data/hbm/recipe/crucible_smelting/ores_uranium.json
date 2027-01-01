@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:ores/uranium"
+  },
+  "results": [
+    {
+      "material": "hbm:uranium",
+      "amount": 144
+    },
+    {
+      "material": "hbm:lead",
+      "amount": 24
+    },
+    {
+      "material": "hbm:stone",
+      "amount": 162
+    }
+  ]
+}

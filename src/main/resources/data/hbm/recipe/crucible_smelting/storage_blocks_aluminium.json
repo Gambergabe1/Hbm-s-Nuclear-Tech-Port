@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:storage_blocks/aluminium"
+  },
+  "results": [
+    {
+      "material": "hbm:aluminium",
+      "amount": 648
+    }
+  ]
+}

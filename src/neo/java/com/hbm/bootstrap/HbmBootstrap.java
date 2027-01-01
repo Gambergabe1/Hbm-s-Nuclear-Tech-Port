@@ -1,5 +1,7 @@
 package com.hbm.bootstrap;
 
+import com.hbm.registry.HbmCreativeTabs;
+import com.hbm.foundry.FoundryMaterial;
 import com.hbm.registry.HbmDataMaps;
 import com.hbm.HbmNuclearTech;
 import com.hbm.client.HbmClientEvents;
@@ -27,6 +29,8 @@ public final class HbmBootstrap {
         modEventBus.addListener(HbmEntityEvents::registerSpawnPlacements);
         modEventBus.addListener(HbmNetwork::register);
         modEventBus.addListener(HbmDataMaps::register);
+        modEventBus.addListener(FoundryMaterial::register);
+        modEventBus.addListener(HbmCreativeTabs::addScraps);
         NeoForge.EVENT_BUS.addListener(HbmNetworkEvents::onPlayerLoggedIn);
         NeoForge.EVENT_BUS.addListener(HbmNetworkEvents::onPlayerRespawn);
         NeoForge.EVENT_BUS.addListener(HbmNetworkEvents::onStartTracking);
@@ -48,6 +52,8 @@ public final class HbmBootstrap {
             modEventBus.addListener(HbmClientEvents::clientSetup);
             NeoForge.EVENT_BUS.addListener(HbmClientInput::onClientTick);
             NeoForge.EVENT_BUS.addListener(HbmClientEvents::onClientLogout);
+            NeoForge.EVENT_BUS.addListener(HbmClientEvents::onRecipesUpdated);
+            NeoForge.EVENT_BUS.addListener(HbmClientEvents::addSmeltingTooltip);
         }
 
         HbmNuclearTech.LOGGER.info(

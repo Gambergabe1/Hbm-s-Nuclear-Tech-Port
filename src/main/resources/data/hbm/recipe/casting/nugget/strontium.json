@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_nugget"
+  },
+  "material": "hbm:strontium",
+  "result": {
+    "id": "hbm:nugget_strontium",
+    "count": 1
+  }
+}

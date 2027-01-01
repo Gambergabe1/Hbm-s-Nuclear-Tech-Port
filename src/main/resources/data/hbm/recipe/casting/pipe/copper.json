@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_pipe"
+  },
+  "material": "hbm:copper",
+  "result": {
+    "id": "hbm:pipe_copper",
+    "count": 1
+  }
+}

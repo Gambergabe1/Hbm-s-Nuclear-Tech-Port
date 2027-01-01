@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:steel_grate"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 27
+    }
+  ]
+}

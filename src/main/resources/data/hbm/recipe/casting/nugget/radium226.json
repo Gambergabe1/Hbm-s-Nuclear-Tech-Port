@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_nugget"
+  },
+  "material": "hbm:radium226",
+  "result": {
+    "id": "hbm:nugget_ra226",
+    "count": 1
+  }
+}

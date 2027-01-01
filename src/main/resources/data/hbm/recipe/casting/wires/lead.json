@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_wires"
+  },
+  "material": "hbm:lead",
+  "result": {
+    "id": "hbm:wire_lead",
+    "count": 16
+  }
+}

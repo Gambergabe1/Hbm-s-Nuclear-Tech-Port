@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:block_schrabidium_cluster"
+  },
+  "results": [
+    {
+      "material": "hbm:starmetal",
+      "amount": 288
+    },
+    {
+      "material": "hbm:schrabidium",
+      "amount": 288
+    },
+    {
+      "material": "hbm:schrabidate",
+      "amount": 72
+    }
+  ]
+}

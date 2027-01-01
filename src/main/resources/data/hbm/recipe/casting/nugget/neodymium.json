@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_nugget"
+  },
+  "material": "hbm:neodymium",
+  "result": {
+    "id": "hbm:fragment_neodymium",
+    "count": 1
+  }
+}

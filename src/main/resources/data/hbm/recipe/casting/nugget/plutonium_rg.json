@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_nugget"
+  },
+  "material": "hbm:plutonium_rg",
+  "result": {
+    "id": "hbm:nugget_pu_mix",
+    "count": 1
+  }
+}

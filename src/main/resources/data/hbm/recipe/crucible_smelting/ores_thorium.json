@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:ores/thorium"
+  },
+  "results": [
+    {
+      "material": "hbm:thorium",
+      "amount": 144
+    },
+    {
+      "material": "hbm:uranium",
+      "amount": 24
+    },
+    {
+      "material": "hbm:stone",
+      "amount": 162
+    }
+  ]
+}

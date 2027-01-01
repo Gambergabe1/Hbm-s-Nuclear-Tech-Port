@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:ingots/strontium"
+  },
+  "results": [
+    {
+      "material": "hbm:strontium",
+      "amount": 72
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingot"
+  },
+  "material": "hbm:americium_rg",
+  "result": {
+    "id": "hbm:ingot_am_mix",
+    "count": 1
+  }
+}

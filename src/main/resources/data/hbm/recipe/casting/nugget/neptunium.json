@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_nugget"
+  },
+  "material": "hbm:neptunium",
+  "result": {
+    "id": "hbm:nugget_neptunium",
+    "count": 1
+  }
+}

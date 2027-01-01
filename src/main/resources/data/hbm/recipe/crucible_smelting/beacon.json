@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "minecraft:beacon"
+  },
+  "results": [
+    {
+      "material": "hbm:obsidian",
+      "amount": 1944
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:cap_aluminium"
+  },
+  "results": [
+    {
+      "material": "hbm:aluminium",
+      "amount": 216
+    }
+  ]
+}

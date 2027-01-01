@@ -12,29 +12,35 @@ This replaces the 2026-11-03 section, which was written without a compiler.
   an in-game screenshot of 453 blocks).
 - There are no automated tests in the repository. Checked by scripted runs on a
   live server and client: shredder, both presses, electric furnace, assembler,
-  chemical plant, both centrifuges, soldering station, blast furnace, template
-  folder, the oil machines and fluid containers below, and the RBMK reactor with
+  chemical plant, both centrifuges, soldering station, blast furnace, foundry,
+  arc welder, anvils, heaters, template folder, the oil machines and fluid containers below, and the RBMK reactor with
   its GUIs. Armor, mobs, cables, fluid ducts and most other GUIs have **not**
   been exercised in game.
 
-**Coverage:** 1,885 / 2,322 legacy item declarations (81.2%) and 488 / 990
-block declarations (49.3%) have a registered counterpart. Earlier updates said
-81.2% of 2,204 items; that count missed 118 declarations. On the same basis it
-was 1,789 / 2,322 (77.0%). **Registered does not mean working:** most
-bulk-ported items are inert, and the large systems (guns, missiles, most
-machines, worldgen, 3D rendering) are still missing.
+**Coverage:** 1,894 / 2,322 legacy item declarations (81.6%) and 511 / 990
+block declarations (51.6%) have a registered counterpart. **Registered does not
+mean working:** most bulk-ported items are inert, and the large systems (guns,
+missiles, most machines, worldgen structures) are still missing.
 
-**Survival progression:** 841 of 2,482 mod items can now be obtained in
+**Survival progression:** 1,106 of 2,536 mod items can now be obtained in
 survival, up from 205 at the start of this session, according to a script that
-follows ores, drops and recipes. It is a static check, not a playthrough. 1,194
-items have a recipe but are still out of reach. Plastic, the chemical plant and
-the centrifuge can now be made. **The next blocker is silicon**, which the
-original makes in the foundry. Without it there are no microchips, so no gas
-centrifuge, and uranium enrichment stays creative-only.
+follows ores, drops and recipes. It is a static check, not a playthrough. 981
+items have a recipe but are still out of reach. Silicon, microchips, the gas
+centrifuge and enriched uranium can now be made. What holds back most of the
+rest is schrabidium, neptunium and the other products of reactors and
+particle machines, and the unported crystallizer.
+- **Foundry:** crucible on a heat source, channels, outlets with filter and
+  redstone lock, shallow and deep basins, 24 molds and scraps. 76 metals, 659
+  smelting, 14 alloying and 361 casting recipes, all data. Metal is drawn while
+  it flows. Raw iron, copper and gold melt as well, which the original could not
+  have. Not ported: the strand caster.
+- **Arc welder:** shells, pipes, welded plates, motors, missile parts. 57 recipes.
+- **Anvils:** 11 kinds with 51 smithing and 145 construction recipes.
+- **Heaters:** firebox, heating oven, electric, fluid burner, heat exchanger and
+  radioisotope heater.
 - **Oil and refining:** oil derrick, pumpjack, refinery (5 recipes), fraction
   tower with its separator (15), catalytic cracking tower (11), flare stack,
-  boiler and electric boiler (9). The cracking tower still needs lanthanium,
-  which needs the unported crystallizer.
+  boiler and electric boiler (9).
   - Machines have no fluid identifier slot. They follow the fluid pumped into
     them; the identifier item is not ported.
   - Oil deposits now generate as ore in stone and deepslate. In a test world,
@@ -54,12 +60,12 @@ centrifuge, and uranium enrichment stays creative-only.
 - **Centrifuge** (64 recipes) and **gas centrifuge** (11, including the ones
   that need the enriching upgrade).
 - **Soldering station:** makes the circuits and machine upgrades. 27 recipes.
-- **Shredder:** had 120 recipes; it now has 579. The original derives most of
+- **Shredder:** had 120 recipes; it now has 588. The original derives most of
   them from the ore dictionary (ore to 2 dust, ingot to dust and so on), and
   those had never been ported. Not included: heavy components and two drill
   bits, whose output in the original does not fit in an item slot.
 - **Assembler:** 4x4x2 multiblock with power and item ports, templates, speed
-  and power upgrades, chest input and output, and the animated model. 211
+  and power upgrades, chest input and output, and the animated model. 174
   recipes. Machine sounds have not been heard: the test machine has no audio.
 - **Blast furnace** with its chimney extension (three times the speed) and 20
   alloy recipes. Fuels are a data map, `hbm:blast_furnace_fuels`.
@@ -75,15 +81,9 @@ centrifuge, and uranium enrichment stays creative-only.
 - 72 cast plates, shells, pipes, bolts, wires and similar parts, plus steel
   beams, scaffolds and grates.
 
-**Stand-in recipes, not in the original.** They replace machines that are not
-ported and should be removed when those are. (The hand-crafted concrete recipes
-of earlier builds are gone: the chemical plant makes it now.)
-- Blast furnace: crafting table instead of the anvil
-  (`crafting/interim/machine_difurnace_off`).
-- Soldering station: assembler instead of the anvil, same materials
-  (`assembling/interim/machine_soldering_station`).
-- Cast plates, shells, pipes, bolts, dense wire, welded plates and heavy
-  components: assembler instead of the foundry (`assembling/foundry/`).
+**No stand-in recipes are left.** The ones of earlier builds (assembler recipes
+for cast and welded parts, hand-crafted concrete, and so on) are gone now that
+the machines they replaced are ported.
 
 **RBMK reactor (ported and run):** the placeholder is gone. Columns are four
 blocks tall and carry flux, heat, lids, control rods, steam channels, all 32
@@ -92,9 +92,8 @@ meltdown with corium and cooling debris. On a test server a core without
 cooling heated up and melted down, and inserting the rods shut flux down.
 - Not ported: automatic control rods, ReaSim channels, outgasser, fluid heater,
   cooler, storage, crane, steam inlet/outlet.
-- Blank columns, fuel channels and boilers can be built in survival. Control
-  rods, the console and fuel cannot yet: they need boron, graphite, zirconium
-  and analog circuits, whose machines are missing.
+- Columns, boilers, the console and uranium fuel can be built in survival.
+  Control rods cannot yet.
 - Simplified: debris flies as items rather than as its own entity, and leaking
   radiation hits nearby entities directly instead of contaminating chunks.
 - Block ids are the legacy ones again (`rbmk_rod`, `rbmk_control`); the ids of
@@ -149,7 +148,7 @@ facing for 11 decoration blocks.
   `boat` need their 3D models. Six guns have no icon and three ammo items have
   no model.
 - Not registered: `chocolate_milk`, 7 special `ItemSyringe` items, 7
-  long-capacity batteries, `BlockDepthOre`, pipes, doors, anvils.
+  long-capacity batteries, `BlockDepthOre`, pipes, doors.
 
 Corrections to the 2026-11-03 section: the inert RTG/catalyst/FWatz/bedrock-ore
 batch was 48 items, not 38; the 34-block batch was 11 `DecoBlock` and 7

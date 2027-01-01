@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:dusts/boron"
+  },
+  "results": [
+    {
+      "material": "hbm:boron",
+      "amount": 72
+    }
+  ]
+}

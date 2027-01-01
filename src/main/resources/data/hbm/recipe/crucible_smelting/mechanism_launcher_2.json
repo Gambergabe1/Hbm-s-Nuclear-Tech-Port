@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:mechanism_launcher_2"
+  },
+  "results": [
+    {
+      "material": "hbm:advanced_alloy",
+      "amount": 216
+    },
+    {
+      "material": "hbm:dura_steel",
+      "amount": 18
+    },
+    {
+      "material": "hbm:desh",
+      "amount": 72
+    }
+  ]
+}

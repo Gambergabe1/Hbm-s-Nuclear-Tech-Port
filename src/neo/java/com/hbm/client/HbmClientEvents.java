@@ -1,5 +1,22 @@
 package com.hbm.client;
 
+import com.hbm.client.renderer.blockentity.ArcWelderRenderer;
+import com.hbm.client.screen.ArcWelderScreen;
+import java.util.List;
+import com.hbm.client.renderer.blockentity.CrucibleRenderer;
+import com.hbm.client.renderer.blockentity.FoundryMoldRenderer;
+import com.hbm.client.renderer.blockentity.FoundryChannelRenderer;
+import com.hbm.client.renderer.blockentity.FoundryOutletRenderer;
+import com.hbm.client.screen.CrucibleScreen;
+import com.hbm.foundry.Metal;
+import com.hbm.item.ScrapsItem;
+import com.hbm.recipe.FoundryRecipes;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.client.event.RecipesUpdatedEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import com.hbm.client.renderer.blockentity.PumpjackRenderer;
@@ -97,6 +114,7 @@ public final class HbmClientEvents {
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_CENTRIFUGE.get(), context -> new StaticMachineRenderer<>("centrifuge", "centrifuge_new", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_GASCENT.get(), context -> new StaticMachineRenderer<>("centrifuge_gas", "centrifuge_gas", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_SOLDERING_STATION.get(), SolderingStationRenderer::new);
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_ARC_WELDER.get(), ArcWelderRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_PUMPJACK.get(), PumpjackRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_WELL.get(), context -> new StaticMachineRenderer<>("derrick", "derrick", 180.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_REFINERY.get(), context -> new StaticMachineRenderer<>("refinery", "refinery", 180.0F));
@@ -110,6 +128,10 @@ public final class HbmClientEvents {
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.HEATER_OILBURNER.get(), context -> new StaticMachineRenderer<>("machines/oilburner", "oilburner", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.HEATER_HEATEX.get(), context -> new StaticMachineRenderer<>("machines/heatex", "heater_heatex", 90.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.HEATER_RT.get(), context -> new StaticMachineRenderer<>("machines/oilburner", "radiothermal", 0.0F));
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_CRUCIBLE.get(), context -> new CrucibleRenderer());
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.FOUNDRY_MOLD.get(), FoundryMoldRenderer::new);
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.FOUNDRY_CHANNEL.get(), context -> new FoundryChannelRenderer());
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.FOUNDRY_OUTLET.get(), context -> new FoundryOutletRenderer());
         event.registerBlockEntityRenderer(HbmRBMKBlocks.RBMK_CONTROL_BE.get(), RBMKControlRodRenderer::new);
     }
 
@@ -141,9 +163,11 @@ public final class HbmClientEvents {
         event.register(HbmMenuTypes.MACHINE_CENTRIFUGE.get(), CentrifugeScreen::new);
         event.register(HbmMenuTypes.MACHINE_GASCENT.get(), GasCentrifugeScreen::new);
         event.register(HbmMenuTypes.MACHINE_SOLDERING_STATION.get(), SolderingStationScreen::new);
+        event.register(HbmMenuTypes.MACHINE_ARC_WELDER.get(), ArcWelderScreen::new);
         event.register(HbmMenuTypes.OIL_DRILL.get(), OilDrillScreen::new);
         event.register(HbmMenuTypes.MACHINE_REFINERY.get(), RefineryScreen::new);
         event.register(HbmMenuTypes.MACHINE_FLARE.get(), GasFlareScreen::new);
+        event.register(HbmMenuTypes.MACHINE_CRUCIBLE.get(), CrucibleScreen::new);
         event.register(HbmMenuTypes.HEATER_FIREBOX.get(), FireboxScreen::firebox);
         event.register(HbmMenuTypes.HEATER_OVEN.get(), FireboxScreen::oven);
         event.register(HbmMenuTypes.HEATER_OILBURNER.get(), OilburnerScreen::new);
@@ -191,7 +215,29 @@ public final class HbmClientEvents {
             (stack, layer) -> layer == 1 ? FastColor.ARGB32.color(Math.round(HotItem.getHeat(stack) * 255.0F), 0xFFFFFF) : 0xFFFFFFFF,
             HbmItems.INGOT_STEEL_DUSTED, HbmItems.INGOT_CHAINSTEEL, HbmItems.INGOT_METEORITE, HbmItems.INGOT_METEORITE_FORGED, HbmItems.BLADE_METEORITE
         );
+        event.register(ScrapsItem::color, HbmItems.SCRAPS);
         event.register(FluidColors::containerColor, HbmItems.CANISTER_GENERIC, HbmItems.GAS_CANISTER);
+    }
+
+    public static void onRecipesUpdated(RecipesUpdatedEvent event) {
+        FoundryRecipes.forget(event.getRecipeManager());
+    }
+
+    /** With advanced tooltips, items tell what a crucible makes of them. */
+    public static void addSmeltingTooltip(ItemTooltipEvent event) {
+        Level level = Minecraft.getInstance().level;
+        if (!event.getFlags().isAdvanced() || level == null || event.getItemStack().getItem() instanceof ScrapsItem) {
+            return;
+        }
+        List<Metal> metals = FoundryRecipes.smelt(level, event.getItemStack());
+        if (!metals.isEmpty()) {
+            event.getToolTip().add(Component.translatable("tooltip.hbm.smelts_into").withStyle(ChatFormatting.GOLD));
+            for (Metal metal : metals) {
+                event.getToolTip().add(Component.literal(" ")
+                    .append(new Metal(metal.material(), metal.amount() * event.getItemStack().getCount()).describe(event.getFlags().hasShiftDown()))
+                    .withStyle(ChatFormatting.YELLOW));
+            }
+        }
     }
 
     public static void onClientLogout(ClientPlayerNetworkEvent.LoggingOut event) {

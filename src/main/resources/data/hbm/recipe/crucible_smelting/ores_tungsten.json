@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:ores/tungsten"
+  },
+  "results": [
+    {
+      "material": "hbm:tungsten",
+      "amount": 144
+    },
+    {
+      "material": "hbm:stone",
+      "amount": 162
+    }
+  ]
+}

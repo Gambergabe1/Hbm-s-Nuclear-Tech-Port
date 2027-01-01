@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:billets/polonium"
+  },
+  "results": [
+    {
+      "material": "hbm:polonium",
+      "amount": 48
+    }
+  ]
+}

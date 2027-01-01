@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:fins_flat"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 432
+    }
+  ]
+}

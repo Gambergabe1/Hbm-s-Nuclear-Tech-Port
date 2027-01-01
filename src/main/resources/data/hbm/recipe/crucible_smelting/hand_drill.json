@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:hand_drill"
+  },
+  "results": [
+    {
+      "material": "hbm:dura_steel",
+      "amount": 72
+    },
+    {
+      "material": "hbm:carbon",
+      "amount": 6
+    }
+  ]
+}

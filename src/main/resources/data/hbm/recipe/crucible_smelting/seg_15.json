@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:seg_15"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 360
+    },
+    {
+      "material": "hbm:titanium",
+      "amount": 144
+    }
+  ]
+}

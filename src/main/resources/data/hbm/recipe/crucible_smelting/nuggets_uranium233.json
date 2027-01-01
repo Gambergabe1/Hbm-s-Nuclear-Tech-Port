@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:nuggets/uranium233"
+  },
+  "results": [
+    {
+      "material": "hbm:uranium233",
+      "amount": 8
+    }
+  ]
+}

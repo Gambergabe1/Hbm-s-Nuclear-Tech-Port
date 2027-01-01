@@ -1,0 +1,24 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:drillbit_dnt_diamond"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 589824
+    },
+    {
+      "material": "hbm:carbon",
+      "amount": 294912
+    },
+    {
+      "material": "hbm:dineutronium",
+      "amount": 2304
+    },
+    {
+      "material": "hbm:ghiorsium336",
+      "amount": 1728
+    }
+  ]
+}

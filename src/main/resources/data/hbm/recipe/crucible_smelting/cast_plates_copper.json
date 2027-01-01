@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:cast_plates/copper"
+  },
+  "results": [
+    {
+      "material": "hbm:copper",
+      "amount": 216
+    }
+  ]
+}

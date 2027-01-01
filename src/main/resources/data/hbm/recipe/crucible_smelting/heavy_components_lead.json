@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:heavy_components/lead"
+  },
+  "results": [
+    {
+      "material": "hbm:lead",
+      "amount": 55296
+    }
+  ]
+}

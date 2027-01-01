@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_stamp"
+  },
+  "material": "hbm:iron",
+  "result": {
+    "id": "hbm:stamp_iron_flat",
+    "count": 1
+  }
+}

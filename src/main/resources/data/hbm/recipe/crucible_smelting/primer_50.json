@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:primer_50"
+  },
+  "results": [
+    {
+      "material": "hbm:redstone",
+      "amount": 72
+    },
+    {
+      "material": "hbm:aluminium",
+      "amount": 72
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:casing_44"
+  },
+  "results": [
+    {
+      "material": "hbm:copper",
+      "amount": 72
+    }
+  ]
+}

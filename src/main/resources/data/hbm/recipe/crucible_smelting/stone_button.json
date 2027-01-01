@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "minecraft:stone_button"
+  },
+  "results": [
+    {
+      "material": "hbm:stone",
+      "amount": 648
+    }
+  ]
+}

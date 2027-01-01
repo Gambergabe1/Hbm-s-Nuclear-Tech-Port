@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:billets/gold198"
+  },
+  "results": [
+    {
+      "material": "hbm:gold198",
+      "amount": 48
+    }
+  ]
+}

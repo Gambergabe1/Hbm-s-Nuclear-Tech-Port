@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_plate_cast"
+  },
+  "material": "hbm:tungsten",
+  "result": {
+    "id": "hbm:plate_cast_tungsten",
+    "count": 1
+  }
+}

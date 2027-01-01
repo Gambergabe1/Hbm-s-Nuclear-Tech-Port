@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:dusts/zirconium"
+  },
+  "results": [
+    {
+      "material": "hbm:zirconium",
+      "amount": 72
+    }
+  ]
+}

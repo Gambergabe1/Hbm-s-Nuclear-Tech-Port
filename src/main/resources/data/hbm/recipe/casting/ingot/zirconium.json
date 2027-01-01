@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingot"
+  },
+  "material": "hbm:zirconium",
+  "result": {
+    "id": "hbm:ingot_zirconium",
+    "count": 1
+  }
+}

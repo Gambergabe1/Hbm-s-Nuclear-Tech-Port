@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:crystals/plutonium"
+  },
+  "results": [
+    {
+      "material": "hbm:plutonium",
+      "amount": 72
+    }
+  ]
+}

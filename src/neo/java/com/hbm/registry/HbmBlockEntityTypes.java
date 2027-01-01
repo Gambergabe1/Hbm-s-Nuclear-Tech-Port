@@ -1,5 +1,10 @@
 package com.hbm.registry;
 
+import com.hbm.blockentity.ArcWelderBlockEntity;
+import com.hbm.blockentity.foundry.CrucibleBlockEntity;
+import com.hbm.blockentity.foundry.FoundryChannelBlockEntity;
+import com.hbm.blockentity.foundry.FoundryMoldBlockEntity;
+import com.hbm.blockentity.foundry.FoundryOutletBlockEntity;
 import com.hbm.blockentity.BoilerBlockEntity;
 import com.hbm.blockentity.CatalyticCrackerBlockEntity;
 import com.hbm.blockentity.ElectricBoilerBlockEntity;
@@ -160,6 +165,8 @@ public final class HbmBlockEntityTypes {
             "machine_gascent",
             () -> BlockEntityType.Builder.of(GasCentrifugeBlockEntity::new, HbmBlocks.MACHINE_GASCENT.get()).build(null)
         );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ArcWelderBlockEntity>> MACHINE_ARC_WELDER =
+        BLOCK_ENTITY_TYPES.register("machine_arc_welder", () -> BlockEntityType.Builder.of(ArcWelderBlockEntity::new, HbmBlocks.MACHINE_ARC_WELDER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolderingStationBlockEntity>> MACHINE_SOLDERING_STATION =
         BLOCK_ENTITY_TYPES.register(
             "machine_soldering_station",
@@ -200,6 +207,14 @@ public final class HbmBlockEntityTypes {
             "machine_flare",
             () -> BlockEntityType.Builder.of(GasFlareBlockEntity::new, HbmBlocks.MACHINE_FLARE.get()).build(null)
         );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrucibleBlockEntity>> MACHINE_CRUCIBLE =
+        BLOCK_ENTITY_TYPES.register("machine_crucible", () -> BlockEntityType.Builder.of(CrucibleBlockEntity::new, HbmBlocks.MACHINE_CRUCIBLE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FoundryMoldBlockEntity>> FOUNDRY_MOLD =
+        BLOCK_ENTITY_TYPES.register("foundry_mold", () -> BlockEntityType.Builder.of(FoundryMoldBlockEntity::new, HbmBlocks.FOUNDRY_MOLD.get(), HbmBlocks.FOUNDRY_BASIN.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FoundryChannelBlockEntity>> FOUNDRY_CHANNEL =
+        BLOCK_ENTITY_TYPES.register("foundry_channel", () -> BlockEntityType.Builder.of(FoundryChannelBlockEntity::new, HbmBlocks.FOUNDRY_CHANNEL.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FoundryOutletBlockEntity>> FOUNDRY_OUTLET =
+        BLOCK_ENTITY_TYPES.register("foundry_outlet", () -> BlockEntityType.Builder.of(FoundryOutletBlockEntity::new, HbmBlocks.FOUNDRY_OUTLET.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FireboxBlockEntity>> HEATER_FIREBOX =
         BLOCK_ENTITY_TYPES.register("heater_firebox", () -> BlockEntityType.Builder.of(FireboxBlockEntity::new, HbmBlocks.HEATER_FIREBOX.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HeatingOvenBlockEntity>> HEATER_OVEN =

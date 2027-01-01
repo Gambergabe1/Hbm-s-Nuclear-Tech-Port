@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:dense_wires/neodymium"
+  },
+  "results": [
+    {
+      "material": "hbm:neodymium",
+      "amount": 72
+    }
+  ]
+}

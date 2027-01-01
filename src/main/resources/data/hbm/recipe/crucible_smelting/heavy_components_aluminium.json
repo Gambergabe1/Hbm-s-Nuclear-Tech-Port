@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:heavy_components/aluminium"
+  },
+  "results": [
+    {
+      "material": "hbm:aluminium",
+      "amount": 55296
+    }
+  ]
+}

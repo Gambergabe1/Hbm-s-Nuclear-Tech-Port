@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:ingots/starmetal"
+  },
+  "results": [
+    {
+      "material": "hbm:starmetal",
+      "amount": 72
+    }
+  ]
+}

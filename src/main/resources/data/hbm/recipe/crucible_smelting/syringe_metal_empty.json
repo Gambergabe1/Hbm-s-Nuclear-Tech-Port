@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:syringe_metal_empty"
+  },
+  "results": [
+    {
+      "material": "hbm:iron",
+      "amount": 12
+    },
+    {
+      "material": "hbm:steel",
+      "amount": 4
+    },
+    {
+      "material": "hbm:lead",
+      "amount": 1
+    }
+  ]
+}

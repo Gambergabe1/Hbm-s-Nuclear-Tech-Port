@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:storage_blocks/boron"
+  },
+  "results": [
+    {
+      "material": "hbm:boron",
+      "amount": 648
+    }
+  ]
+}

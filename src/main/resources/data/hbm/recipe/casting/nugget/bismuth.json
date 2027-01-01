@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_nugget"
+  },
+  "material": "hbm:bismuth",
+  "result": {
+    "id": "hbm:nugget_bismuth",
+    "count": 1
+  }
+}

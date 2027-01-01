@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_nugget"
+  },
+  "material": "hbm:iron",
+  "result": {
+    "id": "minecraft:iron_nugget",
+    "count": 1
+  }
+}

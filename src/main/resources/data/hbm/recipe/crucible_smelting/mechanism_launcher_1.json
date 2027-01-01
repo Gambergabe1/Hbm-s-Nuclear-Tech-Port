@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:mechanism_launcher_1"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 216
+    },
+    {
+      "material": "hbm:titanium",
+      "amount": 216
+    },
+    {
+      "material": "hbm:mingrade",
+      "amount": 72
+    }
+  ]
+}

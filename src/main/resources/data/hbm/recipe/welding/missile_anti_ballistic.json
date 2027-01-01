@@ -1,0 +1,23 @@
+{
+  "type": "hbm:welding",
+  "ingredients": [
+    {
+      "tag": "hbm:ingots/any_highexplosive",
+      "count": 3
+    },
+    {
+      "item": "hbm:missile_assembly",
+      "count": 1
+    },
+    {
+      "item": "hbm:thruster_small",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:missile_anti_ballistic",
+    "count": 1
+  },
+  "duration": 100,
+  "power": 5000
+}

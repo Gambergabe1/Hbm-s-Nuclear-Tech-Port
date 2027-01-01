@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_wires_dense"
+  },
+  "material": "hbm:schrabidium",
+  "result": {
+    "id": "hbm:wire_dense_schrabidium",
+    "count": 9
+  }
+}

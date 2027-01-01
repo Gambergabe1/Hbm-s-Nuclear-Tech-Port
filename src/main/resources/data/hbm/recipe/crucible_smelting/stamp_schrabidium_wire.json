@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:stamp_schrabidium_wire"
+  },
+  "results": [
+    {
+      "material": "hbm:schrabidium",
+      "amount": 216
+    }
+  ]
+}

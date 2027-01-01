@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingots"
+  },
+  "material": "hbm:radium226",
+  "result": {
+    "id": "hbm:ingot_ra226",
+    "count": 9
+  }
+}

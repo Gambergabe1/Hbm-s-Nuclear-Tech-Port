@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingot"
+  },
+  "material": "hbm:tungsten",
+  "result": {
+    "id": "hbm:ingot_tungsten",
+    "count": 1
+  }
+}

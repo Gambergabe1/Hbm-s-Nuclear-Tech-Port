@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:storage_blocks/lead"
+  },
+  "results": [
+    {
+      "material": "hbm:lead",
+      "amount": 648
+    }
+  ]
+}

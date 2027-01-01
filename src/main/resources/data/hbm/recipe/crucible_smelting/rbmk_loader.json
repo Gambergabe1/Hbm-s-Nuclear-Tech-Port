@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:rbmk_loader"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 720
+    },
+    {
+      "material": "hbm:copper",
+      "amount": 288
+    },
+    {
+      "material": "hbm:titanium",
+      "amount": 144
+    }
+  ]
+}

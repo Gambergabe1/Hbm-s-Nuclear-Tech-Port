@@ -2,10 +2,12 @@ package com.hbm.client.screen;
 
 import com.hbm.HbmNuclearTech;
 import com.hbm.item.machine.ChemistryTemplateItem;
+import com.hbm.item.machine.CrucibleTemplateItem;
 import com.hbm.machine.PressRecipeRegistry;
 import com.hbm.network.payload.TemplatePayload;
 import com.hbm.recipe.AssemblerRecipe;
 import com.hbm.recipe.ChemistryRecipe;
+import com.hbm.recipe.CrucibleAlloyingRecipe;
 import com.hbm.registry.HbmRecipeSerializers;
 
 import net.minecraft.client.Minecraft;
@@ -30,7 +32,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 
-/** Catalogue of press stamps, assembly templates and chemistry templates. */
+/** Catalogue of press stamps and of the templates for assemblers, chemical plants and crucibles. */
 public final class TemplateFolderScreen extends Screen {
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "textures/gui/gui_planner.png");
     private static final int WIDTH = 176;
@@ -78,6 +80,10 @@ public final class TemplateFolderScreen extends Screen {
             .sorted(Comparator.comparing(RecipeHolder::id))
             .map(this::chemistryEntry)
             .forEach(entries::add);
+        minecraft.level.getRecipeManager().getAllRecipesFor(HbmRecipeSerializers.CRUCIBLE_ALLOYING_TYPE.get()).stream()
+            .sorted(Comparator.comparing(RecipeHolder::id))
+            .map(TemplateFolderScreen::crucibleEntry)
+            .forEach(entries::add);
 
         String previous = search == null ? "" : search.getValue();
         search = new EditBox(font, left + 61, top + 213, 48, 12, Component.translatable("itemGroup.search"));
@@ -112,6 +118,11 @@ public final class TemplateFolderScreen extends Screen {
             minecraft.getResourceManager().getResource(texture).isPresent() ? texture : null,
             new TemplatePayload(holder.id(), false)
         );
+    }
+
+    private static Entry crucibleEntry(RecipeHolder<CrucibleAlloyingRecipe> holder) {
+        String product = holder.value().results().getFirst().material().value().name().getString();
+        return new Entry(CrucibleTemplateItem.getProcessName(holder.id(), product), holder.value().iconStack(), null, new TemplatePayload(holder.id(), false));
     }
 
     private void filter() {

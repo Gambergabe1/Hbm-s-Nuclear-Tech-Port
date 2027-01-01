@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingot"
+  },
+  "material": "hbm:uranium238",
+  "result": {
+    "id": "hbm:ingot_u238",
+    "count": 1
+  }
+}

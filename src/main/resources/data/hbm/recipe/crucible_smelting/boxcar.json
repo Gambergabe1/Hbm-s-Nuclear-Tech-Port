@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:boxcar"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 2304
+    }
+  ]
+}

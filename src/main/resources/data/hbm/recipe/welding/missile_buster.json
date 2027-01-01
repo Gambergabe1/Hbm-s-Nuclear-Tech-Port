@@ -1,0 +1,23 @@
+{
+  "type": "hbm:welding",
+  "ingredients": [
+    {
+      "item": "hbm:warhead_buster_small",
+      "count": 1
+    },
+    {
+      "item": "hbm:fuel_tank_small",
+      "count": 1
+    },
+    {
+      "item": "hbm:thruster_small",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:missile_buster",
+    "count": 1
+  },
+  "duration": 100,
+  "power": 5000
+}

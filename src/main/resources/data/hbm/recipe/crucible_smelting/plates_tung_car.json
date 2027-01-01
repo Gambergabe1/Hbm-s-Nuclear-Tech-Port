@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:plates/tung_car"
+  },
+  "results": [
+    {
+      "material": "hbm:tung_car",
+      "amount": 72
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_blades"
+  },
+  "material": "hbm:titanium",
+  "result": {
+    "id": "hbm:blades_titanium",
+    "count": 1
+  }
+}

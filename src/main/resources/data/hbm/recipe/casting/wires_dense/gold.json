@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_wires_dense"
+  },
+  "material": "hbm:gold",
+  "result": {
+    "id": "hbm:wire_dense_gold",
+    "count": 9
+  }
+}

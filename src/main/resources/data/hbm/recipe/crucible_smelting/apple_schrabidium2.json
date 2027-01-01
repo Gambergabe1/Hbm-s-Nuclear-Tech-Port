@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:apple_schrabidium2"
+  },
+  "results": [
+    {
+      "material": "hbm:schrabidium",
+      "amount": 5184
+    }
+  ]
+}

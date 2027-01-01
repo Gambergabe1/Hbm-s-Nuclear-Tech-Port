@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:ladder_copper"
+  },
+  "results": [
+    {
+      "material": "hbm:copper",
+      "amount": 9
+    }
+  ]
+}

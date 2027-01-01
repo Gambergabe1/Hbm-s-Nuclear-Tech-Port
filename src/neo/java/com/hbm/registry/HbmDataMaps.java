@@ -13,6 +13,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
+import org.jetbrains.annotations.Nullable;
 
 public final class HbmDataMaps {
     private static final Codec<Integer> TICKS = ExtraCodecs.POSITIVE_INT;
@@ -45,6 +46,25 @@ public final class HbmDataMaps {
         .synced(ENERGY, true)
         .build();
 
+    /**
+     * What makes an item a mold.
+     *
+     * @param capacity how much metal it takes
+     * @param large    whether it goes into the full size basin instead of the shallow one
+     */
+    public record Mold(int capacity, boolean large) {
+        private static final Codec<Mold> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            ExtraCodecs.POSITIVE_INT.fieldOf("capacity").forGetter(Mold::capacity),
+            Codec.BOOL.optionalFieldOf("large", false).forGetter(Mold::large)
+        ).apply(instance, Mold::new));
+    }
+
+    /** {@code data/hbm/data_maps/item/molds.json}. */
+    public static final DataMapType<Item, Mold> MOLDS = DataMapType
+        .builder(ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "molds"), Registries.ITEM, Mold.CODEC)
+        .synced(Mold.CODEC, true)
+        .build();
+
     private HbmDataMaps() {
     }
 
@@ -52,6 +72,7 @@ public final class HbmDataMaps {
         event.register(BLAST_FURNACE_FUELS);
         event.register(FLARE_FUELS);
         event.register(FIREBOX_FUELS);
+        event.register(MOLDS);
     }
 
     public static int flareFuel(FluidStack fluid) {
@@ -67,6 +88,12 @@ public final class HbmDataMaps {
     /** How long an item burns in a firebox, in ticks. */
     public static int fireboxBurnTime(ItemStack stack) {
         return stack.isEmpty() ? 0 : (int) (stack.getBurnTime(null) * fireboxFuel(stack).time());
+    }
+
+    /** Null if the item is not a mold. */
+    @Nullable
+    public static Mold mold(ItemStack stack) {
+        return stack.getItemHolder().getData(MOLDS);
     }
 
     public static int blastFurnaceFuel(ItemStack stack) {

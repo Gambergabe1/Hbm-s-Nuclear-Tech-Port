@@ -1,5 +1,7 @@
 package com.hbm.registry;
 
+import com.hbm.menu.ArcWelderMenu;
+import com.hbm.menu.CrucibleMenu;
 import com.hbm.menu.BoilerMenu;
 import com.hbm.menu.GasFlareMenu;
 import com.hbm.menu.heater.FireboxMenu;
@@ -79,6 +81,8 @@ public final class HbmMenuTypes {
         MENU_TYPES.register("machine_centrifuge", () -> new MenuType<>(CentrifugeMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<GasCentrifugeMenu>> MACHINE_GASCENT =
         MENU_TYPES.register("machine_gascent", () -> new MenuType<>(GasCentrifugeMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<ArcWelderMenu>> MACHINE_ARC_WELDER =
+        MENU_TYPES.register("machine_arc_welder", () -> new MenuType<>(ArcWelderMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<SolderingStationMenu>> MACHINE_SOLDERING_STATION =
         MENU_TYPES.register("machine_soldering_station", () -> new MenuType<>(SolderingStationMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<OilDrillMenu>> OIL_DRILL =
@@ -87,6 +91,8 @@ public final class HbmMenuTypes {
         MENU_TYPES.register("machine_refinery", () -> new MenuType<>(RefineryMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<GasFlareMenu>> MACHINE_FLARE =
         MENU_TYPES.register("machine_flare", () -> new MenuType<>(GasFlareMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<CrucibleMenu>> MACHINE_CRUCIBLE =
+        MENU_TYPES.register("machine_crucible", () -> IMenuTypeExtension.create(CrucibleMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<FireboxMenu>> HEATER_FIREBOX =
         MENU_TYPES.register("heater_firebox", () -> new MenuType<>(FireboxMenu::firebox, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<FireboxMenu>> HEATER_OVEN =

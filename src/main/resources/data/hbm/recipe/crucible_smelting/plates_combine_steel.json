@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:plates/combine_steel"
+  },
+  "results": [
+    {
+      "material": "hbm:combine_steel",
+      "amount": 72
+    }
+  ]
+}

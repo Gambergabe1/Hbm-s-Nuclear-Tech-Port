@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:press_preheater"
+  },
+  "results": [
+    {
+      "material": "hbm:iron",
+      "amount": 648
+    }
+  ]
+}

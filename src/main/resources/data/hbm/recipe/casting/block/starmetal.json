@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_block"
+  },
+  "material": "hbm:starmetal",
+  "result": {
+    "id": "hbm:block_starmetal",
+    "count": 1
+  }
+}

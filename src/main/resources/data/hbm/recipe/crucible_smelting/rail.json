@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "minecraft:rail"
+  },
+  "results": [
+    {
+      "material": "hbm:iron",
+      "amount": 27
+    },
+    {
+      "material": "hbm:carbon",
+      "amount": 3
+    }
+  ]
+}

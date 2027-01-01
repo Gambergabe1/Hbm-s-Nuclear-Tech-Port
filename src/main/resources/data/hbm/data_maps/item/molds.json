@@ -1,0 +1,82 @@
+{
+  "values": {
+    "hbm:mold_nugget": {
+      "capacity": 8
+    },
+    "hbm:mold_billet": {
+      "capacity": 48
+    },
+    "hbm:mold_ingot": {
+      "capacity": 72
+    },
+    "hbm:mold_plate": {
+      "capacity": 72
+    },
+    "hbm:mold_wire": {
+      "capacity": 9
+    },
+    "hbm:mold_plate_cast": {
+      "capacity": 216
+    },
+    "hbm:mold_wire_dense": {
+      "capacity": 72
+    },
+    "hbm:mold_blade": {
+      "capacity": 216
+    },
+    "hbm:mold_blades": {
+      "capacity": 360
+    },
+    "hbm:mold_stamp": {
+      "capacity": 216
+    },
+    "hbm:mold_shell": {
+      "capacity": 288
+    },
+    "hbm:mold_pipe": {
+      "capacity": 216
+    },
+    "hbm:mold_bolt": {
+      "capacity": 9
+    },
+    "hbm:mold_ingots": {
+      "capacity": 648,
+      "large": true
+    },
+    "hbm:mold_plates": {
+      "capacity": 648,
+      "large": true
+    },
+    "hbm:mold_wires": {
+      "capacity": 144,
+      "large": true
+    },
+    "hbm:mold_wires_dense": {
+      "capacity": 648,
+      "large": true
+    },
+    "hbm:mold_block": {
+      "capacity": 648,
+      "large": true
+    },
+    "hbm:mold_pipes": {
+      "capacity": 1944,
+      "large": true
+    },
+    "hbm:mold_c357": {
+      "capacity": 72
+    },
+    "hbm:mold_c44": {
+      "capacity": 72
+    },
+    "hbm:mold_c9": {
+      "capacity": 72
+    },
+    "hbm:mold_c50": {
+      "capacity": 72
+    },
+    "hbm:mold_cbuckshot": {
+      "capacity": 72
+    }
+  }
+}

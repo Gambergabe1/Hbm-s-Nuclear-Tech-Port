@@ -3,10 +3,12 @@ package com.hbm.network.payload;
 import com.hbm.HbmNuclearTech;
 import com.hbm.item.machine.AssemblyTemplateItem;
 import com.hbm.item.machine.ChemistryTemplateItem;
+import com.hbm.item.machine.CrucibleTemplateItem;
 import com.hbm.item.machine.TemplateFolderItem;
 import com.hbm.machine.PressRecipeRegistry;
 import com.hbm.recipe.AssemblerRecipe;
 import com.hbm.recipe.ChemistryRecipe;
+import com.hbm.recipe.CrucibleAlloyingRecipe;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -29,7 +31,7 @@ import java.util.function.Predicate;
 /**
  * A pick from the template folder.
  *
- * @param id the assembler or chemistry recipe, or the stamp item if {@code stamp} is set
+ * @param id the assembler, chemistry or crucible recipe, or the stamp item if {@code stamp} is set
  */
 public record TemplatePayload(ResourceLocation id, boolean stamp) implements CustomPacketPayload {
     public static final Type<TemplatePayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "template"));
@@ -59,6 +61,8 @@ public record TemplatePayload(ResourceLocation id, boolean stamp) implements Cus
                 giveTemplate(player, AssemblyTemplateItem.create(payload.id));
             } else if (recipe instanceof ChemistryRecipe) {
                 giveTemplate(player, ChemistryTemplateItem.create(payload.id));
+            } else if (recipe instanceof CrucibleAlloyingRecipe) {
+                giveTemplate(player, CrucibleTemplateItem.create(payload.id));
             }
         });
     }

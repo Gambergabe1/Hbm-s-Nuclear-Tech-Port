@@ -1,0 +1,9 @@
+{
+  "name": {
+    "translate": "hbmmat.meteor"
+  },
+  "light_color": "#474747",
+  "dark_color": "#474747",
+  "molten_color": "#FFAAAA",
+  "castable": false
+}

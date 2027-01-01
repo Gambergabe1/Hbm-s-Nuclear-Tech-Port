@@ -1,0 +1,24 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:fluid_tank_lead_full"
+  },
+  "results": [
+    {
+      "material": "hbm:lead",
+      "amount": 216
+    },
+    {
+      "material": "hbm:uranium238",
+      "amount": 48
+    },
+    {
+      "material": "hbm:aluminium",
+      "amount": 27
+    },
+    {
+      "material": "hbm:iron",
+      "amount": 9
+    }
+  ]
+}

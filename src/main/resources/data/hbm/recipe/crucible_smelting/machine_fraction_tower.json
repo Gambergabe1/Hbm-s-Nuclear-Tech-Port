@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:machine_fraction_tower"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 864
+    }
+  ]
+}

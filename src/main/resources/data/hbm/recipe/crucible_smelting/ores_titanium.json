@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:ores/titanium"
+  },
+  "results": [
+    {
+      "material": "hbm:titanium",
+      "amount": 144
+    },
+    {
+      "material": "hbm:iron",
+      "amount": 24
+    },
+    {
+      "material": "hbm:stone",
+      "amount": 162
+    }
+  ]
+}

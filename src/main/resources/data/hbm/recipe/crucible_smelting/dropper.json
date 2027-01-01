@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "minecraft:dropper"
+  },
+  "results": [
+    {
+      "material": "hbm:stone",
+      "amount": 4536
+    },
+    {
+      "material": "hbm:redstone",
+      "amount": 72
+    }
+  ]
+}

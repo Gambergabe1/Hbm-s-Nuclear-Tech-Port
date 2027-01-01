@@ -1,0 +1,21 @@
+{
+  "type": "hbm:crucible_alloying",
+  "ingredients": [
+    {
+      "material": "hbm:steel",
+      "amount": 64
+    },
+    {
+      "material": "hbm:cadmium",
+      "amount": 8
+    }
+  ],
+  "results": [
+    {
+      "material": "hbm:cd_alloy",
+      "amount": 72
+    }
+  ],
+  "interval": 9,
+  "icon": "hbm:ingot_cdalloy"
+}

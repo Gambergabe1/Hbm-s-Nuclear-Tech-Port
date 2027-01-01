@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:nuggets/neptunium"
+  },
+  "results": [
+    {
+      "material": "hbm:neptunium",
+      "amount": 8
+    }
+  ]
+}

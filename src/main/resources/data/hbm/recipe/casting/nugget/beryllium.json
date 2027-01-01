@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_nugget"
+  },
+  "material": "hbm:beryllium",
+  "result": {
+    "id": "hbm:nugget_beryllium",
+    "count": 1
+  }
+}

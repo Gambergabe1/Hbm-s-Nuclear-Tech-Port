@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_billet"
+  },
+  "material": "hbm:zirconium",
+  "result": {
+    "id": "hbm:billet_zirconium",
+    "count": 1
+  }
+}

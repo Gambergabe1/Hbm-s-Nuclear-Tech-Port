@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_block"
+  },
+  "material": "hbm:tantalium",
+  "result": {
+    "id": "hbm:block_tantalium",
+    "count": 1
+  }
+}

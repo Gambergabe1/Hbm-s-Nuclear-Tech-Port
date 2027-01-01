@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_block"
+  },
+  "material": "hbm:slag",
+  "result": {
+    "id": "hbm:block_slag",
+    "count": 1
+  }
+}

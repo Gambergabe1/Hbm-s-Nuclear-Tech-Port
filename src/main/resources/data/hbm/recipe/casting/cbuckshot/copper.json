@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_cbuckshot"
+  },
+  "material": "hbm:copper",
+  "result": {
+    "id": "hbm:casing_buckshot",
+    "count": 1
+  }
+}

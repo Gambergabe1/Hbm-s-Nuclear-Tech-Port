@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:coil_copper_torus"
+  },
+  "results": [
+    {
+      "material": "hbm:iron",
+      "amount": 144
+    },
+    {
+      "material": "hbm:mingrade",
+      "amount": 144
+    }
+  ]
+}

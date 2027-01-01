@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:dusts/tc_alloy"
+  },
+  "results": [
+    {
+      "material": "hbm:tc_alloy",
+      "amount": 72
+    }
+  ]
+}

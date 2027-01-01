@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:drill_titanium"
+  },
+  "results": [
+    {
+      "material": "hbm:titanium",
+      "amount": 432
+    },
+    {
+      "material": "hbm:dura_steel",
+      "amount": 144
+    },
+    {
+      "material": "hbm:steel",
+      "amount": 144
+    }
+  ]
+}

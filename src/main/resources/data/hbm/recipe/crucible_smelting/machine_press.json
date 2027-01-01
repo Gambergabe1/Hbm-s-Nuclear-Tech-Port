@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:machine_press"
+  },
+  "results": [
+    {
+      "material": "hbm:iron",
+      "amount": 1152
+    },
+    {
+      "material": "hbm:stone",
+      "amount": 864
+    },
+    {
+      "material": "hbm:redstone",
+      "amount": 72
+    }
+  ]
+}

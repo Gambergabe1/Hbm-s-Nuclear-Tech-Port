@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:tiny_dusts/meteor"
+  },
+  "results": [
+    {
+      "material": "hbm:meteor",
+      "amount": 8
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:pellet_canister"
+  },
+  "results": [
+    {
+      "material": "hbm:iron",
+      "amount": 108
+    }
+  ]
+}

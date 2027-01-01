@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_nugget"
+  },
+  "material": "hbm:solinium",
+  "result": {
+    "id": "hbm:nugget_solinium",
+    "count": 1
+  }
+}

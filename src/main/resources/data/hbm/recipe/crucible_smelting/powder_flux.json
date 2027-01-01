@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:powder_flux"
+  },
+  "results": [
+    {
+      "material": "hbm:flux",
+      "amount": 72
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingots"
+  },
+  "material": "hbm:schrabidium",
+  "result": {
+    "id": "hbm:ingot_schrabidium",
+    "count": 9
+  }
+}

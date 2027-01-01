@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:ingots/silicon"
+  },
+  "results": [
+    {
+      "material": "hbm:silicon",
+      "amount": 72
+    }
+  ]
+}

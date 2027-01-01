@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_plates"
+  },
+  "material": "hbm:titanium",
+  "result": {
+    "id": "hbm:plate_titanium",
+    "count": 9
+  }
+}

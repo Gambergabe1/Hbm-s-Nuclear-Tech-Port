@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:billets/technetium99"
+  },
+  "results": [
+    {
+      "material": "hbm:technetium99",
+      "amount": 48
+    }
+  ]
+}

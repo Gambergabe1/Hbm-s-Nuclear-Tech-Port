@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:heavy_components/cd_alloy"
+  },
+  "results": [
+    {
+      "material": "hbm:cd_alloy",
+      "amount": 55296
+    }
+  ]
+}

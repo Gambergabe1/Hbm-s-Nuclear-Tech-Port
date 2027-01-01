@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingot"
+  },
+  "material": "hbm:cadmium",
+  "result": {
+    "id": "hbm:ingot_cadmium",
+    "count": 1
+  }
+}

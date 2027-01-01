@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:ingots/uranium"
+  },
+  "results": [
+    {
+      "material": "hbm:uranium",
+      "amount": 72
+    }
+  ]
+}

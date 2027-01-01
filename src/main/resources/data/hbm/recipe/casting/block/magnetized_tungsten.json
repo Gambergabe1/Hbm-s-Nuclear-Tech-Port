@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_block"
+  },
+  "material": "hbm:magnetized_tungsten",
+  "result": {
+    "id": "hbm:block_magnetized_tungsten",
+    "count": 1
+  }
+}

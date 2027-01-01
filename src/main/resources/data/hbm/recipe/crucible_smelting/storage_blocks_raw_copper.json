@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:storage_blocks/raw_copper"
+  },
+  "results": [
+    {
+      "material": "hbm:copper",
+      "amount": 1296
+    }
+  ]
+}

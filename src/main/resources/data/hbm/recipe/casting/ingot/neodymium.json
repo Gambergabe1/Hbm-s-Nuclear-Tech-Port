@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingot"
+  },
+  "material": "hbm:neodymium",
+  "result": {
+    "id": "hbm:ingot_neodymium",
+    "count": 1
+  }
+}

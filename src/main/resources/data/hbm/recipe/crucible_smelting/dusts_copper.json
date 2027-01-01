@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:dusts/copper"
+  },
+  "results": [
+    {
+      "material": "hbm:copper",
+      "amount": 72
+    }
+  ]
+}

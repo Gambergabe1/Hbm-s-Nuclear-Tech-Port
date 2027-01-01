@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:dusts/quartz"
+  },
+  "results": [
+    {
+      "material": "hbm:silicon",
+      "amount": 24
+    }
+  ]
+}

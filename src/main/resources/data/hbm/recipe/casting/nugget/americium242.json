@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_nugget"
+  },
+  "material": "hbm:americium242",
+  "result": {
+    "id": "hbm:nugget_am242",
+    "count": 1
+  }
+}

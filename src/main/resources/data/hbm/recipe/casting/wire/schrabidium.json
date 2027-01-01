@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_wire"
+  },
+  "material": "hbm:schrabidium",
+  "result": {
+    "id": "hbm:wire_schrabidium",
+    "count": 1
+  }
+}

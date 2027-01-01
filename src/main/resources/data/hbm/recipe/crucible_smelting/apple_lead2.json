@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:apple_lead2"
+  },
+  "results": [
+    {
+      "material": "hbm:lead",
+      "amount": 5184
+    }
+  ]
+}

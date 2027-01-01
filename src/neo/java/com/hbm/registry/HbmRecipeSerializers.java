@@ -6,8 +6,11 @@ import com.hbm.recipe.AlloyRecipe;
 import com.hbm.recipe.AnvilConstructionRecipe;
 import com.hbm.recipe.AnvilSmithingRecipe;
 import com.hbm.recipe.AssemblerRecipe;
+import com.hbm.recipe.CastingRecipe;
 import com.hbm.recipe.CentrifugeRecipe;
 import com.hbm.recipe.ChemistryRecipe;
+import com.hbm.recipe.CrucibleAlloyingRecipe;
+import com.hbm.recipe.CrucibleSmeltingRecipe;
 import com.hbm.recipe.GasCentrifugeRecipe;
 import com.hbm.recipe.HeatExchangeRecipe;
 import com.hbm.recipe.SolderingRecipe;
@@ -15,6 +18,7 @@ import com.hbm.HbmNuclearTech;
 import com.hbm.recipe.PressRecipe;
 import com.hbm.recipe.RBMKPelletRecipe;
 import com.hbm.recipe.ShredderRecipe;
+import com.hbm.recipe.WeldingRecipe;
 
 import net.minecraft.core.registries.Registries;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -130,6 +134,34 @@ public final class HbmRecipeSerializers {
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, AnvilSmithingRecipe.Serializer> ANVIL_SMITHING_SERIALIZER =
         RECIPE_SERIALIZERS.register("anvil_smithing", AnvilSmithingRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<CrucibleSmeltingRecipe>> CRUCIBLE_SMELTING_TYPE =
+        RECIPE_TYPES.register("crucible_smelting", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "crucible_smelting")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, CrucibleSmeltingRecipe.Serializer> CRUCIBLE_SMELTING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("crucible_smelting", CrucibleSmeltingRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<CrucibleAlloyingRecipe>> CRUCIBLE_ALLOYING_TYPE =
+        RECIPE_TYPES.register("crucible_alloying", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "crucible_alloying")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, CrucibleAlloyingRecipe.Serializer> CRUCIBLE_ALLOYING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("crucible_alloying", CrucibleAlloyingRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<CastingRecipe>> CASTING_TYPE =
+        RECIPE_TYPES.register("casting", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "casting")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, CastingRecipe.Serializer> CASTING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("casting", CastingRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<WeldingRecipe>> WELDING_TYPE =
+        RECIPE_TYPES.register("welding", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "welding")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, WeldingRecipe.Serializer> WELDING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("welding", WeldingRecipe.Serializer::new);
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<RBMKPelletRecipe>> RBMK_PELLET_SERIALIZER =
         RECIPE_SERIALIZERS.register("rbmk_pellets", () -> new net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<>(RBMKPelletRecipe::new));

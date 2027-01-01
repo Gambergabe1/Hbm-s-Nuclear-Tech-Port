@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "minecraft:powered_rail"
+  },
+  "results": [
+    {
+      "material": "hbm:gold",
+      "amount": 72
+    },
+    {
+      "material": "hbm:redstone",
+      "amount": 12
+    },
+    {
+      "material": "hbm:carbon",
+      "amount": 3
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_nugget"
+  },
+  "material": "hbm:schrabidium",
+  "result": {
+    "id": "hbm:nugget_schrabidium",
+    "count": 1
+  }
+}

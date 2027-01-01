@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_nugget"
+  },
+  "material": "hbm:thorium",
+  "result": {
+    "id": "hbm:nugget_th232",
+    "count": 1
+  }
+}

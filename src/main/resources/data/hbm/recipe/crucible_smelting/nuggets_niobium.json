@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:nuggets/niobium"
+  },
+  "results": [
+    {
+      "material": "hbm:niobium",
+      "amount": 8
+    }
+  ]
+}

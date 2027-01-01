@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_billet"
+  },
+  "material": "hbm:plutonium241",
+  "result": {
+    "id": "hbm:billet_pu241",
+    "count": 1
+  }
+}

@@ -7,6 +7,10 @@ import com.hbm.block.CatalyticCrackerBlock;
 import com.hbm.block.FractionSpacerBlock;
 import com.hbm.block.FractionTowerBlock;
 import com.hbm.block.GasFlareBlock;
+import com.hbm.block.foundry.CrucibleBlock;
+import com.hbm.block.foundry.FoundryChannelBlock;
+import com.hbm.block.foundry.FoundryMoldBlock;
+import com.hbm.block.foundry.FoundryOutletBlock;
 import com.hbm.block.heater.FireboxBlock;
 import com.hbm.block.heater.HeatingOvenBlock;
 import com.hbm.block.heater.ElectricHeaterBlock;
@@ -20,6 +24,7 @@ import com.hbm.block.GrateBlock;
 import com.hbm.block.BlastFurnaceExtensionBlock;
 import com.hbm.block.BlastFurnaceBlock;
 import com.hbm.block.AnvilBlock;
+import com.hbm.block.ArcWelderBlock;
 import com.hbm.block.AssemblerBlock;
 import com.hbm.block.CentrifugeBlock;
 import com.hbm.block.ChemicalPlantBlock;
@@ -534,6 +539,16 @@ public final class HbmBlocks {
                 .sound(SoundType.METAL)
         )
     );
+    public static final DeferredBlock<ArcWelderBlock> MACHINE_ARC_WELDER = BLOCKS.register(
+        "machine_arc_welder",
+        () -> new ArcWelderBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 30.0F)
+                .sound(SoundType.METAL)
+        )
+    );
     public static final DeferredBlock<OilDerrickBlock> MACHINE_WELL = BLOCKS.register(
         "machine_well",
         () -> new OilDerrickBlock(
@@ -610,6 +625,11 @@ public final class HbmBlocks {
     public static final DeferredBlock<OilburnerBlock> HEATER_OILBURNER = registerHeater("heater_oilburner", OilburnerBlock::new);
     public static final DeferredBlock<HeatExchangerBlock> HEATER_HEATEX = registerHeater("heater_heatex", HeatExchangerBlock::new);
     public static final DeferredBlock<RadioThermalHeaterBlock> HEATER_RT = registerHeater("heater_rt", RadioThermalHeaterBlock::new);
+    public static final DeferredBlock<CrucibleBlock> MACHINE_CRUCIBLE = registerHeater("machine_crucible", CrucibleBlock::new);
+    public static final DeferredBlock<FoundryMoldBlock> FOUNDRY_MOLD = registerFoundry("foundry_mold", properties -> new FoundryMoldBlock(properties, false));
+    public static final DeferredBlock<FoundryMoldBlock> FOUNDRY_BASIN = registerFoundry("foundry_basin", properties -> new FoundryMoldBlock(properties, true));
+    public static final DeferredBlock<FoundryChannelBlock> FOUNDRY_CHANNEL = registerFoundry("foundry_channel", FoundryChannelBlock::new);
+    public static final DeferredBlock<FoundryOutletBlock> FOUNDRY_OUTLET = registerFoundry("foundry_outlet", FoundryOutletBlock::new);
     public static final DeferredBlock<BoilerBlock> MACHINE_BOILER = BLOCKS.register(
         "machine_boiler_off",
         () -> new BoilerBlock(
@@ -1007,6 +1027,15 @@ public final class HbmBlocks {
     public static final DeferredBlock<Block> SAND_QUARTZ = registerFallingBlock("sand_quartz", MapColor.SAND, 0.5F, 0.5F, SoundType.SAND, false);
     public static final DeferredBlock<Block> SAND_GOLD = registerFallingBlock("sand_gold", MapColor.SAND, 0.5F, 0.5F, SoundType.SAND, false);
     public static final DeferredBlock<Block> SAND_GOLD198 = registerFallingBlock("sand_gold198", MapColor.SAND, 0.5F, 0.5F, SoundType.SAND, false);
+
+    private static <T extends Block> DeferredBlock<T> registerFoundry(String name, java.util.function.Function<BlockBehaviour.Properties, T> factory) {
+        return BLOCKS.registerBlock(name, factory, BlockBehaviour.Properties.of()
+            .mapColor(MapColor.STONE)
+            .requiresCorrectToolForDrops()
+            .strength(5.0F, 10.0F)
+            .sound(SoundType.STONE)
+            .noOcclusion());
+    }
 
     private static <T extends Block> DeferredBlock<T> registerHeater(String name, java.util.function.Function<BlockBehaviour.Properties, T> factory) {
         return BLOCKS.registerBlock(name, factory, BlockBehaviour.Properties.of()

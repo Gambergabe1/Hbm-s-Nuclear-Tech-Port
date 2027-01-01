@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:cast_plates/desh"
+  },
+  "results": [
+    {
+      "material": "hbm:desh",
+      "amount": 216
+    }
+  ]
+}

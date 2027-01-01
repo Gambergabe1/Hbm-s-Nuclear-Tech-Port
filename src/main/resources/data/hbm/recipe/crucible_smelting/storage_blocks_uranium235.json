@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:storage_blocks/uranium235"
+  },
+  "results": [
+    {
+      "material": "hbm:uranium235",
+      "amount": 648
+    }
+  ]
+}

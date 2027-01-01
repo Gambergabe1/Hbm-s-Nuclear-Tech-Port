@@ -37,6 +37,8 @@
     "hbm:machine_catalytic_cracker",
     "hbm:machine_flare",
     "hbm:heater_firebox",
+    "hbm:machine_crucible",
+    "hbm:machine_arc_welder",
     "hbm:heater_oven",
     "hbm:heater_electric",
     "hbm:heater_oilburner",

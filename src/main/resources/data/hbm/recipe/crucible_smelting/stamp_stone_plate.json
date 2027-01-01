@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:stamp_stone_plate"
+  },
+  "results": [
+    {
+      "material": "hbm:stone",
+      "amount": 216
+    }
+  ]
+}

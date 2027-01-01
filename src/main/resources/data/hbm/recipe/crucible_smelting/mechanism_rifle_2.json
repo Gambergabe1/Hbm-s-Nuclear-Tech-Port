@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:mechanism_rifle_2"
+  },
+  "results": [
+    {
+      "material": "hbm:advanced_alloy",
+      "amount": 792
+    },
+    {
+      "material": "hbm:dura_steel",
+      "amount": 288
+    },
+    {
+      "material": "hbm:tungsten",
+      "amount": 288
+    }
+  ]
+}

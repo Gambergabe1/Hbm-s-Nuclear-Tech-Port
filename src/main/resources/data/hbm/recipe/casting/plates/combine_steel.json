@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_plates"
+  },
+  "material": "hbm:combine_steel",
+  "result": {
+    "id": "hbm:plate_combine_steel",
+    "count": 9
+  }
+}

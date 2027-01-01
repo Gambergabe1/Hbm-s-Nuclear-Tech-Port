@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:ores/lead"
+  },
+  "results": [
+    {
+      "material": "hbm:lead",
+      "amount": 144
+    },
+    {
+      "material": "hbm:gold",
+      "amount": 8
+    },
+    {
+      "material": "hbm:stone",
+      "amount": 162
+    }
+  ]
+}

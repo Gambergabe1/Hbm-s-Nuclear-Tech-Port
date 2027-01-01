@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:ingots/desh"
+  },
+  "results": [
+    {
+      "material": "hbm:desh",
+      "amount": 72
+    }
+  ]
+}

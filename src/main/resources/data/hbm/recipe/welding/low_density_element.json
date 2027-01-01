@@ -1,0 +1,23 @@
+{
+  "type": "hbm:welding",
+  "ingredients": [
+    {
+      "tag": "c:plates/aluminium",
+      "count": 4
+    },
+    {
+      "tag": "c:ingots/fiberglass",
+      "count": 4
+    },
+    {
+      "tag": "hbm:ingots/any_hard_plastic",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:low_density_element",
+    "count": 1
+  },
+  "duration": 200,
+  "power": 5000
+}

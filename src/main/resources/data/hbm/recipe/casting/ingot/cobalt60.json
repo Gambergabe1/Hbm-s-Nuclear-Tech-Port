@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingot"
+  },
+  "material": "hbm:cobalt60",
+  "result": {
+    "id": "hbm:ingot_co60",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:stamp_obsidian_circuit"
+  },
+  "results": [
+    {
+      "material": "hbm:obsidian",
+      "amount": 216
+    }
+  ]
+}

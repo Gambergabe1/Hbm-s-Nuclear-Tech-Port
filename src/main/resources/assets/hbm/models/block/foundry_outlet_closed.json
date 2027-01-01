@@ -1,0 +1,13 @@
+{
+  "parent": "block/block",
+  "loader": "neoforge:obj",
+  "model": "hbm:models/block/foundry_outlet.obj",
+  "flip_v": true,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "hbm:blocks/foundry_outlet_bottom"
+  },
+  "visibility": {
+    "filter": false
+  }
+}

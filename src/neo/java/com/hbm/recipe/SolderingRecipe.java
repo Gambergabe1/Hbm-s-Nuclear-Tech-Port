@@ -61,7 +61,7 @@ public record SolderingRecipe(
     }
 
     /** Every ingredient needs a stack of its own, and no stack may be left over. */
-    private static boolean matchGroup(List<SizedIngredient> ingredients, List<ItemStack> stacks, int[] taken, int start, int end) {
+    static boolean matchGroup(List<SizedIngredient> ingredients, List<ItemStack> stacks, int[] taken, int start, int end) {
         List<SizedIngredient> missing = new ArrayList<>(ingredients);
         for (int slot = start; slot < end; slot++) {
             ItemStack stack = stacks.get(slot);

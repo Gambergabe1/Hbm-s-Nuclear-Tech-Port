@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_nugget"
+  },
+  "material": "hbm:dineutronium",
+  "result": {
+    "id": "hbm:nugget_dineutronium",
+    "count": 1
+  }
+}

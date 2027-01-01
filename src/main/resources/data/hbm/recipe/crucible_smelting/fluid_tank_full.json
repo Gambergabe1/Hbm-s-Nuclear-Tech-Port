@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:fluid_tank_full"
+  },
+  "results": [
+    {
+      "material": "hbm:aluminium",
+      "amount": 54
+    },
+    {
+      "material": "hbm:iron",
+      "amount": 18
+    }
+  ]
+}

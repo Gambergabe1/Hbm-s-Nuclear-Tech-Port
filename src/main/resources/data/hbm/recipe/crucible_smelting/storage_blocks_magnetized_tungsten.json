@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:storage_blocks/magnetized_tungsten"
+  },
+  "results": [
+    {
+      "material": "hbm:magnetized_tungsten",
+      "amount": 648
+    }
+  ]
+}

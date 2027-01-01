@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_plates"
+  },
+  "material": "hbm:gold",
+  "result": {
+    "id": "hbm:plate_gold",
+    "count": 9
+  }
+}

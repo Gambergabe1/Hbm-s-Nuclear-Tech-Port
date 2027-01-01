@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:heavy_components/tungsten"
+  },
+  "results": [
+    {
+      "material": "hbm:tungsten",
+      "amount": 55296
+    }
+  ]
+}

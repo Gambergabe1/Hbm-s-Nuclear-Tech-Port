@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:dusts/diamond"
+  },
+  "results": [
+    {
+      "material": "hbm:carbon",
+      "amount": 72
+    }
+  ]
+}

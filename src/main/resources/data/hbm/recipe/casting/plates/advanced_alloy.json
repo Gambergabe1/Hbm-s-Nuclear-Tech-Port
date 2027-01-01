@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_plates"
+  },
+  "material": "hbm:advanced_alloy",
+  "result": {
+    "id": "hbm:plate_advanced_alloy",
+    "count": 9
+  }
+}

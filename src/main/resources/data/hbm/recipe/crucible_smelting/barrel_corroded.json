@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:barrel_corroded"
+  },
+  "results": [
+    {
+      "material": "hbm:iron",
+      "amount": 144
+    }
+  ]
+}

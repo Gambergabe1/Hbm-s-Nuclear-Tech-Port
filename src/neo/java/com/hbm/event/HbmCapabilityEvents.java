@@ -1,5 +1,6 @@
 package com.hbm.event;
 
+import com.hbm.blockentity.foundry.CrucibleBlockEntity;
 import com.hbm.api.fluid.HbmFluidContainers;
 import com.hbm.block.AbstractFluidTowerBlock;
 import com.hbm.blockentity.AbstractFluidTowerBlockEntity;
@@ -102,6 +103,7 @@ public final class HbmCapabilityEvents {
         registerLargeMachine(event, HbmBlocks.MACHINE_CENTRIFUGE.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_GASCENT.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_SOLDERING_STATION.get());
+        registerLargeMachine(event, HbmBlocks.MACHINE_ARC_WELDER.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_WELL.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_PUMPJACK.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_REFINERY.get());
@@ -109,6 +111,17 @@ public final class HbmCapabilityEvents {
         for (var heater : List.of(HbmBlocks.HEATER_FIREBOX, HbmBlocks.HEATER_OVEN, HbmBlocks.HEATER_ELECTRIC, HbmBlocks.HEATER_OILBURNER, HbmBlocks.HEATER_HEATEX, HbmBlocks.HEATER_RT)) {
             registerHeater(event, heater.get());
         }
+        event.registerBlock(
+            Capabilities.ItemHandler.BLOCK,
+            (level, pos, state, blockEntity, side) ->
+                HbmBlocks.MACHINE_CRUCIBLE.get().machineAt(level, state, pos) instanceof CrucibleBlockEntity crucible ? crucible.getItemHandler() : null,
+            HbmBlocks.MACHINE_CRUCIBLE.get()
+        );
+        event.registerBlockEntity(
+            Capabilities.ItemHandler.BLOCK,
+            HbmBlockEntityTypes.FOUNDRY_MOLD.get(),
+            (blockEntity, context) -> blockEntity.getItemHandler()
+        );
         registerTower(event, HbmBlocks.MACHINE_FRACTION_TOWER.get());
         registerTower(event, HbmBlocks.MACHINE_CATALYTIC_CRACKER.get());
         event.registerBlockEntity(

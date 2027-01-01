@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_wires"
+  },
+  "material": "hbm:mingrade",
+  "result": {
+    "id": "hbm:wire_mingrade",
+    "count": 16
+  }
+}

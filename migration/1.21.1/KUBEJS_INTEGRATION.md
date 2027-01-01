@@ -7,7 +7,7 @@ KubeJS is optional. HBM has no compile-time dependency on it and runs without it
 Checked on a dedicated server with KubeJS 2101.7.2-build.382:
 
 - KubeJS loads alongside HBM.
-- Scripts can add recipes to all twelve HBM recipe types, and the recipes are present
+- Scripts can add recipes to all 19 HBM recipe types, and the recipes are present
   in the recipe manager afterwards:
 
   ```js
@@ -28,6 +28,16 @@ Checked on a dedicated server with KubeJS 2101.7.2-build.382:
     event.recipes.hbm.cracking([Fluid.of('hbm:diesel', 50)], Fluid.of('minecraft:lava', 100))
     event.recipes.hbm.fractioning([Fluid.of('hbm:oil', 50)], Fluid.of('minecraft:water', 100))
     event.recipes.hbm.boiling(Fluid.of('hbm:steam', 100), Fluid.of('hbm:lubricant', 1), 200)
+    event.recipes.hbm.heat_exchanging('10x minecraft:water', '1x minecraft:lava', 200)
+    // anvil
+    event.recipes.hbm.anvil_construction(['2x minecraft:diamond', 'minecraft:emerald'], ['10x minecraft:dirt', '#c:ingots/steel']).chances([1, 0.25]).tier(2)
+    event.recipes.hbm.anvil_smithing('minecraft:netherite_ingot', '4x minecraft:gold_ingot', '4x minecraft:netherite_scrap').tier(3)
+    // arc welder
+    event.recipes.hbm.welding('2x minecraft:diamond', ['4x minecraft:iron_ingot', '#minecraft:planks'], Fluid.of('minecraft:water', 500)).duration(40).power(300)
+    // foundry; 144 is one ingot
+    event.recipes.hbm.crucible_smelting([{ material: 'hbm:gold', amount: 1152 }], 'minecraft:golden_apple')
+    event.recipes.hbm.crucible_alloying([{ material: 'hbm:steel', amount: 16 }], [{ material: 'hbm:gold', amount: 8 }, { material: 'hbm:iron', amount: 8 }]).interval(4)
+    event.recipes.hbm.casting('3x minecraft:diamond', 'hbm:mold_ingot', 'hbm:steel')
   })
   ```
 
@@ -61,8 +71,41 @@ HBM recipe type needs one more JSON file there.
 - `boiling`: result, fluid, temperature in °C. `.power(energy per tick)` is what
   the electric boiler uses and defaults to 400.
 
-The fluid is the key of these four types: a second recipe for the same fluid
+- `heat_exchanging`: result, fluid, heat in TU given off per run.
+
+The fluid is the key of these five types: a second recipe for the same fluid
 does not run, so remove the HBM one first.
+
+- `anvil_construction`: up to 12 results and 12 ingredients. `.tier(n)` and
+  `.maxTier(n)` limit the anvils, `.chances([...])` (0 to 1) makes results
+  uncertain, and `.kind('construction' | 'recycling' | 'smithing' | 'none')` picks the mark on
+  the icon.
+- `anvil_smithing`: result, left stack, right stack. `.pattern(true)` keeps the
+  left stack.
+- `welding`: up to 3 ingredients and an optional fluid. `.duration(ticks)`
+  defaults to 100 and `.power(energy per tick)` to 1000.
+- `crucible_smelting`: metals, then the item that melts into them. If several
+  recipes take an item, the one with the fewest matching items runs.
+- `crucible_alloying`: metals made, metals used; runs every `.interval(ticks)`.
+  `.icon(item)` is shown on its crucible template.
+- `casting`: result, mold, metal. The mold sets the amount.
+
+## Metals and molds
+
+Metals are files in `kubejs/data/<namespace>/hbm/foundry_material/<name>.json`:
+
+```json
+{ "name": "Testium", "light_color": "#FF88FF", "dark_color": "#440044", "molten_color": "#FF00FF" }
+```
+
+`"castable": false` makes a metal an additive: it goes into alloys but cannot be
+poured. Minecraft asks once per world to
+confirm "experimental settings" when a pack adds such files; HBM's own do not
+cause that. The data map `hbm:molds` makes any item a mold:
+`{ "capacity": 144, "large": false }`, where large ones go in the deep basin.
+
+Firebox and heating oven fuels are the data map `hbm:firebox_fuels` (item to
+factors for burn `time` and `heat`).
 
 What the flare stack burns is the data map `hbm:flare_fuels` (fluid to energy).
 Which fluids fit a canister, gas tank or cell is set by the fluid tags

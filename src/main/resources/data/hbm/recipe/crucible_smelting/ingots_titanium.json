@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:ingots/titanium"
+  },
+  "results": [
+    {
+      "material": "hbm:titanium",
+      "amount": 72
+    }
+  ]
+}

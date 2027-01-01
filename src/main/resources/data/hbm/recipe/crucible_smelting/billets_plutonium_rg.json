@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:billets/plutonium_rg"
+  },
+  "results": [
+    {
+      "material": "hbm:plutonium_rg",
+      "amount": 48
+    }
+  ]
+}

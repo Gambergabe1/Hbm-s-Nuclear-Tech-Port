@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:ring_starmetal"
+  },
+  "results": [
+    {
+      "material": "hbm:starmetal",
+      "amount": 288
+    }
+  ]
+}

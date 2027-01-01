@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_stamp"
+  },
+  "material": "hbm:titanium",
+  "result": {
+    "id": "hbm:stamp_titanium_flat",
+    "count": 1
+  }
+}

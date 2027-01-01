@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:wires/lead"
+  },
+  "results": [
+    {
+      "material": "hbm:lead",
+      "amount": 9
+    }
+  ]
+}

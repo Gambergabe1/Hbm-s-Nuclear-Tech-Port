@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_plates"
+  },
+  "material": "hbm:schrabidium",
+  "result": {
+    "id": "hbm:plate_schrabidium",
+    "count": 9
+  }
+}

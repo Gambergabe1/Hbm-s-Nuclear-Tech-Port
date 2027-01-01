@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:storage_blocks/radium226"
+  },
+  "results": [
+    {
+      "material": "hbm:radium226",
+      "amount": 648
+    }
+  ]
+}

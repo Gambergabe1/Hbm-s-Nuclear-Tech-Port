@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingots"
+  },
+  "material": "hbm:tantalium",
+  "result": {
+    "id": "hbm:ingot_tantalium",
+    "count": 9
+  }
+}

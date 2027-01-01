@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_nugget"
+  },
+  "material": "hbm:gold198",
+  "result": {
+    "id": "hbm:nugget_au198",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_plate_cast"
+  },
+  "material": "hbm:osmiridium",
+  "result": {
+    "id": "hbm:plate_cast_osmiridium",
+    "count": 1
+  }
+}

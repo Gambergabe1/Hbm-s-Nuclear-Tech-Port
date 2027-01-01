@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingots"
+  },
+  "material": "hbm:thorium",
+  "result": {
+    "id": "hbm:ingot_th232",
+    "count": 9
+  }
+}

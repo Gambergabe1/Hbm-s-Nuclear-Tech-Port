@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "minecraft:bone_meal"
+  },
+  "results": [
+    {
+      "material": "hbm:calcium",
+      "amount": 1
+    }
+  ]
+}

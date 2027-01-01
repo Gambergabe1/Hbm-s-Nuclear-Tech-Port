@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:gravels"
+  },
+  "results": [
+    {
+      "material": "hbm:stone",
+      "amount": 648
+    }
+  ]
+}

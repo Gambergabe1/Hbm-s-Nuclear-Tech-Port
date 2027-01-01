@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:blades_aluminum"
+  },
+  "results": [
+    {
+      "material": "hbm:aluminium",
+      "amount": 360
+    }
+  ]
+}

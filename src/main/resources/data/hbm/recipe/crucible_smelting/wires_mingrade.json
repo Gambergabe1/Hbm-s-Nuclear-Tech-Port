@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:wires/mingrade"
+  },
+  "results": [
+    {
+      "material": "hbm:mingrade",
+      "amount": 9
+    }
+  ]
+}

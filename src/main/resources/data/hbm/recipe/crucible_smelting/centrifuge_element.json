@@ -1,0 +1,24 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:centrifuge_element"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 288
+    },
+    {
+      "material": "hbm:titanium",
+      "amount": 288
+    },
+    {
+      "material": "hbm:iron",
+      "amount": 180
+    },
+    {
+      "material": "hbm:mingrade",
+      "amount": 112
+    }
+  ]
+}

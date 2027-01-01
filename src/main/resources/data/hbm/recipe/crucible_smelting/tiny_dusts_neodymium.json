@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:tiny_dusts/neodymium"
+  },
+  "results": [
+    {
+      "material": "hbm:neodymium",
+      "amount": 8
+    }
+  ]
+}

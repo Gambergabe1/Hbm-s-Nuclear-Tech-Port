@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:coil_advanced_torus"
+  },
+  "results": [
+    {
+      "material": "hbm:iron",
+      "amount": 144
+    },
+    {
+      "material": "hbm:advanced_alloy",
+      "amount": 144
+    }
+  ]
+}

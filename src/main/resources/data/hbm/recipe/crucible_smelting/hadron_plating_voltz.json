@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:hadron_plating_voltz"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 144
+    }
+  ]
+}

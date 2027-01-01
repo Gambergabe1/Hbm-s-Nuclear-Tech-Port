@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_nugget"
+  },
+  "material": "hbm:actinium227",
+  "result": {
+    "id": "hbm:nugget_ac227",
+    "count": 1
+  }
+}

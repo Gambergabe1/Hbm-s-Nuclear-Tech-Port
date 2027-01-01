@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:screwdriver"
+  },
+  "results": [
+    {
+      "material": "hbm:iron",
+      "amount": 144
+    },
+    {
+      "material": "hbm:steel",
+      "amount": 72
+    }
+  ]
+}

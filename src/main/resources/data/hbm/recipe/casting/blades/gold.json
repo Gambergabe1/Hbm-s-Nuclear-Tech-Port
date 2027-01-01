@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_blades"
+  },
+  "material": "hbm:gold",
+  "result": {
+    "id": "hbm:blades_gold",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "minecraft:golden_apple"
+  },
+  "results": [
+    {
+      "material": "hbm:gold",
+      "amount": 576
+    }
+  ]
+}

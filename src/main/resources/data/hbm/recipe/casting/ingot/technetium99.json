@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingot"
+  },
+  "material": "hbm:technetium99",
+  "result": {
+    "id": "hbm:ingot_technetium",
+    "count": 1
+  }
+}

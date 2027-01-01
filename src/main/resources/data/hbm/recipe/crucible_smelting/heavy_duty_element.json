@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:heavy_duty_element"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 55296
+    },
+    {
+      "material": "hbm:combine_steel",
+      "amount": 432
+    },
+    {
+      "material": "hbm:zirconium",
+      "amount": 216
+    }
+  ]
+}

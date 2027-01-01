@@ -1,0 +1,25 @@
+{
+  "type": "hbm:crucible_alloying",
+  "ingredients": [
+    {
+      "material": "hbm:steel",
+      "amount": 40
+    },
+    {
+      "material": "hbm:tungsten",
+      "amount": 24
+    },
+    {
+      "material": "hbm:cobalt",
+      "amount": 8
+    }
+  ],
+  "results": [
+    {
+      "material": "hbm:dura_steel",
+      "amount": 72
+    }
+  ],
+  "interval": 9,
+  "icon": "hbm:ingot_dura_steel"
+}

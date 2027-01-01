@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "minecraft:detector_rail"
+  },
+  "results": [
+    {
+      "material": "hbm:stone",
+      "amount": 1296
+    },
+    {
+      "material": "hbm:iron",
+      "amount": 72
+    },
+    {
+      "material": "hbm:redstone",
+      "amount": 12
+    }
+  ]
+}

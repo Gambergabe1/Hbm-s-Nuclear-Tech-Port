@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:ingots/watz_mud"
+  },
+  "results": [
+    {
+      "material": "hbm:watz_mud",
+      "amount": 72
+    }
+  ]
+}

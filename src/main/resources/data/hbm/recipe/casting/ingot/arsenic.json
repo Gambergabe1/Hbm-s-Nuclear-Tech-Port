@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingot"
+  },
+  "material": "hbm:arsenic",
+  "result": {
+    "id": "hbm:ingot_arsenic",
+    "count": 1
+  }
+}

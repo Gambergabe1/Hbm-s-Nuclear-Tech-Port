@@ -1,0 +1,23 @@
+{
+  "type": "hbm:welding",
+  "ingredients": [
+    {
+      "tag": "c:plates/steel",
+      "count": 8
+    },
+    {
+      "item": "hbm:motor",
+      "count": 1
+    },
+    {
+      "tag": "c:ingots/graphite",
+      "count": 8
+    }
+  ],
+  "result": {
+    "id": "hbm:thruster_medium",
+    "count": 1
+  },
+  "duration": 100,
+  "power": 2000
+}

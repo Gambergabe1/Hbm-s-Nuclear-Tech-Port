@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "minecraft:clock"
+  },
+  "results": [
+    {
+      "material": "hbm:gold",
+      "amount": 288
+    },
+    {
+      "material": "hbm:redstone",
+      "amount": 72
+    }
+  ]
+}

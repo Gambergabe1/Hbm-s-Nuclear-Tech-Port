@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:nuggets/cobalt"
+  },
+  "results": [
+    {
+      "material": "hbm:cobalt",
+      "amount": 8
+    }
+  ]
+}

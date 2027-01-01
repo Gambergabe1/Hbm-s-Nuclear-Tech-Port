@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:turbine_tungsten"
+  },
+  "results": [
+    {
+      "material": "hbm:tungsten",
+      "amount": 1152
+    },
+    {
+      "material": "hbm:dura_steel",
+      "amount": 72
+    }
+  ]
+}

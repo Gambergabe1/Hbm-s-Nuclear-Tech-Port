@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_plate"
+  },
+  "material": "hbm:saturnite",
+  "result": {
+    "id": "hbm:plate_saturnite",
+    "count": 1
+  }
+}

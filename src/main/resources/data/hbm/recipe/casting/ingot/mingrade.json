@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingot"
+  },
+  "material": "hbm:mingrade",
+  "result": {
+    "id": "hbm:ingot_red_copper",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_nugget"
+  },
+  "material": "hbm:tantalium",
+  "result": {
+    "id": "hbm:nugget_tantalium",
+    "count": 1
+  }
+}

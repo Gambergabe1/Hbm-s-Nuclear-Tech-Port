@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:coil_magnetized_tungsten"
+  },
+  "results": [
+    {
+      "material": "hbm:iron",
+      "amount": 72
+    },
+    {
+      "material": "hbm:magnetized_tungsten",
+      "amount": 72
+    }
+  ]
+}

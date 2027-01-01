@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_wire"
+  },
+  "material": "hbm:aluminium",
+  "result": {
+    "id": "hbm:wire_aluminum",
+    "count": 1
+  }
+}

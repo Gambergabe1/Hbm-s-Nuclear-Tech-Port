@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:ores/malachite"
+  },
+  "results": [
+    {
+      "material": "hbm:malachite",
+      "amount": 72
+    }
+  ]
+}

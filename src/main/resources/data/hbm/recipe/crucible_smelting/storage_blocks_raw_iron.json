@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:storage_blocks/raw_iron"
+  },
+  "results": [
+    {
+      "material": "hbm:iron",
+      "amount": 1296
+    },
+    {
+      "material": "hbm:titanium",
+      "amount": 216
+    }
+  ]
+}

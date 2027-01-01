@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:gems/tantalium"
+  },
+  "results": [
+    {
+      "material": "hbm:tantalium",
+      "amount": 72
+    }
+  ]
+}

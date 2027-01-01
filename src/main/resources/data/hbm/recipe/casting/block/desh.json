@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_block"
+  },
+  "material": "hbm:desh",
+  "result": {
+    "id": "hbm:block_desh",
+    "count": 1
+  }
+}

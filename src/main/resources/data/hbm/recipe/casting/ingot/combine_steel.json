@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingot"
+  },
+  "material": "hbm:combine_steel",
+  "result": {
+    "id": "hbm:ingot_combine_steel",
+    "count": 1
+  }
+}

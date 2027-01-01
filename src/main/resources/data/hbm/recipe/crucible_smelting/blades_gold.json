@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:blades_gold"
+  },
+  "results": [
+    {
+      "material": "hbm:gold",
+      "amount": 360
+    }
+  ]
+}

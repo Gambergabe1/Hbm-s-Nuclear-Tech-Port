@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "minecraft:oak_pressure_plate"
+  },
+  "results": [
+    {
+      "material": "hbm:carbon",
+      "amount": 14
+    }
+  ]
+}

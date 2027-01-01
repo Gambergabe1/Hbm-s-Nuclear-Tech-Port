@@ -1,5 +1,7 @@
 package com.hbm.client.overlay;
 
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -109,10 +111,11 @@ public final class HbmGuiLayers {
     }
 
     private static PanelData createBlockPanel(BlockPos pos, BlockState state) {
-        if (state.getBlock() instanceof AbstractMultiblockMachineBlock machine
-            && machine.machineAt(Minecraft.getInstance().level, state, pos) instanceof LookInfo info) {
+        Level level = Minecraft.getInstance().level;
+        BlockEntity blockEntity = state.getBlock() instanceof AbstractMultiblockMachineBlock machine ? machine.machineAt(level, state, pos) : level.getBlockEntity(pos);
+        if (blockEntity instanceof LookInfo info) {
             return new PanelData(
-                machine.getName().getString(), 0xFFFFFF55,
+                state.getBlock().getName().getString(), 0xFFFFFF55,
                 info.getLookInfo().stream().map(line -> new PanelLine(line.getString(), PANEL_TEXT)).toList()
             );
         }

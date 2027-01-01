@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "hbm:nuggets/any_bismoid"
+  },
+  "results": [
+    {
+      "material": "hbm:bismuth",
+      "amount": 8
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:hadron_coil_magtung"
+  },
+  "results": [
+    {
+      "material": "hbm:magnetized_tungsten",
+      "amount": 144
+    },
+    {
+      "material": "hbm:bscco",
+      "amount": 144
+    }
+  ]
+}

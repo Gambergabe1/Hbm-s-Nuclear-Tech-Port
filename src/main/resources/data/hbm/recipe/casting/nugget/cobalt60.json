@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_nugget"
+  },
+  "material": "hbm:cobalt60",
+  "result": {
+    "id": "hbm:nugget_co60",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_plate_cast"
+  },
+  "material": "hbm:tc_alloy",
+  "result": {
+    "id": "hbm:plate_cast_tcalloy",
+    "count": 1
+  }
+}

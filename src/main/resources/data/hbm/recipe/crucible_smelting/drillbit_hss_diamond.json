@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:drillbit_hss_diamond"
+  },
+  "results": [
+    {
+      "material": "hbm:carbon",
+      "amount": 1728
+    },
+    {
+      "material": "hbm:dura_steel",
+      "amount": 864
+    },
+    {
+      "material": "hbm:titanium",
+      "amount": 576
+    }
+  ]
+}

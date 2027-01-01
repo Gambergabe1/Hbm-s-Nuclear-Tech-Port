@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:hadron_coil_alloy"
+  },
+  "results": [
+    {
+      "material": "hbm:advanced_alloy",
+      "amount": 288
+    }
+  ]
+}

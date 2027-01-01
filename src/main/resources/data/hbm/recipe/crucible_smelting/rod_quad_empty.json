@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:rod_quad_empty"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 108
+    },
+    {
+      "material": "hbm:lead",
+      "amount": 36
+    }
+  ]
+}

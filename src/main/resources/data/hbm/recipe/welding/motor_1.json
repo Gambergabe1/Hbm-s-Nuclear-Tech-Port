@@ -1,0 +1,23 @@
+{
+  "type": "hbm:welding",
+  "ingredients": [
+    {
+      "tag": "c:plates/steel",
+      "count": 1
+    },
+    {
+      "item": "hbm:coil_copper",
+      "count": 1
+    },
+    {
+      "item": "hbm:coil_copper_torus",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:motor",
+    "count": 2
+  },
+  "duration": 100,
+  "power": 400
+}

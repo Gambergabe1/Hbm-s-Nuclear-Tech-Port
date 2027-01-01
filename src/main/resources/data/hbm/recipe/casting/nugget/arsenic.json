@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_nugget"
+  },
+  "material": "hbm:arsenic",
+  "result": {
+    "id": "hbm:nugget_arsenic",
+    "count": 1
+  }
+}

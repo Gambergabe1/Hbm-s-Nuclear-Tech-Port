@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "minecraft:bone_block"
+  },
+  "results": [
+    {
+      "material": "hbm:calcium",
+      "amount": 27
+    },
+    {
+      "material": "hbm:carbon",
+      "amount": 27
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_wires"
+  },
+  "material": "hbm:tungsten",
+  "result": {
+    "id": "hbm:wire_tungsten",
+    "count": 16
+  }
+}

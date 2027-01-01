@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:cast_plates/zirconium"
+  },
+  "results": [
+    {
+      "material": "hbm:zirconium",
+      "amount": 216
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:drillbit_tcalloy_diamond"
+  },
+  "results": [
+    {
+      "material": "hbm:carbon",
+      "amount": 3456
+    },
+    {
+      "material": "hbm:tc_alloy",
+      "amount": 1440
+    },
+    {
+      "material": "hbm:desh",
+      "amount": 864
+    }
+  ]
+}

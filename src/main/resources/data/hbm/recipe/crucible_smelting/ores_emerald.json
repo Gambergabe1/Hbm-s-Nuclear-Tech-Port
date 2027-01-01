@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:ores/emerald"
+  },
+  "results": [
+    {
+      "material": "hbm:beryllium",
+      "amount": 72
+    },
+    {
+      "material": "hbm:stone",
+      "amount": 162
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:crystals/cobalt"
+  },
+  "results": [
+    {
+      "material": "hbm:cobalt",
+      "amount": 72
+    }
+  ]
+}

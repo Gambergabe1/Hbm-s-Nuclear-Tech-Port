@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingots"
+  },
+  "material": "hbm:plutonium241",
+  "result": {
+    "id": "hbm:ingot_pu241",
+    "count": 9
+  }
+}

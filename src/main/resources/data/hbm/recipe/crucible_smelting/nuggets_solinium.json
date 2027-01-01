@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:nuggets/solinium"
+  },
+  "results": [
+    {
+      "material": "hbm:solinium",
+      "amount": 8
+    }
+  ]
+}

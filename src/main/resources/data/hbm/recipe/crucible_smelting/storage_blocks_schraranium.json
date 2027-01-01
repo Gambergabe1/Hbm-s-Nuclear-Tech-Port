@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:storage_blocks/schraranium"
+  },
+  "results": [
+    {
+      "material": "hbm:schraranium",
+      "amount": 648
+    }
+  ]
+}

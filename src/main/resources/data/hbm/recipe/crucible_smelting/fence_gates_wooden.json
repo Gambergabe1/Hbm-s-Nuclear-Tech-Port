@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:fence_gates/wooden"
+  },
+  "results": [
+    {
+      "material": "hbm:carbon",
+      "amount": 26
+    }
+  ]
+}

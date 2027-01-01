@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingot"
+  },
+  "material": "hbm:gold",
+  "result": {
+    "id": "minecraft:gold_ingot",
+    "count": 1
+  }
+}

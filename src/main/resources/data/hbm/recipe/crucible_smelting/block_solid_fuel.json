@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:block_solid_fuel"
+  },
+  "results": [
+    {
+      "material": "hbm:carbon",
+      "amount": 24
+    }
+  ]
+}

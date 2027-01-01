@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:hadron_coil_starmetal"
+  },
+  "results": [
+    {
+      "material": "hbm:schrabidate",
+      "amount": 144
+    },
+    {
+      "material": "hbm:starmetal",
+      "amount": 144
+    }
+  ]
+}

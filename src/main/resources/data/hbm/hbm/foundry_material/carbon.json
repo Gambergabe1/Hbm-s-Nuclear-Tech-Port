@@ -1,0 +1,9 @@
+{
+  "name": {
+    "translate": "hbmmat.carbon"
+  },
+  "light_color": "#363636",
+  "dark_color": "#030303",
+  "molten_color": "#404040",
+  "castable": false
+}

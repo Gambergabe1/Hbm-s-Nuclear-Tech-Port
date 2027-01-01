@@ -1,0 +1,29 @@
+{
+  "type": "hbm:crucible_alloying",
+  "ingredients": [
+    {
+      "material": "hbm:bismuth",
+      "amount": 16
+    },
+    {
+      "material": "hbm:strontium",
+      "amount": 16
+    },
+    {
+      "material": "hbm:calcium",
+      "amount": 16
+    },
+    {
+      "material": "hbm:copper",
+      "amount": 24
+    }
+  ],
+  "results": [
+    {
+      "material": "hbm:bscco",
+      "amount": 72
+    }
+  ],
+  "interval": 3,
+  "icon": "hbm:ingot_bscco"
+}

@@ -1,0 +1,9 @@
+{
+  "name": {
+    "translate": "hbmmat.hematite"
+  },
+  "light_color": "#DFB7AE",
+  "dark_color": "#5F372E",
+  "molten_color": "#514441",
+  "castable": false
+}

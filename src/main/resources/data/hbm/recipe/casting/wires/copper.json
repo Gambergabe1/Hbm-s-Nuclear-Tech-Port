@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_wires"
+  },
+  "material": "hbm:copper",
+  "result": {
+    "id": "hbm:wire_copper",
+    "count": 16
+  }
+}

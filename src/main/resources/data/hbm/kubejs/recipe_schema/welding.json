@@ -1,0 +1,40 @@
+{
+	"keys": [
+		{
+			"name": "result",
+			"role": "output",
+			"type": "item_stack"
+		},
+		{
+			"name": "ingredients",
+			"role": "input",
+			"type": {
+				"type": "list",
+				"component": "flat_sized_ingredient",
+				"min": 1,
+				"max": 3
+			}
+		},
+		{
+			"name": "fluid",
+			"role": "input",
+			"type": "flat_sized_fluid_ingredient",
+			"default_optional": true
+		},
+		{
+			"name": "duration",
+			"role": "other",
+			"type": "ticks",
+			"optional": 100
+		},
+		{
+			"name": "power",
+			"role": "other",
+			"type": "positive_int",
+			"optional": 1000
+		}
+	],
+	"unique": [
+		"result"
+	]
+}

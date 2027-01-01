@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:crystals/tungsten"
+  },
+  "results": [
+    {
+      "material": "hbm:tungsten",
+      "amount": 72
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_plates"
+  },
+  "material": "hbm:aluminium",
+  "result": {
+    "id": "hbm:plate_aluminium",
+    "count": 9
+  }
+}

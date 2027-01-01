@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:nuggets/plutonium240"
+  },
+  "results": [
+    {
+      "material": "hbm:plutonium240",
+      "amount": 8
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:briquette_lignite"
+  },
+  "results": [
+    {
+      "material": "hbm:carbon",
+      "amount": 40
+    }
+  ]
+}

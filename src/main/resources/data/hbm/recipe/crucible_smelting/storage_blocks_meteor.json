@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:storage_blocks/meteor"
+  },
+  "results": [
+    {
+      "material": "hbm:meteor",
+      "amount": 648
+    }
+  ]
+}

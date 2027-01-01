@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:heavy_components/desh"
+  },
+  "results": [
+    {
+      "material": "hbm:desh",
+      "amount": 55296
+    }
+  ]
+}

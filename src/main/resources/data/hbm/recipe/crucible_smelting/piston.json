@@ -1,0 +1,24 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "minecraft:piston"
+  },
+  "results": [
+    {
+      "material": "hbm:stone",
+      "amount": 288
+    },
+    {
+      "material": "hbm:iron",
+      "amount": 72
+    },
+    {
+      "material": "hbm:redstone",
+      "amount": 72
+    },
+    {
+      "material": "hbm:carbon",
+      "amount": 21
+    }
+  ]
+}

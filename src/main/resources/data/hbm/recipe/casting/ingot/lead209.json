@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingot"
+  },
+  "material": "hbm:lead209",
+  "result": {
+    "id": "hbm:ingot_pb209",
+    "count": 1
+  }
+}

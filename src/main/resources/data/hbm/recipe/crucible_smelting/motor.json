@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:motor"
+  },
+  "results": [
+    {
+      "material": "hbm:iron",
+      "amount": 180
+    },
+    {
+      "material": "hbm:mingrade",
+      "amount": 112
+    }
+  ]
+}

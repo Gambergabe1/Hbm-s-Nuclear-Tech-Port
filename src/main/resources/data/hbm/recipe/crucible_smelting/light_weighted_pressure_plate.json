@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "minecraft:light_weighted_pressure_plate"
+  },
+  "results": [
+    {
+      "material": "hbm:gold",
+      "amount": 144
+    }
+  ]
+}

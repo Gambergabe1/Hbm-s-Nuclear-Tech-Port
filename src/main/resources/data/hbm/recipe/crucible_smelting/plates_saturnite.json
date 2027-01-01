@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:plates/saturnite"
+  },
+  "results": [
+    {
+      "material": "hbm:saturnite",
+      "amount": 72
+    }
+  ]
+}

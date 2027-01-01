@@ -1,0 +1,25 @@
+{
+  "type": "hbm:crucible_alloying",
+  "ingredients": [
+    {
+      "material": "hbm:watz_mud",
+      "amount": 72
+    },
+    {
+      "material": "hbm:magnetized_tungsten",
+      "amount": 48
+    },
+    {
+      "material": "hbm:advanced_alloy",
+      "amount": 24
+    }
+  ],
+  "results": [
+    {
+      "material": "hbm:combine_steel",
+      "amount": 72
+    }
+  ],
+  "interval": 3,
+  "icon": "hbm:ingot_combine_steel"
+}

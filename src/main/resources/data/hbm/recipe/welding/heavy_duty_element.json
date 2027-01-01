@@ -1,0 +1,27 @@
+{
+  "type": "hbm:welding",
+  "ingredients": [
+    {
+      "tag": "c:welded_plates/combine_steel",
+      "count": 2
+    },
+    {
+      "tag": "c:heavy_components/steel",
+      "count": 1
+    },
+    {
+      "tag": "c:welded_plates/zirconium",
+      "count": 1
+    }
+  ],
+  "fluid": {
+    "fluid": "hbm:ic2uu_matter",
+    "amount": 2000
+  },
+  "result": {
+    "id": "hbm:heavy_duty_element",
+    "count": 1
+  },
+  "duration": 600,
+  "power": 50000000
+}

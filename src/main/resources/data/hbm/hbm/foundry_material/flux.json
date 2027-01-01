@@ -1,0 +1,9 @@
+{
+  "name": {
+    "translate": "hbmmat.flux"
+  },
+  "light_color": "#F1E0BB",
+  "dark_color": "#6F6256",
+  "molten_color": "#DECCAD",
+  "castable": false
+}

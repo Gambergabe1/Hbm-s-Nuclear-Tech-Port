@@ -1,5 +1,9 @@
 package com.hbm.registry;
 
+import com.hbm.foundry.FoundryMaterial;
+import com.hbm.foundry.FoundryUnits;
+import com.hbm.item.ScrapsItem;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -477,6 +481,12 @@ public final class HbmCreativeTabs {
         HbmBlocks.MACHINE_CENTRIFUGE,
         HbmBlocks.MACHINE_GASCENT,
         HbmBlocks.MACHINE_SOLDERING_STATION,
+        HbmBlocks.MACHINE_ARC_WELDER,
+        HbmBlocks.MACHINE_CRUCIBLE,
+        HbmBlocks.FOUNDRY_MOLD,
+        HbmBlocks.FOUNDRY_BASIN,
+        HbmBlocks.FOUNDRY_CHANNEL,
+        HbmBlocks.FOUNDRY_OUTLET,
         HbmBlocks.MACHINE_WELL,
         HbmBlocks.MACHINE_PUMPJACK,
         HbmBlocks.MACHINE_REFINERY,
@@ -606,6 +616,14 @@ public final class HbmCreativeTabs {
                 output.accept(item);
             }
         });
+    }
+
+    /** Scraps of every material that there is in the world. */
+    public static void addScraps(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == PARTS.getKey()) {
+            event.getParameters().holders().lookupOrThrow(FoundryMaterial.REGISTRY).listElements()
+                .forEach(material -> event.accept(ScrapsItem.create(material, FoundryUnits.INGOT)));
+        }
     }
 
     @SuppressWarnings("unchecked")

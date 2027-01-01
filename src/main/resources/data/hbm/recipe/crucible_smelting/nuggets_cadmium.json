@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:nuggets/cadmium"
+  },
+  "results": [
+    {
+      "material": "hbm:cadmium",
+      "amount": 8
+    }
+  ]
+}

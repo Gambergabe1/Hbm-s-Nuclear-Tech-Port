@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:pellet_meteorite"
+  },
+  "results": [
+    {
+      "material": "hbm:lead",
+      "amount": 48
+    },
+    {
+      "material": "hbm:meteor",
+      "amount": 36
+    }
+  ]
+}

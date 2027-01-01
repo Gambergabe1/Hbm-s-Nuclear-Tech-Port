@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_plate_cast"
+  },
+  "material": "hbm:desh",
+  "result": {
+    "id": "hbm:plate_cast_workersalloy",
+    "count": 1
+  }
+}

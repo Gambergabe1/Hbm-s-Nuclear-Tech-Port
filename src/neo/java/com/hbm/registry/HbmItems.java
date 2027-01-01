@@ -1,5 +1,7 @@
 package com.hbm.registry;
 
+import com.hbm.item.ScrapsItem;
+import com.hbm.item.machine.CrucibleTemplateItem;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Function;
 import java.util.ArrayList;
@@ -1542,6 +1544,7 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> MACHINE_CENTRIFUGE = ITEMS.registerSimpleBlockItem("machine_centrifuge", HbmBlocks.MACHINE_CENTRIFUGE);
     public static final DeferredItem<BlockItem> MACHINE_GASCENT = ITEMS.registerSimpleBlockItem("machine_gascent", HbmBlocks.MACHINE_GASCENT);
     public static final DeferredItem<BlockItem> MACHINE_SOLDERING_STATION = ITEMS.registerSimpleBlockItem("machine_soldering_station", HbmBlocks.MACHINE_SOLDERING_STATION);
+    public static final DeferredItem<BlockItem> MACHINE_ARC_WELDER = ITEMS.registerSimpleBlockItem("machine_arc_welder", HbmBlocks.MACHINE_ARC_WELDER);
     public static final DeferredItem<BlockItem> MACHINE_WELL = ITEMS.registerSimpleBlockItem("machine_well", HbmBlocks.MACHINE_WELL);
     public static final DeferredItem<BlockItem> MACHINE_PUMPJACK = ITEMS.registerSimpleBlockItem("machine_pumpjack", HbmBlocks.MACHINE_PUMPJACK);
     public static final DeferredItem<BlockItem> MACHINE_REFINERY = ITEMS.registerSimpleBlockItem("machine_refinery", HbmBlocks.MACHINE_REFINERY);
@@ -1555,6 +1558,14 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> HEATER_OILBURNER = ITEMS.registerSimpleBlockItem("heater_oilburner", HbmBlocks.HEATER_OILBURNER);
     public static final DeferredItem<BlockItem> HEATER_HEATEX = ITEMS.registerSimpleBlockItem("heater_heatex", HbmBlocks.HEATER_HEATEX);
     public static final DeferredItem<BlockItem> HEATER_RT = ITEMS.registerSimpleBlockItem("heater_rt", HbmBlocks.HEATER_RT);
+    public static final DeferredItem<BlockItem> MACHINE_CRUCIBLE = ITEMS.registerSimpleBlockItem("machine_crucible", HbmBlocks.MACHINE_CRUCIBLE);
+    public static final DeferredItem<BlockItem> FOUNDRY_MOLD = ITEMS.registerSimpleBlockItem("foundry_mold", HbmBlocks.FOUNDRY_MOLD);
+    public static final DeferredItem<BlockItem> FOUNDRY_BASIN = ITEMS.registerSimpleBlockItem("foundry_basin", HbmBlocks.FOUNDRY_BASIN);
+    public static final DeferredItem<BlockItem> FOUNDRY_CHANNEL = ITEMS.registerSimpleBlockItem("foundry_channel", HbmBlocks.FOUNDRY_CHANNEL);
+    public static final DeferredItem<BlockItem> FOUNDRY_OUTLET = ITEMS.registerSimpleBlockItem("foundry_outlet", HbmBlocks.FOUNDRY_OUTLET);
+    public static final DeferredItem<CrucibleTemplateItem> CRUCIBLE_TEMPLATE = ITEMS.registerItem("crucible_template", CrucibleTemplateItem::new, new Item.Properties().stacksTo(1));
+    /** The creative tab lists it with every material. */
+    public static final DeferredItem<ScrapsItem> SCRAPS = ITEMS.registerItem("scraps", ScrapsItem::new);
     public static final DeferredItem<BlockItem> MACHINE_BOILER = ITEMS.registerSimpleBlockItem("machine_boiler_off", HbmBlocks.MACHINE_BOILER);
     public static final DeferredItem<BlockItem> MACHINE_BOILER_ELECTRIC = ITEMS.registerSimpleBlockItem("machine_boiler_electric_off", HbmBlocks.MACHINE_BOILER_ELECTRIC);
     public static final DeferredItem<BlockItem> OIL_PIPE = ITEMS.registerSimpleBlockItem("oil_pipe", HbmBlocks.OIL_PIPE);
@@ -3696,36 +3707,36 @@ public final class HbmItems {
         }
     }
 
-    /** In the order the creative tab shows them. */
+    /** In the order the creative tab shows them. Their capacities are in the data map. */
     static {
-        registerMold("mold_nugget", false, 8, "shape.nugget", 1);
-        registerMold("mold_billet", false, 48, "shape.billet", 1);
-        registerMold("mold_ingot", false, 72, "shape.ingot", 1);
-        registerMold("mold_plate", false, 72, "shape.plate", 1);
-        registerMold("mold_wire", false, 9, "shape.wire", 1);
-        registerMold("mold_plate_cast", false, 216, "shape.plateTriple", 1);
-        registerMold("mold_wire_dense", false, 72, "shape.wireDense", 1);
-        registerMold("mold_blade", false, 216, "shape.blade", 1);
-        registerMold("mold_blades", false, 360, "shape.blades", 1);
-        registerMold("mold_stamp", false, 216, "shape.stamp", 1);
-        registerMold("mold_shell", false, 288, "shape.shell", 1);
-        registerMold("mold_pipe", false, 216, "shape.ntmpipe", 1);
-        registerMold("mold_bolt", false, 9, "shape.bolt", 1);
-        registerMold("mold_ingots", true, 648, "shape.ingot", 9);
-        registerMold("mold_plates", true, 648, "shape.plate", 9);
-        registerMold("mold_wires", true, 144, "shape.wire", 16);
-        registerMold("mold_wires_dense", true, 648, "shape.wireDense", 9);
-        registerMold("mold_block", true, 648, "shape.block", 1);
-        registerMold("mold_pipes", true, 1944, "item.hbm.pipes_steel", 1);
-        registerMold("mold_c357", false, 72, "item.hbm.casing_357", 1);
-        registerMold("mold_c44", false, 72, "item.hbm.casing_44", 1);
-        registerMold("mold_c9", false, 72, "item.hbm.casing_9", 1);
-        registerMold("mold_c50", false, 72, "item.hbm.casing_50", 1);
-        registerMold("mold_cbuckshot", false, 72, "item.hbm.casing_buckshot", 1);
+        registerMold("mold_nugget", "shape.nugget", 1);
+        registerMold("mold_billet", "shape.billet", 1);
+        registerMold("mold_ingot", "shape.ingot", 1);
+        registerMold("mold_plate", "shape.plate", 1);
+        registerMold("mold_wire", "shape.wire", 1);
+        registerMold("mold_plate_cast", "shape.plateTriple", 1);
+        registerMold("mold_wire_dense", "shape.wireDense", 1);
+        registerMold("mold_blade", "shape.blade", 1);
+        registerMold("mold_blades", "shape.blades", 1);
+        registerMold("mold_stamp", "shape.stamp", 1);
+        registerMold("mold_shell", "shape.shell", 1);
+        registerMold("mold_pipe", "shape.ntmpipe", 1);
+        registerMold("mold_bolt", "shape.bolt", 1);
+        registerMold("mold_ingots", "shape.ingot", 9);
+        registerMold("mold_plates", "shape.plate", 9);
+        registerMold("mold_wires", "shape.wire", 16);
+        registerMold("mold_wires_dense", "shape.wireDense", 9);
+        registerMold("mold_block", "shape.block", 1);
+        registerMold("mold_pipes", "item.hbm.pipes_steel", 1);
+        registerMold("mold_c357", "item.hbm.casing_357", 1);
+        registerMold("mold_c44", "item.hbm.casing_44", 1);
+        registerMold("mold_c9", "item.hbm.casing_9", 1);
+        registerMold("mold_c50", "item.hbm.casing_50", 1);
+        registerMold("mold_cbuckshot", "item.hbm.casing_buckshot", 1);
     }
 
-    private static void registerMold(String name, boolean large, int capacity, String shape, int count) {
-        CONTROL_TAB_DYNAMIC_ITEMS.add(ITEMS.registerItem(name, properties -> new MoldItem(properties, large, capacity, shape, count), new Item.Properties().stacksTo(1)));
+    private static void registerMold(String name, String shape, int count) {
+        CONTROL_TAB_DYNAMIC_ITEMS.add(ITEMS.registerItem(name, properties -> new MoldItem(properties, shape, count), new Item.Properties().stacksTo(1)));
     }
 
     private static DeferredItem<Item> registerHotItem(String name, int heat) {

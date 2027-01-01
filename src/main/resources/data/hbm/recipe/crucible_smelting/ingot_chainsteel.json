@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:ingot_chainsteel"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 73728
+    },
+    {
+      "material": "hbm:carbon",
+      "amount": 36864
+    }
+  ]
+}

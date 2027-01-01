@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:wires/graphite"
+  },
+  "results": [
+    {
+      "material": "hbm:carbon",
+      "amount": 9
+    }
+  ]
+}

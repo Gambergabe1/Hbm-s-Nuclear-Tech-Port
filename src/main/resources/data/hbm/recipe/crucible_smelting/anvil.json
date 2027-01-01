@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "minecraft:anvil"
+  },
+  "results": [
+    {
+      "material": "hbm:iron",
+      "amount": 2232
+    }
+  ]
+}

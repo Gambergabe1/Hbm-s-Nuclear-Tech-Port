@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:safe"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 576
+    },
+    {
+      "material": "hbm:advanced_alloy",
+      "amount": 288
+    },
+    {
+      "material": "hbm:lead",
+      "amount": 288
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_stamp"
+  },
+  "material": "hbm:obsidian",
+  "result": {
+    "id": "hbm:stamp_obsidian_flat",
+    "count": 1
+  }
+}

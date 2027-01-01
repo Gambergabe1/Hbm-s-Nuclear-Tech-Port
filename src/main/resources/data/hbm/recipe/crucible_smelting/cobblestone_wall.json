@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "minecraft:cobblestone_wall"
+  },
+  "results": [
+    {
+      "material": "hbm:stone",
+      "amount": 648
+    }
+  ]
+}

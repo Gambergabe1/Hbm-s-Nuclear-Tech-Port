@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_block"
+  },
+  "material": "hbm:uranium235",
+  "result": {
+    "id": "hbm:block_u235",
+    "count": 1
+  }
+}

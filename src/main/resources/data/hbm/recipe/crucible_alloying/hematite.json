@@ -1,0 +1,25 @@
+{
+  "type": "hbm:crucible_alloying",
+  "ingredients": [
+    {
+      "material": "hbm:hematite",
+      "amount": 144
+    },
+    {
+      "material": "hbm:flux",
+      "amount": 16
+    }
+  ],
+  "results": [
+    {
+      "material": "hbm:iron",
+      "amount": 72
+    },
+    {
+      "material": "hbm:slag",
+      "amount": 24
+    }
+  ],
+  "interval": 6,
+  "icon": "hbm:ore_hematite"
+}

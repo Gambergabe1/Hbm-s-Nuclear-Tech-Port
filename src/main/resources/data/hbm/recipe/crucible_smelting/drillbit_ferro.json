@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:drillbit_ferro"
+  },
+  "results": [
+    {
+      "material": "hbm:ferrouranium",
+      "amount": 1728
+    },
+    {
+      "material": "hbm:cd_alloy",
+      "amount": 864
+    },
+    {
+      "material": "hbm:bismuth",
+      "amount": 288
+    }
+  ]
+}

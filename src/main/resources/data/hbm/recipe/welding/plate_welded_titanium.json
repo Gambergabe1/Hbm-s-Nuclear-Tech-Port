@@ -1,0 +1,15 @@
+{
+  "type": "hbm:welding",
+  "ingredients": [
+    {
+      "tag": "c:cast_plates/titanium",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:plate_welded_titanium",
+    "count": 1
+  },
+  "duration": 600,
+  "power": 50000
+}

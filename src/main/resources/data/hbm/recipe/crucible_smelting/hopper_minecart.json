@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "minecraft:hopper_minecart"
+  },
+  "results": [
+    {
+      "material": "hbm:iron",
+      "amount": 720
+    }
+  ]
+}

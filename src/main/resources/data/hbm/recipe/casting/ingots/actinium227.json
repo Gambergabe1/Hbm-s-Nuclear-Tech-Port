@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingots"
+  },
+  "material": "hbm:actinium227",
+  "result": {
+    "id": "hbm:ingot_ac227",
+    "count": 9
+  }
+}

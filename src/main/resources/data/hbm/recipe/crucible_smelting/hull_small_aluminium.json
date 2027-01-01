@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:hull_small_aluminium"
+  },
+  "results": [
+    {
+      "material": "hbm:aluminium",
+      "amount": 432
+    }
+  ]
+}

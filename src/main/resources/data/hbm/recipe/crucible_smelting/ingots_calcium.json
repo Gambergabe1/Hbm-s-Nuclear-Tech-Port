@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:ingots/calcium"
+  },
+  "results": [
+    {
+      "material": "hbm:calcium",
+      "amount": 72
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:pipes/copper"
+  },
+  "results": [
+    {
+      "material": "hbm:copper",
+      "amount": 216
+    }
+  ]
+}

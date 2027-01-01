@@ -1,6 +1,7 @@
 package com.hbm.item;
 
-import com.hbm.util.FoundryUnits;
+import com.hbm.foundry.FoundryUnits;
+import com.hbm.registry.HbmDataMaps;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -10,36 +11,21 @@ import net.minecraft.world.item.TooltipFlag;
 
 import java.util.List;
 
-/** Gives molten metal its shape. What comes out is up to the casting recipes. */
+/** Gives molten metal its shape. How much it takes comes from a data map, what comes out from the casting recipes. */
 public final class MoldItem extends Item {
-    private final boolean large;
-    private final int capacity;
     private final String shape;
     private final int count;
 
-    /**
-     * @param large    whether it needs a full size basin
-     * @param capacity how much metal it holds, see {@link FoundryUnits}
-     * @param shape    translation key of what it makes
-     */
-    public MoldItem(Properties properties, boolean large, int capacity, String shape, int count) {
+    /** @param shape translation key of what it makes */
+    public MoldItem(Properties properties, String shape, int count) {
         super(properties);
-        this.large = large;
-        this.capacity = capacity;
         this.shape = shape;
         this.count = count;
     }
 
-    public boolean isLarge() {
-        return large;
-    }
-
-    public int capacity() {
-        return capacity;
-    }
-
-    public Component shapeName() {
-        return Component.translatable(shape).append(" x" + count);
+    /** What a mold makes, for display. */
+    public static Component shapeName(ItemStack mold) {
+        return mold.getItem() instanceof MoldItem item ? Component.translatable(item.shape).append(" x" + item.count) : mold.getHoverName();
     }
 
     @Override
@@ -49,8 +35,13 @@ public final class MoldItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(shapeName().copy().withStyle(ChatFormatting.YELLOW)
-            .append(Component.literal(" (").append(FoundryUnits.format(capacity, flag.hasShiftDown())).append(")").withStyle(ChatFormatting.GOLD)));
-        tooltip.add(Component.translatable(large ? "block.hbm.foundry_basin" : "block.hbm.foundry_mold").withStyle(large ? ChatFormatting.RED : ChatFormatting.GOLD));
+        HbmDataMaps.Mold mold = HbmDataMaps.mold(stack);
+        if (mold != null) {
+            tooltip.add(shapeName(stack).copy().withStyle(ChatFormatting.YELLOW)
+                .append(Component.literal(" (").append(FoundryUnits.format(mold.capacity(), flag.hasShiftDown())).append(")").withStyle(ChatFormatting.GOLD)));
+            tooltip.add(mold.large()
+                ? Component.translatable("block.hbm.foundry_basin").withStyle(ChatFormatting.RED)
+                : Component.translatable("block.hbm.foundry_mold").withStyle(ChatFormatting.GOLD));
+        }
     }
 }

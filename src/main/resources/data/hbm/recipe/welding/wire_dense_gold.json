@@ -1,0 +1,15 @@
+{
+  "type": "hbm:welding",
+  "ingredients": [
+    {
+      "tag": "c:wires/gold",
+      "count": 8
+    }
+  ],
+  "result": {
+    "id": "hbm:wire_dense_gold",
+    "count": 1
+  },
+  "duration": 100,
+  "power": 10000
+}

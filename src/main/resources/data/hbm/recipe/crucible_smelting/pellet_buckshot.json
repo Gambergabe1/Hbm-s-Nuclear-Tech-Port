@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:pellet_buckshot"
+  },
+  "results": [
+    {
+      "material": "hbm:lead",
+      "amount": 48
+    }
+  ]
+}

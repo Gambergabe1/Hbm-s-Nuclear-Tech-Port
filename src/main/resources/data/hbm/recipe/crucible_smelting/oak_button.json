@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "minecraft:oak_button"
+  },
+  "results": [
+    {
+      "material": "hbm:carbon",
+      "amount": 7
+    }
+  ]
+}

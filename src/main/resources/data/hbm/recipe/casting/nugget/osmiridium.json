@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_nugget"
+  },
+  "material": "hbm:osmiridium",
+  "result": {
+    "id": "hbm:nugget_osmiridium",
+    "count": 1
+  }
+}

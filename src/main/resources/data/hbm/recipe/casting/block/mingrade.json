@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_block"
+  },
+  "material": "hbm:mingrade",
+  "result": {
+    "id": "hbm:block_red_copper",
+    "count": 1
+  }
+}

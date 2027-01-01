@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:fluid_duct_solid"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 36
+    },
+    {
+      "material": "hbm:aluminium",
+      "amount": 36
+    }
+  ]
+}

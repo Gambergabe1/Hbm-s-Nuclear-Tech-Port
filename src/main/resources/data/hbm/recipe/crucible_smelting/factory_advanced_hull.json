@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:factory_advanced_hull"
+  },
+  "results": [
+    {
+      "material": "hbm:advanced_alloy",
+      "amount": 576
+    }
+  ]
+}

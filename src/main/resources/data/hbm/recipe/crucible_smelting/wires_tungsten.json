@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:wires/tungsten"
+  },
+  "results": [
+    {
+      "material": "hbm:tungsten",
+      "amount": 9
+    }
+  ]
+}

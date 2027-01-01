@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:storage_blocks/dineutronium"
+  },
+  "results": [
+    {
+      "material": "hbm:dineutronium",
+      "amount": 648
+    }
+  ]
+}

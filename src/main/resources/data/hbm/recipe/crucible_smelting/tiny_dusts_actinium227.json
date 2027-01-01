@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:tiny_dusts/actinium227"
+  },
+  "results": [
+    {
+      "material": "hbm:actinium227",
+      "amount": 8
+    }
+  ]
+}

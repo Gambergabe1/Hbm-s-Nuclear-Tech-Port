@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:drillbit_desh"
+  },
+  "results": [
+    {
+      "material": "hbm:desh",
+      "amount": 1152
+    },
+    {
+      "material": "hbm:niobium",
+      "amount": 288
+    }
+  ]
+}

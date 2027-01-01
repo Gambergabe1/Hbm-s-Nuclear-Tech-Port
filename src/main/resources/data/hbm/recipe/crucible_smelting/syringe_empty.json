@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:syringe_empty"
+  },
+  "results": [
+    {
+      "material": "hbm:iron",
+      "amount": 12
+    },
+    {
+      "material": "hbm:steel",
+      "amount": 12
+    }
+  ]
+}

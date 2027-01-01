@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingots"
+  },
+  "material": "hbm:uranium235",
+  "result": {
+    "id": "hbm:ingot_u235",
+    "count": 9
+  }
+}

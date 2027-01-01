@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingots"
+  },
+  "material": "hbm:copper",
+  "result": {
+    "id": "hbm:ingot_copper",
+    "count": 9
+  }
+}

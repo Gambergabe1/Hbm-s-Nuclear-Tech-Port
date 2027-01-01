@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_block"
+  },
+  "material": "hbm:dineutronium",
+  "result": {
+    "id": "hbm:block_dineutronium",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_ingots"
+  },
+  "material": "hbm:calcium",
+  "result": {
+    "id": "hbm:ingot_calcium",
+    "count": 9
+  }
+}

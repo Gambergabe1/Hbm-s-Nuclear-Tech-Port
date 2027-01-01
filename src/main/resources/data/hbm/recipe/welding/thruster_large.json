@@ -1,0 +1,23 @@
+{
+  "type": "hbm:welding",
+  "ingredients": [
+    {
+      "tag": "c:ingots/dura_steel",
+      "count": 10
+    },
+    {
+      "item": "hbm:motor",
+      "count": 1
+    },
+    {
+      "tag": "c:plates/tung_car",
+      "count": 12
+    }
+  ],
+  "result": {
+    "id": "hbm:thruster_large",
+    "count": 1
+  },
+  "duration": 200,
+  "power": 5000
+}

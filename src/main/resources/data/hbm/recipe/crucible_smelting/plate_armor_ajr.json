@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:plate_armor_ajr"
+  },
+  "results": [
+    {
+      "material": "hbm:titanium",
+      "amount": 288
+    },
+    {
+      "material": "hbm:saturnite",
+      "amount": 144
+    },
+    {
+      "material": "hbm:steel",
+      "amount": 72
+    }
+  ]
+}

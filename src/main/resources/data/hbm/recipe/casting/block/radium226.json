@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_block"
+  },
+  "material": "hbm:radium226",
+  "result": {
+    "id": "hbm:block_ra226",
+    "count": 1
+  }
+}

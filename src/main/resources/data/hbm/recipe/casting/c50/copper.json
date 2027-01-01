@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_c50"
+  },
+  "material": "hbm:copper",
+  "result": {
+    "id": "hbm:casing_50",
+    "count": 1
+  }
+}

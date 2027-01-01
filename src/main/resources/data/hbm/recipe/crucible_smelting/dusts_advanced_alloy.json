@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:dusts/advanced_alloy"
+  },
+  "results": [
+    {
+      "material": "hbm:advanced_alloy",
+      "amount": 72
+    }
+  ]
+}

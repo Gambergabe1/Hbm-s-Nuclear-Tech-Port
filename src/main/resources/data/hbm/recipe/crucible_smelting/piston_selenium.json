@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:piston_selenium"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 360
+    },
+    {
+      "material": "hbm:tungsten",
+      "amount": 72
+    },
+    {
+      "material": "hbm:dura_steel",
+      "amount": 9
+    }
+  ]
+}

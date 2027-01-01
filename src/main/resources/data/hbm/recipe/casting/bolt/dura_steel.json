@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_bolt"
+  },
+  "material": "hbm:dura_steel",
+  "result": {
+    "id": "hbm:bolt_durasteel",
+    "count": 1
+  }
+}

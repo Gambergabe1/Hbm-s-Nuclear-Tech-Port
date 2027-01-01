@@ -1,0 +1,19 @@
+{
+  "type": "hbm:welding",
+  "ingredients": [
+    {
+      "tag": "c:cast_plates/cd_alloy",
+      "count": 2
+    }
+  ],
+  "fluid": {
+    "fluid": "hbm:oxygen",
+    "amount": 1000
+  },
+  "result": {
+    "id": "hbm:plate_welded_cdalloy",
+    "count": 1
+  },
+  "duration": 1200,
+  "power": 1000000
+}

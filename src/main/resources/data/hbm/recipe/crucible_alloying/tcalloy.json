@@ -1,0 +1,21 @@
+{
+  "type": "hbm:crucible_alloying",
+  "ingredients": [
+    {
+      "material": "hbm:steel",
+      "amount": 64
+    },
+    {
+      "material": "hbm:technetium99",
+      "amount": 8
+    }
+  ],
+  "results": [
+    {
+      "material": "hbm:tc_alloy",
+      "amount": 72
+    }
+  ],
+  "interval": 9,
+  "icon": "hbm:ingot_tcalloy"
+}

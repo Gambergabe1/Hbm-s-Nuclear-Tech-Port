@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:crystals/uranium"
+  },
+  "results": [
+    {
+      "material": "hbm:uranium",
+      "amount": 72
+    }
+  ]
+}

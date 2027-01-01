@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:fwatz_tank"
+  },
+  "results": [
+    {
+      "material": "hbm:combine_steel",
+      "amount": 288
+    }
+  ]
+}

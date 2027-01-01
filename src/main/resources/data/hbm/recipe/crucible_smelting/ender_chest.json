@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "minecraft:ender_chest"
+  },
+  "results": [
+    {
+      "material": "hbm:obsidian",
+      "amount": 5184
+    }
+  ]
+}

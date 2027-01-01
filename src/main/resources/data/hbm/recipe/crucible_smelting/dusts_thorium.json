@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:dusts/thorium"
+  },
+  "results": [
+    {
+      "material": "hbm:thorium",
+      "amount": 72
+    }
+  ]
+}

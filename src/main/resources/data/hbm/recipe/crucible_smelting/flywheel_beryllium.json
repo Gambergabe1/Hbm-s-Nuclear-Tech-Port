@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:flywheel_beryllium"
+  },
+  "results": [
+    {
+      "material": "hbm:beryllium",
+      "amount": 2592
+    },
+    {
+      "material": "hbm:iron",
+      "amount": 864
+    },
+    {
+      "material": "hbm:dura_steel",
+      "amount": 216
+    }
+  ]
+}

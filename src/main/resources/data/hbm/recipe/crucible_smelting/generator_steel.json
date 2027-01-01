@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:generator_steel"
+  },
+  "results": [
+    {
+      "material": "hbm:iron",
+      "amount": 864
+    },
+    {
+      "material": "hbm:gold",
+      "amount": 864
+    },
+    {
+      "material": "hbm:steel",
+      "amount": 432
+    }
+  ]
+}

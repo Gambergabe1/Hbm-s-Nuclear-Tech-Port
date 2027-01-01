@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "tag": "c:storage_blocks/gold"
+  },
+  "results": [
+    {
+      "material": "hbm:gold",
+      "amount": 648
+    }
+  ]
+}
