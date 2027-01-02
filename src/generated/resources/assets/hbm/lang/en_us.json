@@ -9601,5 +9601,7 @@
     "radar.hbm.size_20":  "Size 20 Custom Missile",
     "radar.hbm.interceptor":  "Anti-Ballistic Missile",
     "radar.hbm.bomblet":  "Mirvlet",
-    "radar.hbm.player":  "Player"
+    "radar.hbm.player":  "Player",
+    "entity.hbm.carrier_rocket":  "Carrier Rocket",
+    "entity.hbm.rocket_booster":  "Rocket Booster"
 }

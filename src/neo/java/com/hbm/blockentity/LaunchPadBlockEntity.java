@@ -1,13 +1,16 @@
 package com.hbm.blockentity;
 
 import com.hbm.api.energy.HbmEnergyHelper;
+import com.hbm.entity.projectile.CarrierRocketEntity;
 import com.hbm.entity.projectile.MissileEntity;
 import com.hbm.menu.LaunchPadMenu;
 import com.hbm.missile.Missile;
 import com.hbm.missile.MissileTarget;
 import com.hbm.registry.HbmBlockEntityTypes;
 import com.hbm.registry.HbmDataComponents;
+import com.hbm.registry.HbmItems;
 import com.hbm.registry.HbmSoundEvents;
+import com.hbm.satellite.Satellites;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -59,6 +62,9 @@ public final class LaunchPadBlockEntity extends AbstractPoweredMachineBlockEntit
     /** @return false if it is not ready */
     public boolean launch(ServerLevel level) {
         ItemStack stack = items.get(SLOT_MISSILE);
+        if (isCarrier(stack)) {
+            return launchCarrier(level, stack);
+        }
         Missile missile = Missile.of(stack);
         MissileTarget target = items.get(SLOT_TARGET).get(HbmDataComponents.MISSILE_TARGET);
         if (missile == null || clearing > 0 || energyStorage.getEnergyStored() < LAUNCH_POWER || missile.needsTarget() && target == null) {
@@ -72,20 +78,49 @@ public final class LaunchPadBlockEntity extends AbstractPoweredMachineBlockEntit
         }
         Vec3 from = Vec3.atBottomCenterOf(worldPosition).add(0.0D, LAUNCH_HEIGHT, 0.0D);
         MissileEntity.launch(level, from, stack, x, z);
-        energyStorage.setEnergyStored(energyStorage.getEnergyStored() - LAUNCH_POWER);
-        stack.shrink(1);
-        clearing = CLEARING_TIME;
-        setChanged();
+        useUp(stack);
         level.playSound(null, worldPosition, HbmSoundEvents.WEAPON_MISSILE_TAKE_OFF, SoundSource.BLOCKS, 2.0F, 1.0F);
         return true;
+    }
+
+    /** It flies without a satellite as well. */
+    private boolean launchCarrier(ServerLevel level, ItemStack rocket) {
+        if (clearing > 0 || energyStorage.getEnergyStored() < LAUNCH_POWER) {
+            return false;
+        }
+        ItemStack payload = Satellites.isPayload(items.get(SLOT_TARGET)) ? items.get(SLOT_TARGET).split(1) : ItemStack.EMPTY;
+        CarrierRocketEntity.launch(level, Vec3.atBottomCenterOf(worldPosition).add(0.0D, LAUNCH_HEIGHT, 0.0D), payload);
+        useUp(rocket);
+        level.playSound(null, worldPosition, HbmSoundEvents.ENTITY_ROCKET_TAKEOFF, SoundSource.BLOCKS, 100.0F, 1.0F);
+        return true;
+    }
+
+    private void useUp(ItemStack missile) {
+        energyStorage.setEnergyStored(energyStorage.getEnergyStored() - LAUNCH_POWER);
+        missile.shrink(1);
+        clearing = CLEARING_TIME;
+        setChanged();
+    }
+
+    public static boolean isCarrier(ItemStack stack) {
+        return stack.is(HbmItems.MISSILE_CARRIER.get());
+    }
+
+    public static boolean isRocket(ItemStack stack) {
+        return Missile.isStandard(stack) || isCarrier(stack);
+    }
+
+    /** A designator for missiles, or a satellite for the carrier rocket. */
+    public static boolean isTargetOrPayload(ItemStack stack) {
+        return isDesignator(stack) || Satellites.isPayload(stack);
     }
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
         return switch (slot) {
             case SLOT_BATTERY -> HbmEnergyHelper.canDischargeIntoMachine(stack);
-            case SLOT_MISSILE -> Missile.isStandard(stack);
-            case SLOT_TARGET -> isDesignator(stack);
+            case SLOT_MISSILE -> isRocket(stack);
+            case SLOT_TARGET -> isTargetOrPayload(stack);
             default -> false;
         };
     }

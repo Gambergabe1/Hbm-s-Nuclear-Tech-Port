@@ -2,32 +2,54 @@
 
 ## Session update (2027-01-02)
 
-**Numbers, counted on a running server:** 3,341 items, 825 blocks, 111 block
-entity types, 79 menus and 43 recipe types of its own are registered, with 6,599
+**Numbers, counted on a running server:** 3,352 items, 831 blocks, 116 block
+entity types, 84 menus and 43 recipe types of its own are registered, with 6,609
 recipes. The numbers in the sections below are older.
 
 **Build and run status:** `./gradlew build` succeeds. The dedicated server starts
 without errors, with and without KubeJS, and no recipe fails to load.
 
-**Items:** of the legacy items that were real items, 10 are left. Each of them
+**Items:** of the legacy items that were real items, 5 are left. Each of them
 belongs to something that is missing as a whole:
 - `spawn_chopper`, `spawn_worm`, `spawn_ufo`: the bosses
-- `missile_soyuz0` to `2`: the Soyuz rocket and its launcher
-- `sat_coord`, `sat_interface`: satellites
 - `reactor_sensor`: the small reactor
 - `wand_s`: the structure wand
 
-**Blocks:** 184 legacy names have no block of the same name. Around a third of
+**Blocks:** 178 legacy names have no block of the same name. Around a third of
 these are not needed any more: the filler blocks of old multiblock machines and
 the lit twins of furnaces. The large pieces that are missing are
-the small and large reactors, the AMS, satellites and radar, conveyors and
+the small and large reactors, the AMS, conveyors and
 cranes, several power generators, the mining laser and the excavator, and some RBMK parts.
 
-**Survival progression:** 2,560 of 3,329 items can be obtained, according to the
+**Survival progression:** 2,568 of 3,340 items can be obtained, according to the
 same static check as before. 275 have a recipe but are out of reach, mostly
 because of the runes, the bosses and the last exotic metals.
 
 **New since the last update, tried in game unless noted:**
+- **Satellites:** all eight, with the ID manager that links them to chips, the
+  control interface and the designator.
+  - The interface shows a live map of the surface, of ores or of creatures, and a
+    click on the map fires the death ray. The designator teleports with the
+    resonator and brings Gerald down. His crater was tried with a quarter of its
+    radius, not at the full 600 blocks.
+  - On flat worlds the crater is at the height of the ground. The original puts it
+    at sea level, where it would hang in the air.
+  - Scripts can turn any item into a satellite, a Soyuz skin or a colored ore
+    through the data maps `satellites`, `soyuz_rockets` and `ore_scan_colors`.
+    One of each was added on a server with KubeJS.
+- **Ways into orbit:** the carrier rocket takes a satellite up from the launch pad
+  and drops its boosters. The Soyuz launcher is built around its core, shows a
+  hologram of what is missing, and takes satellites or cargo.
+  - Seen in game: building it, the countdown, the launch, a satellite in orbit,
+    and a capsule that lands with its contents. A whole cargo flight has not been
+    run, nor has the fire under a Soyuz been tried on a player.
+  - Unlike the original, a launch also needs the oxygen that the screen asks for,
+    and the launcher drops exactly the blocks it was built of.
+- **Cargo landing pad:** the mining ship lands and leaves ore powders. Gerald's own
+  delivery shares that code, but has not been run.
+- **Radar:** shows missiles and players with speed and distance, and gives a
+  redstone signal by range or by tier. The pocket detector uses the same code; it
+  has not been worn in a test.
 - **Large doors:** all 16 of them, from the small hatch to the transition seal of
   26 by 24 blocks, with their animations and sounds.
   - Most open by hand or for as long as they get a redstone signal. Blast doors
@@ -101,7 +123,7 @@ because of the runes, the bosses and the last exotic metals.
   at noon. That it sets fire to creatures near an idle, hot boiler has not been
   seen.
 - **Infinite fluid barrel:** gives more of whatever a tank already holds.
-- **Bobmazon catalogs** with 174 offers, and the manuals. 6 offers wait for their
+- **Bobmazon catalogs** with 176 offers, and the manuals. 4 offers wait for their
   items.
 
 ## Session update (2027-01-01)
@@ -201,8 +223,6 @@ Little Boy made 40 scorched and 1 schrabidium ore out of 86 that survived it.
   - The launch pad has a recipe, but it needs polycarbonate or PVC, which cannot
     be made yet. The endothermic, exothermic, EMP and taint missiles have no
     recipe yet.
-  - The carrier rocket waits for satellites. Custom missiles, the compact
-    launcher, the launch table and the radar are not ported.
   - Taint and the volcano are in as well.
 - **Turrets:** all 18 are in, with their 3D models in the world and in hand, the
   menu with its list of friends, chips, and the handheld controller. In scripted

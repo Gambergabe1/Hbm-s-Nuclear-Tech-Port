@@ -8,9 +8,11 @@ import com.hbm.entity.effect.SatelliteImpactEntity;
 import com.hbm.entity.projectile.BomberEntity;
 import com.hbm.entity.projectile.BombletEntity;
 import com.hbm.entity.projectile.CargoRocketEntity;
+import com.hbm.entity.projectile.CarrierRocketEntity;
 import com.hbm.entity.projectile.DeliveryRocketEntity;
 import com.hbm.entity.projectile.MeteorEntity;
 import com.hbm.entity.projectile.MissileEntity;
+import com.hbm.entity.projectile.RocketBoosterEntity;
 import com.hbm.entity.projectile.SoyuzCapsuleEntity;
 import com.hbm.entity.projectile.SoyuzEntity;
 import com.hbm.entity.projectile.VolcanicBombEntity;
@@ -267,6 +269,24 @@ public final class HbmEntityTypes {
             .updateInterval(1)
             .fireImmune()
             .build("satellite_impact")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<CarrierRocketEntity>> CARRIER_ROCKET = ENTITY_TYPES.register(
+        "carrier_rocket",
+        () -> EntityType.Builder.<CarrierRocketEntity>of(CarrierRocketEntity::new, MobCategory.MISC)
+            .sized(3.0F, 26.0F)
+            .clientTrackingRange(64)
+            .updateInterval(1)
+            .fireImmune()
+            .build("carrier_rocket")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<RocketBoosterEntity>> ROCKET_BOOSTER = ENTITY_TYPES.register(
+        "rocket_booster",
+        () -> EntityType.Builder.<RocketBoosterEntity>of(RocketBoosterEntity::new, MobCategory.MISC)
+            .sized(1.0F, 1.0F)
+            .clientTrackingRange(64)
+            .updateInterval(1)
+            .fireImmune()
+            .build("rocket_booster")
     );
     public static final DeferredHolder<EntityType<?>, EntityType<FalloutEntity>> FALLOUT = ENTITY_TYPES.register(
         "fallout",

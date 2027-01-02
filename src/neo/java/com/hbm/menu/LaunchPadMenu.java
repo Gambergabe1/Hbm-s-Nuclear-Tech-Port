@@ -3,7 +3,6 @@ package com.hbm.menu;
 import com.hbm.api.energy.HbmEnergyHelper;
 import com.hbm.blockentity.LaunchPadBlockEntity;
 import com.hbm.menu.slot.FilteredSlot;
-import com.hbm.missile.Missile;
 import com.hbm.registry.HbmBlocks;
 import com.hbm.registry.HbmMenuTypes;
 
@@ -22,8 +21,8 @@ public final class LaunchPadMenu extends AbstractPoweredMachineMenu {
     public LaunchPadMenu(int containerId, Inventory playerInventory, Container container, ContainerData data) {
         super(HbmMenuTypes.LAUNCH_PAD.get(), containerId, playerInventory, container, LaunchPadBlockEntity.SLOT_COUNT, data, 0, HbmBlocks.LAUNCH_PAD);
         addSlot(new FilteredSlot(container, LaunchPadBlockEntity.SLOT_BATTERY, 134, 17, HbmEnergyHelper::canDischargeIntoMachine));
-        addSlot(new FilteredSlot(container, LaunchPadBlockEntity.SLOT_MISSILE, 26, 17, Missile::isStandard));
-        addSlot(new FilteredSlot(container, LaunchPadBlockEntity.SLOT_TARGET, 80, 17, LaunchPadBlockEntity::isDesignator));
+        addSlot(new FilteredSlot(container, LaunchPadBlockEntity.SLOT_MISSILE, 26, 17, LaunchPadBlockEntity::isRocket));
+        addSlot(new FilteredSlot(container, LaunchPadBlockEntity.SLOT_TARGET, 80, 17, LaunchPadBlockEntity::isTargetOrPayload));
         addPlayerInventorySlots(8, 84);
         addDataSlots(data);
     }

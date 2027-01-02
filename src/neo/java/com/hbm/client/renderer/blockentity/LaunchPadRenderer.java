@@ -3,6 +3,7 @@ package com.hbm.client.renderer.blockentity;
 import com.hbm.HbmNuclearTech;
 import com.hbm.blockentity.LaunchPadBlockEntity;
 import com.hbm.client.model.ObjModel;
+import com.hbm.client.renderer.projectile.CarrierRocketRenderer;
 import com.hbm.client.renderer.projectile.MissileRenderer;
 import com.hbm.missile.Missile;
 
@@ -38,13 +39,16 @@ public final class LaunchPadRenderer implements BlockEntityRenderer<LaunchPadBlo
         if (missile != null) {
             poseStack.translate(0.0D, 1.0D, 0.0D);
             MissileRenderer.renderModels(missile.models(), poseStack, buffers, light);
+        } else if (LaunchPadBlockEntity.isCarrier(pad.shownMissile())) {
+            poseStack.translate(0.0D, 1.0D, 0.0D);
+            CarrierRocketRenderer.renderRocket(true, poseStack, buffers, light);
         }
         poseStack.popPose();
     }
 
     @Override
     public AABB getRenderBoundingBox(LaunchPadBlockEntity pad) {
-        return new AABB(pad.getBlockPos()).inflate(2.0D).expandTowards(0.0D, 20.0D, 0.0D);
+        return new AABB(pad.getBlockPos()).inflate(4.0D).expandTowards(0.0D, 30.0D, 0.0D);
     }
 
     @Override

@@ -1,7 +1,10 @@
 package com.hbm.satellite;
 
 import com.hbm.HbmNuclearTech;
+import com.hbm.explosion.ExplosionLarge;
+import com.hbm.registry.HbmAdvancements;
 import com.hbm.registry.HbmDataMaps;
+import com.hbm.registry.HbmItems;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -22,6 +25,7 @@ import java.util.Map;
 
 /** What orbits a dimension. There is room for one satellite on each frequency. */
 public final class Satellites extends SavedData {
+    private static final int PONY_TRACERS = 25;
     private static final String ID = HbmNuclearTech.MODID + "_satellites";
     private static final SavedData.Factory<Satellites> FACTORY = new SavedData.Factory<>(Satellites::new, Satellites::load);
 
@@ -69,6 +73,11 @@ public final class Satellites extends SavedData {
         return orbiters.get(frequency);
     }
 
+    /** Whether it is worth a rocket. */
+    public static boolean isPayload(ItemStack stack) {
+        return Satellite.of(stack) != null || stack.is(HbmItems.FLAME_PONY.get());
+    }
+
     /** Brings a satellite into its orbit, in place of one with the same frequency. */
     public static void launch(ServerLevel level, ItemStack stack, Vec3 pos) {
         Satellite satellite = Satellite.of(stack);
@@ -77,6 +86,9 @@ public final class Satellites extends SavedData {
             satellites.orbiters.put(Satellite.frequency(stack), satellites.new Orbiter(stack.getItemHolder(), 0L));
             satellites.setDirty();
             satellite.award().ifPresent(award -> award.give(level, pos));
+        } else if (stack.is(HbmItems.FLAME_PONY.get())) {
+            ExplosionLarge.spawnTracers(level, pos.x, pos.y, pos.z, PONY_TRACERS);
+            level.players().forEach(player -> HbmAdvancements.award(player, "space"));
         }
     }
 

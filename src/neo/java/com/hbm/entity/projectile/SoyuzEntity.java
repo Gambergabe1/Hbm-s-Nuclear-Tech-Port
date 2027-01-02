@@ -1,11 +1,9 @@
 package com.hbm.entity.projectile;
 
-import com.hbm.explosion.ExplosionLarge;
 import com.hbm.missile.MissileTarget;
 import com.hbm.registry.HbmAdvancements;
 import com.hbm.registry.HbmDamageTypes;
 import com.hbm.registry.HbmEntityTypes;
-import com.hbm.registry.HbmItems;
 import com.hbm.registry.HbmSoundEvents;
 import com.hbm.satellite.Satellites;
 
@@ -134,12 +132,7 @@ public final class SoyuzEntity extends Entity {
             SoyuzCapsuleEntity.drop(level, target.get(), getRocket(), payload);
             return;
         }
-        ItemStack load = payload.getFirst();
-        if (load.is(HbmItems.FLAME_PONY.get())) {
-            ExplosionLarge.spawnTracers(level, getX(), getY(), getZ(), 25);
-            level.players().forEach(player -> HbmAdvancements.award(player, "space"));
-        }
-        Satellites.launch(level, load, position());
+        Satellites.launch(level, payload.getFirst(), position());
     }
 
     @Override
