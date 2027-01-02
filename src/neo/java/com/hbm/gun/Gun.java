@@ -43,7 +43,12 @@ public record Gun(Mode primary, Optional<Mode> secondary, Crosshair crosshair) {
      * @param roundsPerShot how many rounds go off at once
      * @param chargeTime    ticks from the button to the shot
      * @param spinUp        ticks before the first shot after the button has been pressed
+     * @param ammoUse       how many items a shot takes from the inventory; may be less than one
+     * @param recoil        how fast a shot throws its shooter back, in blocks per tick
+     * @param backfires     whether it shoots whoever holds it
      * @param modifiers     what the gun changes about the ammunition
+     * @param beam          what it shoots instead of projectiles
+     * @param overcharge    makes the beam stronger for as long as the button is held, and shoots when it is released
      */
     public record Mode(
         List<TagOrElementLocation> ammo,
@@ -53,7 +58,12 @@ public record Gun(Mode primary, Optional<Mode> secondary, Crosshair crosshair) {
         Optional<Magazine> magazine,
         int chargeTime,
         int spinUp,
+        float ammoUse,
+        float recoil,
+        boolean backfires,
         Modifiers modifiers,
+        Optional<Beam> beam,
+        Optional<Overcharge> overcharge,
         Sounds sounds
     ) {
         private static final Codec<Mode> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -64,7 +74,12 @@ public record Gun(Mode primary, Optional<Mode> secondary, Crosshair crosshair) {
             Magazine.CODEC.optionalFieldOf("magazine").forGetter(Mode::magazine),
             ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("charge_time", 0).forGetter(Mode::chargeTime),
             ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("spin_up", 0).forGetter(Mode::spinUp),
+            Ammunition.NON_NEGATIVE.optionalFieldOf("ammo_use", 1.0F).forGetter(Mode::ammoUse),
+            Codec.floatRange(0.0F, 4.0F).optionalFieldOf("recoil", 0.0F).forGetter(Mode::recoil),
+            Codec.BOOL.optionalFieldOf("backfires", false).forGetter(Mode::backfires),
             Modifiers.CODEC.optionalFieldOf("modifiers", Modifiers.NONE).forGetter(Mode::modifiers),
+            Beam.CODEC.optionalFieldOf("beam").forGetter(Mode::beam),
+            Overcharge.CODEC.optionalFieldOf("overcharge").forGetter(Mode::overcharge),
             Sounds.CODEC.optionalFieldOf("sounds", Sounds.NONE).forGetter(Mode::sounds)
         ).apply(instance, Mode::new));
 
@@ -100,6 +115,24 @@ public record Gun(Mode primary, Optional<Mode> secondary, Crosshair crosshair) {
     }
 
     /**
+     * @param interval  ticks until the next item goes in
+     * @param max       how many items make a difference
+     * @param damage    for each item
+     * @param limit     ticks until it blows up, or 0 if it never does
+     * @param explosion radius of that explosion
+     */
+    public record Overcharge(int interval, int max, float damage, int limit, float explosion) {
+        private static final Codec<Overcharge> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            ExtraCodecs.POSITIVE_INT.optionalFieldOf("interval", 10).forGetter(Overcharge::interval),
+            ExtraCodecs.POSITIVE_INT.fieldOf("max").forGetter(Overcharge::max),
+            Ammunition.NON_NEGATIVE.fieldOf("damage").forGetter(Overcharge::damage),
+            ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("limit", 0).forGetter(Overcharge::limit),
+            ExtraCodecs.POSITIVE_FLOAT.optionalFieldOf("explosion", 5.0F).forGetter(Overcharge::explosion)
+        ).apply(instance, Overcharge::new));
+    }
+
+    /**
+     * @param every  ticks between two sounds of a gun that shoots faster than that
      * @param reload at the start of reloading
      * @param loaded at the end of it
      * @param start  when the button is pressed on a gun that charges or spins up
@@ -108,16 +141,18 @@ public record Gun(Mode primary, Optional<Mode> secondary, Crosshair crosshair) {
     public record Sounds(
         Optional<Holder<SoundEvent>> shot,
         float pitch,
+        int every,
         Optional<Holder<SoundEvent>> reload,
         Optional<Holder<SoundEvent>> loaded,
         Optional<Holder<SoundEvent>> start,
         Optional<Holder<SoundEvent>> stop
     ) {
         private static final Codec<Holder<SoundEvent>> SOUND = BuiltInRegistries.SOUND_EVENT.holderByNameCodec();
-        private static final Sounds NONE = new Sounds(Optional.empty(), 1.0F, Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty());
+        private static final Sounds NONE = new Sounds(Optional.empty(), 1.0F, 1, Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty());
         private static final Codec<Sounds> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             SOUND.optionalFieldOf("shot").forGetter(Sounds::shot),
             Codec.floatRange(0.0F, 2.0F).optionalFieldOf("pitch", 1.0F).forGetter(Sounds::pitch),
+            ExtraCodecs.POSITIVE_INT.optionalFieldOf("every", 1).forGetter(Sounds::every),
             SOUND.optionalFieldOf("reload").forGetter(Sounds::reload),
             SOUND.optionalFieldOf("loaded").forGetter(Sounds::loaded),
             SOUND.optionalFieldOf("start").forGetter(Sounds::start),

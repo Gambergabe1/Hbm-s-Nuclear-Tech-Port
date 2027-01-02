@@ -1,6 +1,95 @@
 {
-	"parent": "item/generated",
-	"textures": {
-		"layer0": "hbm:items/gun_brimstone"
-	}
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "side",
+  "base": {
+    "parent": "minecraft:builtin/entity",
+    "display": {
+      "firstperson_righthand": {
+        "rotation": [
+          0,
+          5,
+          0
+        ],
+        "translation": [
+          -0.079,
+          -2.013,
+          -4.852
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "thirdperson_righthand": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "translation": [
+          -0.218,
+          -1.693,
+          -4.246
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "ground": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "translation": [
+          -0.131,
+          0.008,
+          -2.355
+        ],
+        "scale": [
+          0.6,
+          0.6,
+          0.6
+        ]
+      },
+      "fixed": {
+        "rotation": [
+          0,
+          -90,
+          0
+        ],
+        "translation": [
+          0.512,
+          -2.605,
+          -0.197
+        ],
+        "scale": [
+          0.9048,
+          0.9048,
+          0.9048
+        ]
+      },
+      "gui": {
+        "rotation": [
+          90,
+          50,
+          -90
+        ],
+        "translation": [
+          -3.815,
+          0.397,
+          0.176
+        ],
+        "scale": [
+          0.8095,
+          0.8095,
+          0.8095
+        ]
+      }
+    }
+  },
+  "perspectives": {}
 }

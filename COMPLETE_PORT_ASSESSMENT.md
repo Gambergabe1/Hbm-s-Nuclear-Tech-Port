@@ -17,21 +17,21 @@ This replaces the 2026-11-03 section, which was written without a compiler.
   its GUIs. Armor, mobs, larger cable and pipe networks and most other GUIs have **not**
   been exercised in game.
 
-**Coverage:** 1,935 / 2,322 legacy item declarations (83.3%) and 597 / 990
+**Coverage:** 1,959 / 2,322 legacy item declarations (84.4%) and 597 / 990
 block declarations (60.3%) have a registered counterpart. **Registered does not
 mean working:** many bulk-ported items are inert, and large systems (missiles,
-turrets, energy guns, many machines, worldgen structures) are still missing.
+turrets, many machines, worldgen structures) are still missing.
 
-**Survival progression:** 1,926 of 2,732 mod items can now be obtained in
+**Survival progression:** 1,958 of 2,756 mod items can now be obtained in
 survival, up from 205 at the start of this session, according to a script that
-follows ores, drops and recipes. It is a static check, not a playthrough. 402
+follows ores, drops and recipes. It is a static check, not a playthrough. 410
 items have a recipe but are still out of reach. Silicon, microchips, the gas
 centrifuge and enriched uranium can now be made. What holds back most of the
 rest is balefire, combine steel and the fusion reactor's products.
 The first schrabidium comes from a nuclear bomb, as in the original: fallout
 turns some of the uranium ore it reaches into schrabidium ore. In a scripted run
 Little Boy made 40 scorched and 1 schrabidium ore out of 86 that survived it.
-- **Guns:** 52 guns and 149 kinds of ammunition shoot, reload, wear out and show
+- **Guns:** 74 guns and 165 kinds of ammunition shoot, reload, wear out and show
   their crosshair, ammunition counter and tooltip, with the old 3D models in
   hand, on the ground and in frames. New are the super and occult shotguns, both
   miniguns, the CZ33 Abaddon and the Overwatch pulse rifle. Ammunition pierces,
@@ -42,8 +42,20 @@ Little Boy made 40 scorched and 1 schrabidium ore out of 86 that survived it.
     person. The rest of the guns and ammunition use the same code and the values
     of the original, but have not been fired one by one. Sounds have not been
     heard, and nobody has played with them in multiplayer.
-  - Missing: the energy and special guns (gauss, egon, vortex, B92 and others),
-    reload and lever animations, aiming down sights, and repair kits. Gas masks
+  - The energy and special guns are in: tau cannon with its overcharge, gluon gun,
+    Vortex and Brimstone shoot beams; B92 and B93 are pumped up charge by charge;
+    the Cryolator freezes water, earth and wood; the dart gun tracks players; the
+    two flipped guns kill their shooter. In scripted runs the beams, overcharge,
+    B93 charges 1 to 3 and 5 to 9, freezing, recoil and backfiring did what they
+    should. Not fired: Spark Plug, both Stingers, Euthanasia, Saturnite Rifle, the
+    joke weapon, the CC plasma gun, the B93's nuclear tenth charge and the
+    explosion of an overcharged tau cannon.
+  - The Folly only fired a test bullet in the original. Its three shells have
+    values chosen for this port, after their descriptions.
+  - Black holes and vortices tear up the land. Singularities and antimatter open
+    one or explode when dropped, and one cyclotron explosion in ten leaves one
+    behind. A server option switches the dropped items off.
+  - Missing: reload and lever animations, aiming down sights, and repair kits. Gas masks
     do not protect from gas rounds yet.
   - The Thompson was unfinished in the original, with a black texture and a cat
     for a model. It has its own model and a new texture here.

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "tag": "c:ingots/weidanium"
+    },
+    "T": {
+      "item": "hbm:toothpicks"
+    },
+    "S": {
+      "item": "hbm:gun_uboinik"
+    },
+    "D": {
+      "item": "hbm:ducttape"
+    }
+  },
+  "pattern": [
+    "WW ",
+    "TSD",
+    " TT"
+  ],
+  "result": {
+    "id": "hbm:gun_jack",
+    "count": 1
+  }
+}

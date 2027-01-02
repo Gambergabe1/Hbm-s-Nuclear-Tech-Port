@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "M": {
+      "item": "hbm:mechanism_launcher_1"
+    },
+    "W": {
+      "item": "hbm:wire_aluminum"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "IWL",
+    "LMI"
+  ],
+  "result": {
+    "id": "hbm:gun_cryolator",
+    "count": 1
+  }
+}

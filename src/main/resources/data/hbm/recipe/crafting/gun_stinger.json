@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "W": {
+      "tag": "c:plates/titanium"
+    },
+    "C": {
+      "item": "hbm:circuit_crt_tube"
+    },
+    "M": {
+      "item": "hbm:mechanism_launcher_2"
+    }
+  },
+  "pattern": [
+    "SSW",
+    "CMW"
+  ],
+  "result": {
+    "id": "hbm:gun_stinger",
+    "count": 1
+  }
+}

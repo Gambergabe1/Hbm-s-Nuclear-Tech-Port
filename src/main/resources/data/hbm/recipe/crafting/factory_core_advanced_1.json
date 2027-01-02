@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "hbm:battery_advanced"
+    },
+    "S": {
+      "tag": "c:storage_blocks/sulfur"
+    },
+    "L": {
+      "tag": "c:storage_blocks/lead"
+    },
+    "H": {
+      "item": "hbm:factory_advanced_hull"
+    }
+  },
+  "pattern": [
+    "BSB",
+    "LHL",
+    "BSB"
+  ],
+  "result": {
+    "id": "hbm:factory_core_advanced",
+    "count": 1
+  }
+}

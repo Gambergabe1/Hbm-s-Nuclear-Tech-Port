@@ -7,18 +7,21 @@ import com.hbm.gun.LoadedMagazine;
 import com.mojang.serialization.Codec;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.Unit;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.List;
+import java.util.UUID;
 import java.util.function.UnaryOperator;
 
 public final class HbmDataComponents {
@@ -56,6 +59,13 @@ public final class HbmDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Metal>> METAL = register("metal", builder -> builder.persistent(Metal.CODEC).networkSynchronized(Metal.STREAM_CODEC).cacheEncoding());
     /** What is in the magazine of a gun. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<LoadedMagazine>> LOADED_MAGAZINE = register("loaded_magazine", builder -> builder.persistent(LoadedMagazine.CODEC).networkSynchronized(LoadedMagazine.STREAM_CODEC));
+
+    /** How many shots an energy gun or cell holds. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> GUN_CHARGE = register("gun_charge", builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    /** When the charge that is being put in is there, in game time. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> GUN_PUMPED_AT = register("gun_pumped_at", builder -> builder.persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG));
+    /** Whom a dart gun has hit last. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<UUID>> TRACKED_PLAYER = register("tracked_player", builder -> builder.persistent(UUIDUtil.CODEC).networkSynchronized(UUIDUtil.STREAM_CODEC));
 
     private static <T> DeferredHolder<DataComponentType<?>, DataComponentType<T>> register(String name, UnaryOperator<DataComponentType.Builder<T>> builder) {
         return COMPONENTS.register(name, () -> builder.apply(DataComponentType.builder()).build());

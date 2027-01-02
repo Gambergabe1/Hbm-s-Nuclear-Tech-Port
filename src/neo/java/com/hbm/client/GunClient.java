@@ -51,6 +51,7 @@ public final class GunClient {
     private static final float KICK_RECOVERY = 0.35F;
     /** Shots that started further away were not fired by the gun in hand, but came out of something it had fired. */
     private static final double MUZZLE_DISTANCE = 4.0D;
+    private static final int CONTINUOUS_BEAM = 2;
     private static float kick;
     private static float lastKick;
     private static float spin;
@@ -68,6 +69,11 @@ public final class GunClient {
     /** Where the barrels of a minigun are, in degrees. */
     public static float spin() {
         return Mth.lerp(Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false), lastSpin, spin);
+    }
+
+    /** A continuous beam does not kick. */
+    public static void kickBack(int beamDuration) {
+        kick = Math.max(kick, beamDuration > CONTINUOUS_BEAM ? 1.0F : 0.15F);
     }
 
     public static void onEntityJoin(EntityJoinLevelEvent event) {

@@ -1,6 +1,7 @@
 package com.hbm.gun;
 
 import com.hbm.api.energy.DrainableEnergyStorage;
+import com.hbm.entity.effect.BlackHoleEntity;
 import com.hbm.entity.effect.EnergySphereEntity;
 import com.hbm.entity.effect.MushroomCloudEntity;
 import com.hbm.entity.effect.NuclearExplosionEntity;
@@ -85,6 +86,9 @@ public final class BulletImpact {
         if (!(target instanceof LivingEntity living)) {
             return;
         }
+        if (hit.cures()) {
+            living.removeAllEffects();
+        }
         hit.effects().forEach(effect -> effect.applyTo(living));
         if (hit.radiation() > 0.0F) {
             HbmEffectUtil.applyRadiation(living, hit.radiation());
@@ -117,17 +121,25 @@ public final class BulletImpact {
 
     /** @param block what it ran into, or where the creature it hit stands */
     public static void apply(ServerLevel level, BulletEntity bullet, Ammunition ammunition, Vec3 pos, BlockPos block) {
-        Ammunition.Impact impact = ammunition.impact();
-        boolean fire = ammunition.hit().fire() > 0;
         BlockState state = level.getBlockState(block);
+        apply(level, bullet, bullet.getOwner(), ammunition.impact(), ammunition.hit().fire() > 0, pos, block);
+        breakBlock(level, bullet, ammunition.flight(), block, state);
+    }
+
+    /**
+     * @param source what it comes from
+     * @param owner  who is to blame
+     * @param fire   whether it sets fire to its surroundings
+     */
+    public static void apply(ServerLevel level, Entity source, @Nullable Entity owner, Ammunition.Impact impact, boolean fire, Vec3 pos, BlockPos block) {
         if (fire) {
             light(level, BlockPos.containing(pos));
         }
         impact.particles().ifPresent(spray -> level.sendParticles(spray.type(), pos.x, pos.y, pos.z, spray.count(), 0.0D, 0.0D, 0.0D, spray.speed()));
-        impact.burst().ifPresent(burst -> burst(level, bullet, burst, pos));
-        impact.gas().ifPresent(gas -> release(level, bullet, gas, pos));
-        impact.barrage().ifPresent(barrage -> callDown(level, bullet, barrage, pos));
-        impact.explosion().ifPresent(explosion -> explode(level, bullet, explosion, pos, fire));
+        impact.burst().ifPresent(burst -> burst(level, source, burst, pos));
+        impact.gas().ifPresent(gas -> release(level, owner, gas, pos));
+        impact.barrage().ifPresent(barrage -> callDown(level, owner, barrage, pos));
+        impact.explosion().ifPresent(explosion -> explode(level, source, owner, explosion, pos, fire));
         if (impact.emp() > 0) {
             drainMachines(level, pos, impact.emp());
         }
@@ -138,7 +150,7 @@ public final class BulletImpact {
             ExplosionLarge.spawnShrapnelShower(level, pos.x, pos.y, pos.z, 0.0D, 0.0D, 0.0D, impact.shrapnel(), 0.5D);
         }
         if (impact.jolt() > 0.0F) {
-            ExplosionLarge.jolt(level, pos.x, pos.y, pos.z, bullet.getDeltaMovement(), impact.jolt(), JOLT_DEPTH);
+            ExplosionLarge.jolt(level, pos.x, pos.y, pos.z, source.getDeltaMovement(), impact.jolt(), JOLT_DEPTH);
         }
         if (impact.energySphere() > 0) {
             EnergySphereEntity.detonate(level, pos, impact.energySphere(), false);
@@ -150,7 +162,10 @@ public final class BulletImpact {
             level.playSound(null, pos.x, pos.y, pos.z, HbmSoundEvents.WEAPON_MUKE_EXPLOSION, SoundSource.HOSTILE, 15.0F, 1.0F);
             MushroomCloudEntity.spawn(level, pos, SAFE_CLOUD);
         }
-        breakBlock(level, bullet, ammunition.flight(), block, state);
+        impact.blackHole().ifPresent(hole -> BlackHoleEntity.open(level, pos, hole.size(), hole.kind()));
+        if (impact.freezes() > 0) {
+            Freezing.freeze(level, block, impact.freezes());
+        }
     }
 
     private static void breakBlock(ServerLevel level, BulletEntity bullet, Ammunition.Flight flight, BlockPos pos, BlockState state) {
@@ -174,10 +189,10 @@ public final class BulletImpact {
         }
     }
 
-    private static void explode(ServerLevel level, BulletEntity bullet, Ammunition.Explosion explosion, Vec3 pos, boolean fire) {
+    private static void explode(ServerLevel level, Entity source, @Nullable Entity owner, Ammunition.Explosion explosion, Vec3 pos, boolean fire) {
         level.explode(
-            bullet,
-            level.damageSources().explosion(bullet, bullet.getOwner()),
+            source,
+            level.damageSources().explosion(source, owner),
             explosion.hurtsCreatures() ? null : HARMLESS,
             pos.x, pos.y, pos.z,
             explosion.radius(),
@@ -200,11 +215,11 @@ public final class BulletImpact {
         }
     }
 
-    private static void burst(ServerLevel level, BulletEntity bullet, Ammunition.Burst burst, Vec3 pos) {
+    private static void burst(ServerLevel level, Entity source, Ammunition.Burst burst, Vec3 pos) {
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos, pos).inflate(burst.radius()), LivingEntity::isAlive)) {
             // Starts a little off the wall it hit.
             Vec3 from = pos.lerp(target.getEyePosition(), 0.05D);
-            HitResult cover = level.clip(new ClipContext(from, target.getEyePosition(), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, bullet));
+            HitResult cover = level.clip(new ClipContext(from, target.getEyePosition(), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, source));
             if (cover.getType() != HitResult.Type.MISS) {
                 continue;
             }
@@ -215,10 +230,10 @@ public final class BulletImpact {
         }
     }
 
-    private static void release(ServerLevel level, BulletEntity bullet, Ammunition.GasCloud gas, Vec3 pos) {
+    private static void release(ServerLevel level, @Nullable Entity owner, Ammunition.GasCloud gas, Vec3 pos) {
         AreaEffectCloud cloud = new AreaEffectCloud(level, pos.x, pos.y, pos.z);
-        if (bullet.getOwner() instanceof LivingEntity owner) {
-            cloud.setOwner(owner);
+        if (owner instanceof LivingEntity living) {
+            cloud.setOwner(living);
         }
         cloud.setRadius(gas.radius());
         cloud.setDuration(gas.duration());
@@ -232,7 +247,7 @@ public final class BulletImpact {
         level.addFreshEntity(cloud);
     }
 
-    private static void callDown(ServerLevel level, BulletEntity bullet, Ammunition.Barrage barrage, Vec3 pos) {
+    private static void callDown(ServerLevel level, @Nullable Entity owner, Ammunition.Barrage barrage, Vec3 pos) {
         RandomSource random = level.random;
         for (int i = 0; i < barrage.count(); i++) {
             Vec3 from = pos.add(
@@ -240,7 +255,7 @@ public final class BulletImpact {
                 barrage.height() + random.nextDouble() * barrage.height() / 3.0D,
                 random.nextGaussian() * barrage.radius()
             );
-            fire(level, bullet.getOwner(), barrage.ammo().value(), from, pos.subtract(from), barrage.speed(), barrage.spread());
+            fire(level, owner, barrage.ammo().value(), from, pos.subtract(from), barrage.speed(), barrage.spread());
         }
     }
 

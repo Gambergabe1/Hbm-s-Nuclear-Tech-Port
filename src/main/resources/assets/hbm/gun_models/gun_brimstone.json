@@ -1,0 +1,9 @@
+{
+  "scale": 0.2176,
+  "parts": [
+    {
+      "model": "hbm:models/brimstone.obj",
+      "texture": "hbm:textures/models/weapons/brimstone.png"
+    }
+  ]
+}

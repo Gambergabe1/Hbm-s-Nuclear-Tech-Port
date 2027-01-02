@@ -3,6 +3,7 @@ package com.hbm.registry;
 import com.hbm.entity.projectile.BulletEntity;
 import com.hbm.entity.projectile.FallingStructureEntity;
 import com.hbm.HbmNuclearTech;
+import com.hbm.entity.effect.BlackHoleEntity;
 import com.hbm.entity.effect.BuriedFalloutEntity;
 import com.hbm.entity.effect.EnergySphereEntity;
 import com.hbm.entity.effect.FalloutEntity;
@@ -145,6 +146,15 @@ public final class HbmEntityTypes {
             .build("mushroom_cloud")
     );
     /** Flies the same on both sides, so it is only tracked when it changes its course. */
+    public static final DeferredHolder<EntityType<?>, EntityType<BlackHoleEntity>> BLACK_HOLE = ENTITY_TYPES.register(
+        "black_hole",
+        () -> EntityType.Builder.<BlackHoleEntity>of(BlackHoleEntity::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .clientTrackingRange(16)
+            .updateInterval(10)
+            .fireImmune()
+            .build("black_hole")
+    );
     public static final DeferredHolder<EntityType<?>, EntityType<BulletEntity>> BULLET = ENTITY_TYPES.register(
         "bullet",
         () -> EntityType.Builder.<BulletEntity>of(BulletEntity::new, MobCategory.MISC)

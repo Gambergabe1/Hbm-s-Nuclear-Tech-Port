@@ -1,0 +1,9 @@
+{
+  "scale": 0.34,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/defabricator.obj",
+      "texture": "hbm:textures/models/weapons/modeldefabricator.png"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "hbm:wire_gold"
+    },
+    "P": {
+      "tag": "c:plates/titanium"
+    },
+    "S": {
+      "tag": "c:dusts/lithium"
+    },
+    "L": {
+      "tag": "c:dusts/cobalt"
+    }
+  },
+  "pattern": [
+    "A A",
+    "PLP",
+    "PSP"
+  ],
+  "result": {
+    "id": "hbm:battery_lithium",
+    "count": 1
+  }
+}

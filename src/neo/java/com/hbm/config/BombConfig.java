@@ -22,6 +22,7 @@ public final class BombConfig {
     private static final ModConfigSpec.IntValue FALLOUT_RANGE;
     private static final ModConfigSpec.BooleanValue FALLOUT_ENABLED;
     private static final ModConfigSpec.BooleanValue FLOOD_CRATERS;
+    private static final ModConfigSpec.BooleanValue VOLATILE_ITEMS;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -53,6 +54,9 @@ public final class BombConfig {
         FLOOD_CRATERS = builder
             .comment("Whether craters in wet biomes fill up with water.")
             .define("flood_craters", true);
+        VOLATILE_ITEMS = builder
+            .comment("Whether singularities and antimatter go off when they are dropped.")
+            .define("volatile_items", true);
         builder.pop();
         SPEC = builder.build();
     }
@@ -62,6 +66,10 @@ public final class BombConfig {
 
     private static ModConfigSpec.IntValue radius(ModConfigSpec.Builder builder, String name, int radius) {
         return builder.defineInRange(name, radius, 1, 1000);
+    }
+
+    public static boolean volatileItems() {
+        return VOLATILE_ITEMS.get();
     }
 
     public static int blastTime() {

@@ -1,6 +1,85 @@
 {
-	"parent": "item/generated",
-	"textures": {
-		"layer0": "hbm:items/gun_spark"
-	}
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "minecraft:builtin/entity",
+    "display": {
+      "firstperson_righthand": {
+        "rotation": [
+          -15,
+          80,
+          -160
+        ],
+        "translation": [
+          1.728,
+          1.622,
+          1.866
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "thirdperson_righthand": {
+        "rotation": [
+          180,
+          90,
+          0
+        ],
+        "translation": [
+          -0.44,
+          0.8,
+          1
+        ],
+        "scale": [
+          1.1555,
+          1.1555,
+          1.1555
+        ]
+      },
+      "ground": {
+        "rotation": [
+          180,
+          90,
+          0
+        ],
+        "translation": [
+          -0.4,
+          0,
+          0
+        ],
+        "scale": [
+          1.0504,
+          1.0504,
+          1.0504
+        ]
+      },
+      "fixed": {
+        "rotation": [
+          0,
+          0,
+          180
+        ],
+        "translation": [
+          0,
+          0.685,
+          0.371
+        ],
+        "scale": [
+          0.887,
+          0.887,
+          0.887
+        ]
+      }
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "hbm:items/gun_spark"
+      }
+    }
+  }
 }

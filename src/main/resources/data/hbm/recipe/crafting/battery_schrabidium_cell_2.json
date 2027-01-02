@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "item": "hbm:wire_schrabidium"
+    },
+    "P": {
+      "tag": "c:plates/schrabidium"
+    },
+    "B": {
+      "item": "hbm:battery_schrabidium_cell"
+    }
+  },
+  "pattern": [
+    "WPW",
+    "BWB",
+    "WPW"
+  ],
+  "result": {
+    "id": "hbm:battery_schrabidium_cell_2",
+    "count": 1
+  }
+}

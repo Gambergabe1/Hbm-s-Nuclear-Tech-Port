@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:ingots/australium"
+    },
+    "T": {
+      "item": "hbm:toothpicks"
+    },
+    "S": {
+      "item": "hbm:gun_mp40"
+    },
+    "D": {
+      "item": "hbm:ducttape"
+    }
+  },
+  "pattern": [
+    "TDT",
+    "AAS",
+    " T "
+  ],
+  "result": {
+    "id": "hbm:gun_euthanasia",
+    "count": 1
+  }
+}

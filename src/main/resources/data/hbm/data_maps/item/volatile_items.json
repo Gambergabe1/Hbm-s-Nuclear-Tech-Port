@@ -1,0 +1,70 @@
+{
+  "values": {
+    "hbm:capsule_sing_tiny": {
+      "black_hole": {
+        "size": 0.15,
+        "kind": "singularity"
+      }
+    },
+    "hbm:singularity": {
+      "black_hole": {
+        "size": 1.5,
+        "kind": "singularity"
+      }
+    },
+    "hbm:capsule_sing_counter_tiny": {
+      "black_hole": {
+        "size": 0.25,
+        "kind": "counter_resonant"
+      }
+    },
+    "hbm:singularity_counter_resonant": {
+      "black_hole": {
+        "size": 2.5,
+        "kind": "counter_resonant"
+      }
+    },
+    "hbm:capsule_sing_super_tiny": {
+      "black_hole": {
+        "size": 0.25,
+        "kind": "super_heated"
+      }
+    },
+    "hbm:singularity_super_heated": {
+      "black_hole": {
+        "size": 2.5,
+        "kind": "super_heated"
+      }
+    },
+    "hbm:capsule_hole_tiny": {
+      "black_hole": {
+        "size": 0.15,
+        "kind": "black_hole"
+      }
+    },
+    "hbm:black_hole": {
+      "black_hole": {
+        "size": 1.5,
+        "kind": "black_hole"
+      }
+    },
+    "hbm:capsule_sing_spark_tiny": {
+      "black_hole": {
+        "size": 0.35,
+        "kind": "raging"
+      }
+    },
+    "hbm:singularity_spark": {
+      "black_hole": {
+        "size": 3.5,
+        "kind": "raging"
+      }
+    },
+    "hbm:pellet_antimatter": {
+      "explosion": {
+        "radius": 100
+      },
+      "shrapnel": 15
+    }
+  }
+}

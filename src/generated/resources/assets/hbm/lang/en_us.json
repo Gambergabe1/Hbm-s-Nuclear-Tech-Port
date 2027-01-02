@@ -9194,5 +9194,13 @@
     "entity.hbm.bullet":  "Bullet",
     "entity.hbm.falling_structure":  "Falling Structure",
     "death.attack.hbm.bullet":  "%1$s was shot by %2$s",
-    "death.attack.hbm.bullet.item":  "%1$s was shot by %2$s using %3$s"
+    "death.attack.hbm.bullet.item":  "%1$s was shot by %2$s using %3$s",
+    "item.hbm.gun_b92.desc":  "§9Use while sneaking to charge, use to shoot.$§cMore than ten charges overload it!",
+    "item.hbm.gun_b93.desc":  "§9Use while sneaking to charge, use to shoot.$§9Every charge makes it shoot something else.$§cMore than ten charges overload it!",
+    "item.hbm.gun_b92_ammo.desc":  "§7Draws charges from a B92 in your inventory,$§7all but the last one.",
+    "tooltip.hbm.gun.charge":  "Charges: %s / %s",
+    "message.hbm.dart_gun.no_target":  "No Target",
+    "message.hbm.dart_gun.target":  "%s: %s, %s %s %s, %s blocks away",
+    "message.hbm.dart_gun.target_elsewhere":  "%s: %s, %s %s %s",
+    "entity.hbm.black_hole":  "Black Hole"
 }

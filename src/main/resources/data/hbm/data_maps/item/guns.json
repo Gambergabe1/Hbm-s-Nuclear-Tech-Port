@@ -942,6 +942,445 @@
         }
       },
       "crosshair": "split"
+    },
+    "hbm:gun_xvl1456": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_xvl1456_ammo"
+        ],
+        "interval": 6,
+        "automatic": true,
+        "beam": {
+          "damage": 8,
+          "damage_type": "hbm:tau",
+          "range": 40,
+          "bounces": 4,
+          "splinters": true,
+          "color": "#FFB21A",
+          "width": 0.08,
+          "duration": 6
+        },
+        "sounds": {
+          "shot": "hbm:weapon.taushoot"
+        }
+      },
+      "secondary": {
+        "ammo": [
+          "hbm:gun_xvl1456_ammo"
+        ],
+        "recoil": 0.6,
+        "beam": {
+          "damage": 8,
+          "damage_type": "hbm:tau",
+          "range": 40,
+          "bounces": 4,
+          "splinters": true,
+          "color": "#FFB21A",
+          "width": 0.16,
+          "duration": 12,
+          "pierces": true
+        },
+        "overcharge": {
+          "max": 13,
+          "damage": 3.5,
+          "limit": 200
+        },
+        "sounds": {
+          "shot": "hbm:weapon.taushoot",
+          "pitch": 0.85,
+          "start": "hbm:weapon.tauchargeloop2",
+          "every": 37
+        }
+      },
+      "crosshair": "radiation"
+    },
+    "hbm:gun_egon": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_xvl1456_ammo"
+        ],
+        "interval": 1,
+        "automatic": true,
+        "ammo_use": 0.4,
+        "beam": {
+          "damage": 0.25,
+          "damage_type": "hbm:gluon",
+          "range": 50,
+          "growth": 1.0175,
+          "sways": true,
+          "splash": 0.5,
+          "color": "#5A8CFF",
+          "width": 0.3,
+          "duration": 2
+        },
+        "sounds": {
+          "start": "hbm:weapon.gluonstart",
+          "shot": "hbm:weapon.gluonloop",
+          "every": 170,
+          "stop": "hbm:weapon.gluonend"
+        }
+      },
+      "crosshair": "none"
+    },
+    "hbm:gun_vortex": {
+      "primary": {
+        "ammo": [
+          "hbm:ammo_556_star"
+        ],
+        "interval": 30,
+        "automatic": true,
+        "magazine": {
+          "capacity": 10
+        },
+        "beam": {
+          "damage": 30,
+          "damage_type": "hbm:radiation",
+          "range": 100,
+          "pierces": true,
+          "color": "#80CCE6",
+          "width": 0.25,
+          "duration": 10
+        },
+        "sounds": {
+          "shot": "hbm:weapon.hksshoot",
+          "loaded": "hbm:weapon.magreload"
+        }
+      },
+      "crosshair": "none"
+    },
+    "hbm:cc_plasma_gun": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/5_56"
+        ],
+        "interval": 2,
+        "automatic": true,
+        "modifiers": {
+          "look": {
+            "shape": "bolt",
+            "color": "#40FF40"
+          }
+        },
+        "sounds": {
+          "shot": "hbm:weapon.osiprshoot"
+        }
+      },
+      "crosshair": "none"
+    },
+    "hbm:gun_spark": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_spark_ammo"
+        ],
+        "charge_time": 10,
+        "interval": 20,
+        "sounds": {
+          "shot": "hbm:weapon.sparkshoot"
+        }
+      }
+    },
+    "hbm:gun_hp": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_hp_ammo"
+        ],
+        "interval": 1,
+        "automatic": true,
+        "ammo_use": 0.05,
+        "sounds": {
+          "start": "hbm:weapon.immolatorignite",
+          "shot": "hbm:weapon.immolatorshoot",
+          "every": 10
+        }
+      }
+    },
+    "hbm:gun_defabricator": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_defabricator_ammo"
+        ],
+        "interval": 2,
+        "automatic": true,
+        "ammo_use": 0.1,
+        "sounds": {
+          "start": "hbm:weapon.defabspinup",
+          "shot": "hbm:weapon.defabshoot"
+        }
+      }
+    },
+    "hbm:gun_euthanasia": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_euthanasia_ammo"
+        ],
+        "interval": 8,
+        "automatic": true,
+        "sounds": {
+          "shot": "hbm:weapon.rifleshoot"
+        }
+      }
+    },
+    "hbm:gun_stinger": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_stinger_ammo"
+        ],
+        "charge_time": 25,
+        "interval": 20,
+        "sounds": {
+          "shot": "hbm:weapon.rpgshoot"
+        }
+      },
+      "secondary": {
+        "ammo": [
+          "hbm:gun_stinger_ammo"
+        ],
+        "charge_time": 25,
+        "interval": 20,
+        "modifiers": {
+          "homing": {
+            "range": 1,
+            "angle": 0
+          }
+        },
+        "sounds": {
+          "shot": "hbm:weapon.rpgshoot"
+        }
+      },
+      "crosshair": "circumflex"
+    },
+    "hbm:gun_skystinger": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_stinger_ammo"
+        ],
+        "charge_time": 25,
+        "interval": 20,
+        "modifiers": {
+          "velocity": 1.5,
+          "homing": {
+            "range": 150,
+            "angle": 90
+          }
+        },
+        "sounds": {
+          "shot": "hbm:weapon.rpgshoot"
+        }
+      },
+      "secondary": {
+        "ammo": [
+          "hbm:gun_stinger_ammo"
+        ],
+        "charge_time": 25,
+        "interval": 20,
+        "modifiers": {
+          "projectiles": 2,
+          "spread": 10
+        },
+        "sounds": {
+          "shot": "hbm:weapon.rpgshoot"
+        }
+      },
+      "crosshair": "circumflex"
+    },
+    "hbm:gun_brimstone": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_dash_ammo"
+        ],
+        "interval": 1,
+        "automatic": true,
+        "ammo_use": 0.05,
+        "beam": {
+          "damage": 5,
+          "damage_type": "hbm:radiation",
+          "range": 100,
+          "splash": 1,
+          "color": "#FF2A10",
+          "width": 0.35,
+          "duration": 2
+        }
+      }
+    },
+    "hbm:gun_cryolator": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_cryolator_ammo"
+        ],
+        "interval": 1,
+        "automatic": true,
+        "ammo_use": 0.1,
+        "sounds": {
+          "shot": "hbm:weapon.cryolatorshoot",
+          "every": 5
+        }
+      }
+    },
+    "hbm:gun_jack": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_jack_ammo"
+        ],
+        "charge_time": 10,
+        "sounds": {
+          "shot": "hbm:weapon.shotgunshoot"
+        }
+      },
+      "crosshair": "circle"
+    },
+    "hbm:gun_immolator": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_immolator_ammo"
+        ],
+        "interval": 1,
+        "automatic": true,
+        "ammo_use": 0.1,
+        "sounds": {
+          "shot": "hbm:weapon.flamethrowershoot",
+          "every": 5
+        }
+      },
+      "secondary": {
+        "ammo": [
+          "hbm:gun_immolator_ammo"
+        ],
+        "interval": 1,
+        "automatic": true,
+        "ammo_use": 0.25,
+        "modifiers": {
+          "damage": 4.5,
+          "look": {
+            "shape": "bolt",
+            "color": "#00FF40"
+          }
+        },
+        "sounds": {
+          "start": "hbm:weapon.immolatorignite",
+          "shot": "hbm:weapon.immolatorshoot",
+          "every": 10
+        }
+      }
+    },
+    "hbm:gun_revolver_inverted": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_revolver_ammo"
+        ],
+        "charge_time": 10,
+        "backfires": true,
+        "sounds": {
+          "shot": "hbm:weapon.revolvershoot"
+        }
+      },
+      "crosshair": "classic"
+    },
+    "hbm:gun_lever_action_sonata": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/12_gauge"
+        ],
+        "charge_time": 10,
+        "interval": 30,
+        "backfires": true,
+        "recoil": 0.75,
+        "sounds": {
+          "shot": "hbm:weapon.revolvershootalt",
+          "pitch": 0.75
+        }
+      },
+      "crosshair": "circle"
+    },
+    "hbm:gun_bolt_action_saturnite": {
+      "primary": {
+        "ammo": [
+          "hbm:ammo_20gauge_slug"
+        ],
+        "charge_time": 10,
+        "interval": 30,
+        "modifiers": {
+          "damage": 2.4,
+          "fire": 5
+        },
+        "sounds": {
+          "shot": "hbm:weapon.revolvershoot",
+          "pitch": 0.75
+        }
+      },
+      "crosshair": "circle"
+    },
+    "hbm:gun_folly": {
+      "primary": {
+        "ammo": [
+          "hbm:ammo_folly",
+          "hbm:ammo_folly_nuclear",
+          "hbm:ammo_folly_du"
+        ],
+        "magazine": {
+          "capacity": 1,
+          "reload_time": 40
+        },
+        "charge_time": 100,
+        "recoil": 1.75,
+        "sounds": {
+          "start": "hbm:weapon.follybuzzer",
+          "shot": "hbm:weapon.follyfire",
+          "reload": "hbm:weapon.follyopen",
+          "loaded": "hbm:weapon.follyreload"
+        }
+      },
+      "crosshair": "split"
+    },
+    "hbm:gun_dampfmaschine": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_dampfmaschine"
+        ],
+        "interval": 1,
+        "automatic": true,
+        "ammo_use": 0,
+        "sounds": {
+          "shot": "hbm:weapon.rpgshoot"
+        }
+      },
+      "secondary": {
+        "ammo": [
+          "hbm:gun_dampfmaschine"
+        ],
+        "interval": 10,
+        "automatic": true,
+        "ammo_use": 0,
+        "modifiers": {
+          "velocity": 0.5,
+          "fire": 5,
+          "look": {
+            "shape": "grenade"
+          },
+          "impact": {
+            "explosion": {
+              "radius": 20
+            }
+          }
+        },
+        "sounds": {
+          "shot": "hbm:weapon.rpgshoot"
+        }
+      }
+    },
+    "hbm:gun_darter": {
+      "primary": {
+        "ammo": [
+          "hbm:ammo_dart"
+        ],
+        "interval": 1,
+        "magazine": {
+          "capacity": 1
+        },
+        "sounds": {
+          "shot": "hbm:weapon.dartshoot",
+          "reload": "hbm:weapon.hkreload"
+        }
+      }
     }
   }
 }

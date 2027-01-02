@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:welded_plates/copper"
+    },
+    "M": {
+      "item": "hbm:motor"
+    },
+    "C": {
+      "item": "hbm:coil_tungsten"
+    },
+    "S": {
+      "type": "neoforge:components",
+      "items": "hbm:fluid_barrel_full",
+      "components": {
+        "hbm:fluid": {
+          "id": "minecraft:water",
+          "amount": 16000
+        }
+      }
+    },
+    "I": {
+      "tag": "hbm:ingots/any_plastic"
+    }
+  },
+  "pattern": [
+    "MPM",
+    "ISI",
+    "CPC"
+  ],
+  "result": {
+    "id": "hbm:battery_steam_large",
+    "count": 1
+  }
+}

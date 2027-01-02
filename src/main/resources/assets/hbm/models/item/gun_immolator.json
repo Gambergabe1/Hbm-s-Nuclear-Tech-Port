@@ -1,6 +1,85 @@
 {
-	"parent": "item/generated",
-	"textures": {
-		"layer0": "hbm:items/gun_immolator"
-	}
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "minecraft:builtin/entity",
+    "display": {
+      "firstperson_righthand": {
+        "rotation": [
+          -75,
+          80,
+          -90
+        ],
+        "translation": [
+          -1.59,
+          3.923,
+          1.393
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "thirdperson_righthand": {
+        "rotation": [
+          180,
+          90,
+          0
+        ],
+        "translation": [
+          -0.55,
+          2.45,
+          -2.3
+        ],
+        "scale": [
+          2.0221,
+          2.0221,
+          2.0221
+        ]
+      },
+      "ground": {
+        "rotation": [
+          180,
+          90,
+          0
+        ],
+        "translation": [
+          0.5,
+          0,
+          -3
+        ],
+        "scale": [
+          1.8382,
+          1.8382,
+          1.8382
+        ]
+      },
+      "fixed": {
+        "rotation": [
+          0,
+          0,
+          180
+        ],
+        "translation": [
+          1.052,
+          0.585,
+          0.673
+        ],
+        "scale": [
+          1.3756,
+          1.3756,
+          1.3756
+        ]
+      }
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "hbm:items/gun_immolator"
+      }
+    }
+  }
 }

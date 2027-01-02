@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "hbm:plate_armor_lunar"
+    },
+    "I": {
+      "item": "hbm:gun_xvl1456"
+    },
+    "A": {
+      "item": "hbm:levitation_unit"
+    },
+    "P": {
+      "item": "hbm:circuit_controller_advanced"
+    },
+    "C": {
+      "item": "hbm:crystal_trixite"
+    }
+  },
+  "pattern": [
+    "AS ",
+    "SIP",
+    " SC"
+  ],
+  "result": {
+    "id": "hbm:gun_vortex",
+    "count": 1
+  }
+}

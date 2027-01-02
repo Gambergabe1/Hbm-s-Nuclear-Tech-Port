@@ -1,5 +1,8 @@
 package com.hbm.registry;
 
+import com.hbm.gun.DartGunItem;
+import com.hbm.gun.EnergyCellItem;
+import com.hbm.gun.EnergyGunItem;
 import com.hbm.gun.GunItem;
 import com.hbm.HbmNuclearTech;
 import com.hbm.armor.ArmorModSlot;
@@ -2582,6 +2585,29 @@ public final class HbmItems {
     public static final DeferredItem<Item> GUN_AVENGER = registerGunItem("gun_avenger", 15000);
     public static final DeferredItem<Item> GUN_LACUNAE = registerGunItem("gun_lacunae", 25000);
     public static final DeferredItem<Item> GUN_OSIPR = registerGunItem("gun_osipr", 10000);
+    public static final DeferredItem<Item> GUN_B92 = registerGunItem("gun_b92", () -> new EnergyGunItem(new Item.Properties().stacksTo(1), false));
+    public static final DeferredItem<Item> GUN_B93 = registerGunItem("gun_b93", () -> new EnergyGunItem(new Item.Properties().stacksTo(1), true));
+    public static final DeferredItem<Item> GUN_B92_AMMO = registerGunItem("gun_b92_ammo", () -> new EnergyCellItem(new Item.Properties()));
+    public static final DeferredItem<Item> GUN_XVL1456 = registerGunItem("gun_xvl1456", 6000);
+    public static final DeferredItem<Item> GUN_EGON = registerGunItem("gun_egon", 10000);
+    public static final DeferredItem<Item> GUN_VORTEX = registerGunItem("gun_vortex", 10000);
+    public static final DeferredItem<Item> CC_PLASMA_GUN = registerGunItem("cc_plasma_gun", 10000);
+    public static final DeferredItem<Item> GUN_SPARK = registerGunItem("gun_spark");
+    public static final DeferredItem<Item> GUN_HP = registerGunItem("gun_hp");
+    public static final DeferredItem<Item> GUN_DEFABRICATOR = registerGunItem("gun_defabricator");
+    public static final DeferredItem<Item> GUN_EUTHANASIA = registerGunItem("gun_euthanasia");
+    public static final DeferredItem<Item> GUN_STINGER = registerGunItem("gun_stinger", 500);
+    public static final DeferredItem<Item> GUN_SKYSTINGER = registerGunItem("gun_skystinger", 1000);
+    public static final DeferredItem<Item> GUN_BRIMSTONE = registerGunItem("gun_brimstone");
+    public static final DeferredItem<Item> GUN_CRYOLATOR = registerGunItem("gun_cryolator");
+    public static final DeferredItem<Item> GUN_JACK = registerGunItem("gun_jack");
+    public static final DeferredItem<Item> GUN_IMMOLATOR = registerGunItem("gun_immolator");
+    public static final DeferredItem<Item> GUN_REVOLVER_INVERTED = registerGunItem("gun_revolver_inverted", 500);
+    public static final DeferredItem<Item> GUN_LEVER_ACTION_SONATA = registerGunItem("gun_lever_action_sonata", 500);
+    public static final DeferredItem<Item> GUN_BOLT_ACTION_SATURNITE = registerGunItem("gun_bolt_action_saturnite", 2500);
+    public static final DeferredItem<Item> GUN_FOLLY = registerGunItem("gun_folly");
+    public static final DeferredItem<Item> GUN_DAMPFMASCHINE = registerGunItem("gun_dampfmaschine");
+    public static final DeferredItem<Item> GUN_DARTER = registerGunItem("gun_darter", () -> new DartGunItem(new Item.Properties().durability(1000)));
     public static final DeferredItem<Item> GUN_REVOLVER_IRON = registerGunItem("gun_revolver_iron", 2000);
     public static final DeferredItem<Item> GUN_REVOLVER = registerGunItem("gun_revolver", 3500);
     public static final DeferredItem<Item> GUN_REVOLVER_SATURNITE = registerGunItem("gun_revolver_saturnite", 3500);
@@ -3265,6 +3291,7 @@ public final class HbmItems {
     public static final DeferredItem<Item> CAPSULE_SING_SUPER_TINY = registerSingleStackControlItem("capsule_sing_super_tiny");
     public static final DeferredItem<Item> CAPSULE_HOLE_TINY = registerSingleStackControlItem("capsule_hole_tiny");
     public static final DeferredItem<Item> CAPSULE_SING_SPARK_TINY = registerSingleStackControlItem("capsule_sing_spark_tiny");
+    public static final DeferredItem<Item> PELLET_ANTIMATTER = registerSimpleControlItem("pellet_antimatter");
     public static final DeferredItem<Item> SINGULARITY = registerSingleStackControlItem("singularity");
     public static final DeferredItem<Item> SINGULARITY_COUNTER_RESONANT = registerSingleStackControlItem("singularity_counter_resonant");
     public static final DeferredItem<Item> SINGULARITY_SUPER_HEATED = registerSingleStackControlItem("singularity_super_heated");
@@ -4147,7 +4174,16 @@ public final class HbmItems {
     }
 
     private static DeferredItem<Item> registerGunItem(String name, int durability) {
-        DeferredItem<Item> item = ITEMS.register(name, () -> new GunItem(new Item.Properties().durability(durability)));
+        return registerGunItem(name, () -> new GunItem(new Item.Properties().durability(durability)));
+    }
+
+    /** A gun that never wears out. */
+    private static DeferredItem<Item> registerGunItem(String name) {
+        return registerGunItem(name, () -> new GunItem(new Item.Properties().stacksTo(1)));
+    }
+
+    private static DeferredItem<Item> registerGunItem(String name, Supplier<Item> factory) {
+        DeferredItem<Item> item = ITEMS.register(name, factory);
         WEAPON_TAB_DYNAMIC_ITEMS.add(item);
         return item;
     }

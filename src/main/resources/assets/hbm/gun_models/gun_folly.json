@@ -1,0 +1,9 @@
+{
+  "scale": 0.34,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/folly.obj",
+      "texture": "hbm:textures/models/weapons/modelfolly.png"
+    }
+  ]
+}

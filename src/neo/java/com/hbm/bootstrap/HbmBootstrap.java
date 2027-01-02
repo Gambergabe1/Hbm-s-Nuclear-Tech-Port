@@ -43,6 +43,7 @@ public final class HbmBootstrap {
         NeoForge.EVENT_BUS.addListener(HbmArmorEvents::onItemEaten);
         NeoForge.EVENT_BUS.addListener(com.hbm.util.HazardHandler::onLivingTick);
         NeoForge.EVENT_BUS.addListener(com.hbm.radiation.ChunkRadiation::onLevelTick);
+        NeoForge.EVENT_BUS.addListener(com.hbm.gun.VolatileItems::onEntityTick);
         NeoForge.EVENT_BUS.addListener(GunHandler::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(GunHandler::onPlayerLoggedOut);
         if (FMLEnvironment.dist.isClient()) {
@@ -62,6 +63,8 @@ public final class HbmBootstrap {
             NeoForge.EVENT_BUS.addListener(HbmClientInput::onClientTick);
             NeoForge.EVENT_BUS.addListener(GunClient::onClientTick);
             NeoForge.EVENT_BUS.addListener(GunClient::onEntityJoin);
+            NeoForge.EVENT_BUS.addListener(com.hbm.client.renderer.effect.BeamRenderer::onClientTick);
+            NeoForge.EVENT_BUS.addListener(com.hbm.client.renderer.effect.BeamRenderer::onRenderLevel);
             NeoForge.EVENT_BUS.addListener(GunClient::onInteract);
             NeoForge.EVENT_BUS.addListener(GunClient::onRenderLayer);
             NeoForge.EVENT_BUS.addListener(GunClient::addTooltip);

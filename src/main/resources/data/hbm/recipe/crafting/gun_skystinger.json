@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:ingots/unobtainium"
+    },
+    "T": {
+      "item": "hbm:toothpicks"
+    },
+    "S": {
+      "item": "hbm:gun_stinger"
+    },
+    "D": {
+      "item": "hbm:ducttape"
+    }
+  },
+  "pattern": [
+    "TTT",
+    "AAS",
+    " D "
+  ],
+  "result": {
+    "id": "hbm:gun_skystinger",
+    "count": 1
+  }
+}

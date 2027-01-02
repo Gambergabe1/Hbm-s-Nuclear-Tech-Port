@@ -1,6 +1,85 @@
 {
-	"parent": "item/generated",
-	"textures": {
-		"layer0": "hbm:items/gun_defabricator"
-	}
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "minecraft:builtin/entity",
+    "display": {
+      "firstperson_righthand": {
+        "rotation": [
+          155,
+          80,
+          50
+        ],
+        "translation": [
+          1.674,
+          0.768,
+          1.064
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "thirdperson_righthand": {
+        "rotation": [
+          180,
+          90,
+          0
+        ],
+        "translation": [
+          0,
+          0.36,
+          -1.64
+        ],
+        "scale": [
+          1.6176,
+          1.6176,
+          1.6176
+        ]
+      },
+      "ground": {
+        "rotation": [
+          180,
+          90,
+          0
+        ],
+        "translation": [
+          0,
+          -0.4,
+          -2.4
+        ],
+        "scale": [
+          1.4706,
+          1.4706,
+          1.4706
+        ]
+      },
+      "fixed": {
+        "rotation": [
+          0,
+          0,
+          180
+        ],
+        "translation": [
+          -0.082,
+          -0.654,
+          0
+        ],
+        "scale": [
+          0.9614,
+          0.9614,
+          0.9614
+        ]
+      }
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "hbm:items/gun_defabricator"
+      }
+    }
+  }
 }

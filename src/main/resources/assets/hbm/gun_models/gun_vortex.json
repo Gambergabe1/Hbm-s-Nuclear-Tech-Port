@@ -1,0 +1,9 @@
+{
+  "scale": 0.0172,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/vortex.obj",
+      "texture": "hbm:textures/models/weapons/vortex.png"
+    }
+  ]
+}

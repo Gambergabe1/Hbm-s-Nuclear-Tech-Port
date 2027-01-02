@@ -5,6 +5,7 @@ import com.hbm.network.payload.TemplatePayload;
 import com.hbm.attachment.HbmAttachmentAccess;
 import com.hbm.network.payload.AnvilCraftPayload;
 import com.hbm.network.payload.BarrelModePayload;
+import com.hbm.network.payload.BeamPayload;
 import com.hbm.network.payload.BarrelStatePayload;
 import com.hbm.network.payload.HbmHudNotificationPayload;
 import com.hbm.network.payload.MachineSettingPayload;
@@ -42,6 +43,7 @@ public final class HbmNetwork {
         registrar.playToClient(PressMachineStatePayload.TYPE, PressMachineStatePayload.STREAM_CODEC, PressMachineStatePayload::handle);
         registrar.playToClient(BarrelStatePayload.TYPE, BarrelStatePayload.STREAM_CODEC, BarrelStatePayload::handle);
         registrar.playToClient(SurveyStatePayload.TYPE, SurveyStatePayload.STREAM_CODEC, SurveyStatePayload::handle);
+        registrar.playToClient(BeamPayload.TYPE, BeamPayload.STREAM_CODEC, BeamPayload::handle);
         registrar.playToServer(KeybindStatePayload.TYPE, KeybindStatePayload.STREAM_CODEC, KeybindStatePayload::handle);
         registrar.playToServer(BarrelModePayload.TYPE, BarrelModePayload.STREAM_CODEC, BarrelModePayload::handle);
         registrar.playToServer(RBMKConsolePayload.TYPE, RBMKConsolePayload.STREAM_CODEC, RBMKConsolePayload::handle);

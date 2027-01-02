@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "hbm:plate_dineutronium"
+    },
+    "S": {
+      "tag": "c:ingots/starmetal"
+    },
+    "C": {
+      "item": "hbm:circuit_bismoid"
+    },
+    "R": {
+      "item": "hbm:gun_revolver_schrabidium"
+    }
+  },
+  "pattern": [
+    "DDD",
+    "SSC",
+    "  R"
+  ],
+  "result": {
+    "id": "hbm:gun_b92",
+    "count": 1
+  }
+}

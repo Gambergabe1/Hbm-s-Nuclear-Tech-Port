@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "hbm:plate_dineutronium"
+    },
+    "S": {
+      "item": "hbm:powder_spark_mix"
+    }
+  },
+  "pattern": [
+    "P",
+    "S",
+    "S"
+  ],
+  "result": {
+    "id": "hbm:battery_spark",
+    "count": 1
+  }
+}

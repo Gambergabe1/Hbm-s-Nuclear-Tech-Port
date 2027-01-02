@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "item": "hbm:wire_mingrade"
+    },
+    "P": {
+      "tag": "c:plates/copper"
+    },
+    "B": {
+      "item": "hbm:battery_advanced"
+    }
+  },
+  "pattern": [
+    "WBW",
+    "PBP",
+    "WBW"
+  ],
+  "result": {
+    "id": "hbm:battery_advanced_cell",
+    "count": 1
+  }
+}

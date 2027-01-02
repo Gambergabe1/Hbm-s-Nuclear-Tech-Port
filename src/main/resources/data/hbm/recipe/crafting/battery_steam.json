@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/copper"
+    },
+    "M": {
+      "item": "hbm:motor"
+    },
+    "C": {
+      "item": "hbm:coil_tungsten"
+    },
+    "S": {
+      "type": "neoforge:components",
+      "items": "hbm:fluid_tank_full",
+      "components": {
+        "hbm:fluid": {
+          "id": "minecraft:water",
+          "amount": 1000
+        }
+      }
+    },
+    "I": {
+      "tag": "hbm:ingots/any_rubber"
+    }
+  },
+  "pattern": [
+    "PMP",
+    "ISI",
+    "PCP"
+  ],
+  "result": {
+    "id": "hbm:battery_steam",
+    "count": 1
+  }
+}

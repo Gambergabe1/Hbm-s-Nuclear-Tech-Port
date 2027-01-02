@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "hbm:wire_schrabidium"
+    },
+    "P": {
+      "tag": "c:plates/schrabidium"
+    },
+    "S": {
+      "tag": "c:dusts/schrabidium"
+    },
+    "N": {
+      "tag": "c:dusts/neptunium"
+    }
+  },
+  "pattern": [
+    " A ",
+    "PSP",
+    "PNP"
+  ],
+  "result": {
+    "id": "hbm:battery_schrabidium",
+    "count": 1
+  }
+}

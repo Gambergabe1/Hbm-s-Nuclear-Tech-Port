@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "item": "hbm:wire_aluminum"
+    },
+    "P": {
+      "tag": "c:plates/aluminium"
+    },
+    "B": {
+      "item": "hbm:battery_generic"
+    }
+  },
+  "pattern": [
+    "WBW",
+    "PBP",
+    "WBW"
+  ],
+  "result": {
+    "id": "hbm:battery_red_cell",
+    "count": 1
+  }
+}

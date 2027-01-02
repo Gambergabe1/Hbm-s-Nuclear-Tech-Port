@@ -1,0 +1,14 @@
+{
+  "scale": 0.34,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/hp.obj",
+      "texture": "hbm:textures/models/weapons/modelhp.png"
+    },
+    {
+      "model": "hbm:models/weapons/hp.obj",
+      "texture": "hbm:textures/models/weapons/modelhp_e.png",
+      "glow": true
+    }
+  ]
+}

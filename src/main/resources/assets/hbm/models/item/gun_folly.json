@@ -1,6 +1,85 @@
 {
-	"parent": "item/generated",
-	"textures": {
-		"layer0": "hbm:items/gun_folly"
-	}
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "minecraft:builtin/entity",
+    "display": {
+      "firstperson_righthand": {
+        "rotation": [
+          -180,
+          90,
+          0
+        ],
+        "translation": [
+          -2.134,
+          3.53,
+          1.239
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "thirdperson_righthand": {
+        "rotation": [
+          180,
+          90,
+          0
+        ],
+        "translation": [
+          0,
+          3,
+          -0.76
+        ],
+        "scale": [
+          1.6176,
+          1.6176,
+          1.6176
+        ]
+      },
+      "ground": {
+        "rotation": [
+          180,
+          90,
+          0
+        ],
+        "translation": [
+          0,
+          2,
+          -1.6
+        ],
+        "scale": [
+          1.4706,
+          1.4706,
+          1.4706
+        ]
+      },
+      "fixed": {
+        "rotation": [
+          0,
+          0,
+          180
+        ],
+        "translation": [
+          -5.2,
+          1.573,
+          0
+        ],
+        "scale": [
+          1.1765,
+          1.1765,
+          1.1765
+        ]
+      }
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "hbm:items/gun_folly"
+      }
+    }
+  }
 }

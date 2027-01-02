@@ -177,6 +177,9 @@ public final class HbmDataMaps {
     /** Items that guns can fire; which guns is up to the guns. */
     public static final DataMapType<Item, Ammunition> AMMUNITION = DataMapType.builder(
         ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "ammunition"), Registries.ITEM, Ammunition.CODEC).synced(Ammunition.CODEC, true).build();
+    /** What items do when they are dropped. */
+    public static final DataMapType<Item, Ammunition.Impact> VOLATILE_ITEMS = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "volatile_items"), Registries.ITEM, Ammunition.Impact.CODEC).build();
 
     public static void register(RegisterDataMapTypesEvent event) {
         event.register(BLAST_FURNACE_FUELS);
@@ -189,6 +192,7 @@ public final class HbmDataMaps {
         event.register(RADIATION_MUTATIONS);
         event.register(GUNS);
         event.register(AMMUNITION);
+        event.register(VOLATILE_ITEMS);
     }
 
     public static int flareFuel(FluidStack fluid) {

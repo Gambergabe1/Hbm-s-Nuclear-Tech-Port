@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "hbm:wire_aluminum"
+    },
+    "P": {
+      "tag": "c:plates/aluminium"
+    },
+    "S": {
+      "item": "hbm:powder_power"
+    },
+    "T": {
+      "item": "hbm:crystal_trixite"
+    }
+  },
+  "pattern": [
+    " A ",
+    "PSP",
+    "PTP"
+  ],
+  "result": {
+    "id": "hbm:battery_trixite",
+    "count": 1
+  }
+}

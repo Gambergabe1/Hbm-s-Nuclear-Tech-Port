@@ -1,0 +1,46 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:mechanism_special",
+      "count": 4
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 16
+    },
+    {
+      "tag": "c:plates/lead",
+      "count": 24
+    },
+    {
+      "item": "hbm:coil_advanced_torus",
+      "count": 32
+    },
+    {
+      "item": "hbm:circuit_chip_quantum",
+      "count": 4
+    },
+    {
+      "item": "hbm:plate_polymer",
+      "count": 8
+    },
+    {
+      "item": "hbm:machine_schrabidium_battery",
+      "count": 2
+    },
+    {
+      "item": "hbm:machine_waste_drum",
+      "count": 1
+    },
+    {
+      "item": "hbm:wire_copper",
+      "count": 8
+    }
+  ],
+  "result": {
+    "id": "hbm:gun_egon",
+    "count": 1
+  },
+  "duration": 256
+}

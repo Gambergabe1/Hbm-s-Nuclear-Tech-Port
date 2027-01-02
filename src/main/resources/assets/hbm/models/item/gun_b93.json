@@ -1,6 +1,85 @@
 {
-	"parent": "item/generated",
-	"textures": {
-		"layer0": "hbm:items/gun_b93"
-	}
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "minecraft:builtin/entity",
+    "display": {
+      "firstperson_righthand": {
+        "rotation": [
+          -180,
+          85,
+          0
+        ],
+        "translation": [
+          0.456,
+          1.823,
+          -0.532
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "thirdperson_righthand": {
+        "rotation": [
+          -180,
+          90,
+          0
+        ],
+        "translation": [
+          -0.061,
+          2.143,
+          0.105
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "ground": {
+        "rotation": [
+          -180,
+          90,
+          0
+        ],
+        "translation": [
+          -0.037,
+          2.31,
+          0.255
+        ],
+        "scale": [
+          0.6,
+          0.6,
+          0.6
+        ]
+      },
+      "fixed": {
+        "rotation": [
+          0,
+          0,
+          -180
+        ],
+        "translation": [
+          -3.712,
+          1.615,
+          -0.097
+        ],
+        "scale": [
+          1.5833,
+          1.5833,
+          1.5833
+        ]
+      }
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "hbm:items/gun_b93"
+      }
+    }
+  }
 }

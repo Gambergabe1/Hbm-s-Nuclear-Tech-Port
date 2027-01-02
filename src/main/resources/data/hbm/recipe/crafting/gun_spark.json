@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:ingots/daffergon"
+    },
+    "T": {
+      "item": "hbm:toothpicks"
+    },
+    "S": {
+      "item": "hbm:gun_rpg"
+    },
+    "D": {
+      "item": "hbm:ducttape"
+    }
+  },
+  "pattern": [
+    "TTD",
+    "AAS",
+    "  T"
+  ],
+  "result": {
+    "id": "hbm:gun_spark",
+    "count": 1
+  }
+}

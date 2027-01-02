@@ -1,11 +1,13 @@
 package com.hbm.gun;
 
 import com.hbm.entity.projectile.BulletEntity;
+import com.hbm.registry.HbmDamageTypes;
 import com.hbm.registry.HbmDataComponents;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.network.protocol.game.ClientboundStopSoundPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -21,6 +23,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -39,6 +42,9 @@ public final class GunHandler {
     private static final float MUZZLE_SPEED = 2.0F;
     private static final double MUZZLE_DROP = 0.1D;
     private static final double MUZZLE_SIDE = 0.16D;
+    private static final float OVERCHARGE_DAMAGE = 1000.0F;
+    private static final float GROWTH_LOSS = 0.95F;
+    private static final float ROUNDING = 1.0E-4F;
 
     private static final Map<UUID, Trigger[]> TRIGGERS = new HashMap<>();
 
@@ -50,6 +56,14 @@ public final class GunHandler {
         private int cooldown;
         private int charge;
         private boolean chargingSecondary;
+        /** What its shots have used up of the next item. */
+        private float used;
+        /** What a beam that gets stronger on its target has grown to. */
+        private float growth = 1.0F;
+        /** How long it has been overcharged, or 0. */
+        private int overcharge;
+        private int stored;
+        private long lastSound;
         /** Ticks until the next rounds go in; -1 if the gun is not being reloaded. */
         private int reload = -1;
     }
@@ -105,7 +119,12 @@ public final class GunHandler {
             trigger.cooldown = Math.max(trigger.cooldown, mode.spinUp());
             play(player, mode.sounds().start(), 1.0F);
         } else if (canShoot(player, trigger, stack, mode, alternative)) {
-            if (mode.chargeTime() > 0) {
+            if (mode.overcharge().isPresent()) {
+                trigger.overcharge = 1;
+                trigger.stored = 0;
+                trigger.chargingSecondary = alternative;
+                play(player, mode.sounds().start(), 1.0F);
+            } else if (mode.chargeTime() > 0) {
                 trigger.charge = mode.chargeTime();
                 trigger.chargingSecondary = alternative;
                 play(player, mode.sounds().start(), 1.0F);
@@ -125,10 +144,19 @@ public final class GunHandler {
         } else {
             trigger.primary = false;
         }
-        Gun.Mode mode = mode(player.getItemInHand(hand), alternative);
+        ItemStack stack = player.getItemInHand(hand);
+        Gun.Mode mode = mode(stack, alternative);
         if (mode != null) {
+            if (trigger.overcharge > 0 && trigger.chargingSecondary == alternative && stack.is(trigger.gun.getItem())) {
+                discharge(player, trigger, hand, stack, mode);
+            }
+            if (mode.sounds().every() > 1) {
+                (mode.overcharge().isPresent() ? mode.sounds().start() : mode.sounds().shot()).ifPresent(sound -> silence(player, sound));
+            }
             play(player, mode.sounds().stop(), 1.0F);
         }
+        trigger.overcharge = 0;
+        trigger.lastSound = 0L;
     }
 
     public static void onPlayerTick(PlayerTickEvent.Post event) {
@@ -160,9 +188,14 @@ public final class GunHandler {
             trigger.primary = false;
             trigger.secondary = false;
             trigger.charge = 0;
+            trigger.overcharge = 0;
+            trigger.growth = 1.0F;
             return;
         }
         trigger.gun = stack;
+        if (trigger.overcharge > 0) {
+            overcharge(player, trigger, stack);
+        }
         if (trigger.charge > 0 && --trigger.charge == 0) {
             Gun.Mode mode = mode(stack, trigger.chargingSecondary);
             if (mode != null && chamber(player, stack, mode, trigger.chargingSecondary) != null) {
@@ -180,6 +213,56 @@ public final class GunHandler {
         }
     }
 
+    private static void overcharge(ServerPlayer player, Trigger trigger, ItemStack stack) {
+        Gun.Mode mode = mode(stack, trigger.chargingSecondary);
+        Gun.Overcharge overcharge = mode == null ? null : mode.overcharge().orElse(null);
+        if (overcharge == null) {
+            trigger.overcharge = 0;
+            return;
+        }
+        if (mode.sounds().every() > 1 && trigger.overcharge % mode.sounds().every() == 0) {
+            play(player, mode.sounds().start(), 1.0F);
+        }
+        trigger.overcharge++;
+        if (overcharge.limit() > 0 && trigger.overcharge > overcharge.limit()) {
+            trigger.overcharge = 0;
+            if (stack.isDamageableItem() && !player.hasInfiniteMaterials()) {
+                stack.setDamageValue(stack.getMaxDamage());
+            }
+            player.hurt(player.damageSources().source(HbmDamageTypes.TAU_BLAST), OVERCHARGE_DAMAGE);
+            player.serverLevel().explode(
+                player, player.getX(), player.getEyeY(), player.getZ(), overcharge.explosion(), true, Level.ExplosionInteraction.TNT);
+            return;
+        }
+        if (trigger.overcharge % overcharge.interval() == 0 && trigger.stored < overcharge.max()) {
+            Item ammo = findAmmo(player, mode);
+            if (ammo != null && take(player, ammo)) {
+                trigger.stored++;
+            }
+        }
+    }
+
+    private static void discharge(ServerPlayer player, Trigger trigger, InteractionHand hand, ItemStack stack, Gun.Mode mode) {
+        Gun.Overcharge overcharge = mode.overcharge().orElse(null);
+        if (overcharge == null || trigger.stored == 0) {
+            return;
+        }
+        mode.beam().ifPresent(beam -> beam.shoot(player, hand, muzzle(player, hand), trigger.stored * overcharge.damage()));
+        throwBack(player, mode.recoil() * trigger.stored / overcharge.max());
+        if (stack.isDamageableItem() && !player.hasInfiniteMaterials()) {
+            stack.setDamageValue(Math.min(stack.getMaxDamage(), stack.getDamageValue() + trigger.overcharge * 2));
+        }
+        trigger.cooldown = mode.interval();
+        play(player, mode.sounds().shot(), mode.sounds().pitch());
+    }
+
+    private static void throwBack(ServerPlayer player, float speed) {
+        if (speed > 0.0F) {
+            player.push(player.getLookAngle().scale(-speed));
+            player.hurtMarked = true;
+        }
+    }
+
     @Nullable
     private static Gun.Mode mode(ItemStack stack, boolean secondary) {
         Gun gun = Gun.of(stack);
@@ -187,7 +270,7 @@ public final class GunHandler {
     }
 
     private static boolean canShoot(ServerPlayer player, Trigger trigger, ItemStack stack, Gun.Mode mode, boolean secondary) {
-        return trigger.cooldown == 0 && trigger.charge == 0 && trigger.reload < 0 && !isWornOut(stack) && chamber(player, stack, mode, secondary) != null;
+        return trigger.cooldown == 0 && trigger.charge == 0 && trigger.overcharge == 0 && trigger.reload < 0 && !isWornOut(stack) && chamber(player, stack, mode, secondary) != null;
     }
 
     public static boolean isWornOut(ItemStack stack) {
@@ -219,7 +302,7 @@ public final class GunHandler {
                 fallback = item;
             }
         }
-        return player.hasInfiniteMaterials() ? fallback : null;
+        return player.hasInfiniteMaterials() || mode.ammoUse() == 0.0F ? fallback : null;
     }
 
     public static int count(Player player, Item item) {
@@ -268,9 +351,13 @@ public final class GunHandler {
                 break;
             }
             Ammunition ammunition = Gun.ammunition(ammo).with(mode.modifiers());
-            if (ammunition.flight().lifetime() > 0) {
+            if (mode.beam().isPresent()) {
+                Beam beam = mode.beam().get();
+                boolean struck = beam.shoot(player, hand, muzzle(player, hand), beam.damage() * trigger.growth);
+                trigger.growth = struck ? trigger.growth * beam.growth() : Math.max(1.0F, trigger.growth * GROWTH_LOSS);
+            } else if (ammunition.flight().lifetime() > 0) {
                 int projectiles = ammunition.projectiles().sample(player.getRandom());
-                for (int projectile = 0; projectile < projectiles; projectile++) {
+                for (int projectile = 0; projectile < projectiles && !mode.backfires(); projectile++) {
                     BulletEntity bullet = new BulletEntity(level, player, ammo, stack.getItem(), secondary);
                     bullet.launch(muzzle(player, hand), player.getLookAngle(), MUZZLE_SPEED, ammunition.flight().spread());
                     level.addFreshEntity(bullet);
@@ -280,7 +367,11 @@ public final class GunHandler {
                 if (magazineFed) {
                     setRounds(stack, ammo, stack.get(HbmDataComponents.LOADED_MAGAZINE).rounds() - 1);
                 } else {
-                    take(player, ammo);
+                    trigger.used += mode.ammoUse();
+                    while (trigger.used > 1.0F - ROUNDING) {
+                        take(player, ammo);
+                        trigger.used -= 1.0F;
+                    }
                 }
             }
             if (stack.isDamageableItem() && !player.hasInfiniteMaterials()) {
@@ -289,10 +380,18 @@ public final class GunHandler {
             }
         }
         trigger.cooldown = mode.interval();
-        play(player, mode.sounds().shot(), mode.sounds().pitch());
+        long time = level.getGameTime();
+        if (time - trigger.lastSound >= mode.sounds().every() || time < trigger.lastSound) {
+            trigger.lastSound = time;
+            play(player, mode.sounds().shot(), mode.sounds().pitch());
+        }
+        throwBack(player, mode.recoil());
+        if (mode.backfires()) {
+            player.hurt(player.damageSources().source(HbmDamageTypes.SUICIDE), Float.MAX_VALUE);
+        }
     }
 
-    private static Vec3 muzzle(ServerPlayer player, InteractionHand hand) {
+    static Vec3 muzzle(ServerPlayer player, InteractionHand hand) {
         boolean right = (hand == InteractionHand.MAIN_HAND) == (player.getMainArm() == HumanoidArm.RIGHT);
         float yaw = player.getYRot() * Mth.DEG_TO_RAD;
         double side = right ? -MUZZLE_SIDE : MUZZLE_SIDE;
@@ -404,6 +503,12 @@ public final class GunHandler {
     private static void play(ServerPlayer player, Optional<Holder<SoundEvent>> sound, float pitch) {
         sound.ifPresent(holder -> player.level().playSound(
             null, player.getX(), player.getY(), player.getZ(), holder, SoundSource.PLAYERS, 1.0F, pitch));
+    }
+
+    /** Sounds that go on for as long as the button is held have to be stopped. */
+    private static void silence(ServerPlayer player, Holder<SoundEvent> sound) {
+        player.serverLevel().getChunkSource().broadcastAndSend(
+            player, new ClientboundStopSoundPacket(sound.value().getLocation(), SoundSource.PLAYERS));
     }
 
     private static Trigger trigger(ServerPlayer player, InteractionHand hand) {

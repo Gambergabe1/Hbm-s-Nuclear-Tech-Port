@@ -1,5 +1,6 @@
 package com.hbm.gun;
 
+import com.hbm.entity.effect.BlackHoleEntity;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -35,7 +36,7 @@ import java.util.Optional;
  * @param wear        how much a shot damages the gun
  */
 public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int wear, Flight flight, Look look, Hit hit, Impact impact) {
-    private static final Codec<Float> NON_NEGATIVE = Codec.floatRange(0.0F, Float.MAX_VALUE);
+    static final Codec<Float> NON_NEGATIVE = Codec.floatRange(0.0F, Float.MAX_VALUE);
     private static final Codec<Float> CHANCE = Codec.floatRange(0.0F, 1.0F);
 
     public static final Codec<Ammunition> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -71,6 +72,7 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
      * @param velocity     a fifth of the speed of sound per unit is a good bullet; 1 makes two blocks per tick
      * @param spread       how far it strays from where the gun points, as a deviation of its direction
      * @param gravity      how much of its velocity it loses to gravity each tick
+     * @param drag         what share of its velocity it loses to the air each tick
      * @param lifetime     in ticks; nothing comes out of the barrel at 0
      * @param pierces      whether it passes through creatures
      * @param breaksGlass  whether it shatters glass
@@ -81,6 +83,7 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
         float velocity,
         float spread,
         double gravity,
+        float drag,
         int lifetime,
         boolean pierces,
         boolean breaksGlass,
@@ -95,6 +98,7 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
             ExtraCodecs.POSITIVE_FLOAT.optionalFieldOf("velocity", 5.0F).forGetter(Flight::velocity),
             NON_NEGATIVE.optionalFieldOf("spread", 0.005F).forGetter(Flight::spread),
             Codec.DOUBLE.optionalFieldOf("gravity", 0.0D).forGetter(Flight::gravity),
+            CHANCE.optionalFieldOf("drag", 0.0F).forGetter(Flight::drag),
             ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("lifetime", 100).forGetter(Flight::lifetime),
             Codec.BOOL.optionalFieldOf("pierces", false).forGetter(Flight::pierces),
             Codec.BOOL.optionalFieldOf("breaks_glass", false).forGetter(Flight::breaksGlass),
@@ -203,11 +207,12 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
      * @param radiation        in RAD
      * @param armorDamage      wears down its armor
      * @param killChance       how likely it is to drop dead
+     * @param cures            whether it loses all its effects, good and bad
      * @param emptiesInventory whether players drop everything they carry
      * @param drops            what comes down on it from above
      */
-    public record Hit(int fire, List<Effect> effects, float trueDamage, float radiation, int armorDamage, float killChance, boolean emptiesInventory, Optional<FallingStructure> drops) {
-        static final Hit NOTHING = new Hit(0, List.of(), 0.0F, 0.0F, 0, 0.0F, false, Optional.empty());
+    public record Hit(int fire, List<Effect> effects, float trueDamage, float radiation, int armorDamage, float killChance, boolean cures, boolean emptiesInventory, Optional<FallingStructure> drops) {
+        static final Hit NOTHING = new Hit(0, List.of(), 0.0F, 0.0F, 0, 0.0F, false, false, Optional.empty());
         static final Codec<Hit> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("fire", 0).forGetter(Hit::fire),
             Effect.CODEC.listOf().optionalFieldOf("effects", List.of()).forGetter(Hit::effects),
@@ -215,6 +220,7 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
             NON_NEGATIVE.optionalFieldOf("radiation", 0.0F).forGetter(Hit::radiation),
             ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("armor_damage", 0).forGetter(Hit::armorDamage),
             CHANCE.optionalFieldOf("kill_chance", 0.0F).forGetter(Hit::killChance),
+            Codec.BOOL.optionalFieldOf("cures", false).forGetter(Hit::cures),
             Codec.BOOL.optionalFieldOf("empties_inventory", false).forGetter(Hit::emptiesInventory),
             FallingStructure.CODEC.optionalFieldOf("drops").forGetter(Hit::drops)
         ).apply(instance, Hit::new));
@@ -228,6 +234,7 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
      * @param annihilates  radius in which every block is gone, in blocks
      * @param emp          radius in which machines lose their energy, in blocks
      * @param shrapnel     how many splinters fly off
+     * @param freezes      radius in which everything turns to ice and snow, in blocks
      * @param jolt         how hard it shakes blocks loose
      */
     public record Impact(
@@ -241,13 +248,15 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
         Optional<Burst> burst,
         Optional<GasCloud> gas,
         Optional<Barrage> barrage,
+        Optional<BlackHole> blackHole,
+        int freezes,
         float jolt,
         Optional<Spray> particles
     ) {
         static final Impact NOTHING = new Impact(
-            Optional.empty(), 0, 0, 0, 0, 0, false, Optional.empty(), Optional.empty(), Optional.empty(), 0.0F, Optional.empty());
+            Optional.empty(), 0, 0, 0, 0, 0, false, Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), 0, 0.0F, Optional.empty());
         private static final Codec<Integer> RADIUS = Codec.intRange(0, 256);
-        static final Codec<Impact> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+        public static final Codec<Impact> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Explosion.CODEC.optionalFieldOf("explosion").forGetter(Impact::explosion),
             RADIUS.optionalFieldOf("nuclear", 0).forGetter(Impact::nuclear),
             RADIUS.optionalFieldOf("energy_sphere", 0).forGetter(Impact::energySphere),
@@ -258,9 +267,32 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
             Burst.CODEC.optionalFieldOf("burst").forGetter(Impact::burst),
             GasCloud.CODEC.optionalFieldOf("gas").forGetter(Impact::gas),
             Barrage.CODEC.optionalFieldOf("barrage").forGetter(Impact::barrage),
+            BlackHole.CODEC.optionalFieldOf("black_hole").forGetter(Impact::blackHole),
+            Codec.intRange(0, 32).optionalFieldOf("freezes", 0).forGetter(Impact::freezes),
             NON_NEGATIVE.optionalFieldOf("jolt", 0.0F).forGetter(Impact::jolt),
             Spray.CODEC.optionalFieldOf("particles").forGetter(Impact::particles)
         ).apply(instance, Impact::new));
+
+        private static Impact of(Optional<Explosion> explosion, int nuclear, int energySphere, Optional<BlackHole> blackHole) {
+            return new Impact(
+                explosion, nuclear, energySphere, 0, 0, 0, false, Optional.empty(), Optional.empty(), Optional.empty(), blackHole, 0, 0.0F, Optional.empty());
+        }
+
+        static Impact explosion(float radius) {
+            return of(Optional.of(new Explosion(radius, true, true, false)), 0, 0, Optional.empty());
+        }
+
+        static Impact nuclear(int radius) {
+            return of(Optional.empty(), radius, 0, Optional.empty());
+        }
+
+        static Impact energySphere(int radius) {
+            return of(Optional.empty(), 0, radius, Optional.empty());
+        }
+
+        static Impact blackHole(float size, BlackHoleEntity.Kind kind) {
+            return of(Optional.empty(), 0, 0, Optional.of(new BlackHole(size, kind)));
+        }
     }
 
     /**
@@ -308,6 +340,14 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
         ).apply(instance, Barrage::new));
     }
 
+    /** @param size a radius in blocks; it reaches thirty times as far */
+    public record BlackHole(float size, BlackHoleEntity.Kind kind) {
+        static final Codec<BlackHole> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            Codec.floatRange(0.05F, 16.0F).fieldOf("size").forGetter(BlackHole::size),
+            BlackHoleEntity.Kind.CODEC.optionalFieldOf("kind", BlackHoleEntity.Kind.BLACK_HOLE).forGetter(BlackHole::kind)
+        ).apply(instance, BlackHole::new));
+    }
+
     public record Spray(ParticleOptions type, int count, double speed) {
         static final Codec<Spray> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ParticleTypes.CODEC.fieldOf("type").forGetter(Spray::type),
@@ -317,16 +357,36 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
     }
 
     /** What a gun changes about whatever it fires. */
-    public record Modifiers(float damage, float spread, int fire, boolean guided, Optional<Look> look, Optional<ParticleOptions> particle) {
-        static final Modifiers NONE = new Modifiers(1.0F, 1.0F, 0, false, Optional.empty(), Optional.empty());
+    public record Modifiers(
+        float damage,
+        float velocity,
+        float spread,
+        int fire,
+        boolean guided,
+        Optional<IntProvider> projectiles,
+        Optional<Homing> homing,
+        Optional<Look> look,
+        Optional<ParticleOptions> particle,
+        Optional<Impact> impact
+    ) {
+        static final Modifiers NONE = new Modifiers(
+            1.0F, 1.0F, 1.0F, 0, false, Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty());
         static final Codec<Modifiers> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             NON_NEGATIVE.optionalFieldOf("damage", 1.0F).forGetter(Modifiers::damage),
+            ExtraCodecs.POSITIVE_FLOAT.optionalFieldOf("velocity", 1.0F).forGetter(Modifiers::velocity),
             NON_NEGATIVE.optionalFieldOf("spread", 1.0F).forGetter(Modifiers::spread),
             ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("fire", 0).forGetter(Modifiers::fire),
             Codec.BOOL.optionalFieldOf("guided", false).forGetter(Modifiers::guided),
+            IntProvider.codec(1, 256).optionalFieldOf("projectiles").forGetter(Modifiers::projectiles),
+            Homing.CODEC.optionalFieldOf("homing").forGetter(Modifiers::homing),
             Look.CODEC.optionalFieldOf("look").forGetter(Modifiers::look),
-            ParticleTypes.CODEC.optionalFieldOf("particle").forGetter(Modifiers::particle)
+            ParticleTypes.CODEC.optionalFieldOf("particle").forGetter(Modifiers::particle),
+            Impact.CODEC.optionalFieldOf("impact").forGetter(Modifiers::impact)
         ).apply(instance, Modifiers::new));
+    }
+
+    Ammunition with(Impact impact) {
+        return new Ammunition(damage, rounds, projectiles, wear, flight, look, hit, impact);
     }
 
     public Ammunition with(Modifiers modifiers) {
@@ -336,25 +396,26 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
         return new Ammunition(
             new Damage(damage.min * modifiers.damage, damage.max * modifiers.damage),
             rounds,
-            projectiles,
+            modifiers.projectiles.orElse(projectiles),
             wear,
             new Flight(
-                flight.velocity,
+                flight.velocity * modifiers.velocity,
                 flight.spread * modifiers.spread,
                 flight.gravity,
+                flight.drag,
                 flight.lifetime,
                 flight.pierces,
                 flight.breaksGlass,
                 flight.breaksBlocks,
                 flight.guided || modifiers.guided,
                 modifiers.guided ? Optional.empty() : flight.ricochet,
-                flight.homing,
+                modifiers.homing.or(flight::homing),
                 flight.split,
                 modifiers.particle.or(flight::particle)
             ),
             modifiers.look.orElse(look),
-            new Hit(Math.max(hit.fire, modifiers.fire), hit.effects, hit.trueDamage, hit.radiation, hit.armorDamage, hit.killChance, hit.emptiesInventory, hit.drops),
-            impact
+            new Hit(Math.max(hit.fire, modifiers.fire), hit.effects, hit.trueDamage, hit.radiation, hit.armorDamage, hit.killChance, hit.cures, hit.emptiesInventory, hit.drops),
+            modifiers.impact.orElse(impact)
         );
     }
 }

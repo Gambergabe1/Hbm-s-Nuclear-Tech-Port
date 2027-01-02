@@ -228,17 +228,28 @@ Notes:
 - **Mode**: `ammo` (items and `#tags`, first match is used first), `interval` in
   ticks (10), `automatic`, `rounds_per_shot`, `magazine` (without one the gun
   shoots straight from the inventory), `charge_time`, `spin_up`, `sounds`
-  (`shot`, `pitch`, `reload`, `loaded`, `start`, `stop`) and `modifiers`
-  (`damage`, `spread`, `fire`, `guided`, `look`, `particle`), which change the
-  ammunition for this gun only.
+  (`shot`, `pitch`, `every`, `reload`, `loaded`, `start`, `stop`) and `modifiers`
+  (`damage`, `velocity`, `spread`, `fire`, `guided`, `projectiles`, `homing`,
+  `look`, `particle`, `impact`), which change the ammunition for this gun only.
+  Also `ammo_use` (items per shot from the inventory, 1; fractions add up, 0 needs
+  none), `recoil` (pushes the shooter back) and `backfires` (kills the shooter).
+  `sounds.every` is the least number of ticks between two shot sounds.
+- **Beam**: a mode with `beam` hits at once instead of firing projectiles:
+  `damage` (the ammunition's own damage does not count), `damage_type`, `range`
+  (100), `bounces`, `pierces`, `splash`, `splinters`, `growth` (multiplies the
+  damage while it stays on a target), `sways`, `color`, `width`, `duration`.
+- **Overcharge**: with `overcharge` next to `beam`, holding the button takes one
+  item every `interval` ticks, up to `max`, and releasing it shoots with `damage`
+  for each. After `limit` ticks it blows up in the shooter's hands.
 - **Ammunition**, in flight: `damage`, `rounds` per item, `projectiles`, `wear`
   (10), `velocity` (5), `spread` (0.005), `gravity`, `lifetime` (100), `pierces`,
-  `breaks_glass`, `breaks_blocks`, `guided`, `ricochet`, `homing`, `split`,
+  `breaks_glass`, `breaks_blocks`, `guided`, `drag`, `ricochet`, `homing`, `split`,
   `particle`, `look`.
 - On a creature, `hit`: `fire`, `effects`, `true_damage`, `radiation`,
-  `armor_damage`, `kill_chance`, `empties_inventory`, `drops`. Where it ends,
+  `armor_damage`, `kill_chance`, `cures`, `empties_inventory`, `drops`. Where it ends,
   `impact`: `explosion`, `nuclear`, `energy_sphere`, `annihilates`, `emp`,
-  `shrapnel`, `mushroom_cloud`, `burst`, `gas`, `barrage`, `jolt`, `particles`.
+  `shrapnel`, `mushroom_cloud`, `burst`, `gas`, `barrage`, `black_hole`, `freezes`, `jolt`,
+  `particles`.
   The built-in files show each of them in use:
   `data/hbm/data_maps/item/ammunition.json` and `guns.json`.
 - Each shot costs the gun `wear` points of durability. A worn-out gun stops
@@ -247,6 +258,33 @@ Notes:
   `9mm`, `12_gauge`, `rocket`, `grenade`, `mini_nuke`.
 - Held guns of this mod are drawn from `assets/<namespace>/gun_models/<item>.json`
   in a resource pack. Items from KubeJS use their normal item model.
+
+```js
+// kubejs/server_scripts/beams.js
+ServerEvents.generateData('after_mods', event => {
+  event.json('hbm:data_maps/item/ammunition', { values: { 'minecraft:redstone': {} } })
+  event.json('hbm:data_maps/item/guns', { values: {
+    // a ray that bounces off three walls and gets 20 shots out of each redstone
+    'minecraft:blaze_rod': {
+      primary: {
+        ammo: ['minecraft:redstone'], ammo_use: 0.05, interval: 2, automatic: true,
+        beam: { damage: 3, damage_type: 'minecraft:magic', range: 48, bounces: 3, color: '#FF4020' }
+      }
+    }
+  }})
+  // dropping a nether star opens a small black hole that soon closes again
+  event.json('hbm:data_maps/item/volatile_items', { values: {
+    'minecraft:nether_star': { black_hole: { size: 0.3, kind: 'singularity' } }
+  }})
+})
+```
+
+`hbm:volatile_items` is a data map of items that go off when they are dropped and
+touch the ground or burn. An entry takes the same fields as `impact` above. The
+server config option `volatile_items` turns all of them off. Black holes are
+`singularity`, `counter_resonant`, `super_heated`, `raging` or `black_hole`; only
+the last one stays until something from the item tag
+`#hbm:collapses_black_holes` falls in.
 
 ## Radiation, bombs and kits
 

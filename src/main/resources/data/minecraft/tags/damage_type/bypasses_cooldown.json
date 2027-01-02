@@ -1,5 +1,8 @@
 {
   "values": [
-    "hbm:bullet"
+    "hbm:bullet",
+    "hbm:tau",
+    "hbm:gluon",
+    "hbm:black_hole"
   ]
 }

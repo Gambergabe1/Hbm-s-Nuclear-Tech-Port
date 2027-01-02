@@ -4287,6 +4287,285 @@
           "radius": 2.5
         }
       }
+    },
+    "hbm:gun_hp_ammo": {
+      "damage": {
+        "min": 25,
+        "max": 45
+      },
+      "projectiles": 5,
+      "wear": 0,
+      "velocity": 3,
+      "spread": 0.05,
+      "lifetime": 60,
+      "look": {
+        "shape": "bolt",
+        "color": "#00FF40"
+      },
+      "hit": {
+        "fire": 5
+      },
+      "impact": {
+        "burst": {
+          "radius": 1,
+          "fire": 3
+        }
+      }
+    },
+    "hbm:gun_defabricator_ammo": {
+      "damage": {
+        "min": 40,
+        "max": 120
+      },
+      "wear": 0,
+      "velocity": 3,
+      "spread": 0.03,
+      "pierces": true,
+      "breaks_glass": true,
+      "look": {
+        "shape": "bullet",
+        "texture": "hbm:textures/models/projectiles/tau.png"
+      },
+      "particle": {
+        "type": "minecraft:firework"
+      }
+    },
+    "hbm:gun_euthanasia_ammo": {
+      "damage": {
+        "min": 1,
+        "max": 3
+      },
+      "wear": 0,
+      "velocity": 3,
+      "spread": 0.01,
+      "look": {
+        "shape": "flechette"
+      },
+      "hit": {
+        "kill_chance": 0.2,
+        "cures": true
+      }
+    },
+    "hbm:gun_cryolator_ammo": {
+      "damage": 5,
+      "wear": 0,
+      "velocity": 1.5,
+      "spread": 0.05,
+      "drag": 0.2,
+      "lifetime": 20,
+      "look": {
+        "shape": "none"
+      },
+      "particle": {
+        "type": "minecraft:snowflake"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "minecraft:slowness",
+            "duration": 200,
+            "amplifier": 4
+          }
+        ]
+      },
+      "impact": {
+        "freezes": 3
+      }
+    },
+    "hbm:gun_jack_ammo": {
+      "damage": {
+        "min": 12,
+        "max": 24
+      },
+      "projectiles": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 24,
+        "max_inclusive": 48
+      },
+      "wear": 0,
+      "velocity": 3,
+      "spread": 0.05,
+      "breaks_glass": true,
+      "look": {
+        "shape": "pellet"
+      }
+    },
+    "hbm:gun_immolator_ammo": {
+      "damage": {
+        "min": 6,
+        "max": 10
+      },
+      "wear": 0,
+      "velocity": 1.5,
+      "spread": 0.05,
+      "drag": 0.2,
+      "lifetime": 20,
+      "look": {
+        "shape": "none"
+      },
+      "particle": {
+        "type": "minecraft:flame"
+      },
+      "hit": {
+        "fire": 10
+      },
+      "impact": {
+        "burst": {
+          "radius": 1,
+          "fire": 5
+        }
+      }
+    },
+    "hbm:gun_stinger_ammo": {
+      "damage": {
+        "min": 20,
+        "max": 25
+      },
+      "velocity": 2,
+      "spread": 0.005,
+      "lifetime": 300,
+      "homing": {
+        "range": 35,
+        "angle": 60
+      },
+      "look": {
+        "shape": "rocket"
+      },
+      "particle": {
+        "type": "minecraft:smoke"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 5
+        }
+      }
+    },
+    "hbm:gun_spark_ammo": {
+      "damage": {
+        "min": 200,
+        "max": 500
+      },
+      "wear": 0,
+      "velocity": 3,
+      "spread": 0,
+      "pierces": true,
+      "look": {
+        "shape": "bolt",
+        "color": "#00E5FF"
+      },
+      "particle": {
+        "type": "minecraft:electric_spark"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 50
+        },
+        "shrapnel": 15
+      }
+    },
+    "hbm:gun_dash_ammo": {
+      "damage": 5,
+      "wear": 0,
+      "look": {
+        "shape": "none"
+      }
+    },
+    "hbm:ammo_folly": {
+      "damage": 1000,
+      "wear": 0,
+      "velocity": 5,
+      "spread": 0,
+      "pierces": true,
+      "breaks_blocks": true,
+      "look": {
+        "shape": "bolt",
+        "color": "#80D0FF"
+      },
+      "particle": {
+        "type": "minecraft:firework"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 10
+        }
+      }
+    },
+    "hbm:ammo_folly_nuclear": {
+      "damage": 1000,
+      "wear": 0,
+      "velocity": 3,
+      "spread": 0,
+      "gravity": 0.025,
+      "lifetime": 300,
+      "look": {
+        "shape": "nuke"
+      },
+      "impact": {
+        "nuclear": 50
+      }
+    },
+    "hbm:ammo_folly_du": {
+      "damage": {
+        "min": 500,
+        "max": 750
+      },
+      "wear": 0,
+      "velocity": 5,
+      "spread": 0,
+      "pierces": true,
+      "breaks_glass": true,
+      "breaks_blocks": true,
+      "look": {
+        "shape": "dart"
+      }
+    },
+    "hbm:gun_dampfmaschine": {
+      "damage": {
+        "min": 10,
+        "max": 15
+      },
+      "wear": 0,
+      "velocity": 1.5,
+      "spread": 0.05,
+      "look": {
+        "shape": "rocket"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 4
+        }
+      }
+    },
+    "hbm:gun_b92": {
+      "damage": 100,
+      "wear": 0,
+      "velocity": 3,
+      "spread": 0,
+      "look": {
+        "shape": "bolt",
+        "color": "#FF0000"
+      },
+      "impact": {
+        "energy_sphere": 10
+      }
+    },
+    "hbm:gun_b93": {
+      "damage": 100,
+      "wear": 0,
+      "velocity": 3,
+      "spread": 0,
+      "look": {
+        "shape": "bolt",
+        "color": "#FF0000"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:bang",
+            "duration": 60
+          }
+        ]
+      }
     }
   }
 }

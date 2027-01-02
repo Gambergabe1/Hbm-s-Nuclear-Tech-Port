@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "item": "hbm:wire_gold"
+    },
+    "P": {
+      "tag": "c:plates/titanium"
+    },
+    "B": {
+      "item": "hbm:battery_lithium_cell_3"
+    }
+  },
+  "pattern": [
+    "WPW",
+    "BWB",
+    "WPW"
+  ],
+  "result": {
+    "id": "hbm:battery_lithium_cell_6",
+    "count": 1
+  }
+}

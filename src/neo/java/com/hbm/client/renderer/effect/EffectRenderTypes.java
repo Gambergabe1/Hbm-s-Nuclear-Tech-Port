@@ -19,6 +19,16 @@ public final class EffectRenderTypes extends RenderStateShard {
     static final RenderType ASH = create("hbm_ash", "textures/entity/fallout.png", TRANSLUCENT_TRANSPARENCY);
     static final RenderType SCHRABIDIUM_SPHERE = createSphere("hbm_schrabidium_sphere", "textures/models/explosion/blastfleija.png");
     static final RenderType SOLINIUM_SPHERE = createSphere("hbm_solinium_sphere", "textures/models/explosion/blastsolinium.png");
+    static final RenderType SWIRL = create("hbm_swirl", "textures/entity/bhole.png", TRANSLUCENT_TRANSPARENCY);
+    static final RenderType SWIRL_GLOW = create("hbm_swirl_glow", "textures/entity/bhole.png", LIGHTNING_TRANSPARENCY);
+    static final RenderType ACCRETION_DISC = create("hbm_accretion_disc", "textures/entity/bholedisc.png", TRANSLUCENT_TRANSPARENCY);
+    static final RenderType ACCRETION_DISC_GLOW = create("hbm_accretion_disc_glow", "textures/entity/bholedisc.png", LIGHTNING_TRANSPARENCY);
+    /** Solid color without any light on it. */
+    static final RenderType DARKNESS = RenderType.create("hbm_darkness", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, BUFFER_SIZE, false, false,
+        RenderType.CompositeState.builder()
+            .setShaderState(RenderStateShard.POSITION_COLOR_SHADER)
+            .setCullState(NO_CULL)
+            .createCompositeState(false));
     /** Light without a texture. */
     public static final RenderType GLOW = RenderType.create("hbm_glow", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 1536, false, true,
         RenderType.CompositeState.builder()

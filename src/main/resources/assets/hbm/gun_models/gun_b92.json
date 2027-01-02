@@ -1,0 +1,9 @@
+{
+  "scale": 0.2,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/b92.obj",
+      "texture": "hbm:textures/models/weapons/modelb92sm.png"
+    }
+  ]
+}

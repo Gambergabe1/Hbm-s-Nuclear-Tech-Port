@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "R": {
+      "item": "hbm:redcoil_capacitor"
+    },
+    "A": {
+      "item": "hbm:coil_advanced_alloy"
+    },
+    "B": {
+      "item": "hbm:battery_generic"
+    },
+    "C": {
+      "item": "hbm:coil_advanced_torus"
+    },
+    "Y": {
+      "item": "hbm:mechanism_special"
+    }
+  },
+  "pattern": [
+    "PBB",
+    "ACC",
+    "PRY"
+  ],
+  "result": {
+    "id": "hbm:gun_xvl1456",
+    "count": 1
+  }
+}

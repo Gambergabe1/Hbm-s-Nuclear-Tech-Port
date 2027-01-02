@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:ingots/reiium"
+    },
+    "T": {
+      "item": "hbm:toothpicks"
+    },
+    "S": {
+      "item": "hbm:gun_xvl1456"
+    },
+    "D": {
+      "item": "hbm:ducttape"
+    }
+  },
+  "pattern": [
+    "TDT",
+    "ASA",
+    " T "
+  ],
+  "result": {
+    "id": "hbm:gun_hp",
+    "count": 1
+  }
+}

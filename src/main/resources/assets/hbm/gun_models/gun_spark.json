@@ -1,0 +1,14 @@
+{
+  "scale": 0.476,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/spark.obj",
+      "texture": "hbm:textures/models/weapons/modelspark.png"
+    },
+    {
+      "model": "hbm:models/weapons/spark.obj",
+      "texture": "hbm:textures/models/weapons/modelspark_e.png",
+      "glow": true
+    }
+  ]
+}

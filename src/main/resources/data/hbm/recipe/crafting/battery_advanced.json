@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "hbm:wire_mingrade"
+    },
+    "P": {
+      "tag": "c:plates/copper"
+    },
+    "S": {
+      "tag": "c:dusts/sulfur"
+    },
+    "L": {
+      "tag": "c:dusts/lead"
+    }
+  },
+  "pattern": [
+    " A ",
+    "PSP",
+    "PLP"
+  ],
+  "result": {
+    "id": "hbm:battery_advanced",
+    "count": 1
+  }
+}

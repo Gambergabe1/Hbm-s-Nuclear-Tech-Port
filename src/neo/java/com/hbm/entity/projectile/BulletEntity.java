@@ -2,6 +2,8 @@ package com.hbm.entity.projectile;
 
 import com.hbm.gun.Ammunition;
 import com.hbm.gun.BulletImpact;
+import com.hbm.gun.DartGunItem;
+import com.hbm.gun.EnergyGunItem;
 import com.hbm.gun.Gun;
 import com.hbm.registry.HbmEntityTypes;
 import com.hbm.registry.HbmSoundEvents;
@@ -16,6 +18,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
@@ -57,6 +60,8 @@ public class BulletEntity extends Projectile implements IEntityWithComplexSpawn 
     private Item ammo = Items.AIR;
     private Item gun = Items.AIR;
     private boolean secondary;
+    /** How much energy has gone into it; only known to the server. */
+    private int charge;
     private int age;
     @Nullable
     private Entity target;
@@ -76,10 +81,21 @@ public class BulletEntity extends Projectile implements IEntityWithComplexSpawn 
         this.secondary = secondary;
     }
 
+    public void setCharge(int charge) {
+        this.charge = charge;
+    }
+
+    public Item gun() {
+        return gun;
+    }
+
     /** Null if a data pack has taken away what it was made of. */
     @Nullable
     public Ammunition ammunition() {
         Ammunition ammunition = Gun.ammunition(ammo);
+        if (ammunition != null && charge > 0 && ammo instanceof EnergyGunItem energyGun) {
+            return energyGun.charged(ammunition, charge);
+        }
         Gun properties = gun == Items.AIR ? null : Gun.of(new ItemStack(gun));
         if (ammunition == null || properties == null) {
             return ammunition;
@@ -120,7 +136,9 @@ public class BulletEntity extends Projectile implements IEntityWithComplexSpawn 
         Ammunition.Flight flight = ammunition.flight();
         Vec3 from = position();
         Vec3 to = from.add(getDeltaMovement().scale(flight.velocity()));
-        BlockHitResult wall = level().clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
+        // Whatever freezes its surroundings does not get through water.
+        ClipContext.Fluid fluid = ammunition.impact().freezes() > 0 ? ClipContext.Fluid.ANY : ClipContext.Fluid.NONE;
+        BlockHitResult wall = level().clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, fluid, this));
         boolean blocked = wall.getType() != HitResult.Type.MISS;
         if (level() instanceof ServerLevel level) {
             if (strikeCreatures(level, ammunition, from, blocked ? wall.getLocation() : to)) {
@@ -140,7 +158,7 @@ public class BulletEntity extends Projectile implements IEntityWithComplexSpawn 
         }
         if (!blocked) {
             setPos(to);
-            setDeltaMovement(getDeltaMovement().add(0.0D, -flight.gravity(), 0.0D));
+            setDeltaMovement(getDeltaMovement().scale(1.0F - flight.drag()).add(0.0D, -flight.gravity(), 0.0D));
         }
         if (level() instanceof ServerLevel level) {
             steer(level, flight);
@@ -170,6 +188,9 @@ public class BulletEntity extends Projectile implements IEntityWithComplexSpawn 
             Vec3 where = entity.getBoundingBox().inflate(HIT_MARGIN).clip(from, to).orElse(from);
             struck.add(entity.getId());
             BulletImpact.strike(level, this, ammunition, entity);
+            if (gun instanceof DartGunItem && getOwner() instanceof ServerPlayer shooter && entity instanceof ServerPlayer victim) {
+                DartGunItem.track(shooter, victim);
+            }
             if (!ammunition.flight().pierces()) {
                 setPos(where);
                 BulletImpact.apply(level, this, ammunition, where, entity.blockPosition());

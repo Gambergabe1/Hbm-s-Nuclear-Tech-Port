@@ -15,6 +15,11 @@ public final class HbmDamageTypes {
     public static final ResourceKey<DamageType> BLAST = key("blast");
     public static final ResourceKey<DamageType> NUCLEAR_BLAST = key("nuclear_blast");
     public static final ResourceKey<DamageType> BULLET = key("bullet");
+    public static final ResourceKey<DamageType> TAU = key("tau");
+    public static final ResourceKey<DamageType> TAU_BLAST = key("tau_blast");
+    public static final ResourceKey<DamageType> GLUON = key("gluon");
+    public static final ResourceKey<DamageType> BLACK_HOLE = key("black_hole");
+    public static final ResourceKey<DamageType> SUICIDE = key("suicide");
     public static final ResourceKey<DamageType> LEAD = key("lead");
     public static final ResourceKey<DamageType> BANG = key("bang");
     public static final ResourceKey<DamageType> BOXCAR = key("boxcar");

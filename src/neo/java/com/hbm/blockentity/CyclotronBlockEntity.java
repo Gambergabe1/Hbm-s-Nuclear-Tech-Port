@@ -4,6 +4,7 @@ import com.hbm.api.energy.HbmEnergyHelper;
 import com.hbm.api.fluid.HbmFluidTank;
 import com.hbm.api.fluid.MachineFluidHandler;
 import com.hbm.block.AbstractMultiblockMachineBlock;
+import com.hbm.entity.effect.BlackHoleEntity;
 import com.hbm.entity.effect.NuclearExplosionEntity;
 import com.hbm.explosion.ExplosionLarge;
 import com.hbm.machine.MachinePort;
@@ -284,8 +285,11 @@ public final class CyclotronBlockEntity extends AbstractPoweredMachineBlockEntit
     private void explode(ServerLevel level, Vec3 center) {
         level.removeBlock(worldPosition, false);
         ExplosionLarge.explodeFire(level, center.x, center.y, center.z, 25.0F, true, false, true);
-        if (level.random.nextInt(5) == 0) {
+        int accident = level.random.nextInt(10);
+        if (accident < 2) {
             NuclearExplosionEntity.detonate(level, center, NUKE_RADIUS, true);
+        } else if (accident == 2) {
+            BlackHoleEntity.open(level, center, 1.5F + level.random.nextFloat(), BlackHoleEntity.Kind.BLACK_HOLE);
         }
     }
 

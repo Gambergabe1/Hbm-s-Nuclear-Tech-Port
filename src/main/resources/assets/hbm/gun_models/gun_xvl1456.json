@@ -1,0 +1,9 @@
+{
+  "scale": 0.271,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/xvl1456.obj",
+      "texture": "hbm:textures/models/weapons/modelxvl1456.png"
+    }
+  ]
+}

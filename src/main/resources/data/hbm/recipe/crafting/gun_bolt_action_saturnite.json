@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/saturnite"
+    },
+    "I": {
+      "item": "hbm:mechanism_rifle_1"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "D": {
+      "tag": "minecraft:planks"
+    },
+    "W": {
+      "item": "hbm:wire_tungsten"
+    }
+  },
+  "pattern": [
+    "PPI",
+    "SWD"
+  ],
+  "result": {
+    "id": "hbm:gun_bolt_action_saturnite",
+    "count": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "scale": 0.255,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/mp40.obj",
+      "texture": "hbm:textures/models/weapons/modelmp40.png"
+    },
+    {
+      "model": "hbm:models/weapons/dampfmaschine_spark.obj",
+      "texture": "hbm:textures/models/weapons/modelspark.png"
+    },
+    {
+      "model": "hbm:models/weapons/pip.obj",
+      "texture": "hbm:textures/models/weapons/modelpip.png",
+      "offset": [
+        0,
+        0.2667,
+        0
+      ]
+    },
+    {
+      "model": "hbm:models/weapons/dampfmaschine_baleflare.obj",
+      "texture": "hbm:textures/models/projectiles/baleflare.png"
+    }
+  ]
+}

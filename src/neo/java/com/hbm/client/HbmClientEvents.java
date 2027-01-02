@@ -37,6 +37,7 @@ import com.hbm.client.renderer.blockentity.RBMKControlRodRenderer;
 import com.hbm.client.renderer.blockentity.RadialEngineRenderer;
 import com.hbm.client.renderer.blockentity.SolderingStationRenderer;
 import com.hbm.client.renderer.blockentity.StaticMachineRenderer;
+import com.hbm.client.renderer.effect.BlackHoleRenderer;
 import com.hbm.client.renderer.effect.EnergySphereRenderer;
 import com.hbm.client.renderer.effect.FalloutRenderer;
 import com.hbm.client.renderer.effect.MushroomCloudRenderer;
@@ -155,6 +156,7 @@ public final class HbmClientEvents {
         event.registerEntityRenderer(HbmEntityTypes.NUCLEAR_EXPLOSION.get(), NoopRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.BURIED_FALLOUT.get(), NoopRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.FALLOUT.get(), FalloutRenderer::new);
+        event.registerEntityRenderer(HbmEntityTypes.BLACK_HOLE.get(), BlackHoleRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.ENERGY_SPHERE.get(), EnergySphereRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.MUSHROOM_CLOUD.get(), MushroomCloudRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.BULLET.get(), BulletRenderer::new);

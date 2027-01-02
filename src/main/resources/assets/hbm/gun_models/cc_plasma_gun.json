@@ -1,0 +1,9 @@
+{
+  "scale": 0.0935,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/cc_assault_rifle.obj",
+      "texture": "hbm:textures/models/weapons/cc_assault_rifle.png"
+    }
+  ]
+}

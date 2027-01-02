@@ -1,6 +1,95 @@
 {
-	"parent": "item/generated",
-	"textures": {
-		"layer0": "hbm:items/cc_plasma_gun"
-	}
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "side",
+  "base": {
+    "parent": "minecraft:builtin/entity",
+    "display": {
+      "firstperson_righthand": {
+        "rotation": [
+          0,
+          -85,
+          0
+        ],
+        "translation": [
+          -0.131,
+          1.714,
+          -7.561
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "thirdperson_righthand": {
+        "rotation": [
+          0,
+          -90,
+          0
+        ],
+        "translation": [
+          -0.033,
+          2.034,
+          -6.949
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "ground": {
+        "rotation": [
+          0,
+          -90,
+          0
+        ],
+        "translation": [
+          -0.02,
+          2.245,
+          -3.978
+        ],
+        "scale": [
+          0.6,
+          0.6,
+          0.6
+        ]
+      },
+      "fixed": {
+        "rotation": [
+          -180,
+          0,
+          -180
+        ],
+        "translation": [
+          2.958,
+          0.632,
+          -0.03
+        ],
+        "scale": [
+          0.9048,
+          0.9048,
+          0.9048
+        ]
+      },
+      "gui": {
+        "rotation": [
+          0,
+          0,
+          -40
+        ],
+        "translation": [
+          -3.552,
+          4.116,
+          0.027
+        ],
+        "scale": [
+          0.8095,
+          0.8095,
+          0.8095
+        ]
+      }
+    }
+  },
+  "perspectives": {}
 }

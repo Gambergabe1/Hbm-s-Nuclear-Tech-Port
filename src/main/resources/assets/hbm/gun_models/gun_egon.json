@@ -1,0 +1,26 @@
+{
+  "scale": 0.15,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/egon_hose.obj",
+      "part": "Lever",
+      "texture": "hbm:textures/models/weapons/egon_hose.png"
+    },
+    {
+      "model": "hbm:models/weapons/egon_hose.obj",
+      "part": "Main",
+      "texture": "hbm:textures/models/weapons/egon_hose.png"
+    },
+    {
+      "model": "hbm:models/weapons/egon_hose.obj",
+      "part": "Screen",
+      "texture": "hbm:textures/models/weapons/egon_display.png"
+    },
+    {
+      "model": "hbm:models/weapons/egon_hose.obj",
+      "part": "Screen",
+      "texture": "hbm:textures/models/weapons/egon_display_e.png",
+      "glow": true
+    }
+  ]
+}
