@@ -28,6 +28,8 @@ public final class StructureCoreRenderer implements BlockEntityRenderer<Structur
     /** A little smaller than a block, so that it does not flicker in front of its neighbours. */
     private static final float SCALE = 0.98F;
     private static final double RANGE = 20.0D;
+    private static final int VIEW_DISTANCE = 128;
+    private static final double TOWER_HEIGHT = 40.0D;
 
     private final BlockRenderDispatcher blocks;
 
@@ -66,9 +68,15 @@ public final class StructureCoreRenderer implements BlockEntityRenderer<Structur
         });
     }
 
+    /** One has to step back to see all of a tall structure. */
+    @Override
+    public int getViewDistance() {
+        return VIEW_DISTANCE;
+    }
+
     @Override
     public AABB getRenderBoundingBox(StructureCoreBlockEntity core) {
-        return new AABB(core.getBlockPos()).inflate(RANGE);
+        return new AABB(core.getBlockPos()).inflate(RANGE).expandTowards(0.0D, TOWER_HEIGHT, 0.0D);
     }
 
     @Override

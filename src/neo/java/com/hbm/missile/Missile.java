@@ -33,6 +33,7 @@ import java.util.Optional;
  * @param debris       what is left of it if it gets shot down
  * @param burnTime     after how many ticks it runs out of fuel and falls; never if absent
  * @param models       what it looks like, piece by piece
+ * @param tier         which symbol it gets on a radar, from 0 to 4
  */
 public record Missile(
     Optional<Component> label,
@@ -43,7 +44,8 @@ public record Missile(
     Optional<Interceptor> interceptor,
     List<Debris> debris,
     Optional<Integer> burnTime,
-    List<Model> models
+    List<Model> models,
+    int tier
 ) {
     public static final Codec<Missile> CODEC = RecordCodecBuilder.create(instance -> instance.group(
         ComponentSerialization.CODEC.optionalFieldOf("label").forGetter(Missile::label),
@@ -54,7 +56,8 @@ public record Missile(
         Interceptor.CODEC.optionalFieldOf("interceptor").forGetter(Missile::interceptor),
         Debris.CODEC.listOf().optionalFieldOf("debris", List.of()).forGetter(Missile::debris),
         ExtraCodecs.POSITIVE_INT.optionalFieldOf("burn_time").forGetter(Missile::burnTime),
-        Model.LIST_CODEC.fieldOf("model").forGetter(Missile::models)
+        Model.LIST_CODEC.fieldOf("model").forGetter(Missile::models),
+        Codec.intRange(0, 4).optionalFieldOf("tier", 1).forGetter(Missile::tier)
     ).apply(instance, Missile::new));
 
     /** Null if the item is not a missile. */

@@ -23,6 +23,8 @@ public final class EffectRenderTypes extends RenderStateShard {
     static final RenderType SWIRL_GLOW = create("hbm_swirl_glow", "textures/entity/bhole.png", LIGHTNING_TRANSPARENCY);
     static final RenderType ACCRETION_DISC = create("hbm_accretion_disc", "textures/entity/bholedisc.png", TRANSLUCENT_TRANSPARENCY);
     static final RenderType ACCRETION_DISC_GLOW = create("hbm_accretion_disc_glow", "textures/entity/bholedisc.png", LIGHTNING_TRANSPARENCY);
+    static final RenderType IMPACT_WAVE = create("hbm_impact_wave", "textures/models/explosion/tomblast.png", TRANSLUCENT_TRANSPARENCY);
+    static final RenderType SATELLITE_FLAME = create("hbm_satellite_flame", "textures/models/explosion/tom_flame.png", LIGHTNING_TRANSPARENCY);
     /** Solid color without any light on it. */
     public static final RenderType DARKNESS = RenderType.create("hbm_darkness", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, BUFFER_SIZE, false, false,
         RenderType.CompositeState.builder()

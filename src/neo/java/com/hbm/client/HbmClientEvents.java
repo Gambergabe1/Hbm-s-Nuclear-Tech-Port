@@ -13,18 +13,29 @@ import com.hbm.client.renderer.blockentity.LargeDoorRenderer;
 import com.hbm.client.renderer.blockentity.MissileAssemblyRenderer;
 import com.hbm.client.renderer.blockentity.PlasmaHeaterRenderer;
 import com.hbm.client.renderer.blockentity.PylonRenderer;
+import com.hbm.client.renderer.blockentity.RadarRenderer;
 import com.hbm.client.renderer.blockentity.SafeCoreRenderer;
+import com.hbm.client.renderer.blockentity.SatelliteDockRenderer;
 import com.hbm.client.renderer.blockentity.SolarMirrorRenderer;
+import com.hbm.client.renderer.blockentity.SoyuzCapsuleBlockRenderer;
+import com.hbm.client.renderer.blockentity.SoyuzLauncherRenderer;
 import com.hbm.client.renderer.blockentity.StructureCoreRenderer;
+import com.hbm.client.renderer.effect.FallingSatelliteRenderer;
+import com.hbm.client.renderer.effect.OrbitalStrikeRenderer;
 import com.hbm.client.renderer.effect.PoisonCloudRenderer;
+import com.hbm.client.renderer.effect.SatelliteImpactRenderer;
 import com.hbm.client.renderer.item.LargeDoorItemRenderer;
 import com.hbm.client.renderer.item.MissileItemRenderer;
+import com.hbm.client.renderer.item.SpaceflightItemRenderer;
 import com.hbm.client.renderer.projectile.BomberRenderer;
 import com.hbm.client.renderer.projectile.BombletRenderer;
+import com.hbm.client.renderer.projectile.CargoRocketRenderer;
 import com.hbm.client.renderer.projectile.DeliveryRocketRenderer;
 import com.hbm.client.renderer.projectile.MeteorRenderer;
 import com.hbm.client.renderer.projectile.MissileRenderer;
 import com.hbm.client.renderer.blockentity.LaunchPadRenderer;
+import com.hbm.client.renderer.projectile.SoyuzCapsuleRenderer;
+import com.hbm.client.renderer.projectile.SoyuzRenderer;
 import com.hbm.client.screen.BoxcarsBookScreen;
 import com.hbm.client.screen.ColliderScreen;
 import com.hbm.client.screen.CombinationOvenScreen;
@@ -42,8 +53,13 @@ import com.hbm.client.renderer.item.LaunchPadItemRenderer;
 import com.hbm.client.renderer.item.TurretItemRenderer;
 import com.hbm.client.screen.MissileAssemblyScreen;
 import com.hbm.client.screen.PlasmaHeaterScreen;
+import com.hbm.client.screen.RadarScreen;
 import com.hbm.client.screen.SafeReactorScreen;
+import com.hbm.client.screen.SatelliteDockScreen;
+import com.hbm.client.screen.SatelliteLinkerScreen;
 import com.hbm.client.screen.SirenScreen;
+import com.hbm.client.screen.SoyuzCapsuleScreen;
+import com.hbm.client.screen.SoyuzLauncherScreen;
 import com.hbm.client.screen.TurretScreen;
 import com.hbm.client.overlay.HbmGuiLayers;
 import com.hbm.client.particle.CoolingTowerParticle;
@@ -141,6 +157,7 @@ import com.hbm.client.screen.rbmk.RBMKControlScreen;
 import com.hbm.client.screen.rbmk.RBMKFuelRodScreen;
 import com.hbm.client.screen.rbmk.RBMKOutgasserScreen;
 import com.hbm.client.state.HbmClientState;
+import com.hbm.client.state.SatelliteLink;
 import com.hbm.foundry.Metal;
 import com.hbm.item.HotItem;
 import com.hbm.item.ScrapsItem;
@@ -220,6 +237,12 @@ public final class HbmClientEvents {
         event.registerEntityRenderer(HbmEntityTypes.BALEFIRE_EXPLOSION.get(), NoopRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.BURIED_FALLOUT.get(), NoopRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.FALLOUT.get(), FalloutRenderer::new);
+        event.registerEntityRenderer(HbmEntityTypes.SOYUZ.get(), SoyuzRenderer::new);
+        event.registerEntityRenderer(HbmEntityTypes.SOYUZ_CAPSULE.get(), SoyuzCapsuleRenderer::new);
+        event.registerEntityRenderer(HbmEntityTypes.CARGO_ROCKET.get(), CargoRocketRenderer::new);
+        event.registerEntityRenderer(HbmEntityTypes.ORBITAL_STRIKE.get(), OrbitalStrikeRenderer::new);
+        event.registerEntityRenderer(HbmEntityTypes.FALLING_SATELLITE.get(), FallingSatelliteRenderer::new);
+        event.registerEntityRenderer(HbmEntityTypes.SATELLITE_IMPACT.get(), SatelliteImpactRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.BLACK_HOLE.get(), BlackHoleRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.ENERGY_SPHERE.get(), EnergySphereRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.MUSHROOM_CLOUD.get(), MushroomCloudRenderer::new);
@@ -261,6 +284,10 @@ public final class HbmClientEvents {
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.WATZ.get(), context -> new StaticMachineRenderer<>("machines/watz", "watz", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.WATZ_PUMP.get(), context -> new StaticMachineRenderer<>("machines/watz_pump", "watz_pump", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.LARGE_DOOR.get(), LargeDoorRenderer::new);
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_RADAR.get(), RadarRenderer::new);
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.SAT_DOCK.get(), SatelliteDockRenderer::new);
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.SOYUZ_LAUNCHER.get(), SoyuzLauncherRenderer::new);
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.SOYUZ_CAPSULE.get(), SoyuzCapsuleBlockRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_COKER.get(), context -> new StaticMachineRenderer<>("machines/coker", "coker", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_HYDROTREATER.get(), context -> new StaticMachineRenderer<>("machines/hydrotreater", "hydrotreater", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_CATALYTIC_REFORMER.get(), context -> new StaticMachineRenderer<>("machines/catalytic_reformer", "catalytic_reformer", 90.0F));
@@ -354,6 +381,11 @@ public final class HbmClientEvents {
         event.register(HbmMenuTypes.MACHINE_MIXER.get(), MixerScreen::new);
         event.register(HbmMenuTypes.MACHINE_SOLIDIFIER.get(), LiquidConverterScreen::new);
         event.register(HbmMenuTypes.MACHINE_LIQUEFACTOR.get(), LiquidConverterScreen::new);
+        event.register(HbmMenuTypes.MACHINE_SATLINKER.get(), SatelliteLinkerScreen::new);
+        event.register(HbmMenuTypes.MACHINE_RADAR.get(), RadarScreen::new);
+        event.register(HbmMenuTypes.SAT_DOCK.get(), SatelliteDockScreen::new);
+        event.register(HbmMenuTypes.SOYUZ_LAUNCHER.get(), SoyuzLauncherScreen::new);
+        event.register(HbmMenuTypes.SOYUZ_CAPSULE.get(), SoyuzCapsuleScreen::new);
         event.register(HbmMenuTypes.MACHINE_COKER.get(), CokerScreen::new);
         event.register(HbmMenuTypes.WATZ.get(), WatzScreen::new);
         event.register(HbmMenuTypes.CUSTOM_LAUNCHER.get(), CustomLauncherScreen::new);
@@ -445,6 +477,7 @@ public final class HbmClientEvents {
         TurretItemRenderer.registerClientExtensions(event);
         MissileItemRenderer.registerClientExtensions(event);
         LaunchPadItemRenderer.registerClientExtensions(event);
+        SpaceflightItemRenderer.registerClientExtensions(event);
         LargeDoorItemRenderer.registerClientExtensions(event);
     }
 
@@ -490,5 +523,6 @@ public final class HbmClientEvents {
 
     public static void onClientLogout(ClientPlayerNetworkEvent.LoggingOut event) {
         HbmClientState.clearTransientState();
+        SatelliteLink.clear();
     }
 }

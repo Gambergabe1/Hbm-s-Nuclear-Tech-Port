@@ -1,0 +1,65 @@
+{
+  "values": {
+    "hbm:sat_mapper": {
+      "views": [
+        "map"
+      ]
+    },
+    "hbm:sat_scanner": {
+      "views": [
+        "ores"
+      ]
+    },
+    "hbm:sat_radar": {
+      "views": [
+        "map",
+        "radar"
+      ]
+    },
+    "hbm:sat_laser": {
+      "views": [
+        "map"
+      ],
+      "strike": {
+        "radius": 40,
+        "cooldown": 200
+      }
+    },
+    "hbm:sat_resonator": {
+      "teleports": true
+    },
+    "hbm:sat_foeq": {
+      "award": "hbm:achfoeq"
+    },
+    "hbm:sat_miner": {
+      "cargo": {
+        "loot_table": "hbm:gameplay/satellite/miner",
+        "interval": 12000,
+        "texture": "hbm:textures/models/missiles/minerrocket.png"
+      }
+    },
+    "hbm:sat_gerald": {
+      "impact": {
+        "radius": 600,
+        "award": {
+          "advancement": "hbm:horizonsbonus",
+          "range": 5000
+        }
+      },
+      "cargo": {
+        "loot_table": "hbm:gameplay/satellite/gerald",
+        "interval": 12000,
+        "texture": "hbm:textures/models/missiles/minerrocket_gerald.png",
+        "award": {
+          "advancement": "hbm:horizonsend",
+          "range": 500
+        }
+      },
+      "needs_module": true,
+      "award": {
+        "advancement": "hbm:horizonsstart",
+        "range": 100
+      }
+    }
+  }
+}

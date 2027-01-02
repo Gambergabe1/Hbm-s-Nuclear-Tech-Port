@@ -14,10 +14,15 @@ import com.hbm.blockentity.LaunchPadBlockEntity;
 import com.hbm.blockentity.MissileAssemblyBlockEntity;
 import com.hbm.blockentity.PlasmaHeaterBlockEntity;
 import com.hbm.blockentity.PylonBlockEntity;
+import com.hbm.blockentity.RadarBlockEntity;
 import com.hbm.blockentity.RadiationSensorBlockEntity;
+import com.hbm.blockentity.SatelliteDockBlockEntity;
+import com.hbm.blockentity.SatelliteLinkerBlockEntity;
 import com.hbm.blockentity.SirenBlockEntity;
 import com.hbm.blockentity.SolarBoilerBlockEntity;
 import com.hbm.blockentity.SolarMirrorBlockEntity;
+import com.hbm.blockentity.SoyuzCapsuleBlockEntity;
+import com.hbm.blockentity.SoyuzLauncherBlockEntity;
 import com.hbm.blockentity.StructureCoreBlockEntity;
 import com.hbm.blockentity.TeleporterBlockEntity;
 import com.hbm.blockentity.TungstenCrateBlockEntity;
@@ -327,7 +332,7 @@ public final class HbmBlockEntityTypes {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StructureCoreBlockEntity>> STRUCTURE_CORE =
         BLOCK_ENTITY_TYPES.register("structure_core", () -> BlockEntityType.Builder.of(
             StructureCoreBlockEntity::new, HbmBlocks.STRUCT_ITER_CORE.get(), HbmBlocks.STRUCT_PLASMA_CORE.get(), HbmBlocks.STRUCT_LAUNCHER_CORE.get(), HbmBlocks.STRUCT_LAUNCHER_CORE_LARGE.get(),
-            HbmBlocks.STRUCT_WATZ_CORE.get()
+            HbmBlocks.STRUCT_WATZ_CORE.get(), HbmBlocks.STRUCT_SOYUZ_CORE.get()
         ).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FusionReactorBlockEntity>> ITER =
         BLOCK_ENTITY_TYPES.register("iter", () -> BlockEntityType.Builder.of(FusionReactorBlockEntity::new, HbmBlocks.ITER.get()).build(null));
@@ -405,6 +410,16 @@ public final class HbmBlockEntityTypes {
             HbmBlocks.BLAST_DOOR.get(),
             HbmBlocks.SILO_HATCH.get()
         ).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SatelliteLinkerBlockEntity>> MACHINE_SATLINKER =
+        BLOCK_ENTITY_TYPES.register("machine_satlinker", () -> BlockEntityType.Builder.of(SatelliteLinkerBlockEntity::new, HbmBlocks.MACHINE_SATLINKER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RadarBlockEntity>> MACHINE_RADAR =
+        BLOCK_ENTITY_TYPES.register("machine_radar", () -> BlockEntityType.Builder.of(RadarBlockEntity::new, HbmBlocks.MACHINE_RADAR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SatelliteDockBlockEntity>> SAT_DOCK =
+        BLOCK_ENTITY_TYPES.register("sat_dock", () -> BlockEntityType.Builder.of(SatelliteDockBlockEntity::new, HbmBlocks.SAT_DOCK.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SoyuzLauncherBlockEntity>> SOYUZ_LAUNCHER =
+        BLOCK_ENTITY_TYPES.register("soyuz_launcher", () -> BlockEntityType.Builder.of(SoyuzLauncherBlockEntity::new, HbmBlocks.SOYUZ_LAUNCHER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SoyuzCapsuleBlockEntity>> SOYUZ_CAPSULE =
+        BLOCK_ENTITY_TYPES.register("soyuz_capsule", () -> BlockEntityType.Builder.of(SoyuzCapsuleBlockEntity::new, HbmBlocks.SOYUZ_CAPSULE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LiquefactorBlockEntity>> MACHINE_LIQUEFACTOR =
         BLOCK_ENTITY_TYPES.register("machine_liquefactor", () -> BlockEntityType.Builder.of(LiquefactorBlockEntity::new, HbmBlocks.MACHINE_LIQUEFACTOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolidifierBlockEntity>> MACHINE_SOLIDIFIER =

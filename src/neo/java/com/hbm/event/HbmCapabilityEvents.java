@@ -11,6 +11,7 @@ import com.hbm.blockentity.AbstractPoweredMachineBlockEntity;
 import com.hbm.blockentity.AbstractTankMachineBlockEntity;
 import com.hbm.blockentity.BlastFurnaceBlockEntity;
 import com.hbm.blockentity.PylonBlockEntity;
+import com.hbm.blockentity.SatelliteDockBlockEntity;
 import com.hbm.blockentity.collider.ColliderCoreBlockEntity;
 import com.hbm.blockentity.foundry.CrucibleBlockEntity;
 import com.hbm.blockentity.heater.AbstractHeaterBlockEntity;
@@ -103,6 +104,11 @@ public final class HbmCapabilityEvents {
         registerLargeMachine(event, HbmBlocks.MACHINE_MIXER.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_SOLIDIFIER.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_LIQUEFACTOR.get());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, HbmBlockEntityTypes.MACHINE_RADAR.get(), (radar, side) -> radar.getEnergyStorage());
+        event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, blockEntity, side) ->
+            HbmBlocks.SAT_DOCK.get().machineAt(level, state, pos) instanceof SatelliteDockBlockEntity dock ? dock.getItemHandler() : null, HbmBlocks.SAT_DOCK.get());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HbmBlockEntityTypes.SOYUZ_CAPSULE.get(), (capsule, side) -> new InvWrapper(capsule));
+        registerLargeMachine(event, HbmBlocks.SOYUZ_LAUNCHER.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_COKER.get());
         registerLargeMachine(event, HbmBlocks.WATZ.get());
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, HbmBlockEntityTypes.MACHINE_TELEPORTER.get(), (teleporter, side) -> teleporter.getEnergyStorage());

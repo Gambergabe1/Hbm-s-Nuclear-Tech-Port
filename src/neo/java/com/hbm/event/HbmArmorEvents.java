@@ -11,6 +11,7 @@ import com.hbm.attachment.HbmAttachmentAccess;
 import com.hbm.block.gas.GasBlock;
 import com.hbm.item.InsertArmorModItem;
 import com.hbm.item.ReviveArmorModItem;
+import com.hbm.radar.Radar;
 import com.hbm.registry.HbmDamageTypes;
 import com.hbm.registry.HbmDataComponents;
 import com.hbm.registry.HbmItems;
@@ -58,6 +59,8 @@ public final class HbmArmorEvents {
     };
 
     private static final int SENSOR_INTERVAL = 20;
+    private static final int MISSILE_WARNING_INTERVAL = 10;
+    private static final int MISSILE_WARNING_RANGE = 1000;
 
     private HbmArmorEvents() {
     }
@@ -132,6 +135,16 @@ public final class HbmArmorEvents {
 
         if (player.tickCount % SENSOR_INTERVAL == 0 && HbmArmorUtil.hasInstalledMod(player, HbmItems.GAS_SENSOR.get())) {
             senseGas(player);
+        }
+        if (player.tickCount % MISSILE_WARNING_INTERVAL == 0 && HbmArmorUtil.hasInstalledMod(player, HbmItems.POCKET_PTSD.get())) {
+            listenForMissiles(player);
+        }
+    }
+
+    /** Beeps as long as a missile comes closer. */
+    private static void listenForMissiles(Player player) {
+        if (Radar.warns(player.level(), player.position(), MISSILE_WARNING_RANGE)) {
+            player.level().playSound(null, player.blockPosition(), HbmSoundEvents.MISC_NULL_RADAR, SoundSource.PLAYERS, 1.0F, 1.0F);
         }
     }
 

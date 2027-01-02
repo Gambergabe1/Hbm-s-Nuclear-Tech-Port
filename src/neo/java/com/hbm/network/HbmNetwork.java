@@ -2,6 +2,9 @@ package com.hbm.network;
 
 import com.hbm.network.payload.DesignatorPayload;
 import com.hbm.network.payload.GunTriggerPayload;
+import com.hbm.network.payload.RadarBlipsPayload;
+import com.hbm.network.payload.SatelliteCommandPayload;
+import com.hbm.network.payload.SatelliteStatePayload;
 import com.hbm.network.payload.TemplatePayload;
 import com.hbm.network.payload.TurretNamePayload;
 import com.hbm.network.payload.TurretStatePayload;
@@ -49,6 +52,9 @@ public final class HbmNetwork {
         registrar.playToClient(SurveyStatePayload.TYPE, SurveyStatePayload.STREAM_CODEC, SurveyStatePayload::handle);
         registrar.playToClient(BeamPayload.TYPE, BeamPayload.STREAM_CODEC, BeamPayload::handle);
         registrar.playToClient(TurretStatePayload.TYPE, TurretStatePayload.STREAM_CODEC, TurretStatePayload::handle);
+        registrar.playToClient(SatelliteStatePayload.TYPE, SatelliteStatePayload.STREAM_CODEC, SatelliteStatePayload::handle);
+        registrar.playToClient(RadarBlipsPayload.TYPE, RadarBlipsPayload.STREAM_CODEC, RadarBlipsPayload::handle);
+        registrar.playToServer(SatelliteCommandPayload.TYPE, SatelliteCommandPayload.STREAM_CODEC, SatelliteCommandPayload::handle);
         registrar.playToServer(KeybindStatePayload.TYPE, KeybindStatePayload.STREAM_CODEC, KeybindStatePayload::handle);
         registrar.playToServer(BarrelModePayload.TYPE, BarrelModePayload.STREAM_CODEC, BarrelModePayload::handle);
         registrar.playToServer(RBMKConsolePayload.TYPE, RBMKConsolePayload.STREAM_CODEC, RBMKConsolePayload::handle);

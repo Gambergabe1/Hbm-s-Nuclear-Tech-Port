@@ -1,6 +1,5 @@
 {
-	"parent": "block/cube_all",
-	"textures": {
-		"all": "hbm:blocks/sat_dock"
-	}
+  "textures": {
+    "particle": "hbm:blocks/block_steel"
+  }
 }

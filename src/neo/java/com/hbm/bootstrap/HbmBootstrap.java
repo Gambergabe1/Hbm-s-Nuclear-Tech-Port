@@ -2,6 +2,7 @@ package com.hbm.bootstrap;
 
 import com.hbm.airstrike.Airstrike;
 import com.hbm.armor.Flight;
+import com.hbm.client.SatelliteTooltip;
 import com.hbm.client.armor.ArmorSetTooltip;
 import com.hbm.client.armor.ArmorVision;
 import com.hbm.event.HbmArmorSetEvents;
@@ -112,6 +113,7 @@ public final class HbmBootstrap {
             NeoForge.EVENT_BUS.addListener(ArmorVision::onRenderLevel);
             NeoForge.EVENT_BUS.addListener(ArmorVision::onRenderLayer);
             NeoForge.EVENT_BUS.addListener(MissileTooltip::addTooltip);
+            NeoForge.EVENT_BUS.addListener(SatelliteTooltip::addTooltip);
             NeoForge.EVENT_BUS.addListener(FusionShield::addTooltip);
             NeoForge.EVENT_BUS.addListener(SafeCore::addTooltip);
             NeoForge.EVENT_BUS.addListener(CoilTooltip::addTooltip);

@@ -720,6 +720,12 @@
     "hbm:vault_door",
     "hbm:blast_door",
     "hbm:silo_hatch",
-    "hbm:seal_controller"
+    "hbm:seal_controller",
+    "hbm:machine_satlinker",
+    "hbm:machine_radar",
+    "hbm:sat_dock",
+    "hbm:soyuz_launcher",
+    "hbm:struct_soyuz_core",
+    "hbm:soyuz_capsule"
   ]
 }

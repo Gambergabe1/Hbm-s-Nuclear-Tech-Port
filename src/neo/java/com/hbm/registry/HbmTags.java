@@ -28,6 +28,13 @@ public final class HbmTags {
     public static final TagKey<Block> VEIN_MINER_IMMUNE = modBlock("vein_miner_immune");
     /** What goes into missiles that burn solid fuel. */
     public static final TagKey<Item> MISSILE_SOLID_FUEL = modItem("missile_solid_fuel");
+    /** What a Soyuz burns. */
+    public static final TagKey<Fluid> SOYUZ_FUEL = modFluid("soyuz_fuel");
+    public static final TagKey<Fluid> SOYUZ_OXIDIZER = modFluid("soyuz_oxidizer");
+    /** What the legs of the Soyuz launcher can be made of. */
+    public static final TagKey<Block> SOYUZ_LAUNCHER_CONCRETE = modBlock("soyuz_launcher_concrete");
+    /** What shows up on a radar. */
+    public static final TagKey<EntityType<?>> MISSILES = modEntityType("missiles");
     /** Money. */
     public static final TagKey<Item> BOTTLE_CAPS = modItem("bottle_caps");
     /** Held, it keeps one away from dangerous items: no burns and much less radiation. */

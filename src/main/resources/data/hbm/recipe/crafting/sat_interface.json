@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/steel"
+    },
+    "S": {
+      "tag": "c:ingots/starmetal"
+    },
+    "P": {
+      "item": "hbm:plate_polymer"
+    },
+    "C": {
+      "item": "hbm:sat_chip"
+    },
+    "A": {
+      "item": "hbm:circuit_advanced"
+    }
+  },
+  "pattern": [
+    "ISI",
+    "PCP",
+    "PAP"
+  ],
+  "result": {
+    "id": "hbm:sat_interface",
+    "count": 1
+  }
+}

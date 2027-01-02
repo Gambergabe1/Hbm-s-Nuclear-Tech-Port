@@ -44,6 +44,8 @@ public final class HbmDamageTypes {
     public static final ResourceKey<DamageType> ELECTRICITY = key("electricity");
     public static final ResourceKey<DamageType> LUNAR = key("lunar");
     public static final ResourceKey<DamageType> BOLT = key("bolt");
+    /** Of a Soyuz that takes off. */
+    public static final ResourceKey<DamageType> EXHAUST = key("exhaust");
     public static final ResourceKey<DamageType> MKU = key("mku");
     public static final ResourceKey<DamageType> DIGAMMA = key("digamma");
 

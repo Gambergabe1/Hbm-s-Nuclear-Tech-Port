@@ -1,0 +1,54 @@
+{
+  "type": "minecraft:empty",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 10,
+        "max": 15
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hbm:powder_meteorite",
+          "weight": 128
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:powder_plutonium",
+          "weight": 64
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:powder_combine_steel",
+          "weight": 64
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:powder_tektite",
+          "weight": 32
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:powder_tantalium",
+          "weight": 16
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:powder_schrabidium",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:powder_bismuth",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:nugget_radspice",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

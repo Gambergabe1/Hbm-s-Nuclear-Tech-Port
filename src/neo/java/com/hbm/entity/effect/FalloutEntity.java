@@ -8,7 +8,6 @@ import com.hbm.registry.HbmEntityTypes;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.SectionPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -80,7 +79,7 @@ public class FalloutEntity extends AbstractExplosionEntity {
     @Override
     protected void tickServer(ServerLevel level) {
         if (chunks == null) {
-            chunks = chunksInRange();
+            chunks = chunksWithin(range);
             zone = FalloutZone.surface(range, random);
         }
         if (tickCount % 20 == 1) {
@@ -105,25 +104,6 @@ public class FalloutEntity extends AbstractExplosionEntity {
             }
         }
         discard();
-    }
-
-    /** Nearest first. */
-    private LongArrayList chunksInRange() {
-        LongArrayList result = new LongArrayList();
-        ChunkPos center = chunkPosition();
-        int reach = SectionPos.blockToSectionCoord(range) + 1;
-        for (int x = -reach; x <= reach; x++) {
-            for (int z = -reach; z <= reach; z++) {
-                ChunkPos pos = new ChunkPos(center.x + x, center.z + z);
-                double dx = Math.max(0.0D, Math.max(pos.getMinBlockX() - getX(), getX() - pos.getMaxBlockX()));
-                double dz = Math.max(0.0D, Math.max(pos.getMinBlockZ() - getZ(), getZ() - pos.getMaxBlockZ()));
-                if (dx * dx + dz * dz <= (double) range * range) {
-                    result.add(pos.toLong());
-                }
-            }
-        }
-        result.sort((a, b) -> Integer.compare(center.distanceSquared(a), center.distanceSquared(b)));
-        return result;
     }
 
     private void ruin(ServerLevel level, ChunkPos chunk) {

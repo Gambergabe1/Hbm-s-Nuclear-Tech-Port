@@ -1,0 +1,42 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/steel",
+      "count": 8
+    },
+    {
+      "tag": "hbm:ingots/any_plastic",
+      "count": 8
+    },
+    {
+      "tag": "hbm:ingots/any_rubber",
+      "count": 8
+    },
+    {
+      "item": "hbm:magnetron",
+      "count": 3
+    },
+    {
+      "item": "hbm:motor",
+      "count": 1
+    },
+    {
+      "item": "hbm:circuit_basic",
+      "count": 8
+    },
+    {
+      "item": "hbm:coil_copper",
+      "count": 12
+    },
+    {
+      "item": "hbm:circuit_crt_tube",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_radar",
+    "count": 1
+  },
+  "duration": 300
+}

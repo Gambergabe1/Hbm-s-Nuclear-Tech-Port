@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "hbm:circuit_advanced"
+    },
+    "U": {
+      "item": "hbm:upgrade_power_3"
+    },
+    "T": {
+      "item": "hbm:barrel_steel"
+    },
+    "S": {
+      "item": "hbm:steel_scaffold"
+    },
+    "B": {
+      "item": "hbm:machine_lithium_battery"
+    }
+  },
+  "pattern": [
+    "CUC",
+    "TST",
+    "TBT"
+  ],
+  "result": {
+    "id": "hbm:struct_soyuz_core",
+    "count": 1
+  }
+}

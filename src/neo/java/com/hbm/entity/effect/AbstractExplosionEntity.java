@@ -1,5 +1,8 @@
 package com.hbm.entity.effect;
 
+import it.unimi.dsi.fastutil.longs.LongArrayList;
+
+import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.util.Unit;
@@ -32,13 +35,36 @@ public abstract class AbstractExplosionEntity extends Entity {
     public void tick() {
         if (level() instanceof ServerLevel level) {
             if (tickCount % (TICKET_LIFETIME / 2) == 1) {
-                level.getChunkSource().addRegionTicket(KEEP_TICKING, chunkPosition(), TICKING_DISTANCE, Unit.INSTANCE);
+                keepTicking(level, chunkPosition());
             }
             tickServer(level);
         }
     }
 
     protected abstract void tickServer(ServerLevel level);
+
+    protected static void keepTicking(ServerLevel level, ChunkPos pos) {
+        level.getChunkSource().addRegionTicket(KEEP_TICKING, pos, TICKING_DISTANCE, Unit.INSTANCE);
+    }
+
+    /** All chunks that a circle around this touches, nearest first. */
+    protected final LongArrayList chunksWithin(int range) {
+        LongArrayList result = new LongArrayList();
+        ChunkPos center = chunkPosition();
+        int reach = SectionPos.blockToSectionCoord(range) + 1;
+        for (int x = -reach; x <= reach; x++) {
+            for (int z = -reach; z <= reach; z++) {
+                ChunkPos pos = new ChunkPos(center.x + x, center.z + z);
+                double dx = Math.max(0.0D, Math.max(pos.getMinBlockX() - getX(), getX() - pos.getMaxBlockX()));
+                double dz = Math.max(0.0D, Math.max(pos.getMinBlockZ() - getZ(), getZ() - pos.getMaxBlockZ()));
+                if (dx * dx + dz * dz <= (double) range * range) {
+                    result.add(pos.toLong());
+                }
+            }
+        }
+        result.sort((a, b) -> Integer.compare(center.distanceSquared(a), center.distanceSquared(b)));
+        return result;
+    }
 
     /** Loads a chunk in the background, or keeps it loaded; it may not even have been generated yet. */
     protected static void request(ServerLevel level, ChunkPos pos) {

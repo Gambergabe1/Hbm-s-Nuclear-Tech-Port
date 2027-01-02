@@ -28,16 +28,22 @@ import com.hbm.block.PlasmaHeaterCoreBlock;
 import com.hbm.block.PlasticExplosiveBlock;
 import com.hbm.block.PorousStoneBlock;
 import com.hbm.block.PylonBlock;
+import com.hbm.block.RadarBlock;
 import com.hbm.block.RadiationAbsorberBlock;
 import com.hbm.block.RadiationSensorBlock;
 import com.hbm.block.RailingBlock;
 import com.hbm.block.SafeCoreBlock;
 import com.hbm.block.SafeHatchBlock;
+import com.hbm.block.SatelliteDockBlock;
+import com.hbm.block.SatelliteLinkerBlock;
 import com.hbm.block.SirenBlock;
 import com.hbm.block.SmashableCrateBlock;
 import com.hbm.block.SmolderingOreBlock;
 import com.hbm.block.SolarBoilerBlock;
 import com.hbm.block.SolarMirrorBlock;
+import com.hbm.block.SoyuzCapsuleBlock;
+import com.hbm.block.SoyuzCoreBlock;
+import com.hbm.block.SoyuzLauncherBlock;
 import com.hbm.block.SubstationBlock;
 import com.hbm.block.SupplyCrateBlock;
 import com.hbm.block.TeleporterBlock;
@@ -1553,6 +1559,66 @@ public final class HbmBlocks {
                 .strength(-1.0F, 3600000.0F)
                 .noLootTable()
                 .pushReaction(PushReaction.BLOCK)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<SatelliteLinkerBlock> MACHINE_SATLINKER = BLOCKS.register(
+        "machine_satlinker",
+        () -> new SatelliteLinkerBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<RadarBlock> MACHINE_RADAR = BLOCKS.register(
+        "machine_radar",
+        () -> new RadarBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<SatelliteDockBlock> SAT_DOCK = BLOCKS.register(
+        "sat_dock",
+        () -> new SatelliteDockBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<SoyuzLauncherBlock> SOYUZ_LAUNCHER = BLOCKS.register(
+        "soyuz_launcher",
+        () -> new SoyuzLauncherBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<SoyuzCoreBlock> STRUCT_SOYUZ_CORE = BLOCKS.register(
+        "struct_soyuz_core",
+        () -> new SoyuzCoreBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<SoyuzCapsuleBlock> SOYUZ_CAPSULE = BLOCKS.register(
+        "soyuz_capsule",
+        () -> new SoyuzCapsuleBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
                 .sound(SoundType.METAL)
         )
     );

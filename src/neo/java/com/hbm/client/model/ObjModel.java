@@ -88,6 +88,13 @@ public final class ObjModel {
         }
     }
 
+    /** For effects that shine on their own: position, texture and color only, with the texture moved along. */
+    public void renderShifted(PoseStack.Pose pose, VertexConsumer buffer, float shiftU, float shiftV, int color) {
+        for (int i = 0; i < vertices.length; i += STRIDE) {
+            buffer.addVertex(pose, vertices[i], vertices[i + 1], vertices[i + 2]).setUv(vertices[i + 3] + shiftU, vertices[i + 4] + shiftV).setColor(color);
+        }
+    }
+
     /** Draws the model with a tinted sprite of the block atlas in place of a texture of its own. */
     public void render(PoseStack.Pose pose, VertexConsumer buffer, TextureAtlasSprite sprite, int light, int color) {
         for (int i = 0; i < vertices.length; i += STRIDE) {

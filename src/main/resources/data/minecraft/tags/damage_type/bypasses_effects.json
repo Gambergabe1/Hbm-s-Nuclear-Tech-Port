@@ -2,6 +2,7 @@
   "values": [
     "hbm:digamma",
     "hbm:mku",
-    "hbm:teleporter"
+    "hbm:teleporter",
+    "hbm:exhaust"
   ]
 }

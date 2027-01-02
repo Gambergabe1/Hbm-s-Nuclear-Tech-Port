@@ -16,7 +16,11 @@ public final class HbmAdvancements {
 
     /** Does nothing if a data pack has removed the advancement. */
     public static void award(ServerPlayer player, String name) {
-        AdvancementHolder advancement = player.server.getAdvancements().get(ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, name));
+        award(player, ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, name));
+    }
+
+    public static void award(ServerPlayer player, ResourceLocation id) {
+        AdvancementHolder advancement = player.server.getAdvancements().get(id);
         if (advancement != null) {
             for (String criterion : player.getAdvancements().getOrStartProgress(advancement).getRemainingCriteria()) {
                 player.getAdvancements().award(advancement, criterion);

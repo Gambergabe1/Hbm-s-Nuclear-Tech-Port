@@ -11,6 +11,8 @@ import com.hbm.gun.Ammunition;
 import com.hbm.gun.Gun;
 import com.hbm.gun.VolatileItem;
 import com.hbm.safe.SafeCore;
+import com.hbm.satellite.Satellite;
+import com.hbm.satellite.SoyuzSkin;
 import com.hbm.turret.Turret;
 import com.hbm.HbmNuclearTech;
 import com.hbm.armor.ArmorSet;
@@ -26,6 +28,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.StringRepresentable;
@@ -237,6 +240,15 @@ public final class HbmDataMaps {
     /** Items that custom missiles are made of. */
     public static final DataMapType<Item, MissilePart> MISSILE_PARTS = DataMapType.builder(
         ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "missile_parts"), Registries.ITEM, MissilePart.CODEC).synced(MissilePart.CODEC, true).build();
+    /** Items that a Soyuz can take into orbit. */
+    public static final DataMapType<Item, Satellite> SATELLITES = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "satellites"), Registries.ITEM, Satellite.CODEC).synced(Satellite.CODEC, true).build();
+    /** Items that the Soyuz launcher takes as a rocket. */
+    public static final DataMapType<Item, SoyuzSkin> SOYUZ_ROCKETS = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "soyuz_rockets"), Registries.ITEM, SoyuzSkin.CODEC).synced(SoyuzSkin.CODEC, true).build();
+    /** The color in which a scanning satellite shows a block; it does not show those without one. */
+    public static final DataMapType<Block, TextColor> ORE_SCAN_COLORS = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "ore_scan_colors"), Registries.BLOCK, TextColor.CODEC).synced(TextColor.CODEC, true).build();
     /** What ores there are in meteorites, and how common they are. */
     public static final DataMapType<Block, Integer> METEORITE_ORES = DataMapType.builder(
         ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "meteorite_ores"), Registries.BLOCK, ExtraCodecs.POSITIVE_INT).build();
@@ -324,6 +336,9 @@ public final class HbmDataMaps {
         event.register(GRENADES);
         event.register(MISSILES);
         event.register(MISSILE_PARTS);
+        event.register(SATELLITES);
+        event.register(SOYUZ_ROCKETS);
+        event.register(ORE_SCAN_COLORS);
         event.register(METEORITE_ORES);
         event.register(TURRETS);
         event.register(FUSION_PLASMAS);

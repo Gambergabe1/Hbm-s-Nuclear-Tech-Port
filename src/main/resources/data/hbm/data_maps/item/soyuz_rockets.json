@@ -1,0 +1,25 @@
+{
+  "values": {
+    "hbm:missile_soyuz0": {
+      "label": {
+        "translate": "desc.soyuz.skin.0",
+        "color": "gold"
+      },
+      "textures": "hbm:textures/models/soyuz"
+    },
+    "hbm:missile_soyuz1": {
+      "label": {
+        "translate": "desc.soyuz.skin.1",
+        "color": "blue"
+      },
+      "textures": "hbm:textures/models/soyuz_luna"
+    },
+    "hbm:missile_soyuz2": {
+      "label": {
+        "translate": "desc.soyuz.skin.2",
+        "color": "green"
+      },
+      "textures": "hbm:textures/models/soyuz_authentic"
+    }
+  }
+}

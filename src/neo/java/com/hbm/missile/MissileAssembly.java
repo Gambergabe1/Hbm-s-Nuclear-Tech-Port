@@ -95,7 +95,7 @@ public record MissileAssembly(Holder<Item> chip, Holder<Item> warhead, Holder<It
     Missile toMissile() {
         return parts().map(parts -> new Missile(
             Optional.empty(), parts.thruster().consumption(), parts.health(), parts.warhead().effect(), parts.warhead().split(), Optional.empty(), List.of(),
-            Optional.of(parts.burnTime()), models()
+            Optional.of(parts.burnTime()), models(), 1
         )).orElse(null);
     }
 

@@ -10,8 +10,13 @@ import com.hbm.menu.KeyForgeMenu;
 import com.hbm.menu.LaunchPadMenu;
 import com.hbm.menu.MissileAssemblyMenu;
 import com.hbm.menu.PlasmaHeaterMenu;
+import com.hbm.menu.RadarMenu;
 import com.hbm.menu.SafeReactorMenu;
+import com.hbm.menu.SatelliteDockMenu;
+import com.hbm.menu.SatelliteLinkerMenu;
 import com.hbm.menu.SirenMenu;
+import com.hbm.menu.SoyuzCapsuleMenu;
+import com.hbm.menu.SoyuzLauncherMenu;
 import com.hbm.menu.TurretMenu;
 import com.hbm.HbmNuclearTech;
 import com.hbm.menu.AnvilMenu;
@@ -203,6 +208,16 @@ public final class HbmMenuTypes {
         MENU_TYPES.register("machine_missile_assembly", () -> new MenuType<>(MissileAssemblyMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<WatzMenu>> WATZ =
         MENU_TYPES.register("watz", () -> new MenuType<>(WatzMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<SatelliteLinkerMenu>> MACHINE_SATLINKER =
+        MENU_TYPES.register("machine_satlinker", () -> new MenuType<>(SatelliteLinkerMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<RadarMenu>> MACHINE_RADAR =
+        MENU_TYPES.register("machine_radar", () -> new MenuType<>(RadarMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<SatelliteDockMenu>> SAT_DOCK =
+        MENU_TYPES.register("sat_dock", () -> new MenuType<>(SatelliteDockMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<SoyuzLauncherMenu>> SOYUZ_LAUNCHER =
+        MENU_TYPES.register("soyuz_launcher", () -> new MenuType<>(SoyuzLauncherMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<SoyuzCapsuleMenu>> SOYUZ_CAPSULE =
+        MENU_TYPES.register("soyuz_capsule", () -> new MenuType<>(SoyuzCapsuleMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<LiquidConverterMenu>> MACHINE_LIQUEFACTOR =
         MENU_TYPES.register("machine_liquefactor", () -> new MenuType<>((id, inventory) -> new LiquidConverterMenu(LiquidConverterMenu.Kind.LIQUEFACTOR, id, inventory), FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<LiquidConverterMenu>> MACHINE_SOLIDIFIER =

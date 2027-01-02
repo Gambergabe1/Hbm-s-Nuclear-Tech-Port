@@ -21,6 +21,7 @@ import com.hbm.item.MirrorToolItem;
 import com.hbm.item.MissilePartItem;
 import com.hbm.item.PadlockItem;
 import com.hbm.item.PoweredArmorItem;
+import com.hbm.item.SatelliteControllerItem;
 import com.hbm.item.SelfChargingBatteryItem;
 import com.hbm.item.SirenTrackItem;
 import com.hbm.item.TelelinkerItem;
@@ -1931,6 +1932,17 @@ public final class HbmItems {
     public static final DeferredItem<DoorSkinItem> SLIDING_BLAST_DOOR_SKIN0 = ITEMS.registerItem("sliding_blast_door_skin0", properties -> new DoorSkinItem(properties, 0));
     public static final DeferredItem<DoorSkinItem> SLIDING_BLAST_DOOR_SKIN1 = ITEMS.registerItem("sliding_blast_door_skin1", properties -> new DoorSkinItem(properties, 1));
     public static final DeferredItem<DoorSkinItem> SLIDING_BLAST_DOOR_SKIN2 = ITEMS.registerItem("sliding_blast_door_skin2", properties -> new DoorSkinItem(properties, 2));
+    public static final DeferredItem<BlockItem> MACHINE_SATLINKER = ITEMS.registerSimpleBlockItem("machine_satlinker", HbmBlocks.MACHINE_SATLINKER);
+    public static final DeferredItem<BlockItem> MACHINE_RADAR = ITEMS.registerSimpleBlockItem("machine_radar", HbmBlocks.MACHINE_RADAR);
+    public static final DeferredItem<BlockItem> SAT_DOCK = ITEMS.registerSimpleBlockItem("sat_dock", HbmBlocks.SAT_DOCK);
+    public static final DeferredItem<BlockItem> SOYUZ_LAUNCHER = ITEMS.registerSimpleBlockItem("soyuz_launcher", HbmBlocks.SOYUZ_LAUNCHER);
+    public static final DeferredItem<BlockItem> STRUCT_SOYUZ_CORE = ITEMS.registerSimpleBlockItem("struct_soyuz_core", HbmBlocks.STRUCT_SOYUZ_CORE);
+    public static final DeferredItem<BlockItem> SOYUZ_CAPSULE = ITEMS.registerSimpleBlockItem("soyuz_capsule", HbmBlocks.SOYUZ_CAPSULE);
+    public static final DeferredItem<Item> SAT_INTERFACE = registerSatelliteController("sat_interface", SatelliteControllerItem.Kind.MAP);
+    public static final DeferredItem<Item> SAT_COORD = registerSatelliteController("sat_coord", SatelliteControllerItem.Kind.COORDINATES);
+    public static final DeferredItem<Item> MISSILE_SOYUZ0 = registerSimpleControlItem("missile_soyuz0", properties -> properties.stacksTo(1).rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> MISSILE_SOYUZ1 = registerSimpleControlItem("missile_soyuz1", properties -> properties.stacksTo(1).rarity(Rarity.RARE));
+    public static final DeferredItem<Item> MISSILE_SOYUZ2 = registerSimpleControlItem("missile_soyuz2", properties -> properties.stacksTo(1).rarity(Rarity.EPIC));
     public static final DeferredItem<BlockItem> MACHINE_LIQUEFACTOR = ITEMS.registerSimpleBlockItem("machine_liquefactor", HbmBlocks.MACHINE_LIQUEFACTOR);
     public static final DeferredItem<BlockItem> MACHINE_SOLIDIFIER = ITEMS.registerSimpleBlockItem("machine_solidifier", HbmBlocks.MACHINE_SOLIDIFIER);
     public static final DeferredItem<BlockItem> MACHINE_MIXER = ITEMS.registerSimpleBlockItem("machine_mixer", HbmBlocks.MACHINE_MIXER);
@@ -3903,15 +3915,15 @@ public final class HbmItems {
     public static final DeferredItem<Item> TURRET_SPITFIRE_AMMO = registerSimpleWeaponItem("turret_spitfire_ammo");
     public static final DeferredItem<Item> TURRET_CWIS_AMMO = registerSimpleWeaponItem("turret_cwis_ammo");
     public static final DeferredItem<Item> TURRET_CHEAPO_AMMO = registerSimpleWeaponItem("turret_cheapo_ammo");
-    public static final DeferredItem<Item> SAT_MAPPER = registerSimpleControlItem("sat_mapper");
-    public static final DeferredItem<Item> SAT_SCANNER = registerSimpleControlItem("sat_scanner");
-    public static final DeferredItem<Item> SAT_RADAR = registerSimpleControlItem("sat_radar");
-    public static final DeferredItem<Item> SAT_LASER = registerSimpleControlItem("sat_laser");
-    public static final DeferredItem<Item> SAT_FOEQ = registerSimpleControlItem("sat_foeq");
-    public static final DeferredItem<Item> SAT_RESONATOR = registerSimpleControlItem("sat_resonator");
-    public static final DeferredItem<Item> SAT_MINER = registerSimpleControlItem("sat_miner");
-    public static final DeferredItem<Item> SAT_GERALD = registerSimpleControlItem("sat_gerald");
-    public static final DeferredItem<Item> SAT_CHIP = registerSimpleControlItem("sat_chip");
+    public static final DeferredItem<Item> SAT_MAPPER = registerLoreControlItem("sat_mapper", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> SAT_SCANNER = registerLoreControlItem("sat_scanner", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> SAT_RADAR = registerLoreControlItem("sat_radar", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> SAT_LASER = registerLoreControlItem("sat_laser", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> SAT_FOEQ = registerLoreControlItem("sat_foeq", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> SAT_RESONATOR = registerLoreControlItem("sat_resonator", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> SAT_MINER = registerLoreControlItem("sat_miner", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> SAT_GERALD = registerLoreControlItem("sat_gerald", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> SAT_CHIP = registerSimpleControlItem("sat_chip", properties -> properties.stacksTo(1).component(HbmDataComponents.SATELLITE_FREQUENCY, 0));
     public static final DeferredItem<Item> BATTERY_SC_URANIUM = registerControlItem("battery_sc_uranium", properties -> new SelfChargingBatteryItem(properties, 5), properties -> properties.stacksTo(1));
     public static final DeferredItem<Item> BATTERY_SC_TECHNETIUM = registerControlItem("battery_sc_technetium", properties -> new SelfChargingBatteryItem(properties, 25), properties -> properties.stacksTo(1));
     public static final DeferredItem<Item> BATTERY_SC_PLUTONIUM = registerControlItem("battery_sc_plutonium", properties -> new SelfChargingBatteryItem(properties, 100), properties -> properties.stacksTo(1));
@@ -4711,6 +4723,10 @@ public final class HbmItems {
         DeferredItem<Item> item = ITEMS.registerSimpleItem(name);
         PARTS_TAB_DYNAMIC_ITEMS.add(item);
         return item;
+    }
+
+    private static DeferredItem<Item> registerSatelliteController(String name, SatelliteControllerItem.Kind kind) {
+        return registerControlItem(name, properties -> new SatelliteControllerItem(kind, properties), properties -> properties.stacksTo(1).component(HbmDataComponents.SATELLITE_FREQUENCY, 0));
     }
 
     private static DeferredItem<Item> registerSimpleControlItem(String name) {

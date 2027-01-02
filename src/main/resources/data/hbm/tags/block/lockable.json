@@ -20,6 +20,9 @@
     "hbm:sliding_blast_door_2",
     "hbm:vault_door",
     "hbm:blast_door",
-    "hbm:silo_hatch"
+    "hbm:silo_hatch",
+    "hbm:sat_dock",
+    "hbm:soyuz_capsule",
+    "hbm:soyuz_launcher"
   ]
 }

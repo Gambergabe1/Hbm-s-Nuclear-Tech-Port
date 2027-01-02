@@ -1,6 +1,5 @@
 {
-	"parent": "block/cube_all",
-	"textures": {
-		"all": "hbm:blocks/soyuz_capsule"
-	}
+  "textures": {
+    "particle": "hbm:blocks/block_steel"
+  }
 }

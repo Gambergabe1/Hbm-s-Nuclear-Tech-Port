@@ -60,7 +60,8 @@
       "model": {
         "model": "hbm:models/missile_strong.obj",
         "texture": "hbm:textures/models/missiles/missile_strong.png"
-      }
+      },
+      "tier": 2
     },
     "hbm:missile_burst": {
       "label": {
@@ -94,7 +95,8 @@
         "model": "hbm:models/missile_huge.obj",
         "texture": "hbm:textures/models/missiles/missile_huge.png",
         "scale": 0.8
-      }
+      },
+      "tier": 3
     },
     "hbm:missile_incendiary": {
       "label": {
@@ -160,7 +162,8 @@
       "model": {
         "model": "hbm:models/missile_strong.obj",
         "texture": "hbm:textures/models/missiles/missile_strong_inc.png"
-      }
+      },
+      "tier": 2
     },
     "hbm:missile_inferno": {
       "label": {
@@ -197,7 +200,8 @@
         "model": "hbm:models/missile_huge.obj",
         "texture": "hbm:textures/models/missiles/missile_huge_inc.png",
         "scale": 0.8
-      }
+      },
+      "tier": 3
     },
     "hbm:missile_cluster": {
       "label": {
@@ -273,7 +277,8 @@
       "model": {
         "model": "hbm:models/missile_strong.obj",
         "texture": "hbm:textures/models/missiles/missile_strong_cl.png"
-      }
+      },
+      "tier": 2
     },
     "hbm:missile_rain": {
       "label": {
@@ -314,7 +319,8 @@
         "model": "hbm:models/missile_huge.obj",
         "texture": "hbm:textures/models/missiles/missile_huge_cl.png",
         "scale": 0.8
-      }
+      },
+      "tier": 3
     },
     "hbm:missile_buster": {
       "label": {
@@ -378,7 +384,8 @@
       "model": {
         "model": "hbm:models/missile_strong.obj",
         "texture": "hbm:textures/models/missiles/missile_strong_bu.png"
-      }
+      },
+      "tier": 2
     },
     "hbm:missile_drill": {
       "label": {
@@ -413,7 +420,8 @@
         "model": "hbm:models/missile_huge.obj",
         "texture": "hbm:textures/models/missiles/missile_huge_bu.png",
         "scale": 0.8
-      }
+      },
+      "tier": 3
     },
     "hbm:missile_n2": {
       "label": {
@@ -449,7 +457,8 @@
         "model": "hbm:models/missileneon.obj",
         "texture": "hbm:textures/models/missiles/missilen2.png",
         "scale": 1.5
-      }
+      },
+      "tier": 4
     },
     "hbm:missile_nuclear": {
       "label": {
@@ -486,7 +495,8 @@
         "model": "hbm:models/missileneon.obj",
         "texture": "hbm:textures/models/missiles/missileneon.png",
         "scale": 1.5
-      }
+      },
+      "tier": 4
     },
     "hbm:missile_nuclear_cluster": {
       "label": {
@@ -523,7 +533,8 @@
         "model": "hbm:models/missileneon.obj",
         "texture": "hbm:textures/models/missiles/missileneonh.png",
         "scale": 1.5
-      }
+      },
+      "tier": 4
     },
     "hbm:missile_volcano": {
       "label": {
@@ -577,7 +588,8 @@
         "model": "hbm:models/missileneon.obj",
         "texture": "hbm:textures/models/missiles/missileneonv.png",
         "scale": 1.5
-      }
+      },
+      "tier": 4
     },
     "hbm:missile_endo": {
       "label": {
@@ -613,7 +625,8 @@
         "model": "hbm:models/missilethermo.obj",
         "texture": "hbm:textures/models/missiles/missileendo.png",
         "scale": 1.5
-      }
+      },
+      "tier": 3
     },
     "hbm:missile_exo": {
       "label": {
@@ -648,7 +661,8 @@
         "model": "hbm:models/missilethermo.obj",
         "texture": "hbm:textures/models/missiles/missileexo.png",
         "scale": 1.5
-      }
+      },
+      "tier": 3
     },
     "hbm:missile_doomsday": {
       "label": {
@@ -690,7 +704,8 @@
         "model": "hbm:models/missiledoomsday.obj",
         "texture": "hbm:textures/models/missiles/missiledoomsday.png",
         "scale": 2.0
-      }
+      },
+      "tier": 4
     },
     "hbm:missile_taint": {
       "label": {
@@ -740,7 +755,8 @@
         "model": "hbm:models/missiletaint.obj",
         "texture": "hbm:textures/models/missiles/missilemicrotaint.png",
         "scale": 2.0
-      }
+      },
+      "tier": 0
     },
     "hbm:missile_micro": {
       "label": {
@@ -777,7 +793,8 @@
         "model": "hbm:models/missiletaint.obj",
         "texture": "hbm:textures/models/missiles/missilemicro.png",
         "scale": 2.0
-      }
+      },
+      "tier": 0
     },
     "hbm:missile_bhole": {
       "label": {
@@ -818,7 +835,8 @@
         "model": "hbm:models/missiletaint.obj",
         "texture": "hbm:textures/models/missiles/missilemicrobhole.png",
         "scale": 2.0
-      }
+      },
+      "tier": 0
     },
     "hbm:missile_schrabidium": {
       "label": {
@@ -853,7 +871,8 @@
         "model": "hbm:models/missiletaint.obj",
         "texture": "hbm:textures/models/missiles/missilemicroschrab.png",
         "scale": 2.0
-      }
+      },
+      "tier": 0
     },
     "hbm:missile_emp": {
       "label": {
@@ -888,7 +907,8 @@
         "model": "hbm:models/missiletaint.obj",
         "texture": "hbm:textures/models/missiles/missilemicroemp.png",
         "scale": 2.0
-      }
+      },
+      "tier": 0
     },
     "hbm:missile_emp_strong": {
       "label": {
@@ -918,7 +938,8 @@
       "model": {
         "model": "hbm:models/missile_strong.obj",
         "texture": "hbm:textures/models/missiles/missile_strong_emp.png"
-      }
+      },
+      "tier": 2
     },
     "hbm:missile_anti_ballistic": {
       "label": {

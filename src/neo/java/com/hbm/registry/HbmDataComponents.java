@@ -56,6 +56,8 @@ public final class HbmDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> POISONED = register("poisoned", builder -> builder.persistent(Unit.CODEC).networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
     /** Where a missile is supposed to go. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<MissileAssembly>> MISSILE_ASSEMBLY = register("missile_assembly", builder -> builder.persistent(MissileAssembly.CODEC).networkSynchronized(MissileAssembly.STREAM_CODEC));
+    /** The channel of a satellite and of everything that talks to it. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> SATELLITE_FREQUENCY = register("satellite_frequency", builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<MissileTarget>> MISSILE_TARGET = register("missile_target", builder -> builder.persistent(MissileTarget.CODEC).networkSynchronized(MissileTarget.STREAM_CODEC));
     /** What a fluid container holds. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<SimpleFluidContent>> FLUID = register("fluid", builder -> builder.persistent(SimpleFluidContent.CODEC).networkSynchronized(SimpleFluidContent.STREAM_CODEC));

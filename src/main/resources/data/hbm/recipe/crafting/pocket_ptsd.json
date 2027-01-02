@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": {
+      "item": "hbm:machine_radar"
+    },
+    "P": {
+      "tag": "hbm:ingots/any_plastic"
+    },
+    "B": {
+      "item": "hbm:battery_sc_polonium"
+    },
+    "S": {
+      "item": "hbm:machine_siren"
+    }
+  },
+  "pattern": [
+    " R ",
+    "PBP",
+    "PSP"
+  ],
+  "result": {
+    "id": "hbm:pocket_ptsd",
+    "count": 1
+  }
+}

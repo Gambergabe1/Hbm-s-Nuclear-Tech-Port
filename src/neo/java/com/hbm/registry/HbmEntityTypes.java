@@ -1,12 +1,18 @@
 package com.hbm.registry;
 
+import com.hbm.entity.effect.FallingSatelliteEntity;
 import com.hbm.entity.effect.HeatWaveEntity;
+import com.hbm.entity.effect.OrbitalStrikeEntity;
 import com.hbm.entity.effect.PoisonCloudEntity;
+import com.hbm.entity.effect.SatelliteImpactEntity;
 import com.hbm.entity.projectile.BomberEntity;
 import com.hbm.entity.projectile.BombletEntity;
+import com.hbm.entity.projectile.CargoRocketEntity;
 import com.hbm.entity.projectile.DeliveryRocketEntity;
 import com.hbm.entity.projectile.MeteorEntity;
 import com.hbm.entity.projectile.MissileEntity;
+import com.hbm.entity.projectile.SoyuzCapsuleEntity;
+import com.hbm.entity.projectile.SoyuzEntity;
 import com.hbm.entity.projectile.VolcanicBombEntity;
 import com.hbm.entity.projectile.BulletEntity;
 import com.hbm.entity.projectile.FallingStructureEntity;
@@ -207,6 +213,60 @@ public final class HbmEntityTypes {
             .updateInterval(1000)
             .fireImmune()
             .build("buried_fallout")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<SoyuzEntity>> SOYUZ = ENTITY_TYPES.register(
+        "soyuz",
+        () -> EntityType.Builder.<SoyuzEntity>of(SoyuzEntity::new, MobCategory.MISC)
+            .sized(5.0F, 50.0F)
+            .clientTrackingRange(64)
+            .updateInterval(1)
+            .fireImmune()
+            .build("soyuz")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<SoyuzCapsuleEntity>> SOYUZ_CAPSULE = ENTITY_TYPES.register(
+        "soyuz_capsule",
+        () -> EntityType.Builder.<SoyuzCapsuleEntity>of(SoyuzCapsuleEntity::new, MobCategory.MISC)
+            .sized(2.0F, 2.0F)
+            .clientTrackingRange(64)
+            .updateInterval(1)
+            .fireImmune()
+            .build("soyuz_capsule")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<CargoRocketEntity>> CARGO_ROCKET = ENTITY_TYPES.register(
+        "cargo_rocket",
+        () -> EntityType.Builder.<CargoRocketEntity>of(CargoRocketEntity::new, MobCategory.MISC)
+            .sized(1.0F, 3.0F)
+            .clientTrackingRange(64)
+            .updateInterval(1)
+            .fireImmune()
+            .build("cargo_rocket")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<OrbitalStrikeEntity>> ORBITAL_STRIKE = ENTITY_TYPES.register(
+        "orbital_strike",
+        () -> EntityType.Builder.<OrbitalStrikeEntity>of(OrbitalStrikeEntity::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .clientTrackingRange(64)
+            .updateInterval(1)
+            .fireImmune()
+            .build("orbital_strike")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<FallingSatelliteEntity>> FALLING_SATELLITE = ENTITY_TYPES.register(
+        "falling_satellite",
+        () -> EntityType.Builder.<FallingSatelliteEntity>of(FallingSatelliteEntity::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .clientTrackingRange(64)
+            .updateInterval(1)
+            .fireImmune()
+            .build("falling_satellite")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<SatelliteImpactEntity>> SATELLITE_IMPACT = ENTITY_TYPES.register(
+        "satellite_impact",
+        () -> EntityType.Builder.<SatelliteImpactEntity>of(SatelliteImpactEntity::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .clientTrackingRange(64)
+            .updateInterval(1)
+            .fireImmune()
+            .build("satellite_impact")
     );
     public static final DeferredHolder<EntityType<?>, EntityType<FalloutEntity>> FALLOUT = ENTITY_TYPES.register(
         "fallout",
