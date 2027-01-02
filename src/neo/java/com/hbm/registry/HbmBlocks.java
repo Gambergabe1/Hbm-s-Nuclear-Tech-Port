@@ -129,6 +129,9 @@ import com.hbm.block.WasteDrumBlock;
 import com.hbm.block.WatzBlock;
 import com.hbm.block.WatzCoreBlock;
 import com.hbm.block.WatzPumpBlock;
+import com.hbm.block.door.LargeDoorBlock;
+import com.hbm.block.door.SealControllerBlock;
+import com.hbm.block.door.SealHatchBlock;
 import com.hbm.block.foundry.CrucibleBlock;
 import com.hbm.block.foundry.FoundryChannelBlock;
 import com.hbm.block.foundry.FoundryMoldBlock;
@@ -163,6 +166,7 @@ import com.hbm.block.waste.WasteLeavesBlock;
 import com.hbm.block.waste.WasteSandBlock;
 import com.hbm.block.waste.WasteSoilBlock;
 import com.hbm.bomb.NuclearBomb;
+import com.hbm.door.LargeDoor;
 import com.hbm.entity.effect.PoisonCloudEntity;
 
 import net.minecraft.core.Direction;
@@ -1515,6 +1519,43 @@ public final class HbmBlocks {
         () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(5.0F, 15.0F).sound(SoundType.METAL).noOcclusion()));
     public static final DeferredBlock<RedstoneLampBlock> REINFORCED_LAMP_OFF = BLOCKS.register("reinforced_lamp_off",
         () -> new RedstoneLampBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).requiresCorrectToolForDrops().strength(15.0F, 300.0F).sound(SoundType.STONE).lightLevel(state -> state.getValue(RedstoneLampBlock.LIT) ? 15 : 0)));
+    public static final DeferredBlock<LargeDoorBlock> SMALL_HATCH = registerLargeDoor(LargeDoor.SMALL_HATCH, 100.0F, 1000.0F);
+    public static final DeferredBlock<LargeDoorBlock> SLIDING_SEAL_DOOR = registerLargeDoor(LargeDoor.SLIDING_SEAL_DOOR, 10.0F, 1000.0F);
+    public static final DeferredBlock<LargeDoorBlock> SLIDING_GATE_DOOR = registerLargeDoor(LargeDoor.SLIDING_GATE_DOOR, 100.0F, 10000.0F);
+    public static final DeferredBlock<LargeDoorBlock> QE_CONTAINMENT = registerLargeDoor(LargeDoor.QE_CONTAINMENT, 100.0F, 10000.0F);
+    public static final DeferredBlock<LargeDoorBlock> QE_SLIDING = registerLargeDoor(LargeDoor.QE_SLIDING, 100.0F, 1000.0F);
+    public static final DeferredBlock<LargeDoorBlock> FIRE_DOOR = registerLargeDoor(LargeDoor.FIRE_DOOR, 100.0F, 10000.0F);
+    public static final DeferredBlock<LargeDoorBlock> WATER_DOOR = registerLargeDoor(LargeDoor.WATER_DOOR, 50.0F, 500.0F);
+    public static final DeferredBlock<LargeDoorBlock> SECURE_ACCESS_DOOR = registerLargeDoor(LargeDoor.SECURE_ACCESS_DOOR, 200.0F, 20000.0F);
+    public static final DeferredBlock<LargeDoorBlock> ROUND_AIRLOCK_DOOR = registerLargeDoor(LargeDoor.ROUND_AIRLOCK_DOOR, 100.0F, 10000.0F);
+    public static final DeferredBlock<LargeDoorBlock> LARGE_VEHICLE_DOOR = registerLargeDoor(LargeDoor.LARGE_VEHICLE_DOOR, 100.0F, 10000.0F);
+    public static final DeferredBlock<LargeDoorBlock> TRANSITION_SEAL = registerLargeDoor(LargeDoor.TRANSITION_SEAL, 1000.0F, 1000000.0F);
+    public static final DeferredBlock<LargeDoorBlock> SLIDING_BLAST_DOOR = registerLargeDoor(LargeDoor.SLIDING_BLAST_DOOR, 150.0F, 7500.0F);
+    public static final DeferredBlock<LargeDoorBlock> SLIDING_BLAST_DOOR_2 = registerLargeDoor(LargeDoor.SLIDING_BLAST_DOOR_2, 150.0F, 7500.0F);
+    public static final DeferredBlock<LargeDoorBlock> VAULT_DOOR = registerLargeDoor(LargeDoor.VAULT_DOOR, 500.0F, 36000.0F);
+    public static final DeferredBlock<LargeDoorBlock> BLAST_DOOR = registerLargeDoor(LargeDoor.BLAST_DOOR, 250.0F, 18000.0F);
+    public static final DeferredBlock<LargeDoorBlock> SILO_HATCH = registerLargeDoor(LargeDoor.SILO_HATCH, 10.0F, 5000.0F);
+    public static final DeferredBlock<SealControllerBlock> SEAL_CONTROLLER = BLOCKS.register(
+        "seal_controller",
+        () -> new SealControllerBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(10.0F, 100.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<SealHatchBlock> SEAL_HATCH = BLOCKS.register(
+        "seal_hatch",
+        () -> new SealHatchBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .strength(-1.0F, 3600000.0F)
+                .noLootTable()
+                .pushReaction(PushReaction.BLOCK)
+                .sound(SoundType.METAL)
+        )
+    );
     public static final DeferredBlock<LiquefactorBlock> MACHINE_LIQUEFACTOR = BLOCKS.register(
         "machine_liquefactor",
         () -> new LiquefactorBlock(
@@ -2413,6 +2454,17 @@ public final class HbmBlocks {
                 .strength(destroyTime, explosionResistance)
                 .sound(soundType)
         );
+    }
+
+    private static DeferredBlock<LargeDoorBlock> registerLargeDoor(LargeDoor door, float destroyTime, float explosionResistance) {
+        return BLOCKS.register(door.getSerializedName(), () -> LargeDoorBlock.create(
+            door,
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(destroyTime, explosionResistance)
+                .sound(SoundType.METAL)
+        ));
     }
 
     private static DeferredBlock<Block> registerMetalBlock(String name, float destroyTime, float explosionResistance) {

@@ -4,6 +4,22 @@
     "hbm:crate_steel",
     "hbm:crate_tungsten",
     "hbm:crate_desh",
-    "hbm:safe"
+    "hbm:safe",
+    "hbm:small_hatch",
+    "hbm:sliding_seal_door",
+    "hbm:sliding_gate_door",
+    "hbm:qe_containment",
+    "hbm:qe_sliding",
+    "hbm:fire_door",
+    "hbm:water_door",
+    "hbm:secure_access_door",
+    "hbm:round_airlock_door",
+    "hbm:large_vehicle_door",
+    "hbm:transition_seal",
+    "hbm:sliding_blast_door",
+    "hbm:sliding_blast_door_2",
+    "hbm:vault_door",
+    "hbm:blast_door",
+    "hbm:silo_hatch"
   ]
 }

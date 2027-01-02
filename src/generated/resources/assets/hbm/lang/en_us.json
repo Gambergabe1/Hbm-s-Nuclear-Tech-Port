@@ -9548,5 +9548,9 @@
     "desc.block.warning_message.7":  "And we were afraid.",
     "desc.block.warning_message.8":  "We built great tombs to hold the fire for one hundred thousand years, after which it would no longer kill.",
     "desc.block.warning_message.9":  "If this place is opened, the fire will not be isolated from the world, and we will have failed to protect you.",
-    "desc.block.warning_message.10":  "Leave this place and never come back."
+    "desc.block.warning_message.10":  "Leave this place and never come back.",
+    "keypad.hbm.new_code":  "Enter New\nCode:",
+    "keypad.hbm.granted":  "Access\nGranted",
+    "keypad.hbm.denied":  "Access\nDenied",
+    "keypad.hbm.enter_code":  "Enter Code:"
 }

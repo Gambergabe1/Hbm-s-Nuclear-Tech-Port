@@ -1,6 +1,5 @@
 {
-	"parent": "block/cube_all",
-	"textures": {
-		"all": "hbm:blocks/silo_hatch"
-	}
+  "textures": {
+    "particle": "hbm:blocks/silo_hatch"
+  }
 }

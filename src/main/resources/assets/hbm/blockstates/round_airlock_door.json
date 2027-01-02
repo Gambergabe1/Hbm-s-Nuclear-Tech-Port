@@ -1,5 +1,7 @@
 {
-	"variants": {
-		"": { "model": "hbm:block/round_airlock_door" }
-	}
+  "variants": {
+    "": {
+      "model": "hbm:block/round_airlock_door"
+    }
+  }
 }

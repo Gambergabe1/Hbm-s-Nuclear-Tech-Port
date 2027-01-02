@@ -2,12 +2,14 @@ package com.hbm.client;
 
 import com.hbm.client.armor.ArmorMeshLayer;
 import com.hbm.client.armor.ArmorModels;
+import com.hbm.client.model.ModelAnimation;
 import com.hbm.client.particle.CollisionParticle;
 import com.hbm.client.renderer.blockentity.CustomLauncherRenderer;
 import com.hbm.client.renderer.blockentity.DarkFusionComponentRenderer;
 import com.hbm.client.renderer.blockentity.DarkFusionCoreRenderer;
 import com.hbm.client.renderer.blockentity.DudRenderer;
 import com.hbm.client.renderer.blockentity.FusionReactorRenderer;
+import com.hbm.client.renderer.blockentity.LargeDoorRenderer;
 import com.hbm.client.renderer.blockentity.MissileAssemblyRenderer;
 import com.hbm.client.renderer.blockentity.PlasmaHeaterRenderer;
 import com.hbm.client.renderer.blockentity.PylonRenderer;
@@ -15,6 +17,7 @@ import com.hbm.client.renderer.blockentity.SafeCoreRenderer;
 import com.hbm.client.renderer.blockentity.SolarMirrorRenderer;
 import com.hbm.client.renderer.blockentity.StructureCoreRenderer;
 import com.hbm.client.renderer.effect.PoisonCloudRenderer;
+import com.hbm.client.renderer.item.LargeDoorItemRenderer;
 import com.hbm.client.renderer.item.MissileItemRenderer;
 import com.hbm.client.renderer.projectile.BomberRenderer;
 import com.hbm.client.renderer.projectile.BombletRenderer;
@@ -257,6 +260,7 @@ public final class HbmClientEvents {
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.SOLAR_MIRROR.get(), context -> new SolarMirrorRenderer());
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.WATZ.get(), context -> new StaticMachineRenderer<>("machines/watz", "watz", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.WATZ_PUMP.get(), context -> new StaticMachineRenderer<>("machines/watz_pump", "watz_pump", 0.0F));
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.LARGE_DOOR.get(), LargeDoorRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_COKER.get(), context -> new StaticMachineRenderer<>("machines/coker", "coker", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_HYDROTREATER.get(), context -> new StaticMachineRenderer<>("machines/hydrotreater", "hydrotreater", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_CATALYTIC_REFORMER.get(), context -> new StaticMachineRenderer<>("machines/catalytic_reformer", "catalytic_reformer", 90.0F));
@@ -410,6 +414,7 @@ public final class HbmClientEvents {
 
     public static void registerReloadListeners(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener((ResourceManagerReloadListener) ObjModel::onResourceReload);
+        event.registerReloadListener((ResourceManagerReloadListener) ModelAnimation::onResourceReload);
         event.registerReloadListener(new GunRenderer.Loader());
         event.registerReloadListener(new ArmorModels());
     }
@@ -440,6 +445,7 @@ public final class HbmClientEvents {
         TurretItemRenderer.registerClientExtensions(event);
         MissileItemRenderer.registerClientExtensions(event);
         LaunchPadItemRenderer.registerClientExtensions(event);
+        LargeDoorItemRenderer.registerClientExtensions(event);
     }
 
     public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {

@@ -1,0 +1,42 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/steel",
+      "count": 32
+    },
+    {
+      "tag": "c:ingots/tungsten",
+      "count": 32
+    },
+    {
+      "tag": "c:plates/lead",
+      "count": 16
+    },
+    {
+      "tag": "c:cast_plates/advanced_alloy",
+      "count": 4
+    },
+    {
+      "tag": "hbm:ingots/any_rubber",
+      "count": 4
+    },
+    {
+      "tag": "c:bolts/tungsten",
+      "count": 16
+    },
+    {
+      "tag": "c:bolts/dura_steel",
+      "count": 16
+    },
+    {
+      "item": "hbm:motor",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "hbm:vault_door",
+    "count": 1
+  },
+  "duration": 200
+}

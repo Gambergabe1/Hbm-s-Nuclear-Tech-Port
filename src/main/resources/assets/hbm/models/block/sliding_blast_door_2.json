@@ -1,6 +1,5 @@
 {
-	"parent": "block/cube_all",
-	"textures": {
-		"all": "hbm:items/sliding_blast_door_keypad"
-	}
+  "textures": {
+    "particle": "hbm:blocks/block_steel"
+  }
 }

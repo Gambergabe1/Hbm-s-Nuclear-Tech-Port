@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/steel",
+      "count": 12
+    },
+    {
+      "item": "hbm:plate_polymer",
+      "count": 4
+    },
+    {
+      "item": "hbm:motor",
+      "count": 2
+    },
+    {
+      "tag": "c:bolts/dura_steel",
+      "count": 4
+    },
+    {
+      "tag": "c:dyes/white",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:sliding_seal_door",
+    "count": 1
+  },
+  "duration": 200
+}

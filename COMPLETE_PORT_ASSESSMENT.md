@@ -2,34 +2,48 @@
 
 ## Session update (2027-01-02)
 
-**Numbers, counted on a running server and updated since by hand:** 3,321 items, 807 blocks, 110 block
-entity types, 79 menus and 43 recipe types of its own are registered, with about
-6,500 recipes. The numbers in the sections below are older.
+**Numbers, counted on a running server:** 3,341 items, 825 blocks, 111 block
+entity types, 79 menus and 43 recipe types of its own are registered, with 6,599
+recipes. The numbers in the sections below are older.
 
 **Build and run status:** `./gradlew build` succeeds. The dedicated server starts
 without errors, with and without KubeJS, and no recipe fails to load.
 
-**Items:** of the legacy items that were real items, 13 are left. Each of them
+**Items:** of the legacy items that were real items, 10 are left. Each of them
 belongs to something that is missing as a whole:
 - `spawn_chopper`, `spawn_worm`, `spawn_ufo`: the bosses
 - `missile_soyuz0` to `2`: the Soyuz rocket and its launcher
 - `sat_coord`, `sat_interface`: satellites
-- `sliding_blast_door_skin0` to `2`: the large doors
 - `reactor_sensor`: the small reactor
 - `wand_s`: the structure wand
 
-**Blocks:** 202 legacy names have no block of the same name. Around a third of
+**Blocks:** 184 legacy names have no block of the same name. Around a third of
 these are not needed any more: the filler blocks of old multiblock machines and
 the lit twins of furnaces. The large pieces that are missing are
 the small and large reactors, the AMS, satellites and radar, conveyors and
-cranes, the large doors, several
-power generators, the mining laser and the excavator, and some RBMK parts.
+cranes, several power generators, the mining laser and the excavator, and some RBMK parts.
 
-**Survival progression:** 2,540 of 3,309 items can be obtained, according to the
+**Survival progression:** 2,560 of 3,329 items can be obtained, according to the
 same static check as before. 275 have a recipe but are out of reach, mostly
 because of the runes, the bosses and the last exotic metals.
 
 **New since the last update, tried in game unless noted:**
+- **Large doors:** all 16 of them, from the small hatch to the transition seal of
+  26 by 24 blocks, with their animations and sounds.
+  - Most open by hand or for as long as they get a redstone signal. Blast doors
+    change with each pulse and move together with their neighbours. Sliding blast
+    doors ignore redstone. Padlocks hang on the whole door and also keep out
+    redstone and detonators.
+  - The keypad door takes a code of up to six digits, the other sliding blast
+    door has three skins, and the vault door 32 looks (sneak and click).
+  - The silo hatch opener fills a flat square of silo hatch frames with hatches
+    and takes them away. Unlike the original, the hatches notice a missing corner of the
+    frame only at the next click.
+  - The original recipe of the small QE containment door asks for welded lead
+    plates, which do not exist. It takes cast ones here.
+  - Not tried in game: the sounds, climbing in the open small hatch, the 32 looks of the
+    vault door except one, and crafting in survival. Radiation goes through walls
+    in this port in general, so the doors do not stop it either.
 - **Gases, geysers and vents:**
   - Eight invisible gases drift through the air: three kinds of radon, carbon
     monoxide, asbestos and coal dust, flammable and explosive gas. They
@@ -86,7 +100,7 @@ because of the runes, the bosses and the last exotic metals.
   at noon. That it sets fire to creatures near an idle, hot boiler has not been
   seen.
 - **Infinite fluid barrel:** gives more of whatever a tank already holds.
-- **Bobmazon catalogs** with 172 offers, and the manuals. 8 offers wait for their
+- **Bobmazon catalogs** with 174 offers, and the manuals. 6 offers wait for their
   items.
 
 ## Session update (2027-01-01)

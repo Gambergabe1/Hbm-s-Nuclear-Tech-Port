@@ -1,0 +1,42 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/steel",
+      "count": 8
+    },
+    {
+      "tag": "c:ingots/tungsten",
+      "count": 8
+    },
+    {
+      "tag": "c:plates/lead",
+      "count": 6
+    },
+    {
+      "tag": "c:cast_plates/advanced_alloy",
+      "count": 3
+    },
+    {
+      "tag": "hbm:ingots/any_rubber",
+      "count": 3
+    },
+    {
+      "tag": "c:bolts/tungsten",
+      "count": 4
+    },
+    {
+      "tag": "c:bolts/dura_steel",
+      "count": 4
+    },
+    {
+      "item": "hbm:motor",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:blast_door",
+    "count": 1
+  },
+  "duration": 300
+}

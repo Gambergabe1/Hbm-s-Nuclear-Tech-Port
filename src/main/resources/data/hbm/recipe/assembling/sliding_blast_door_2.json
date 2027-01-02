@@ -1,0 +1,34 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/steel",
+      "count": 16
+    },
+    {
+      "tag": "c:ingots/tungsten",
+      "count": 8
+    },
+    {
+      "item": "hbm:circuit_basic",
+      "count": 3
+    },
+    {
+      "tag": "hbm:ingots/any_rubber",
+      "count": 4
+    },
+    {
+      "item": "hbm:bolt_durasteel",
+      "count": 16
+    },
+    {
+      "item": "hbm:motor",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:sliding_blast_door_2",
+    "count": 1
+  },
+  "duration": 300
+}

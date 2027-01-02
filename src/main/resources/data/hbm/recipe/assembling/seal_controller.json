@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/steel",
+      "count": 3
+    },
+    {
+      "tag": "hbm:ingots/any_plastic",
+      "count": 4
+    },
+    {
+      "tag": "c:ingots/mingrade",
+      "count": 1
+    },
+    {
+      "tag": "c:dusts/redstone",
+      "count": 4
+    },
+    {
+      "item": "hbm:steel_roof",
+      "count": 5
+    }
+  ],
+  "result": {
+    "id": "hbm:seal_controller",
+    "count": 1
+  },
+  "duration": 100
+}

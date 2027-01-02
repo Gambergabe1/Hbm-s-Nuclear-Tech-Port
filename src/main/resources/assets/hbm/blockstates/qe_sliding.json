@@ -1,5 +1,7 @@
 {
-	"variants": {
-		"": { "model": "hbm:block/qe_sliding" }
-	}
+  "variants": {
+    "": {
+      "model": "hbm:block/qe_sliding"
+    }
+  }
 }

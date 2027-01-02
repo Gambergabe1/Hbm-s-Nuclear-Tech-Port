@@ -1,8 +1,7 @@
 {
-	"variants": {
-		"facing=north": { "model": "hbm:block/silo_hatch" },
-     	   	"facing=south": { "model": "hbm:block/silo_hatch", "y": 180 },
-      	  	"facing=west":  { "model": "hbm:block/silo_hatch", "y": 270 },
-      		"facing=east":  { "model": "hbm:block/silo_hatch", "y": 90 }
-	}
+  "variants": {
+    "": {
+      "model": "hbm:block/silo_hatch"
+    }
+  }
 }

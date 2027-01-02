@@ -10,10 +10,15 @@ public record PartCoordinates(BoundingBox bounds, IntegerProperty x, IntegerProp
     public static PartCoordinates of(BoundingBox bounds) {
         return new PartCoordinates(
             bounds,
-            IntegerProperty.create("x", 0, bounds.getXSpan() - 1),
-            IntegerProperty.create("y", 0, bounds.getYSpan() - 1),
-            IntegerProperty.create("z", 0, bounds.getZSpan() - 1)
+            axis("x", bounds.getXSpan()),
+            axis("y", bounds.getYSpan()),
+            axis("z", bounds.getZSpan())
         );
+    }
+
+    /** A property needs two values at least. */
+    private static IntegerProperty axis(String name, int span) {
+        return IntegerProperty.create(name, 0, Math.max(span - 1, 1));
     }
 
     BlockState set(BlockState state, Vec3i offset) {

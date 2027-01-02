@@ -23,7 +23,7 @@ import java.util.Map;
 public final class ObjModel {
     private static final Map<Key, ObjModel> CACHE = new HashMap<>();
     /** Position, texture coordinates and normal. */
-    private static final int STRIDE = 8;
+    static final int STRIDE = 8;
 
     private record Key(ResourceLocation location, @Nullable String part) {
     }
@@ -34,6 +34,11 @@ public final class ObjModel {
 
     private ObjModel(float[] vertices) {
         this.vertices = vertices;
+    }
+
+    /** Four corners for each face, {@link #STRIDE} numbers for each corner. */
+    float[] vertices() {
+        return vertices;
     }
 
     /** @param width the larger one of both horizontal directions */

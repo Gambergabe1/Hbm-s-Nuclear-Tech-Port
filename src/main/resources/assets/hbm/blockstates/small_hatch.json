@@ -1,5 +1,7 @@
 {
-	"variants": {
-		"": { "model": "hbm:block/small_hatch" }
-	}
+  "variants": {
+    "": {
+      "model": "hbm:block/small_hatch"
+    }
+  }
 }

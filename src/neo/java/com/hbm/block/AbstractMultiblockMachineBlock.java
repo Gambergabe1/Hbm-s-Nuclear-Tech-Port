@@ -215,7 +215,8 @@ public abstract class AbstractMultiblockMachineBlock extends AbstractMachineBloc
         try {
             for (BlockPos offset : offsets()) {
                 BlockPos otherPos = origin.offset(rotate(offset, state.getValue(FACING)));
-                if (level.getBlockState(otherPos) == withPart(state, offset)) {
+                BlockState other = level.getBlockState(otherPos);
+                if (other.is(this) && other.getValue(FACING) == state.getValue(FACING) && offsetOf(other).equals(offset)) {
                     level.setBlock(otherPos, Blocks.AIR.defaultBlockState(), UPDATE_ALL);
                 }
             }

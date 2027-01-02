@@ -1,0 +1,42 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:cmb_brick_reinforced",
+      "count": 16
+    },
+    {
+      "tag": "c:welded_plates/steel",
+      "count": 64
+    },
+    {
+      "tag": "c:cast_plates/advanced_alloy",
+      "count": 40
+    },
+    {
+      "tag": "hbm:ingots/any_rubber",
+      "count": 36
+    },
+    {
+      "tag": "c:storage_blocks/steel",
+      "count": 24
+    },
+    {
+      "item": "hbm:motor_desh",
+      "count": 16
+    },
+    {
+      "tag": "c:bolts/dura_steel",
+      "count": 16
+    },
+    {
+      "tag": "c:dyes/yellow",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:transition_seal",
+    "count": 1
+  },
+  "duration": 1200
+}

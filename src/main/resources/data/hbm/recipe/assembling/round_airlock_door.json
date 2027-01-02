@@ -1,0 +1,42 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/lead",
+      "count": 16
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 32
+    },
+    {
+      "tag": "c:cast_plates/advanced_alloy",
+      "count": 12
+    },
+    {
+      "item": "hbm:plate_polymer",
+      "count": 12
+    },
+    {
+      "tag": "c:storage_blocks/steel",
+      "count": 6
+    },
+    {
+      "item": "hbm:motor",
+      "count": 6
+    },
+    {
+      "item": "hbm:bolt_durasteel",
+      "count": 12
+    },
+    {
+      "tag": "c:dyes/gray",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:round_airlock_door",
+    "count": 1
+  },
+  "duration": 500
+}

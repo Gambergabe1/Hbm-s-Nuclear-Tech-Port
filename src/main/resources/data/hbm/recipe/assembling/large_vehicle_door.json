@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:cast_plates/steel",
+      "count": 16
+    },
+    {
+      "item": "hbm:plate_polymer",
+      "count": 4
+    },
+    {
+      "item": "hbm:motor",
+      "count": 4
+    },
+    {
+      "tag": "c:bolts/dura_steel",
+      "count": 16
+    },
+    {
+      "tag": "c:dyes/green",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:large_vehicle_door",
+    "count": 1
+  },
+  "duration": 400
+}

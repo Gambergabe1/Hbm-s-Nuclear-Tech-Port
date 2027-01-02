@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:welded_plates/steel",
+      "count": 4
+    },
+    {
+      "item": "hbm:plate_polymer",
+      "count": 4
+    },
+    {
+      "item": "hbm:motor",
+      "count": 2
+    },
+    {
+      "tag": "c:bolts/steel",
+      "count": 16
+    },
+    {
+      "tag": "c:dyes/gray",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:silo_hatch",
+    "count": 1
+  },
+  "duration": 200
+}

@@ -1,5 +1,7 @@
 {
-	"variants": {
-		"": { "model": "hbm:block/transition_seal" }
-	}
+  "variants": {
+    "": {
+      "model": "hbm:block/transition_seal"
+    }
+  }
 }

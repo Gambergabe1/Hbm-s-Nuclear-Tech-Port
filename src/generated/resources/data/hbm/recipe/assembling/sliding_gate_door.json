@@ -1,0 +1,42 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:cast_plates/lead",
+      "count": 4
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 12
+    },
+    {
+      "tag": "c:cast_plates/advanced_alloy",
+      "count": 4
+    },
+    {
+      "item": "hbm:plate_polymer",
+      "count": 2
+    },
+    {
+      "tag": "c:storage_blocks/steel",
+      "count": 1
+    },
+    {
+      "item": "hbm:motor",
+      "count": 2
+    },
+    {
+      "tag": "c:bolts/dura_steel",
+      "count": 2
+    },
+    {
+      "tag": "c:dyes/white",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:sliding_gate_door",
+    "count": 1
+  },
+  "duration": 500
+}

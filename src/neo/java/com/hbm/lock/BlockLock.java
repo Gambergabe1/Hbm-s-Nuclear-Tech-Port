@@ -2,6 +2,7 @@ package com.hbm.lock;
 
 import java.util.Optional;
 
+import com.hbm.block.AbstractMultiblockMachineBlock;
 import com.hbm.item.KeyItem;
 import com.hbm.item.ToolingItem;
 import com.hbm.api.block.Toolable;
@@ -23,9 +24,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.core.BlockPos;
 import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * A padlock that hangs on a block. Only the server knows about it.
@@ -43,14 +46,21 @@ public record BlockLock(int pins, float pickChance) {
     private static final TagKey<Item> BURGLAR_CLOTHES = HbmTags.modItem("burglar_clothes");
     private static final float BURGLAR_LUCK = 100.0F;
 
+    /** Large machines have one lock for all of their blocks. */
+    @Nullable
+    private static BlockEntity holder(Level level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        return state.getBlock() instanceof AbstractMultiblockMachineBlock machine ? machine.machineAt(level, state, pos) : level.getBlockEntity(pos);
+    }
+
     public static Optional<BlockLock> of(Level level, BlockPos pos) {
-        BlockEntity blockEntity = level.getBlockEntity(pos);
+        BlockEntity blockEntity = holder(level, pos);
         return blockEntity == null ? Optional.empty() : blockEntity.getExistingData(HbmAttachmentTypes.LOCK);
     }
 
     /** @return false if nothing can hang there, or something does already */
     public static boolean attach(Level level, BlockPos pos, BlockLock lock) {
-        BlockEntity blockEntity = level.getBlockEntity(pos);
+        BlockEntity blockEntity = holder(level, pos);
         if (blockEntity == null || !level.getBlockState(pos).is(LOCKABLE) || blockEntity.hasData(HbmAttachmentTypes.LOCK)) {
             return false;
         }

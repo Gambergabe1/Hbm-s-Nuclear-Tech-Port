@@ -9,6 +9,7 @@ import com.hbm.blockentity.FusionReactorBlockEntity;
 import com.hbm.blockentity.GeyserBlockEntity;
 import com.hbm.blockentity.KeyForgeBlockEntity;
 import com.hbm.blockentity.LandmineBlockEntity;
+import com.hbm.blockentity.LargeDoorBlockEntity;
 import com.hbm.blockentity.LaunchPadBlockEntity;
 import com.hbm.blockentity.MissileAssemblyBlockEntity;
 import com.hbm.blockentity.PlasmaHeaterBlockEntity;
@@ -384,6 +385,26 @@ public final class HbmBlockEntityTypes {
         BLOCK_ENTITY_TYPES.register("decontaminator", () -> BlockEntityType.Builder.of(DecontaminatorBlockEntity::new, HbmBlocks.DECON.get(), HbmBlocks.DECON_DIGAMMA.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RadiationSensorBlockEntity>> RADSENSOR =
         BLOCK_ENTITY_TYPES.register("radsensor", () -> BlockEntityType.Builder.of(RadiationSensorBlockEntity::new, HbmBlocks.RADSENSOR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LargeDoorBlockEntity>> LARGE_DOOR =
+        BLOCK_ENTITY_TYPES.register("large_door", () -> BlockEntityType.Builder.of(
+            LargeDoorBlockEntity::new,
+            HbmBlocks.SMALL_HATCH.get(),
+            HbmBlocks.SLIDING_SEAL_DOOR.get(),
+            HbmBlocks.SLIDING_GATE_DOOR.get(),
+            HbmBlocks.QE_CONTAINMENT.get(),
+            HbmBlocks.QE_SLIDING.get(),
+            HbmBlocks.FIRE_DOOR.get(),
+            HbmBlocks.WATER_DOOR.get(),
+            HbmBlocks.SECURE_ACCESS_DOOR.get(),
+            HbmBlocks.ROUND_AIRLOCK_DOOR.get(),
+            HbmBlocks.LARGE_VEHICLE_DOOR.get(),
+            HbmBlocks.TRANSITION_SEAL.get(),
+            HbmBlocks.SLIDING_BLAST_DOOR.get(),
+            HbmBlocks.SLIDING_BLAST_DOOR_2.get(),
+            HbmBlocks.VAULT_DOOR.get(),
+            HbmBlocks.BLAST_DOOR.get(),
+            HbmBlocks.SILO_HATCH.get()
+        ).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LiquefactorBlockEntity>> MACHINE_LIQUEFACTOR =
         BLOCK_ENTITY_TYPES.register("machine_liquefactor", () -> BlockEntityType.Builder.of(LiquefactorBlockEntity::new, HbmBlocks.MACHINE_LIQUEFACTOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolidifierBlockEntity>> MACHINE_SOLIDIFIER =
