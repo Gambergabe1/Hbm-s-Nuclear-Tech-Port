@@ -10,6 +10,7 @@ import com.hbm.block.rbmk.RBMKColumnBlock;
 import com.hbm.blockentity.AbstractPoweredMachineBlockEntity;
 import com.hbm.blockentity.AbstractTankMachineBlockEntity;
 import com.hbm.blockentity.BlastFurnaceBlockEntity;
+import com.hbm.blockentity.PylonBlockEntity;
 import com.hbm.blockentity.collider.ColliderCoreBlockEntity;
 import com.hbm.blockentity.foundry.CrucibleBlockEntity;
 import com.hbm.blockentity.heater.AbstractHeaterBlockEntity;
@@ -103,6 +104,13 @@ public final class HbmCapabilityEvents {
         registerLargeMachine(event, HbmBlocks.MACHINE_SOLIDIFIER.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_LIQUEFACTOR.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_COKER.get());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, HbmBlockEntityTypes.MACHINE_TELEPORTER.get(), (teleporter, side) -> teleporter.getEnergyStorage());
+        event.registerBlock(Capabilities.EnergyStorage.BLOCK, (level, pos, state, blockEntity, side) ->
+            blockEntity instanceof PylonBlockEntity pylon ? pylon.getEnergyCapability(side) : null, HbmBlocks.RED_PYLON.get());
+        event.registerBlock(Capabilities.EnergyStorage.BLOCK, (level, pos, state, blockEntity, side) ->
+            side != null && HbmBlocks.SUBSTATION.get().isPort(state, side) && HbmBlocks.SUBSTATION.get().machineAt(level, state, pos) instanceof PylonBlockEntity substation
+                ? substation.getEnergyCapability(pos, side) : null, HbmBlocks.SUBSTATION.get());
+        registerTankMachine(event, HbmBlocks.MACHINE_SOLAR_BOILER.get());
         registerLargeMachine(event, HbmBlocks.COMPACT_LAUNCHER.get());
         registerLargeMachine(event, HbmBlocks.LAUNCH_TABLE.get());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HbmBlockEntityTypes.MACHINE_MISSILE_ASSEMBLY.get(), (station, side) -> station.getItemHandler());

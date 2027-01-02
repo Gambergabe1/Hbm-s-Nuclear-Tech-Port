@@ -9509,5 +9509,8 @@
     "gui.hbm.bobmazon.unrated":  "No Ratings",
     "gui.hbm.bobmazon.author":  "- %s",
     "gui.hbm.bobmazon.requires":  "Requires %s",
-    "entity.hbm.delivery_rocket":  "Bobmazon Delivery"
+    "entity.hbm.delivery_rocket":  "Bobmazon Delivery",
+    "hbm.teleporter.no_destination":  "No destination set!",
+    "hbm.teleporter.destination":  "Destination: %s / %s / %s",
+    "death.attack.teleporter.player":  "%1$s was teleported into nothingness."
 }

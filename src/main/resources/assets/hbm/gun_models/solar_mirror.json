@@ -1,0 +1,15 @@
+{
+  "scale": 0.62,
+  "parts": [
+    {
+      "model": "hbm:models/machines/solar_mirror.obj",
+      "part": "Base",
+      "texture": "hbm:textures/models/machines/solar_mirror.png"
+    },
+    {
+      "model": "hbm:models/machines/solar_mirror.obj",
+      "part": "Mirror",
+      "texture": "hbm:textures/models/machines/solar_mirror.png"
+    }
+  ]
+}

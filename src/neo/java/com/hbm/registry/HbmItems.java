@@ -7,6 +7,7 @@ import com.hbm.item.CrateCallerItem;
 import com.hbm.item.CustomMissileItem;
 import com.hbm.item.DebugWandItem;
 import com.hbm.item.GuideBookItem;
+import com.hbm.item.InfiniteBarrelItem;
 import com.hbm.item.JetpackItem;
 import com.hbm.item.JetpackTankItem;
 import com.hbm.item.KeyItem;
@@ -15,11 +16,13 @@ import com.hbm.item.LifeExtenderItem;
 import com.hbm.item.MagneticExtractorItem;
 import com.hbm.item.MeshBlockItem;
 import com.hbm.item.MeteorRemoteItem;
+import com.hbm.item.MirrorToolItem;
 import com.hbm.item.MissilePartItem;
 import com.hbm.item.PadlockItem;
 import com.hbm.item.PoweredArmorItem;
 import com.hbm.item.SelfChargingBatteryItem;
 import com.hbm.item.SirenTrackItem;
+import com.hbm.item.TelelinkerItem;
 import com.hbm.item.ToolingItem;
 import com.hbm.item.WingsItem;
 import com.hbm.item.AnalyzerItem;
@@ -107,6 +110,7 @@ import com.hbm.item.SurveyLensArmorModItem;
 import com.hbm.item.SurveyScannerItem;
 import com.hbm.item.TooltipArmorModItem;
 import com.hbm.item.UnstableItem;
+import com.hbm.item.WiringItem;
 import com.hbm.item.machine.AssemblyTemplateItem;
 import com.hbm.item.machine.ChemistryTemplateItem;
 import com.hbm.item.machine.CrucibleTemplateItem;
@@ -1600,6 +1604,7 @@ public final class HbmItems {
     public static final DeferredItem<Item> PISTON_SELENIUM = registerSimpleControlItem("piston_selenium", properties -> properties.stacksTo(1));
     public static final DeferredItem<Item> THERMO_ELEMENT = registerSimpleControlItem("thermo_element", properties -> properties.stacksTo(16));
     public static final DeferredItem<Item> CATALYTIC_CONVERTER = registerSimpleControlItem("catalytic_converter", properties -> properties.stacksTo(1));
+    public static final DeferredItem<InfiniteBarrelItem> FLUID_BARREL_INFINITE = registerInfiniteBarrel();
     public static final DeferredItem<Item> ANTIKNOCK = registerSimpleControlItem("antiknock");
     public static final DeferredItem<Item> PART_LITHIUM = registerSimpleControlItem("part_lithium");
     public static final DeferredItem<Item> PART_BERYLLIUM = registerSimpleControlItem("part_beryllium");
@@ -1796,6 +1801,12 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> FWATZ_CONDUCTOR = ITEMS.registerSimpleBlockItem("fwatz_conductor", HbmBlocks.FWATZ_CONDUCTOR);
     public static final DeferredItem<BlockItem> FWATZ_PLASMA = ITEMS.registerSimpleBlockItem("fwatz_plasma", HbmBlocks.FWATZ_PLASMA);
     public static final DeferredItem<BlockItem> NTM_DIRT = ITEMS.registerSimpleBlockItem("ntm_dirt", HbmBlocks.NTM_DIRT);
+    public static final DeferredItem<BlockItem> MACHINE_TELEPORTER = ITEMS.registerSimpleBlockItem("machine_teleporter", HbmBlocks.MACHINE_TELEPORTER);
+    public static final DeferredItem<Item> RED_PYLON = ITEMS.register("red_pylon", () -> new MeshBlockItem(HbmBlocks.RED_PYLON.get(), new Item.Properties()));
+    public static final DeferredItem<Item> RED_PYLON_LARGE = ITEMS.register("red_pylon_large", () -> new MeshBlockItem(HbmBlocks.RED_PYLON_LARGE.get(), new Item.Properties()));
+    public static final DeferredItem<Item> SUBSTATION = ITEMS.register("substation", () -> new MeshBlockItem(HbmBlocks.SUBSTATION.get(), new Item.Properties()));
+    public static final DeferredItem<Item> MACHINE_SOLAR_BOILER = ITEMS.register("machine_solar_boiler", () -> new MeshBlockItem(HbmBlocks.MACHINE_SOLAR_BOILER.get(), new Item.Properties()));
+    public static final DeferredItem<Item> SOLAR_MIRROR = ITEMS.register("solar_mirror", () -> new MeshBlockItem(HbmBlocks.SOLAR_MIRROR.get(), new Item.Properties()));
     public static final DeferredItem<BlockItem> MACHINE_LIQUEFACTOR = ITEMS.registerSimpleBlockItem("machine_liquefactor", HbmBlocks.MACHINE_LIQUEFACTOR);
     public static final DeferredItem<BlockItem> MACHINE_SOLIDIFIER = ITEMS.registerSimpleBlockItem("machine_solidifier", HbmBlocks.MACHINE_SOLIDIFIER);
     public static final DeferredItem<BlockItem> MACHINE_MIXER = ITEMS.registerSimpleBlockItem("machine_mixer", HbmBlocks.MACHINE_MIXER);
@@ -3013,6 +3024,9 @@ public final class HbmItems {
     public static final DeferredItem<Item> HS_SWORD = registerToolItem("hs_sword", properties -> new CleavingSwordItem(HbmToolTiers.CRUCIBLE, properties), () -> weaponProperties(10.0D, -2.4D, 1.0D));
     public static final DeferredItem<Item> HF_SWORD = registerToolItem("hf_sword", properties -> new CleavingSwordItem(HbmToolTiers.CRUCIBLE, properties), () -> weaponProperties(15.0D, -2.4D, 1.0D));
     public static final DeferredItem<Item> BOLTGUN = registerControlItem("boltgun", BoltgunItem::new, properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> LINKER = registerConsumable("linker", properties -> new TelelinkerItem(properties.stacksTo(1)));
+    public static final DeferredItem<Item> WIRING_RED_COPPER = registerConsumable("wiring_red_copper", WiringItem::new);
+    public static final DeferredItem<Item> MIRROR_TOOL = registerConsumable("mirror_tool", properties -> new MirrorToolItem(properties.stacksTo(1)));
     public static final DeferredItem<Item> GUN_KIT_1 = registerConsumable("gun_kit_1", properties -> new GunKitItem(properties.stacksTo(16), 0.1F, HbmSoundEvents.ITEM_SPRAY));
     public static final DeferredItem<Item> GUN_KIT_2 = registerConsumable("gun_kit_2", properties -> new GunKitItem(properties.stacksTo(16), 0.5F, HbmSoundEvents.ITEM_REPAIR));
     public static final DeferredItem<Item> WEAPONIZED_STARBLASTER_CELL = registerWeaponItem("weaponized_starblaster_cell", properties -> new RiggedCellItem(properties.stacksTo(1)));
@@ -4592,6 +4606,12 @@ public final class HbmItems {
 
     private static DeferredItem<Item> registerPellet(String name, int heat, DeferredItem<Item> decayed, long halfLife, int halfLives) {
         DeferredItem<Item> item = ITEMS.register(name, () -> new com.hbm.item.RTGPelletItem(new Item.Properties(), heat, decayed, halfLife, halfLives));
+        CONTROL_TAB_DYNAMIC_ITEMS.add(item);
+        return item;
+    }
+
+    private static DeferredItem<InfiniteBarrelItem> registerInfiniteBarrel() {
+        DeferredItem<InfiniteBarrelItem> item = ITEMS.register("fluid_barrel_infinite", () -> new InfiniteBarrelItem(new Item.Properties().stacksTo(1)));
         CONTROL_TAB_DYNAMIC_ITEMS.add(item);
         return item;
     }

@@ -607,6 +607,12 @@
     "hbm:struct_launcher_core_large",
     "hbm:compact_launcher",
     "hbm:launch_table",
-    "hbm:machine_missile_assembly"
+    "hbm:machine_missile_assembly",
+    "hbm:machine_teleporter",
+    "hbm:red_pylon",
+    "hbm:red_pylon_large",
+    "hbm:substation",
+    "hbm:machine_solar_boiler",
+    "hbm:solar_mirror"
   ]
 }

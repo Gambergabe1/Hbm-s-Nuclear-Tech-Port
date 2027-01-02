@@ -84,6 +84,8 @@ public final class HbmDataComponents {
     /** Names of the players whom a turret with this chip leaves alone. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<String>>> TURRET_WHITELIST = register("turret_whitelist", builder -> builder.persistent(Codec.STRING.listOf()).networkSynchronized(ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list())));
     /** The turret that a controller aims. */
+    /** What a tool will connect something to. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<BlockPos>> LINKED_POS = register("linked_pos", builder -> builder.persistent(BlockPos.CODEC).networkSynchronized(BlockPos.STREAM_CODEC));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<GlobalPos>> TURRET_LINK = register("turret_link", builder -> builder.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
 
     /** How much the lens of a stabilizer has been through. */

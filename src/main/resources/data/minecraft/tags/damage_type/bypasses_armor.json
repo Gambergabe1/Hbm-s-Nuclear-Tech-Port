@@ -15,6 +15,7 @@
     "hbm:digamma",
     "hbm:bolt",
     "hbm:mku",
-    "hbm:lunar"
+    "hbm:lunar",
+    "hbm:teleporter"
   ]
 }

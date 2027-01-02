@@ -162,6 +162,11 @@ public abstract class AbstractMachineBlockEntity extends BaseContainerBlockEntit
         FluidStack moved = fill
             ? FluidUtil.tryFluidTransfer(container, tank, Integer.MAX_VALUE, false)
             : FluidUtil.tryFluidTransfer(tank, container, Integer.MAX_VALUE, false);
+        for (int i = 0; !fill && moved.isEmpty() && i < tank.getTanks(); i++) {
+            // Some containers have to be asked for a certain fluid.
+            FluidStack wanted = tank.getFluidInTank(i);
+            moved = wanted.isEmpty() ? FluidStack.EMPTY : FluidUtil.tryFluidTransfer(tank, container, wanted.copyWithAmount(Integer.MAX_VALUE), false);
+        }
         if (moved.isEmpty()) {
             return false;
         }

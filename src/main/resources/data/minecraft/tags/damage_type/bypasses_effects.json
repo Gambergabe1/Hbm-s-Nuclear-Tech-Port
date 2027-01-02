@@ -1,6 +1,7 @@
 {
   "values": [
     "hbm:digamma",
-    "hbm:mku"
+    "hbm:mku",
+    "hbm:teleporter"
   ]
 }

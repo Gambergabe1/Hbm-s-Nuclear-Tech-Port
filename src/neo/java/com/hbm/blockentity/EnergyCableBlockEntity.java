@@ -1,6 +1,7 @@
 package com.hbm.blockentity;
 
 import com.hbm.api.energy.HbmEnergyHelper;
+import com.hbm.block.AbstractMultiblockMachineBlock;
 import com.hbm.block.EnergyCableDiodeBlock;
 import com.hbm.block.EnergyCableGaugeBlock;
 import com.hbm.block.EnergyCableSwitchBlock;
@@ -13,23 +14,30 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public final class EnergyCableBlockEntity extends BlockEntity {
+import javax.annotation.Nullable;
+
+/** One block of a power line. All blocks that hang together hand energy on between the machines around them. */
+public class EnergyCableBlockEntity extends BlockEntity {
     private static final ThreadLocal<Set<EnergyRouteKey>> ENERGY_ROUTE_GUARD = ThreadLocal.withInitial(HashSet::new);
     private static final int MAX_DIODE_LEVEL = 17;
     private static final int MAX_DIODE_PULSES_PER_TICK = 10;
 
     private final IEnergyStorage[] sidedHandlers = new IEnergyStorage[Direction.values().length];
-    private final IEnergyStorage unsidedHandler = new NetworkEnergyStorage(null);
+    private final List<Contact> sides;
+    private final IEnergyStorage unsidedHandler = new NetworkEnergyStorage(null, null);
 
     private int diodeLevel = 1;
     private RoutingPriority diodePriority = RoutingPriority.NORMAL;
@@ -43,9 +51,14 @@ public final class EnergyCableBlockEntity extends BlockEntity {
     private int diodePulsesThisTick;
 
     public EnergyCableBlockEntity(BlockPos pos, BlockState blockState) {
-        super(HbmBlockEntityTypes.ENERGY_TRANSPORT.get(), pos, blockState);
+        this(HbmBlockEntityTypes.ENERGY_TRANSPORT.get(), pos, blockState);
+    }
+
+    protected EnergyCableBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState blockState) {
+        super(type, pos, blockState);
+        sides = Arrays.stream(Direction.values()).map(direction -> new Contact(pos.relative(direction), direction.getOpposite())).toList();
         for (Direction direction : Direction.values()) {
-            sidedHandlers[direction.get3DDataValue()] = new NetworkEnergyStorage(direction);
+            sidedHandlers[direction.get3DDataValue()] = new NetworkEnergyStorage(direction, pos.relative(direction));
         }
     }
 
@@ -55,6 +68,44 @@ public final class EnergyCableBlockEntity extends BlockEntity {
 
     public IEnergyStorage getEnergyCapability(Direction side) {
         return side == null ? unsidedHandler : sidedHandlers[side.get3DDataValue()];
+    }
+
+    /** Energy that comes through one side of a block that belongs to this one. */
+    protected final IEnergyStorage createEnergyCapability(BlockPos part, Direction side) {
+        return new NetworkEnergyStorage(side, part.relative(side));
+    }
+
+    /** A block next to the power line and the side of it that touches the line. */
+    protected record Contact(BlockPos pos, Direction side) {
+    }
+
+    /** Where cables and machines connect to this block. */
+    protected Collection<Contact> contacts() {
+        return sides;
+    }
+
+    /** Parts of the power line that are not next to this one. */
+    protected Collection<? extends EnergyCableBlockEntity> remoteMembers() {
+        return List.of();
+    }
+
+    /** The part of a power line that a neighbour touching the given side is connected to. */
+    @Nullable
+    private static EnergyCableBlockEntity memberAt(Level level, Contact contact) {
+        if (!level.isLoaded(contact.pos)) {
+            return null;
+        }
+        if (level.getBlockEntity(contact.pos) instanceof EnergyCableBlockEntity cable) {
+            return cable.isCableNetworkMember() && cable.connectsTo(contact.pos, contact.side) ? cable : null;
+        }
+        BlockState state = level.getBlockState(contact.pos);
+        return state.getBlock() instanceof AbstractMultiblockMachineBlock machine && machine.machineAt(level, state, contact.pos) instanceof EnergyCableBlockEntity cable
+            && cable.connectsTo(contact.pos, contact.side) ? cable : null;
+    }
+
+    /** Whether cables connect to this side of a block that belongs to this one. */
+    protected boolean connectsTo(BlockPos part, Direction side) {
+        return true;
     }
 
     public void onBlockStateChanged() {
@@ -162,7 +213,7 @@ public final class EnergyCableBlockEntity extends BlockEntity {
         gaugeTransferCurrentSecond += amount;
     }
 
-    private int routeReceiveAcrossNetwork(int maxReceive, boolean simulate, Direction inputSide) {
+    private int routeReceiveAcrossNetwork(int maxReceive, boolean simulate, @Nullable BlockPos excludedPos) {
         if (level == null || maxReceive <= 0 || !isCableNetworkMember()) {
             return 0;
         }
@@ -175,7 +226,6 @@ public final class EnergyCableBlockEntity extends BlockEntity {
         }
 
         try {
-            BlockPos excludedPos = inputSide == null ? null : worldPosition.relative(inputSide);
             HbmEnergyHelper.EnergyRoutingMetadata senderRouting = HbmEnergyHelper.getEndpointRouting(
                 excludedPos == null ? null : level.getBlockEntity(excludedPos)
             );
@@ -197,7 +247,7 @@ public final class EnergyCableBlockEntity extends BlockEntity {
         }
     }
 
-    private int routeExtractAcrossNetwork(int maxExtract, boolean simulate, Direction outputSide) {
+    private int routeExtractAcrossNetwork(int maxExtract, boolean simulate, @Nullable BlockPos excludedPos) {
         if (level == null || maxExtract <= 0 || !isCableNetworkMember()) {
             return 0;
         }
@@ -210,7 +260,6 @@ public final class EnergyCableBlockEntity extends BlockEntity {
         }
 
         try {
-            BlockPos excludedPos = outputSide == null ? null : worldPosition.relative(outputSide);
             HbmEnergyHelper.EnergyRoutingMetadata requesterRouting = HbmEnergyHelper.getEndpointRouting(
                 excludedPos == null ? null : level.getBlockEntity(excludedPos)
             );
@@ -312,27 +361,17 @@ public final class EnergyCableBlockEntity extends BlockEntity {
         EndpointMode mode
     ) {
         List<HbmEnergyHelper.EnergyTransferEndpoint> endpoints = new ArrayList<>();
-        Set<EndpointKey> seen = new HashSet<>();
+        Set<Contact> seen = new HashSet<>();
 
         for (EnergyCableBlockEntity member : network.members()) {
-            for (Direction direction : Direction.values()) {
-                BlockPos neighborPos = member.worldPosition.relative(direction);
-                if (excludedPos != null && excludedPos.equals(neighborPos)) {
+            for (Contact contact : member.contacts()) {
+                BlockPos neighborPos = contact.pos;
+                if (neighborPos.equals(excludedPos) || !level.isLoaded(neighborPos) || memberAt(level, contact) != null || !seen.add(contact)) {
                     continue;
                 }
 
                 BlockEntity neighborEntity = level.getBlockEntity(neighborPos);
-                if (neighborEntity instanceof EnergyCableBlockEntity cable && cable.isCableNetworkMember()) {
-                    continue;
-                }
-
-                Direction accessSide = direction.getOpposite();
-                EndpointKey key = new EndpointKey(neighborPos, accessSide);
-                if (!seen.add(key)) {
-                    continue;
-                }
-
-                IEnergyStorage storage = level.getCapability(Capabilities.EnergyStorage.BLOCK, neighborPos, accessSide);
+                IEnergyStorage storage = level.getCapability(Capabilities.EnergyStorage.BLOCK, neighborPos, contact.side);
                 if (storage == null) {
                     continue;
                 }
@@ -381,33 +420,28 @@ public final class EnergyCableBlockEntity extends BlockEntity {
         }
 
         List<EnergyCableBlockEntity> members = new ArrayList<>();
-        Set<BlockPos> visited = new HashSet<>();
-        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
-        queue.add(worldPosition);
-        visited.add(worldPosition);
+        Set<EnergyCableBlockEntity> visited = new HashSet<>();
+        ArrayDeque<EnergyCableBlockEntity> queue = new ArrayDeque<>();
+        queue.add(this);
+        visited.add(this);
         BlockPos root = worldPosition;
 
         while (!queue.isEmpty()) {
-            BlockPos currentPos = queue.removeFirst();
-            BlockEntity blockEntity = level.getBlockEntity(currentPos);
-            if (!(blockEntity instanceof EnergyCableBlockEntity cable) || !cable.isCableNetworkMember()) {
-                continue;
+            EnergyCableBlockEntity member = queue.removeFirst();
+            members.add(member);
+            if (member.worldPosition.asLong() < root.asLong()) {
+                root = member.worldPosition;
             }
 
-            members.add(cable);
-            if (currentPos.asLong() < root.asLong()) {
-                root = currentPos;
-            }
-
-            for (Direction direction : Direction.values()) {
-                BlockPos neighborPos = currentPos.relative(direction);
-                if (!visited.add(neighborPos)) {
-                    continue;
+            for (Contact contact : member.contacts()) {
+                EnergyCableBlockEntity neighbor = memberAt(level, contact);
+                if (neighbor != null && visited.add(neighbor)) {
+                    queue.addLast(neighbor);
                 }
-
-                BlockEntity neighborEntity = level.getBlockEntity(neighborPos);
-                if (neighborEntity instanceof EnergyCableBlockEntity neighborCable && neighborCable.isCableNetworkMember()) {
-                    queue.addLast(neighborPos);
+            }
+            for (EnergyCableBlockEntity remote : member.remoteMembers()) {
+                if (visited.add(remote)) {
+                    queue.addLast(remote);
                 }
             }
         }
@@ -485,9 +519,6 @@ public final class EnergyCableBlockEntity extends BlockEntity {
         }
     }
 
-    private record EndpointKey(BlockPos pos, Direction side) {
-    }
-
     private record EnergyRouteKey(ResourceKey<Level> dimension, BlockPos rootPos, EnergyOperation operation) {
     }
 
@@ -533,8 +564,13 @@ public final class EnergyCableBlockEntity extends BlockEntity {
     private final class NetworkEnergyStorage implements IEnergyStorage {
         private final Direction side;
 
-        private NetworkEnergyStorage(Direction side) {
+        /** The block on the other side, which is not to get back what it gives. */
+        @Nullable
+        private final BlockPos neighbour;
+
+        private NetworkEnergyStorage(@Nullable Direction side, @Nullable BlockPos neighbour) {
             this.side = side;
+            this.neighbour = neighbour;
         }
 
         @Override
@@ -542,7 +578,7 @@ public final class EnergyCableBlockEntity extends BlockEntity {
             if (getBlockState().getBlock() instanceof EnergyCableDiodeBlock) {
                 return canReceive() ? receiveThroughDiode(maxReceive, simulate) : 0;
             }
-            return routeReceiveAcrossNetwork(maxReceive, simulate, side);
+            return routeReceiveAcrossNetwork(maxReceive, simulate, neighbour);
         }
 
         @Override
@@ -550,7 +586,7 @@ public final class EnergyCableBlockEntity extends BlockEntity {
             if (getBlockState().getBlock() instanceof EnergyCableDiodeBlock) {
                 return canExtract() ? extractThroughDiode(maxExtract, simulate) : 0;
             }
-            return routeExtractAcrossNetwork(maxExtract, simulate, side);
+            return routeExtractAcrossNetwork(maxExtract, simulate, neighbour);
         }
 
         @Override

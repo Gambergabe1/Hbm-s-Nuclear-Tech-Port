@@ -10,6 +10,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 
 public final class LegacyTooltipUtil {
     private static final ChatFormatting DEFAULT_TOOLTIP_COLOR = ChatFormatting.GRAY;
@@ -27,6 +28,10 @@ public final class LegacyTooltipUtil {
         }
 
         appendDescriptionGroup(language, legacyDescriptionId, tooltipComponents);
+    }
+
+    public static void appendBlockDescription(Block block, List<Component> tooltipComponents) {
+        appendDescriptionGroup(Language.getInstance(), "tile." + BuiltInRegistries.BLOCK.getKey(block).getPath(), tooltipComponents);
     }
 
     private static boolean appendDescriptionGroup(Language language, String baseKey, List<Component> tooltipComponents) {

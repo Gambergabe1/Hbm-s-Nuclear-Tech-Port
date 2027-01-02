@@ -3,6 +3,7 @@
     "hbm:gluon",
     "hbm:tau",
     "hbm:black_hole",
-    "hbm:shrapnel"
+    "hbm:shrapnel",
+    "hbm:teleporter"
   ]
 }

@@ -1,0 +1,36 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "tag": "hbm:concrete",
+      "count": 6
+    },
+    {
+      "tag": "c:ingots/steel",
+      "count": 4
+    },
+    {
+      "item": "hbm:steel_scaffold",
+      "count": 2
+    },
+    {
+      "item": "hbm:plate_polymer",
+      "count": 8
+    },
+    {
+      "item": "hbm:coil_copper",
+      "count": 2
+    },
+    {
+      "item": "hbm:coil_copper_torus",
+      "count": 2
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:substation",
+      "count": 1
+    }
+  ],
+  "tier": 2
+}

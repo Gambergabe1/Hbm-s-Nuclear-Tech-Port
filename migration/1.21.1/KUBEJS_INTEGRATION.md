@@ -7,7 +7,7 @@ KubeJS is optional. HBM has no compile-time dependency on it and runs without it
 Checked on a dedicated server with KubeJS 2101.7.2-build.382:
 
 - KubeJS loads alongside HBM.
-- Scripts can add recipes to all 42 HBM recipe types, and the recipes are present
+- Scripts can add recipes to all 43 HBM recipe types, and the recipes are present
   in the recipe manager afterwards:
 
   ```js
@@ -512,18 +512,104 @@ Radiation is in RAD/s per item, heat in seconds of fire. `"digamma"` is in DRX/s
 per item: every DRX halves the health of a player for good, and 10 kill.
 `"explosion_radius"` makes an item unstable: after 72,000 ticks divided by the
 radius, in an inventory or on the ground, it sets off a nuclear explosion. All of
-them are optional. A full suit of `#hbm:digamma_protection` keeps digamma off.
+them are optional. `"asbestos"` and `"coal"` are what the dust of an item does to
+the lungs. A full suit of `#hbm:digamma_protection` keeps digamma off.
 
 What radiation turns a creature into is the entity type data map
 `hbm:radiation_mutations`: `{ "into": "minecraft:mooshroom", "rads": 500, "chance": 1 }`.
 
-Tags: `#hbm:radiation_immune` (entity types), `#hbm:shields_eyes` (helmets that
-protect from blinding items) and `#hbm:supports_waste_plants` (blocks).
+Tags: `#hbm:radiation_immune` (entity types) and `#hbm:supports_waste_plants`
+(blocks). What protects from blinding items, gases and dust is the data map
+`hbm:hazard_protection`, see below.
+
+What the power fist's decontaminator turns blocks into is the **block** data map
+`hbm:decontamination`: `{ "into": "minecraft:grass_block", "chance": 0.67 }`.
 
 Bombs and their parts are made with `hbm:assembling` recipes. Which part goes in
 which slot is fixed. Kits hold what the loot tables `hbm:kits/<kit>` list.
 
 The electric furnace uses vanilla smelting recipes, which KubeJS already covers.
+
+## Tools, armor, catalogs and other content
+
+```js
+// kubejs/server_scripts/more.js
+ServerEvents.recipes(event => {
+  // an offer in a Bobmazon catalog: what, in which catalog, for how many bottle caps
+  event.recipes.hbm.bobmazon('3x minecraft:diamond', 'tools', 7)
+  event.recipes.hbm.bobmazon('minecraft:elytra', 'tools', 64)
+    .requirement({ advancement: 'hbm:boboil', icon: 'hbm:bob_oil' })
+    .review({ comment: 'Would fly again', rating: 9, author: 'Steve' })
+    .position(-5)
+})
+
+ServerEvents.generateData('after_mods', event => {
+  // what a tool does besides digging and hitting
+  event.json('hbm:data_maps/item/tool_abilities', { values: {
+    'minecraft:netherite_pickaxe': {
+      break: [{ type: 'hammer', level: 1 }, { type: 'vein_miner', level: 4 }, { type: 'silk_touch' }],
+      hit: [{ type: 'stun', level: 3 }]
+    }
+  }})
+  // what a full suit does; the key is its chestplate
+  event.json('hbm:data_maps/item/armor_sets', { values: {
+    'minecraft:netherite_chestplate': {
+      effects: [{ effect: 'minecraft:strength', amplifier: 1 }],
+      protection: { threshold: 2, modifier: 0.8, explosions: 0.5 },
+      features: ['fireproof', 'geiger']
+    }
+  }})
+  // what a helmet or mask keeps off
+  event.json('hbm:data_maps/item/hazard_protection', { values: { 'minecraft:turtle_helmet': ['sand', 'light'] } })
+  // what a custom missile can be built from
+  event.json('hbm:data_maps/item/missile_parts', { values: {
+    'minecraft:compass': { type: 'chip', inaccuracy: 0.05 }
+  }})
+  event.json('hbm:data_maps/block/meteorite_ores', { values: { 'minecraft:ancient_debris': 2 } })
+
+  event.json('kubejs:hbm/siren_track/bell', {
+    name: 'Bell', sound: 'minecraft:block.bell.use', type: 'loop', color: '#FFCC00', range: 200
+  })
+  event.json('kubejs:hbm/guide_book/rules', {
+    title: 'House Rules', pages: [{ title: 'First', text: 'No bombs indoors.' }]
+  })
+  event.json('hbm:tags/item/bottle_caps', { values: ['minecraft:gold_nugget'] })
+  event.json('hbm:tags/block/lockable', { values: ['minecraft:chest'] })
+})
+```
+
+- `bobmazon`: the catalogs are `materials`, `machines`, `weapons`, `tools` and
+  `hidden`. Everything after the price is optional. Offers with a lower position
+  come first. Customers pay with anything in `#hbm:bottle_caps`.
+- `hbm:tool_abilities`: to `break` belong `hammer`, `vein_miner`, `silk_touch`,
+  `fortune`, `smelter`, `shredder`, `centrifuge`, `crystallizer`, `mercury` and
+  `explosion`, to `hit` `beheader`, `chainsaw`, `fire`, `phosphorus`, `radiation`,
+  `stun` and `vampire`. `depth_rock: true` lets a tool mine depth rock.
+- `hbm:armor_sets`: `threshold` is taken off every hit, `modifier` is a factor for
+  the rest, `cap` the most damage that one hit does and `yield` the damage that
+  breaks through. `resistances` maps damage types or their tags to factors, and
+  `sounds` has `step`, `jump` and `land`. Features are `fireproof`, `geiger`,
+  `hud`, `vats`, `thermal`, `life_support`, `jetpack`, `rocket_boots`, `glider`,
+  `deflects`, `sprint_boost`, `slow_fall`, `fast_fall` and `hard_landing`.
+- `hbm:hazard_protection`: `light`, `sand`, `bacteria`, `nerve_agent`, `rad_gas`,
+  `particle_coarse`, `particle_fine`, `gas_chlorine`, `gas_corrosive` and
+  `gas_monoxide`.
+- `hbm:missile_parts`: a `type` of `chip`, `warhead`, `fuselage`, `fins` or
+  `thruster`. The entries in `data/hbm/data_maps/item/missile_parts.json` show the
+  other fields. What flies on which fluid is in the fluid tags
+  `#hbm:missile_fuel/<fuel>` and `#hbm:missile_oxidizer/<fuel>`, and solid fuel is
+  the item tag `#hbm:missile_solid_fuel`.
+- `hbm:meteorite_ores` is a **block** data map with the weight of each ore.
+- Siren tracks, airstrikes and manuals are data pack registries: files in
+  `data/<namespace>/hbm/siren_track`, `airstrike` and `guide_book`. Each of them
+  becomes a variant of the siren cassette, the airstrike designator or the manual.
+- Loot tables: `hbm:supply_crates/<crate>`, `hbm:supply_drop` and
+  `hbm:duds/<dud>` besides the kits.
+- Tags: `#hbm:lockable` (blocks that take a padlock), `#hbm:crate_openers`,
+  `#hbm:burglar_clothes` and `#hbm:chainsaw_drops`.
+- How worn armor looks is a resource pack matter: `assets/hbm/armor_models/<item>.json`.
+- The solar tower boiler runs the same `hbm:heat_boiling` recipes as the boiler
+  that stands on a heater.
 
 ## Testing it
 

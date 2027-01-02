@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:solar_mirror"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 72
+    },
+    {
+      "material": "hbm:aluminium",
+      "amount": 72
+    }
+  ]
+}

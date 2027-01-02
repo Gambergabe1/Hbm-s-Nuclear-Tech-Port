@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "H": {
+      "item": "hbm:hull_big_steel"
+    },
+    "D": {
+      "tag": "c:dyes/black"
+    }
+  },
+  "pattern": [
+    "SHS",
+    "DHD",
+    "SHS"
+  ],
+  "result": {
+    "id": "hbm:machine_solar_boiler",
+    "count": 1
+  }
+}

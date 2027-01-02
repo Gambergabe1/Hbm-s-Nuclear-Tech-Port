@@ -1,0 +1,10 @@
+{
+  "scale": 0.22,
+  "parts": [
+    {
+      "model": "hbm:models/machines/solar_boiler.obj",
+      "part": "Base",
+      "texture": "hbm:textures/models/machines/solar_boiler.png"
+    }
+  ]
+}

@@ -13,16 +13,22 @@ import com.hbm.block.DudBlock;
 import com.hbm.block.FusionReactorBlock;
 import com.hbm.block.FusionReactorCoreBlock;
 import com.hbm.block.KeyForgeBlock;
+import com.hbm.block.LargePylonBlock;
 import com.hbm.block.LaunchTableBlock;
 import com.hbm.block.LaunchTableCoreBlock;
 import com.hbm.block.MissileAssemblyBlock;
 import com.hbm.block.PlasmaHeaterBlock;
 import com.hbm.block.PlasmaHeaterCoreBlock;
+import com.hbm.block.PylonBlock;
 import com.hbm.block.SafeCoreBlock;
 import com.hbm.block.SafeHatchBlock;
 import com.hbm.block.SirenBlock;
 import com.hbm.block.SmashableCrateBlock;
+import com.hbm.block.SolarBoilerBlock;
+import com.hbm.block.SolarMirrorBlock;
+import com.hbm.block.SubstationBlock;
 import com.hbm.block.SupplyCrateBlock;
+import com.hbm.block.TeleporterBlock;
 import com.hbm.block.TungstenCrateBlock;
 import com.hbm.block.VolcanoCoreBlock;
 import com.hbm.block.TaintBlock;
@@ -1230,6 +1236,66 @@ public final class HbmBlocks {
                 .strength(5.0F, 10.0F)
                 .sound(SoundType.METAL)
                 .noOcclusion()
+        )
+    );
+    public static final DeferredBlock<TeleporterBlock> MACHINE_TELEPORTER = BLOCKS.register(
+        "machine_teleporter",
+        () -> new TeleporterBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<PylonBlock> RED_PYLON = BLOCKS.register(
+        "red_pylon",
+        () -> new PylonBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<LargePylonBlock> RED_PYLON_LARGE = BLOCKS.register(
+        "red_pylon_large",
+        () -> new LargePylonBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<SubstationBlock> SUBSTATION = BLOCKS.register(
+        "substation",
+        () -> new SubstationBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<SolarBoilerBlock> MACHINE_SOLAR_BOILER = BLOCKS.register(
+        "machine_solar_boiler",
+        () -> new SolarBoilerBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<SolarMirrorBlock> SOLAR_MIRROR = BLOCKS.register(
+        "solar_mirror",
+        () -> new SolarMirrorBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
         )
     );
     public static final DeferredBlock<LiquefactorBlock> MACHINE_LIQUEFACTOR = BLOCKS.register(

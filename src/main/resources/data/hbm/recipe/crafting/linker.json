@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "G": {
+      "tag": "c:plates/gold"
+    },
+    "C": {
+      "item": "hbm:circuit_advanced"
+    }
+  },
+  "pattern": [
+    "I I",
+    "ICI",
+    "GGG"
+  ],
+  "result": {
+    "id": "hbm:linker",
+    "count": 1
+  }
+}

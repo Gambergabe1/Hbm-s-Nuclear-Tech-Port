@@ -1,0 +1,9 @@
+{
+  "scale": 0.062,
+  "parts": [
+    {
+      "model": "hbm:models/network/pylon_large.obj",
+      "texture": "hbm:textures/models/network/pylon_large.png"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "scale": 0.16,
+  "parts": [
+    {
+      "model": "hbm:models/network/substation.obj",
+      "texture": "hbm:textures/models/network/substation.png"
+    }
+  ]
+}

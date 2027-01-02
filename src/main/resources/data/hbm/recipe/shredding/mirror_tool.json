@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:mirror_tool"
+  },
+  "result": {
+    "id": "hbm:powder_aluminium",
+    "count": 2
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:machine_solar_boiler"
+  },
+  "result": {
+    "id": "hbm:powder_steel",
+    "count": 22
+  }
+}

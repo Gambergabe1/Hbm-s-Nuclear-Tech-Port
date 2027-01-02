@@ -8,8 +8,12 @@ import com.hbm.blockentity.KeyForgeBlockEntity;
 import com.hbm.blockentity.LaunchPadBlockEntity;
 import com.hbm.blockentity.MissileAssemblyBlockEntity;
 import com.hbm.blockentity.PlasmaHeaterBlockEntity;
+import com.hbm.blockentity.PylonBlockEntity;
 import com.hbm.blockentity.SirenBlockEntity;
+import com.hbm.blockentity.SolarBoilerBlockEntity;
+import com.hbm.blockentity.SolarMirrorBlockEntity;
 import com.hbm.blockentity.StructureCoreBlockEntity;
+import com.hbm.blockentity.TeleporterBlockEntity;
 import com.hbm.blockentity.TungstenCrateBlockEntity;
 import com.hbm.blockentity.TurretBlockEntity;
 import com.hbm.HbmNuclearTech;
@@ -349,6 +353,14 @@ public final class HbmBlockEntityTypes {
         BLOCK_ENTITY_TYPES.register("custom_launcher", () -> BlockEntityType.Builder.of(CustomLauncherBlockEntity::new, HbmBlocks.COMPACT_LAUNCHER.get(), HbmBlocks.LAUNCH_TABLE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MissileAssemblyBlockEntity>> MACHINE_MISSILE_ASSEMBLY =
         BLOCK_ENTITY_TYPES.register("machine_missile_assembly", () -> BlockEntityType.Builder.of(MissileAssemblyBlockEntity::new, HbmBlocks.MACHINE_MISSILE_ASSEMBLY.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TeleporterBlockEntity>> MACHINE_TELEPORTER =
+        BLOCK_ENTITY_TYPES.register("machine_teleporter", () -> BlockEntityType.Builder.of(TeleporterBlockEntity::new, HbmBlocks.MACHINE_TELEPORTER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PylonBlockEntity>> PYLON =
+        BLOCK_ENTITY_TYPES.register("pylon", () -> BlockEntityType.Builder.of(PylonBlockEntity::new, HbmBlocks.RED_PYLON.get(), HbmBlocks.RED_PYLON_LARGE.get(), HbmBlocks.SUBSTATION.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolarBoilerBlockEntity>> MACHINE_SOLAR_BOILER =
+        BLOCK_ENTITY_TYPES.register("machine_solar_boiler", () -> BlockEntityType.Builder.of(SolarBoilerBlockEntity::new, HbmBlocks.MACHINE_SOLAR_BOILER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolarMirrorBlockEntity>> SOLAR_MIRROR =
+        BLOCK_ENTITY_TYPES.register("solar_mirror", () -> BlockEntityType.Builder.of(SolarMirrorBlockEntity::new, HbmBlocks.SOLAR_MIRROR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LiquefactorBlockEntity>> MACHINE_LIQUEFACTOR =
         BLOCK_ENTITY_TYPES.register("machine_liquefactor", () -> BlockEntityType.Builder.of(LiquefactorBlockEntity::new, HbmBlocks.MACHINE_LIQUEFACTOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolidifierBlockEntity>> MACHINE_SOLIDIFIER =

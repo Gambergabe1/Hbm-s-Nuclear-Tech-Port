@@ -45,6 +45,8 @@ public final class HbmFluidContainers {
         HbmItems.INFINITE_WATER_TANKS.forEach(tank ->
             event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> tank.get().createFluidHandler(stack), tank));
 
+        event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> HbmItems.FLUID_BARREL_INFINITE.get().createFluidHandler(stack), HbmItems.FLUID_BARREL_INFINITE);
+
         List<Container> containers = List.of(
             Container.of(HbmItems.NUGGET_MERCURY, Items.AIR, HbmFluids.MERCURY, 125),
             Container.of(HbmItems.BOTTLE_MERCURY, Items.GLASS_BOTTLE, HbmFluids.MERCURY, 1_000),

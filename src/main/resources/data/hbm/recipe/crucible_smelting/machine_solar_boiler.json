@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:machine_solar_boiler"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 1584
+    }
+  ]
+}
