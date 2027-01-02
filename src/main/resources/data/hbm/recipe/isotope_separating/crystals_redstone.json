@@ -1,0 +1,28 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "tag": "c:crystals/redstone"
+  },
+  "results": [
+    {
+      "id": "minecraft:redstone",
+      "count": 1
+    },
+    {
+      "id": "minecraft:gravel",
+      "count": 1
+    },
+    {
+      "id": "hbm:bottle_mercury",
+      "count": 1
+    }
+  ],
+  "weights": [
+    64,
+    12,
+    24
+  ],
+  "solution": 900,
+  "consumption": 100,
+  "laser": "radio"
+}

@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:dusts/lead"
+  },
+  "flux": 14000000,
+  "result": {
+    "id": "hbm:powder_pb209",
+    "count": 1
+  }
+}

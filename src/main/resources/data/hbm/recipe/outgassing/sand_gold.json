@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "item": "hbm:sand_gold"
+  },
+  "flux": 3600000,
+  "result": {
+    "id": "hbm:sand_gold198",
+    "count": 1
+  }
+}

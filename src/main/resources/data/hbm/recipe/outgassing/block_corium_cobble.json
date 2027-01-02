@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "item": "hbm:block_corium_cobble"
+  },
+  "flux": 500000,
+  "result": {
+    "id": "hbm:block_corium",
+    "count": 1
+  }
+}

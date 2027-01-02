@@ -1,0 +1,59 @@
+{
+	"keys": [
+		{
+			"name": "results",
+			"role": "output",
+			"type": {
+				"type": "list",
+				"component": "item_stack",
+				"min": 1,
+				"max": 9
+			}
+		},
+		{
+			"name": "ingredient",
+			"role": "input",
+			"type": "ingredient",
+			"default_optional": true
+		},
+		{
+			"name": "fluid",
+			"role": "input",
+			"type": "flat_sized_fluid_ingredient",
+			"default_optional": true
+		},
+		{
+			"name": "laser",
+			"role": "other",
+			"type": "string",
+			"optional": "radio"
+		},
+		{
+			"name": "weights",
+			"role": "other",
+			"type": {
+				"type": "list",
+				"component": "positive_int",
+				"min": 0,
+				"max": 9
+			},
+			"optional": []
+		},
+		{
+			"name": "solution",
+			"role": "other",
+			"type": "positive_int",
+			"optional": 900
+		},
+		{
+			"name": "consumption",
+			"role": "other",
+			"type": "positive_int",
+			"optional": 100
+		}
+	],
+	"unique": [
+		"ingredient",
+		"fluid"
+	]
+}

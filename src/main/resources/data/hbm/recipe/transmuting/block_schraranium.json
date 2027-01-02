@@ -1,0 +1,11 @@
+{
+  "type": "hbm:transmuting",
+  "ingredient": {
+    "tag": "c:storage_blocks/uranium"
+  },
+  "result": {
+    "id": "hbm:block_schraranium",
+    "count": 1
+  },
+  "power": 50000000
+}

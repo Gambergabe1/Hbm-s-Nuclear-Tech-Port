@@ -1,0 +1,28 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "item": "minecraft:sand"
+  },
+  "results": [
+    {
+      "id": "hbm:powder_quartz",
+      "count": 1
+    },
+    {
+      "id": "hbm:niter",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_lithium_tiny",
+      "count": 1
+    }
+  ],
+  "weights": [
+    85,
+    10,
+    5
+  ],
+  "solution": 100,
+  "consumption": 400,
+  "laser": "xray"
+}

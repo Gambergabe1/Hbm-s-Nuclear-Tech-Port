@@ -7,6 +7,7 @@ import com.hbm.menu.AssemblerMenu;
 import com.hbm.menu.BatteryStorageMenu;
 import com.hbm.menu.BlastFurnaceMenu;
 import com.hbm.menu.BoilerMenu;
+import com.hbm.menu.BreederMenu;
 import com.hbm.menu.BurnerPressMenu;
 import com.hbm.menu.CentrifugeMenu;
 import com.hbm.menu.ChemicalPlantMenu;
@@ -17,12 +18,14 @@ import com.hbm.menu.CrateIronMenu;
 import com.hbm.menu.CrateSteelMenu;
 import com.hbm.menu.CrucibleMenu;
 import com.hbm.menu.CrystallizerMenu;
+import com.hbm.menu.CyclotronMenu;
 import com.hbm.menu.DieselGeneratorMenu;
 import com.hbm.menu.ElectricFurnaceMenu;
 import com.hbm.menu.ElectricPressMenu;
 import com.hbm.menu.FluidBarrelMenu;
 import com.hbm.menu.FluidTankMenu;
 import com.hbm.menu.FrackingTowerMenu;
+import com.hbm.menu.FreeElectronLaserMenu;
 import com.hbm.menu.GasCentrifugeMenu;
 import com.hbm.menu.GasFlareMenu;
 import com.hbm.menu.LiquidConverterMenu;
@@ -35,8 +38,12 @@ import com.hbm.menu.RadialEngineMenu;
 import com.hbm.menu.RefineryMenu;
 import com.hbm.menu.SafeMenu;
 import com.hbm.menu.ShredderMenu;
+import com.hbm.menu.SilexMenu;
 import com.hbm.menu.SolderingStationMenu;
+import com.hbm.menu.StorageDrumMenu;
+import com.hbm.menu.TransmutatorMenu;
 import com.hbm.menu.TurbineMenu;
+import com.hbm.menu.WasteDrumMenu;
 import com.hbm.menu.heater.FireboxMenu;
 import com.hbm.menu.heater.HeatExchangerMenu;
 import com.hbm.menu.heater.OilburnerMenu;
@@ -45,6 +52,7 @@ import com.hbm.menu.rbmk.RBMKBoilerMenu;
 import com.hbm.menu.rbmk.RBMKConsoleMenu;
 import com.hbm.menu.rbmk.RBMKControlMenu;
 import com.hbm.menu.rbmk.RBMKFuelRodMenu;
+import com.hbm.menu.rbmk.RBMKOutgasserMenu;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.flag.FeatureFlags;
@@ -94,6 +102,22 @@ public final class HbmMenuTypes {
         MENU_TYPES.register("machine_centrifuge", () -> new MenuType<>(CentrifugeMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<GasCentrifugeMenu>> MACHINE_GASCENT =
         MENU_TYPES.register("machine_gascent", () -> new MenuType<>(GasCentrifugeMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<CyclotronMenu>> MACHINE_CYCLOTRON =
+        MENU_TYPES.register("machine_cyclotron", () -> new MenuType<>(CyclotronMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<TransmutatorMenu>> MACHINE_TRANSMUTATOR =
+        MENU_TYPES.register("machine_schrabidium_transmutator", () -> new MenuType<>(TransmutatorMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<BreederMenu>> MACHINE_REACTOR =
+        MENU_TYPES.register("machine_reactor", () -> new MenuType<>(BreederMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<WasteDrumMenu>> MACHINE_WASTE_DRUM =
+        MENU_TYPES.register("machine_waste_drum", () -> new MenuType<>(WasteDrumMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<StorageDrumMenu>> MACHINE_STORAGE_DRUM =
+        MENU_TYPES.register("machine_storage_drum", () -> new MenuType<>(StorageDrumMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<SilexMenu>> MACHINE_SILEX =
+        MENU_TYPES.register("machine_silex", () -> new MenuType<>(SilexMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<FreeElectronLaserMenu>> MACHINE_FEL =
+        MENU_TYPES.register("machine_fel", () -> new MenuType<>(FreeElectronLaserMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<RBMKOutgasserMenu>> RBMK_OUTGASSER =
+        MENU_TYPES.register("rbmk_outgasser", () -> new MenuType<>(RBMKOutgasserMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<CrystallizerMenu>> MACHINE_CRYSTALLIZER =
         MENU_TYPES.register("machine_crystallizer", () -> new MenuType<>(CrystallizerMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<TurbineMenu>> MACHINE_TURBINE =

@@ -1,0 +1,26 @@
+{
+  "type": "hbm:cyclotron",
+  "ingredient": {
+    "type": "neoforge:components",
+    "items": "hbm:cell",
+    "components": {
+      "hbm:fluid": {
+        "id": "hbm:amat",
+        "amount": 1000
+      }
+    }
+  },
+  "box": {
+    "item": "hbm:part_plutonium"
+  },
+  "result": {
+    "id": "hbm:cell",
+    "count": 1,
+    "components": {
+      "hbm:fluid": {
+        "id": "hbm:aschrab",
+        "amount": 1000
+      }
+    }
+  }
+}

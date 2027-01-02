@@ -7,7 +7,7 @@ KubeJS is optional. HBM has no compile-time dependency on it and runs without it
 Checked on a dedicated server with KubeJS 2101.7.2-build.382:
 
 - KubeJS loads alongside HBM.
-- Scripts can add recipes to all 29 HBM recipe types, and the recipes are present
+- Scripts can add recipes to all 36 HBM recipe types, and the recipes are present
   in the recipe manager afterwards:
 
   ```js
@@ -145,6 +145,32 @@ Which fluids fit a canister, gas tank or cell is set by the fluid tags
 
 Blast furnace fuels are the NeoForge data map `hbm:blast_furnace_fuels` (item to
 burn time in ticks), so a data pack can change them.
+
+## Isotope machines
+
+- `cyclotron`: result, target item, particle box. `.antimatter(mB)` defaults to 0.
+- `transmuting`: result, ingredient. `.power(energy)` defaults to 5,000,000.
+- `breeding`: result, ingredient. `.heat(level)` defaults to 1; fuel of that heat
+  takes 1,000 ticks and hotter fuel is faster.
+- `waste_cooling`: result, ingredient. `.duration(ticks)` defaults to 72000, the
+  average with water on one side.
+- `waste_decaying`: result, ingredient. `.duration(ticks)` defaults to 18000, and
+  `.liquid(mB)` and `.gas(mB)` to 0.
+- `isotope_separating`: 1 to 9 results, of which one is picked each time, and an
+  ingredient, or `.fluid(...)` in its place. `.weights([...])` sets the odds,
+  `.solution(mB)` (900) is what one input makes, `.consumption(mB)` (100) what one
+  result takes, and `.laser('radio' | 'micro' | 'ir' | 'visible' | 'uv' | 'xray' | 'gamma' | 'drx')`
+  the weakest laser that does it.
+- `outgassing`: result and ingredient, or only the ingredient together with
+  `.fluidResult(...)`. `.flux(amount)` defaults to 1000.
+
+```js
+event.recipes.hbm.isotope_separating(['minecraft:diamond', '3x minecraft:dirt'], 'minecraft:netherrack').laser('ir').weights([1, 9])
+event.recipes.hbm.outgassing('minecraft:brick').flux(300).fluidResult(Fluid.of('hbm:tritium', 50))
+```
+
+Breeding reactor fuels are the data map `hbm:breeder_fuels` (item to `heat` and
+how many `operations` it lasts).
 
 ## Radiation, bombs and kits
 

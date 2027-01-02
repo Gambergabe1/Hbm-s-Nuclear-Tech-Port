@@ -1,0 +1,58 @@
+{
+	"keys": [
+		{
+			"name": "result",
+			"role": "output",
+			"type": "item_stack",
+			"default_optional": true
+		},
+		{
+			"name": "ingredient",
+			"role": "input",
+			"type": "ingredient"
+		},
+		{
+			"name": "flux",
+			"role": "other",
+			"type": "positive_int",
+			"optional": 1000
+		},
+		{
+			"name": "fluid_result",
+			"role": "output",
+			"type": "fluid_stack",
+			"default_optional": true
+		}
+	],
+	"constructors": [
+		{
+			"keys": [
+				"ingredient"
+			]
+		},
+		{
+			"keys": [
+				"result",
+				"ingredient"
+			]
+		},
+		{
+			"keys": [
+				"result",
+				"ingredient",
+				"flux"
+			]
+		},
+		{
+			"keys": [
+				"result",
+				"ingredient",
+				"flux",
+				"fluid_result"
+			]
+		}
+	],
+	"unique": [
+		"ingredient"
+	]
+}

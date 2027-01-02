@@ -1,0 +1,47 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "type": "neoforge:components",
+    "items": "hbm:rbmk_pellet_hes",
+    "components": {
+      "hbm:rbmk_pellet_grade": 6
+    }
+  },
+  "results": [
+    {
+      "id": "hbm:nugget_hes",
+      "count": 1
+    },
+    {
+      "id": "hbm:nuclear_waste_long_tiny_neptunium",
+      "count": 1
+    },
+    {
+      "id": "hbm:nuclear_waste_short_tiny_neptunium",
+      "count": 1
+    },
+    {
+      "id": "hbm:nuclear_waste_long_tiny_schrabidium",
+      "count": 1
+    },
+    {
+      "id": "hbm:nuclear_waste_short_tiny_schrabidium",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_coal_tiny",
+      "count": 1
+    }
+  ],
+  "weights": [
+    70,
+    3,
+    4,
+    7,
+    10,
+    6
+  ],
+  "solution": 600,
+  "consumption": 100,
+  "laser": "uv"
+}

@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:storage_blocks/plutonium238"
+  },
+  "flux": 1500000,
+  "result": {
+    "id": "hbm:block_pu239",
+    "count": 1
+  }
+}

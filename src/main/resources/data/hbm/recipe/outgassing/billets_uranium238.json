@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:billets/uranium238"
+  },
+  "flux": 95000,
+  "result": {
+    "id": "hbm:billet_pu239",
+    "count": 1
+  }
+}

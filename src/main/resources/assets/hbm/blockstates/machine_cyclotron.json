@@ -1,5 +1,7 @@
 {
-	"variants": {
-		"": { "model": "hbm:block/machine_cyclotron" }
-	}
+  "variants": {
+    "": {
+      "model": "hbm:block/machine_cyclotron"
+    }
+  }
 }

@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:ingots/niobium"
+  },
+  "flux": 1800000,
+  "result": {
+    "id": "hbm:ingot_technetium",
+    "count": 1
+  }
+}

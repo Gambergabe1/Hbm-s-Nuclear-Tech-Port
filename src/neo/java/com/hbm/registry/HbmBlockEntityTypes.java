@@ -6,6 +6,7 @@ import com.hbm.blockentity.AssemblerBlockEntity;
 import com.hbm.blockentity.BatteryStorageBlockEntity;
 import com.hbm.blockentity.BlastFurnaceBlockEntity;
 import com.hbm.blockentity.BoilerBlockEntity;
+import com.hbm.blockentity.BreederBlockEntity;
 import com.hbm.blockentity.BurnerPressBlockEntity;
 import com.hbm.blockentity.CatalyticCrackerBlockEntity;
 import com.hbm.blockentity.CatalyticReformerBlockEntity;
@@ -16,6 +17,7 @@ import com.hbm.blockentity.CombustionGeneratorBlockEntity;
 import com.hbm.blockentity.CondenserBlockEntity;
 import com.hbm.blockentity.CoolingTowerBlockEntity;
 import com.hbm.blockentity.CrystallizerBlockEntity;
+import com.hbm.blockentity.CyclotronBlockEntity;
 import com.hbm.blockentity.DeshCrateBlockEntity;
 import com.hbm.blockentity.DieselGeneratorBlockEntity;
 import com.hbm.blockentity.ElectricBoilerBlockEntity;
@@ -28,6 +30,7 @@ import com.hbm.blockentity.FluidTankBlockEntity;
 import com.hbm.blockentity.FrackingTowerBlockEntity;
 import com.hbm.blockentity.FractionSpacerBlockEntity;
 import com.hbm.blockentity.FractionTowerBlockEntity;
+import com.hbm.blockentity.FreeElectronLaserBlockEntity;
 import com.hbm.blockentity.GasCentrifugeBlockEntity;
 import com.hbm.blockentity.GasFlareBlockEntity;
 import com.hbm.blockentity.GeothermalGeneratorBlockEntity;
@@ -51,12 +54,16 @@ import com.hbm.blockentity.RadialEngineBlockEntity;
 import com.hbm.blockentity.RefineryBlockEntity;
 import com.hbm.blockentity.SafeBlockEntity;
 import com.hbm.blockentity.ShredderBlockEntity;
+import com.hbm.blockentity.SilexBlockEntity;
 import com.hbm.blockentity.SolderingStationBlockEntity;
 import com.hbm.blockentity.SolidifierBlockEntity;
 import com.hbm.blockentity.SteelCrateBlockEntity;
+import com.hbm.blockentity.StorageDrumBlockEntity;
 import com.hbm.blockentity.TransformerChargerBlockEntity;
+import com.hbm.blockentity.TransmutatorBlockEntity;
 import com.hbm.blockentity.TurbineBlockEntity;
 import com.hbm.blockentity.VacuumDistilleryBlockEntity;
+import com.hbm.blockentity.WasteDrumBlockEntity;
 import com.hbm.blockentity.foundry.CrucibleBlockEntity;
 import com.hbm.blockentity.foundry.FoundryChannelBlockEntity;
 import com.hbm.blockentity.foundry.FoundryMoldBlockEntity;
@@ -194,6 +201,20 @@ public final class HbmBlockEntityTypes {
             "machine_gascent",
             () -> BlockEntityType.Builder.of(GasCentrifugeBlockEntity::new, HbmBlocks.MACHINE_GASCENT.get()).build(null)
         );
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CyclotronBlockEntity>> MACHINE_CYCLOTRON =
+        BLOCK_ENTITY_TYPES.register("machine_cyclotron", () -> BlockEntityType.Builder.of(CyclotronBlockEntity::new, HbmBlocks.MACHINE_CYCLOTRON.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TransmutatorBlockEntity>> MACHINE_TRANSMUTATOR =
+        BLOCK_ENTITY_TYPES.register("machine_schrabidium_transmutator", () -> BlockEntityType.Builder.of(TransmutatorBlockEntity::new, HbmBlocks.MACHINE_TRANSMUTATOR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BreederBlockEntity>> MACHINE_REACTOR =
+        BLOCK_ENTITY_TYPES.register("machine_reactor", () -> BlockEntityType.Builder.of(BreederBlockEntity::new, HbmBlocks.MACHINE_REACTOR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WasteDrumBlockEntity>> MACHINE_WASTE_DRUM =
+        BLOCK_ENTITY_TYPES.register("machine_waste_drum", () -> BlockEntityType.Builder.of(WasteDrumBlockEntity::new, HbmBlocks.MACHINE_WASTE_DRUM.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StorageDrumBlockEntity>> MACHINE_STORAGE_DRUM =
+        BLOCK_ENTITY_TYPES.register("machine_storage_drum", () -> BlockEntityType.Builder.of(StorageDrumBlockEntity::new, HbmBlocks.MACHINE_STORAGE_DRUM.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SilexBlockEntity>> MACHINE_SILEX =
+        BLOCK_ENTITY_TYPES.register("machine_silex", () -> BlockEntityType.Builder.of(SilexBlockEntity::new, HbmBlocks.MACHINE_SILEX.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FreeElectronLaserBlockEntity>> MACHINE_FEL =
+        BLOCK_ENTITY_TYPES.register("machine_fel", () -> BlockEntityType.Builder.of(FreeElectronLaserBlockEntity::new, HbmBlocks.MACHINE_FEL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrystallizerBlockEntity>> MACHINE_CRYSTALLIZER =
         BLOCK_ENTITY_TYPES.register("machine_crystallizer", () -> BlockEntityType.Builder.of(CrystallizerBlockEntity::new, HbmBlocks.MACHINE_CRYSTALLIZER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HeatBoilerBlockEntity>> HEAT_BOILER =

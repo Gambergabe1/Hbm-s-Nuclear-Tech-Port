@@ -1,0 +1,43 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "item": "hbm:nuclear_waste_long_schrabidium"
+  },
+  "results": [
+    {
+      "id": "hbm:nugget_solinium",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_euphemium",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_gh336",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_tantalium",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_neodymium_tiny",
+      "count": 1
+    },
+    {
+      "id": "hbm:nuclear_waste_tiny",
+      "count": 1
+    }
+  ],
+  "weights": [
+    25,
+    18,
+    16,
+    8,
+    8,
+    25
+  ],
+  "solution": 900,
+  "consumption": 100,
+  "laser": "uv"
+}

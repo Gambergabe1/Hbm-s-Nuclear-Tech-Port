@@ -6,6 +6,7 @@ import com.hbm.blockentity.rbmk.RBMKBoilerBlockEntity;
 import com.hbm.blockentity.rbmk.RBMKColumnType;
 import com.hbm.blockentity.rbmk.RBMKControlRodBlockEntity;
 import com.hbm.blockentity.rbmk.RBMKFuelRodBlockEntity;
+import com.hbm.blockentity.rbmk.RBMKOutgasserBlockEntity;
 import com.hbm.blockentity.rbmk.RBMKPassiveBlockEntity;
 import com.hbm.registry.HbmRBMKItems;
 import com.mojang.serialization.Codec;
@@ -237,6 +238,7 @@ public class RBMKColumnBlock extends BaseEntityBlock implements Toolable {
             case FUEL -> new RBMKFuelRodBlockEntity(pos, state);
             case CONTROL -> new RBMKControlRodBlockEntity(pos, state);
             case BOILER -> new RBMKBoilerBlockEntity(pos, state);
+            case OUTGASSER -> new RBMKOutgasserBlockEntity(pos, state);
             case BLANK, MODERATOR, ABSORBER, REFLECTOR -> new RBMKPassiveBlockEntity(pos, state);
         };
     }

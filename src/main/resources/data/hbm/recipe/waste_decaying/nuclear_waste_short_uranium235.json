@@ -1,0 +1,12 @@
+{
+  "type": "hbm:waste_decaying",
+  "ingredient": {
+    "item": "hbm:nuclear_waste_short_uranium235"
+  },
+  "result": {
+    "id": "hbm:nuclear_waste_short_depleted_uranium235",
+    "count": 1
+  },
+  "duration": 18000,
+  "gas": 100
+}

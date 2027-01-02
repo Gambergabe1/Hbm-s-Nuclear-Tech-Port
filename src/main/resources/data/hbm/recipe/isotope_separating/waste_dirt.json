@@ -1,0 +1,38 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "item": "hbm:waste_dirt"
+  },
+  "results": [
+    {
+      "id": "minecraft:dirt",
+      "count": 1
+    },
+    {
+      "id": "minecraft:gravel",
+      "count": 1
+    },
+    {
+      "id": "hbm:nuclear_waste_tiny",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_lead",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_ra226",
+      "count": 1
+    }
+  ],
+  "weights": [
+    111,
+    50,
+    35,
+    3,
+    1
+  ],
+  "solution": 100,
+  "consumption": 640,
+  "laser": "uv"
+}

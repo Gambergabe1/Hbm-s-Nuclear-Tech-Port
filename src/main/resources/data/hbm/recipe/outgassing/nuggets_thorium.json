@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:nuggets/thorium"
+  },
+  "flux": 9000,
+  "result": {
+    "id": "hbm:nugget_thorium_fuel",
+    "count": 1
+  }
+}

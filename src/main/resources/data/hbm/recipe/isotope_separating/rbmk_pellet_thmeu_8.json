@@ -1,0 +1,37 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "type": "neoforge:components",
+    "items": "hbm:rbmk_pellet_thmeu",
+    "components": {
+      "hbm:rbmk_pellet_grade": 8
+    }
+  },
+  "results": [
+    {
+      "id": "hbm:powder_xe135_tiny",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_thorium_fuel",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_u233",
+      "count": 1
+    },
+    {
+      "id": "hbm:nuclear_waste_long_tiny_thorium",
+      "count": 1
+    }
+  ],
+  "weights": [
+    1,
+    23,
+    18,
+    58
+  ],
+  "solution": 600,
+  "consumption": 100,
+  "laser": "ir"
+}

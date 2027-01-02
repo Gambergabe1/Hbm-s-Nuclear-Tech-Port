@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "item": "minecraft:stone"
+  },
+  "flux": 2000,
+  "result": {
+    "id": "hbm:sellafield_slaked",
+    "count": 1
+  }
+}

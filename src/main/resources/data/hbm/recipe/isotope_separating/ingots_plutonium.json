@@ -1,0 +1,33 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": [
+    {
+      "tag": "c:ingots/plutonium"
+    },
+    {
+      "tag": "c:dusts/plutonium"
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:nugget_pu238",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_pu239",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_pu240",
+      "count": 1
+    }
+  ],
+  "weights": [
+    3,
+    4,
+    2
+  ],
+  "solution": 900,
+  "consumption": 100,
+  "laser": "visible"
+}

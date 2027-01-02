@@ -1,0 +1,42 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "type": "neoforge:components",
+    "items": "hbm:rbmk_pellet_unobtainium",
+    "components": {
+      "hbm:rbmk_pellet_grade": 9
+    }
+  },
+  "results": [
+    {
+      "id": "hbm:nugget_unobtainium_greater",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_unobtainium_lesser",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_radspice",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_gh336",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_xe135_tiny",
+      "count": 1
+    }
+  ],
+  "weights": [
+    15,
+    48,
+    18,
+    16,
+    3
+  ],
+  "solution": 600,
+  "consumption": 100,
+  "laser": "xray"
+}

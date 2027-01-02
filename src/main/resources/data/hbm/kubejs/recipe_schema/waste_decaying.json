@@ -1,0 +1,35 @@
+{
+	"keys": [
+		{
+			"name": "result",
+			"role": "output",
+			"type": "item_stack"
+		},
+		{
+			"name": "ingredient",
+			"role": "input",
+			"type": "ingredient"
+		},
+		{
+			"name": "duration",
+			"role": "other",
+			"type": "ticks",
+			"optional": 18000
+		},
+		{
+			"name": "liquid",
+			"role": "other",
+			"type": "non_negative_int",
+			"optional": 0
+		},
+		{
+			"name": "gas",
+			"role": "other",
+			"type": "non_negative_int",
+			"optional": 0
+		}
+	],
+	"unique": [
+		"ingredient"
+	]
+}

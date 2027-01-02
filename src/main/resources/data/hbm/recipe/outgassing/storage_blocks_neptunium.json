@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:storage_blocks/neptunium"
+  },
+  "flux": 1700000,
+  "result": {
+    "id": "hbm:block_pu238",
+    "count": 1
+  }
+}

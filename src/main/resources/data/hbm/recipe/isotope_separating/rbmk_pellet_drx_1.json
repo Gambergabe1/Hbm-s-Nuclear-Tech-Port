@@ -1,0 +1,19 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "type": "neoforge:components",
+    "items": "hbm:rbmk_pellet_drx",
+    "components": {
+      "hbm:rbmk_pellet_grade": 1
+    }
+  },
+  "results": [
+    {
+      "id": "hbm:undefined",
+      "count": 1
+    }
+  ],
+  "solution": 600,
+  "consumption": 100,
+  "laser": "gamma"
+}

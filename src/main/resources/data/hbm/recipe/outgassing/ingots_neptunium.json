@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:ingots/neptunium"
+  },
+  "flux": 170000,
+  "result": {
+    "id": "hbm:ingot_pu238",
+    "count": 1
+  }
+}

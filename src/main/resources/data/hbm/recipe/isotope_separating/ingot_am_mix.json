@@ -1,0 +1,23 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "item": "hbm:ingot_am_mix"
+  },
+  "results": [
+    {
+      "id": "hbm:nugget_am241",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_am242",
+      "count": 1
+    }
+  ],
+  "weights": [
+    3,
+    6
+  ],
+  "solution": 900,
+  "consumption": 100,
+  "laser": "xray"
+}

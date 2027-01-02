@@ -1,0 +1,28 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "tag": "c:crystals/red_phosphorus"
+  },
+  "results": [
+    {
+      "id": "hbm:powder_fire",
+      "count": 1
+    },
+    {
+      "id": "minecraft:gravel",
+      "count": 1
+    },
+    {
+      "id": "hbm:ingot_phosphorus",
+      "count": 1
+    }
+  ],
+  "weights": [
+    66,
+    27,
+    7
+  ],
+  "solution": 900,
+  "consumption": 100,
+  "laser": "visible"
+}

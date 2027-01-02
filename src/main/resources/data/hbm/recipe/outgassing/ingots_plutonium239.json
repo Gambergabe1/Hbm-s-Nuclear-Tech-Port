@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:ingots/plutonium239"
+  },
+  "flux": 210000,
+  "result": {
+    "id": "hbm:ingot_pu240",
+    "count": 1
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "tag": "c:crystals/plutonium"
+  },
+  "results": [
+    {
+      "id": "hbm:powder_plutonium",
+      "count": 1
+    },
+    {
+      "id": "minecraft:gravel",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_polonium",
+      "count": 1
+    }
+  ],
+  "weights": [
+    67,
+    22,
+    11
+  ],
+  "solution": 900,
+  "consumption": 100,
+  "laser": "uv"
+}

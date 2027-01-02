@@ -1,0 +1,42 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "type": "neoforge:components",
+    "items": "hbm:rbmk_pellet_men",
+    "components": {
+      "hbm:rbmk_pellet_grade": 7
+    }
+  },
+  "results": [
+    {
+      "id": "hbm:powder_xe135_tiny",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_neptunium_fuel",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_pu_mix",
+      "count": 1
+    },
+    {
+      "id": "hbm:nuclear_waste_long_tiny_neptunium",
+      "count": 1
+    },
+    {
+      "id": "hbm:nuclear_waste_short_tiny_neptunium",
+      "count": 1
+    }
+  ],
+  "weights": [
+    1,
+    55,
+    10,
+    14,
+    20
+  ],
+  "solution": 600,
+  "consumption": 100,
+  "laser": "uv"
+}

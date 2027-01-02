@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:billets/plutonium241"
+  },
+  "flux": 3000000,
+  "result": {
+    "id": "hbm:billet_am241",
+    "count": 1
+  }
+}

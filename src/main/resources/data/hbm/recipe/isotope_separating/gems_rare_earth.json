@@ -1,0 +1,53 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "tag": "c:gems/rare_earth"
+  },
+  "results": [
+    {
+      "id": "hbm:powder_boron_tiny",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_cobalt_tiny",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_neodymium_tiny",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_niobium_tiny",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_cerium_tiny",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_lanthanium_tiny",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_actinium_tiny",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_lithium_tiny",
+      "count": 1
+    }
+  ],
+  "weights": [
+    15,
+    15,
+    5,
+    5,
+    4,
+    2,
+    2,
+    2
+  ],
+  "solution": 600,
+  "consumption": 100,
+  "laser": "xray"
+}

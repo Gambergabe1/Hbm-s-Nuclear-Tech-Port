@@ -1,0 +1,11 @@
+{
+  "type": "hbm:breeding",
+  "ingredient": {
+    "item": "hbm:rod_schrabidium"
+  },
+  "result": {
+    "id": "hbm:rod_solinium",
+    "count": 1
+  },
+  "heat": 3
+}

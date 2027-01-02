@@ -1,0 +1,47 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "type": "neoforge:components",
+    "items": "hbm:rbmk_pellet_ra226be",
+    "components": {
+      "hbm:rbmk_pellet_grade": 7
+    }
+  },
+  "results": [
+    {
+      "id": "hbm:powder_xe135_tiny",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_ra226",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_beryllium",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_lead",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_polonium",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_coal_tiny",
+      "count": 1
+    }
+  ],
+  "weights": [
+    3,
+    24,
+    23,
+    13,
+    12,
+    25
+  ],
+  "solution": 600,
+  "consumption": 100,
+  "laser": "micro"
+}

@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:nuggets/schrabidium"
+  },
+  "flux": 69000,
+  "result": {
+    "id": "hbm:nugget_solinium",
+    "count": 1
+  }
+}

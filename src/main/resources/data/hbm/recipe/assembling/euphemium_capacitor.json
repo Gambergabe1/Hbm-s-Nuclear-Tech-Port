@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/niobium",
+      "count": 4
+    },
+    {
+      "item": "hbm:redcoil_capacitor",
+      "count": 1
+    },
+    {
+      "item": "hbm:ingot_euphemium",
+      "count": 4
+    },
+    {
+      "item": "hbm:circuit_capacitor_board",
+      "count": 8
+    },
+    {
+      "item": "hbm:powder_nitan_mix",
+      "count": 18
+    }
+  ],
+  "result": {
+    "id": "hbm:euphemium_capacitor",
+    "count": 1
+  },
+  "duration": 600
+}

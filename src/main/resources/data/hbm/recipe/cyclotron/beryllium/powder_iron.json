@@ -1,0 +1,14 @@
+{
+  "type": "hbm:cyclotron",
+  "ingredient": {
+    "tag": "c:dusts/titanium"
+  },
+  "box": {
+    "item": "hbm:part_beryllium"
+  },
+  "result": {
+    "id": "hbm:powder_iron",
+    "count": 1
+  },
+  "antimatter": 25
+}

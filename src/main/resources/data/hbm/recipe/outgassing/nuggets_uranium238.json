@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:nuggets/uranium238"
+  },
+  "flux": 19000,
+  "result": {
+    "id": "hbm:nugget_pu239",
+    "count": 1
+  }
+}

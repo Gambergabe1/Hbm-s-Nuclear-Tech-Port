@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "item": "hbm:scrap"
+  },
+  "flux": 300000,
+  "result": {
+    "id": "hbm:falloutitem",
+    "count": 1
+  }
+}

@@ -149,6 +149,7 @@ public final class RBMKConsoleScreen extends AbstractContainerScreen<RBMKConsole
                 int steamType = column.getInt("steam_type");
                 blit(guiGraphics, x + 4, y + 1 + 2 * steamType, 44, 183 + 2 * steamType, 2, 2);
             }
+            case OUTGASSER -> gauge(guiGraphics, x + 6, y + CELL - 1, 46, 191, 3, 8, column.getInt("gas") / (double) column.getInt("max_gas"));
             default -> {
             }
         }
@@ -280,6 +281,19 @@ public final class RBMKConsoleScreen extends AbstractContainerScreen<RBMKConsole
                     line(lines, ChatFormatting.YELLOW, "rbmk.control." + GROUPS[color]);
                 }
                 line(lines, ChatFormatting.YELLOW, "rbmk.control.level", (int) (column.getDouble("level") * 100.0D) + "%");
+            }
+            case OUTGASSER -> {
+                double flux = column.getDouble("used_flux");
+                double progress = column.getDouble("progress");
+                double required = column.getDouble("max_progress");
+                line(lines, ChatFormatting.GREEN, "rbmk.outgasser.flux", round(flux, 100));
+                line(lines, ChatFormatting.YELLOW, "rbmk.outgasser.gas", column.getInt("gas"), column.getInt("max_gas"));
+                if (required > 0.0D) {
+                    line(lines, ChatFormatting.AQUA, "rbmk.outgasser.progress", round(progress, 10), required, round(progress / required * 100.0D, 10));
+                    if (flux > 0.0D) {
+                        line(lines, ChatFormatting.GREEN, "rbmk.outgasser.eta", round((required - progress) / flux / 20.0D, 10) + "s");
+                    }
+                }
             }
             default -> {
             }

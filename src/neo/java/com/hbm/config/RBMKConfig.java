@@ -14,6 +14,7 @@ public final class RBMKConfig {
     private static final ModConfigSpec.DoubleValue CONTROL_SPEED;
     private static final ModConfigSpec.DoubleValue REACTIVITY;
     private static final ModConfigSpec.DoubleValue SURGE;
+    private static final ModConfigSpec.DoubleValue OUTGASSER;
     private static final ModConfigSpec.IntValue FLUX_RANGE;
 
     static {
@@ -37,6 +38,8 @@ public final class RBMKConfig {
             .defineInRange("control_surge_modifier", 1.0D, 0.0D, 1_000.0D);
         FLUX_RANGE = builder.comment("How many columns flux travels from a fuel rod.")
             .defineInRange("flux_range", 5, 1, 100);
+        OUTGASSER = builder.comment("Multiplier for the flux that irradiation channels absorb.")
+            .defineInRange("outgasser_modifier", 1.0D, 0.0D, 1_000.0D);
         builder.pop();
         SPEC = builder.build();
     }
@@ -74,6 +77,10 @@ public final class RBMKConfig {
 
     public static double surgeModifier() {
         return SURGE.get();
+    }
+
+    public static double outgasserModifier() {
+        return OUTGASSER.get();
     }
 
     public static int fluxRange() {

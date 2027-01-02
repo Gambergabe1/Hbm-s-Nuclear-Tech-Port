@@ -1,0 +1,11 @@
+{
+  "type": "hbm:waste_decaying",
+  "ingredient": {
+    "item": "hbm:nuclear_waste_long_tiny_thorium"
+  },
+  "result": {
+    "id": "hbm:nuclear_waste_long_depleted_tiny_thorium",
+    "count": 1
+  },
+  "duration": 21600
+}

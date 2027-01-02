@@ -1,0 +1,11 @@
+{
+  "type": "hbm:transmuting",
+  "ingredient": {
+    "tag": "c:ingots/uranium"
+  },
+  "result": {
+    "id": "hbm:ingot_schraranium",
+    "count": 1
+  },
+  "power": 5000000
+}

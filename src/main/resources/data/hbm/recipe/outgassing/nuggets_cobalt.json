@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:nuggets/cobalt"
+  },
+  "flux": 5000,
+  "result": {
+    "id": "hbm:nugget_co60",
+    "count": 1
+  }
+}

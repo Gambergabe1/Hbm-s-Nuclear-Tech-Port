@@ -1,0 +1,28 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "tag": "c:ingots/schraranium"
+  },
+  "results": [
+    {
+      "id": "hbm:nugget_schrabidium",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_uranium",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_plutonium",
+      "count": 1
+    }
+  ],
+  "weights": [
+    4,
+    3,
+    2
+  ],
+  "solution": 900,
+  "consumption": 100,
+  "laser": "uv"
+}

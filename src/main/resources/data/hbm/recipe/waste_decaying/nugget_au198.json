@@ -1,0 +1,13 @@
+{
+  "type": "hbm:waste_decaying",
+  "ingredient": {
+    "item": "hbm:nugget_au198"
+  },
+  "result": {
+    "id": "hbm:nugget_mercury",
+    "count": 1
+  },
+  "duration": 18,
+  "liquid": 50,
+  "gas": 50
+}

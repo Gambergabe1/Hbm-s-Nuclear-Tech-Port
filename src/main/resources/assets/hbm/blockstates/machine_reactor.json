@@ -1,5 +1,7 @@
 {
-	"variants": {
-		"": { "model": "hbm:block/machine_reactor" }
-	}
+  "variants": {
+    "": {
+      "model": "hbm:block/machine_reactor"
+    }
+  }
 }

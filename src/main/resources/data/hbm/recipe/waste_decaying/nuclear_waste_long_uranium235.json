@@ -1,0 +1,11 @@
+{
+  "type": "hbm:waste_decaying",
+  "ingredient": {
+    "item": "hbm:nuclear_waste_long_uranium235"
+  },
+  "result": {
+    "id": "hbm:nuclear_waste_long_depleted_uranium235",
+    "count": 1
+  },
+  "duration": 216000
+}

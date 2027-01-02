@@ -1,0 +1,14 @@
+{
+  "type": "hbm:cyclotron",
+  "ingredient": {
+    "tag": "c:dusts/boron"
+  },
+  "box": {
+    "item": "hbm:part_lithium"
+  },
+  "result": {
+    "id": "hbm:powder_coal",
+    "count": 1
+  },
+  "antimatter": 50
+}

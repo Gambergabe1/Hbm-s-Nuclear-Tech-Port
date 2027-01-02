@@ -1,0 +1,28 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "tag": "c:crystals/beryllium"
+  },
+  "results": [
+    {
+      "id": "hbm:powder_beryllium",
+      "count": 1
+    },
+    {
+      "id": "minecraft:gravel",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_emerald",
+      "count": 1
+    }
+  ],
+  "weights": [
+    64,
+    24,
+    12
+  ],
+  "solution": 900,
+  "consumption": 100,
+  "laser": "visible"
+}

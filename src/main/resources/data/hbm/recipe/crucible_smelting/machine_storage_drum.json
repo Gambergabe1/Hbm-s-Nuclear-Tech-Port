@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:machine_storage_drum"
+  },
+  "results": [
+    {
+      "material": "hbm:iron",
+      "amount": 432
+    },
+    {
+      "material": "hbm:advanced_alloy",
+      "amount": 432
+    },
+    {
+      "material": "hbm:saturnite",
+      "amount": 432
+    }
+  ]
+}

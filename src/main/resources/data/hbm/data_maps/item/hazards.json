@@ -650,6 +650,178 @@
     "hbm:nuclear_waste": {
       "radiation": 1350.0
     },
+    "hbm:nuclear_waste_long_depleted_neptunium": {
+      "radiation": 5.0
+    },
+    "hbm:nuclear_waste_long_depleted_schrabidium": {
+      "radiation": 5.0
+    },
+    "hbm:nuclear_waste_long_depleted_thorium": {
+      "radiation": 5.0
+    },
+    "hbm:nuclear_waste_long_depleted_tiny_neptunium": {
+      "radiation": 0.5
+    },
+    "hbm:nuclear_waste_long_depleted_tiny_schrabidium": {
+      "radiation": 0.5
+    },
+    "hbm:nuclear_waste_long_depleted_tiny_thorium": {
+      "radiation": 0.5
+    },
+    "hbm:nuclear_waste_long_depleted_tiny_uranium233": {
+      "radiation": 0.5
+    },
+    "hbm:nuclear_waste_long_depleted_tiny_uranium235": {
+      "radiation": 0.5
+    },
+    "hbm:nuclear_waste_long_depleted_uranium233": {
+      "radiation": 5.0
+    },
+    "hbm:nuclear_waste_long_depleted_uranium235": {
+      "radiation": 5.0
+    },
+    "hbm:nuclear_waste_long_neptunium": {
+      "radiation": 50.0
+    },
+    "hbm:nuclear_waste_long_schrabidium": {
+      "radiation": 50.0
+    },
+    "hbm:nuclear_waste_long_thorium": {
+      "radiation": 50.0
+    },
+    "hbm:nuclear_waste_long_tiny_neptunium": {
+      "radiation": 5.0
+    },
+    "hbm:nuclear_waste_long_tiny_schrabidium": {
+      "radiation": 5.0
+    },
+    "hbm:nuclear_waste_long_tiny_thorium": {
+      "radiation": 5.0
+    },
+    "hbm:nuclear_waste_long_tiny_uranium233": {
+      "radiation": 5.0
+    },
+    "hbm:nuclear_waste_long_tiny_uranium235": {
+      "radiation": 5.0
+    },
+    "hbm:nuclear_waste_long_uranium233": {
+      "radiation": 50.0
+    },
+    "hbm:nuclear_waste_long_uranium235": {
+      "radiation": 50.0
+    },
+    "hbm:nuclear_waste_short_americium242": {
+      "radiation": 300.0,
+      "heat": 5.0
+    },
+    "hbm:nuclear_waste_short_depleted_americium242": {
+      "radiation": 30.0
+    },
+    "hbm:nuclear_waste_short_depleted_neptunium": {
+      "radiation": 30.0
+    },
+    "hbm:nuclear_waste_short_depleted_plutonium239": {
+      "radiation": 30.0
+    },
+    "hbm:nuclear_waste_short_depleted_plutonium240": {
+      "radiation": 30.0
+    },
+    "hbm:nuclear_waste_short_depleted_plutonium241": {
+      "radiation": 30.0
+    },
+    "hbm:nuclear_waste_short_depleted_schrabidium": {
+      "radiation": 30.0
+    },
+    "hbm:nuclear_waste_short_depleted_tiny_americium242": {
+      "radiation": 3.0
+    },
+    "hbm:nuclear_waste_short_depleted_tiny_neptunium": {
+      "radiation": 3.0
+    },
+    "hbm:nuclear_waste_short_depleted_tiny_plutonium239": {
+      "radiation": 3.0
+    },
+    "hbm:nuclear_waste_short_depleted_tiny_plutonium240": {
+      "radiation": 3.0
+    },
+    "hbm:nuclear_waste_short_depleted_tiny_plutonium241": {
+      "radiation": 3.0
+    },
+    "hbm:nuclear_waste_short_depleted_tiny_schrabidium": {
+      "radiation": 3.0
+    },
+    "hbm:nuclear_waste_short_depleted_tiny_uranium233": {
+      "radiation": 3.0
+    },
+    "hbm:nuclear_waste_short_depleted_tiny_uranium235": {
+      "radiation": 3.0
+    },
+    "hbm:nuclear_waste_short_depleted_uranium233": {
+      "radiation": 30.0
+    },
+    "hbm:nuclear_waste_short_depleted_uranium235": {
+      "radiation": 30.0
+    },
+    "hbm:nuclear_waste_short_neptunium": {
+      "radiation": 300.0,
+      "heat": 5.0
+    },
+    "hbm:nuclear_waste_short_plutonium239": {
+      "radiation": 300.0,
+      "heat": 5.0
+    },
+    "hbm:nuclear_waste_short_plutonium240": {
+      "radiation": 300.0,
+      "heat": 5.0
+    },
+    "hbm:nuclear_waste_short_plutonium241": {
+      "radiation": 300.0,
+      "heat": 5.0
+    },
+    "hbm:nuclear_waste_short_schrabidium": {
+      "radiation": 300.0,
+      "heat": 5.0
+    },
+    "hbm:nuclear_waste_short_tiny_americium242": {
+      "radiation": 30.0,
+      "heat": 5.0
+    },
+    "hbm:nuclear_waste_short_tiny_neptunium": {
+      "radiation": 30.0,
+      "heat": 5.0
+    },
+    "hbm:nuclear_waste_short_tiny_plutonium239": {
+      "radiation": 30.0,
+      "heat": 5.0
+    },
+    "hbm:nuclear_waste_short_tiny_plutonium240": {
+      "radiation": 30.0,
+      "heat": 5.0
+    },
+    "hbm:nuclear_waste_short_tiny_plutonium241": {
+      "radiation": 30.0,
+      "heat": 5.0
+    },
+    "hbm:nuclear_waste_short_tiny_schrabidium": {
+      "radiation": 30.0,
+      "heat": 5.0
+    },
+    "hbm:nuclear_waste_short_tiny_uranium233": {
+      "radiation": 30.0,
+      "heat": 5.0
+    },
+    "hbm:nuclear_waste_short_tiny_uranium235": {
+      "radiation": 30.0,
+      "heat": 5.0
+    },
+    "hbm:nuclear_waste_short_uranium233": {
+      "radiation": 300.0,
+      "heat": 5.0
+    },
+    "hbm:nuclear_waste_short_uranium235": {
+      "radiation": 300.0,
+      "heat": 5.0
+    },
     "hbm:nuclear_waste_tiny": {
       "radiation": 135.0
     },

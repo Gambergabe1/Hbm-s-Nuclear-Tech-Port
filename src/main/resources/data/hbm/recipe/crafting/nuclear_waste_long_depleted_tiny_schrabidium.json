@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:nuclear_waste_long_depleted_schrabidium"
+    }
+  ],
+  "result": {
+    "id": "hbm:nuclear_waste_long_depleted_tiny_schrabidium",
+    "count": 9
+  }
+}

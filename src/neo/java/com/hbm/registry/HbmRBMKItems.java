@@ -169,7 +169,7 @@ public class HbmRBMKItems {
     );
 
     private static DeferredItem<RBMKFuelRodItem> fuel(String id, String pelletId, String fullName, RBMKFuel fuel) {
-        DeferredItem<RBMKPelletItem> pellet = ITEMS.registerItem(pelletId, properties -> new RBMKPelletItem(properties, fullName));
+        DeferredItem<RBMKPelletItem> pellet = ITEMS.registerItem(pelletId, properties -> new RBMKPelletItem(properties.component(HbmDataComponents.RBMK_PELLET_GRADE, 0), fullName));
         DeferredItem<RBMKFuelRodItem> rod = ITEMS.register(id, () -> new RBMKFuelRodItem(
             new Item.Properties().stacksTo(1).craftRemainder(HbmItems.RBMK_FUEL_EMPTY.get()), fullName, fuel, pellet
         ));

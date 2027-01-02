@@ -1,0 +1,23 @@
+{
+	"keys": [
+		{
+			"name": "result",
+			"role": "output",
+			"type": "item_stack"
+		},
+		{
+			"name": "ingredient",
+			"role": "input",
+			"type": "ingredient"
+		},
+		{
+			"name": "duration",
+			"role": "other",
+			"type": "ticks",
+			"optional": 72000
+		}
+	],
+	"unique": [
+		"ingredient"
+	]
+}

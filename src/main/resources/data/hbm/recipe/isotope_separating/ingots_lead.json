@@ -1,0 +1,23 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "tag": "c:ingots/lead"
+  },
+  "results": [
+    {
+      "id": "hbm:nugget_lead",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_pb209",
+      "count": 1
+    }
+  ],
+  "weights": [
+    99,
+    1
+  ],
+  "solution": 800,
+  "consumption": 100,
+  "laser": "gamma"
+}

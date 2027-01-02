@@ -1,0 +1,23 @@
+{
+	"keys": [
+		{
+			"name": "result",
+			"role": "output",
+			"type": "item_stack"
+		},
+		{
+			"name": "ingredient",
+			"role": "input",
+			"type": "ingredient"
+		},
+		{
+			"name": "power",
+			"role": "other",
+			"type": "positive_int",
+			"optional": 5000000
+		}
+	],
+	"unique": [
+		"ingredient"
+	]
+}

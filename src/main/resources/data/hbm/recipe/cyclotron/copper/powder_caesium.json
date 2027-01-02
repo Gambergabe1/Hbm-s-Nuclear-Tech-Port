@@ -1,0 +1,14 @@
+{
+  "type": "hbm:cyclotron",
+  "ingredient": {
+    "tag": "c:dusts/niobium"
+  },
+  "box": {
+    "item": "hbm:part_copper"
+  },
+  "result": {
+    "id": "hbm:powder_caesium",
+    "count": 1
+  },
+  "antimatter": 15
+}

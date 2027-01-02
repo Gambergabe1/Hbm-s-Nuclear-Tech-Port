@@ -1,0 +1,36 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": [
+    {
+      "item": "minecraft:lapis_lazuli"
+    },
+    {
+      "tag": "c:dusts/lapis"
+    },
+    {
+      "tag": "c:dyes/blue"
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:sulfur",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_aluminium",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_cobalt",
+      "count": 1
+    }
+  ],
+  "weights": [
+    4,
+    3,
+    3
+  ],
+  "solution": 100,
+  "consumption": 100,
+  "laser": "radio"
+}

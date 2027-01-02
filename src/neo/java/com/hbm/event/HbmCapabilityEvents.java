@@ -12,6 +12,7 @@ import com.hbm.blockentity.foundry.CrucibleBlockEntity;
 import com.hbm.blockentity.heater.AbstractHeaterBlockEntity;
 import com.hbm.blockentity.rbmk.RBMKBoilerBlockEntity;
 import com.hbm.blockentity.rbmk.RBMKFuelRodBlockEntity;
+import com.hbm.blockentity.rbmk.RBMKOutgasserBlockEntity;
 import com.hbm.item.BatteryItem;
 import com.hbm.registry.HbmBlockEntityTypes;
 import com.hbm.registry.HbmBlocks;
@@ -119,6 +120,10 @@ public final class HbmCapabilityEvents {
         registerLargeMachine(event, HbmBlocks.MACHINE_PUMPJACK.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_REFINERY.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_FLARE.get());
+        registerLargeMachine(event, HbmBlocks.MACHINE_CYCLOTRON.get());
+        registerLargeMachine(event, HbmBlocks.MACHINE_REACTOR.get());
+        registerLargeMachine(event, HbmBlocks.MACHINE_SILEX.get());
+        registerLargeMachine(event, HbmBlocks.MACHINE_FEL.get());
         for (var heater : List.of(HbmBlocks.HEATER_FIREBOX, HbmBlocks.HEATER_OVEN, HbmBlocks.HEATER_ELECTRIC, HbmBlocks.HEATER_OILBURNER, HbmBlocks.HEATER_HEATEX, HbmBlocks.HEATER_RT)) {
             registerHeater(event, heater.get());
         }
@@ -153,6 +158,11 @@ public final class HbmCapabilityEvents {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HbmBlockEntityTypes.MACHINE_BOILER_RTG.get(), (blockEntity, context) -> blockEntity.getItemHandler());
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, HbmBlockEntityTypes.MACHINE_GEO.get(), (blockEntity, context) -> blockEntity.getEnergyStorage());
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, HbmBlockEntityTypes.ISOTOPE_CELL.get(), (blockEntity, context) -> blockEntity.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, HbmBlockEntityTypes.MACHINE_TRANSMUTATOR.get(), (blockEntity, context) -> blockEntity.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HbmBlockEntityTypes.MACHINE_TRANSMUTATOR.get(), (blockEntity, context) -> blockEntity.getItemHandler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HbmBlockEntityTypes.MACHINE_WASTE_DRUM.get(), (blockEntity, context) -> blockEntity.getItemHandler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HbmBlockEntityTypes.MACHINE_STORAGE_DRUM.get(), (blockEntity, context) -> blockEntity.getItemHandler());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, HbmBlockEntityTypes.MACHINE_STORAGE_DRUM.get(), (blockEntity, context) -> blockEntity.getFluidHandler());
         registerTankMachine(event, HbmBlocks.MACHINE_FRACTION_TOWER.get());
         registerTankMachine(event, HbmBlocks.MACHINE_TOWER_LARGE.get());
         registerTankMachine(event, HbmBlocks.MACHINE_TOWER_SMALL.get());
@@ -187,6 +197,18 @@ public final class HbmCapabilityEvents {
                 } : null,
             HbmRBMKBlocks.RBMK_ROD.get(),
             HbmRBMKBlocks.RBMK_ROD_MOD.get()
+        );
+        event.registerBlock(
+            Capabilities.FluidHandler.BLOCK,
+            (level, pos, state, blockEntity, side) ->
+                RBMKColumnBlock.column(level, state, pos) instanceof RBMKOutgasserBlockEntity outgasser ? outgasser.getFluidHandler() : null,
+            HbmRBMKBlocks.RBMK_OUTGASSER.get()
+        );
+        event.registerBlock(
+            Capabilities.ItemHandler.BLOCK,
+            (level, pos, state, blockEntity, side) ->
+                RBMKColumnBlock.column(level, state, pos) instanceof RBMKOutgasserBlockEntity outgasser ? outgasser.getItemHandler() : null,
+            HbmRBMKBlocks.RBMK_OUTGASSER.get()
         );
     }
 

@@ -1,0 +1,33 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "item": "hbm:nuclear_waste_long_uranium235"
+  },
+  "results": [
+    {
+      "id": "hbm:nugget_neptunium",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_pu239",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_pu240",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_technetium",
+      "count": 1
+    }
+  ],
+  "weights": [
+    20,
+    45,
+    20,
+    15
+  ],
+  "solution": 900,
+  "consumption": 100,
+  "laser": "micro"
+}

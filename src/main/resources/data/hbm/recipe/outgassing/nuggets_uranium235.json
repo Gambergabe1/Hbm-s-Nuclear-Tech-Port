@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:nuggets/uranium235"
+  },
+  "flux": 10000,
+  "result": {
+    "id": "hbm:nugget_neptunium_fuel",
+    "count": 1
+  }
+}

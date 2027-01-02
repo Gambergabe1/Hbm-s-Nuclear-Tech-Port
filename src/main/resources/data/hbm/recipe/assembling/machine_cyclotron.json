@@ -1,0 +1,46 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:machine_desh_battery",
+      "count": 3
+    },
+    {
+      "tag": "c:dense_wires/neodymium",
+      "count": 32
+    },
+    {
+      "tag": "c:ingots/steel",
+      "count": 16
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 32
+    },
+    {
+      "tag": "c:plates/aluminium",
+      "count": 32
+    },
+    {
+      "tag": "hbm:ingots/any_plastic",
+      "count": 24
+    },
+    {
+      "tag": "c:ingots/rubber",
+      "count": 24
+    },
+    {
+      "tag": "c:cast_plates/copper",
+      "count": 8
+    },
+    {
+      "item": "hbm:circuit_basic",
+      "count": 16
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_cyclotron",
+    "count": 1
+  },
+  "duration": 600
+}

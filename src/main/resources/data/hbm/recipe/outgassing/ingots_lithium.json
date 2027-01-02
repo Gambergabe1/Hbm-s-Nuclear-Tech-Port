@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:ingots/lithium"
+  },
+  "flux": 1500,
+  "fluid_result": {
+    "id": "hbm:tritium",
+    "amount": 800
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "type": "neoforge:components",
+    "items": "hbm:rbmk_pellet_zfb_pu241",
+    "components": {
+      "hbm:rbmk_pellet_grade": 1
+    }
+  },
+  "results": [
+    {
+      "id": "hbm:nugget_u235",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_pu240",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_pu241",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_zirconium",
+      "count": 1
+    }
+  ],
+  "weights": [
+    40,
+    40,
+    70,
+    150
+  ],
+  "solution": 600,
+  "consumption": 100,
+  "laser": "uv"
+}

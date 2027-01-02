@@ -1,0 +1,14 @@
+{
+  "type": "hbm:cyclotron",
+  "ingredient": {
+    "tag": "c:dusts/bromine"
+  },
+  "box": {
+    "item": "hbm:part_copper"
+  },
+  "result": {
+    "id": "hbm:powder_iodine",
+    "count": 1
+  },
+  "antimatter": 15
+}

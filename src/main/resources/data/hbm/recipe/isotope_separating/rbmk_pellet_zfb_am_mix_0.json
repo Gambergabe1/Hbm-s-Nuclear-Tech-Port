@@ -1,0 +1,32 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "type": "neoforge:components",
+    "items": "hbm:rbmk_pellet_zfb_am_mix",
+    "components": {
+      "hbm:rbmk_pellet_grade": 0
+    }
+  },
+  "results": [
+    {
+      "id": "hbm:nugget_pu241",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_am_mix",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_zirconium",
+      "count": 1
+    }
+  ],
+  "weights": [
+    100,
+    50,
+    150
+  ],
+  "solution": 600,
+  "consumption": 100,
+  "laser": "xray"
+}

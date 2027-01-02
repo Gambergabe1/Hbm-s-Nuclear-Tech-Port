@@ -13,22 +13,37 @@ This replaces the 2026-11-03 section, which was written without a compiler.
 - There are no automated tests in the repository. Checked by scripted runs on a
   live server and client: shredder, both presses, electric furnace, assembler,
   chemical plant, both centrifuges, soldering station, blast furnace, foundry,
-  arc welder, anvils, heaters, steam power, generators, a generator fed by pipe and wired to a battery, template folder, the oil machines and fluid containers below, the nuclear bombs and radiation, and the RBMK reactor with
+  arc welder, anvils, heaters, steam power, generators, a generator fed by pipe and wired to a battery, template folder, the oil machines and fluid containers below, the nuclear bombs and radiation, the isotope machines, and the RBMK reactor with
   its GUIs. Armor, mobs, larger cable and pipe networks and most other GUIs have **not**
   been exercised in game.
 
-**Coverage:** 1,924 / 2,322 legacy item declarations (82.9%) and 589 / 990
-block declarations (59.5%) have a registered counterpart. **Registered does not
+**Coverage:** 1,929 / 2,322 legacy item declarations (83.1%) and 597 / 990
+block declarations (60.3%) have a registered counterpart. **Registered does not
 mean working:** most bulk-ported items are inert, and the large systems (guns,
 missiles, most machines, worldgen structures) are still missing.
 
-**Survival progression:** 1,319 of 2,663 mod items can now be obtained in
+**Survival progression:** 1,672 of 2,726 mod items can now be obtained in
 survival, up from 205 at the start of this session, according to a script that
-follows ores, drops and recipes. It is a static check, not a playthrough. 883
+follows ores, drops and recipes. It is a static check, not a playthrough. 607
 items have a recipe but are still out of reach. Silicon, microchips, the gas
 centrifuge and enriched uranium can now be made. What holds back most of the
-rest is schrabidium, neptunium and the other products of reactors and
-particle machines.
+rest is schrabidium, guns' ammunition and balefire.
+- **Isotope machines:** cyclotron, schrabidium transmutator, breeding reactor,
+  spent fuel pool drum, nuclear waste storage drum, SILEX with the free electron
+  laser and its crystals, and the RBMK irradiation channel (outgasser), with
+  their menus, 610 recipes and 52 waste items.
+  - In scripted runs every machine turned its input into the right product, the
+    laser reached the SILEX, tritium came out of the irradiation channel, the
+    RBMK console showed it, and breaking a machine dropped it with its contents.
+    An uncooled cyclotron overheated and exploded.
+  - The rare nuclear blast after a cyclotron explosion, the gas and liquid the
+    storage drum gives off through pipes, and the sounds have not been seen or
+    heard in game.
+  - In survival all but the transmutator can be crafted; that one needs
+    magnetized tungsten. Schrabidium is still out of reach, because the charged
+    pellet needs the ion gel fluid, which is not ported.
+  - Left out: the SILEX recipe for electronium and three irradiation recipes
+    (lithium block, tiny gold and lead dust), whose items do not exist here.
 - **Nuclear bombs:** The Gadget, Little Boy, Fat Man, Ivy Mike, Tsar Bomba,
   F.L.E.I.J.A., The Prototype, The Blue Rinse and the N² Mine, with their parts,
   menus and recipes, plus det cord and the explosive, N² and nuclear charges.
@@ -37,8 +52,8 @@ particle machines.
     shockwave, mushroom cloud, falling ash, sellafite and contaminated land. The
     Blue Rinse cleaned that land up again; F.L.E.I.J.A. and the N² charge left
     their craters. The other bombs were placed and opened but not set off.
-  - In survival F.L.E.I.J.A. and The Blue Rinse need schrabidium, neptunium,
-    solinium or tennessine, which cannot be made yet.
+  - In survival F.L.E.I.J.A., The Blue Rinse and The Prototype cannot be completed
+    yet: they need schrabidium, solinium or euphemium.
   - Radii, fallout and time per tick are in `hbm-bombs-server.toml`.
   - Not ported: balefire bomb, custom nuke, naval mine, multi-purpose bomb,
     mines, defuser, dead man's detonators, mining charge.
@@ -146,7 +161,7 @@ blocks tall and carry flux, heat, lids, control rods, steam channels, all 32
 fuels with xenon and depletion, pellet recycling, the console with AZ-5, and
 meltdown with corium and cooling debris. On a test server a core without
 cooling heated up and melted down, and inserting the rods shut flux down.
-- Not ported: automatic control rods, ReaSim channels, outgasser, fluid heater,
+- Not ported: automatic control rods, ReaSim channels, fluid heater,
   cooler, storage, crane, steam inlet/outlet.
 - Columns, boilers, the console and uranium fuel can be built in survival.
   Control rods cannot yet.

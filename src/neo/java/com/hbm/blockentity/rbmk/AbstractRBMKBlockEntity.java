@@ -1,5 +1,6 @@
 package com.hbm.blockentity.rbmk;
 
+import com.hbm.api.fluid.HbmFluidTank;
 import com.hbm.block.rbmk.RBMKColumnBlock;
 import com.hbm.block.rbmk.RBMKLid;
 import com.hbm.config.RBMKConfig;
@@ -24,6 +25,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayDeque;
@@ -108,6 +111,32 @@ public abstract class AbstractRBMKBlockEntity extends BlockEntity {
         double flow = RBMKConfig.columnHeatFlow();
         for (AbstractRBMKBlockEntity member : members) {
             member.heat += (target - member.heat) * flow;
+        }
+    }
+
+    /** Fluids leave through the top, and around a fluid loader placed up to two blocks below the column. */
+    protected final void exportFluid(HbmFluidTank tank, IFluidHandler own) {
+        push(tank, own, worldPosition.above(RBMKColumnBlock.HEIGHT), Direction.DOWN);
+        for (int depth = 1; depth <= 2; depth++) {
+            BlockPos loader = worldPosition.below(depth);
+            if (level == null || !level.getBlockState(loader).is(HbmRBMKBlocks.RBMK_LOADER.get())) {
+                continue;
+            }
+            for (Direction direction : Direction.values()) {
+                if (direction != Direction.UP || depth == 2) {
+                    push(tank, own, loader.relative(direction), direction.getOpposite());
+                }
+            }
+        }
+    }
+
+    private void push(HbmFluidTank tank, IFluidHandler own, BlockPos pos, Direction side) {
+        if (level == null || tank.isEmpty() || !level.isLoaded(pos)) {
+            return;
+        }
+        IFluidHandler target = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, side);
+        if (target != null && target != own) {
+            tank.drain(target.fill(tank.getFluid().copy(), IFluidHandler.FluidAction.EXECUTE), IFluidHandler.FluidAction.EXECUTE);
         }
     }
 

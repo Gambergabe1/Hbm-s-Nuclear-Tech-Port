@@ -1,0 +1,23 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "tag": "c:ingots/gold"
+  },
+  "results": [
+    {
+      "id": "minecraft:gold_nugget",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_au198",
+      "count": 1
+    }
+  ],
+  "weights": [
+    99,
+    1
+  ],
+  "solution": 800,
+  "consumption": 100,
+  "laser": "gamma"
+}

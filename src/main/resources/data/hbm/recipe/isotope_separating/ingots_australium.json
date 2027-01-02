@@ -1,0 +1,28 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": [
+    {
+      "tag": "c:ingots/australium"
+    },
+    {
+      "tag": "c:dusts/australium"
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:nugget_australium_lesser",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_australium_greater",
+      "count": 1
+    }
+  ],
+  "weights": [
+    5,
+    1
+  ],
+  "solution": 900,
+  "consumption": 100,
+  "laser": "uv"
+}

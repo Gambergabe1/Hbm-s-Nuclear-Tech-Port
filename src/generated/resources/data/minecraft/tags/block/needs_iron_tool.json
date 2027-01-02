@@ -129,6 +129,13 @@
     "hbm:ore_meteor_uranium",
     "hbm:ore_nether_tungsten",
     "hbm:ore_rare",
-    "hbm:ore_thorium"
+    "hbm:ore_thorium",
+    "hbm:machine_cyclotron",
+    "hbm:machine_schrabidium_transmutator",
+    "hbm:machine_reactor",
+    "hbm:machine_waste_drum",
+    "hbm:machine_storage_drum",
+    "hbm:machine_silex",
+    "hbm:machine_fel"
   ]
 }

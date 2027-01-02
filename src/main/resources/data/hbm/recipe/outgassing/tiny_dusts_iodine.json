@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:tiny_dusts/iodine"
+  },
+  "flux": 4500,
+  "result": {
+    "id": "hbm:powder_i131_tiny",
+    "count": 1
+  }
+}

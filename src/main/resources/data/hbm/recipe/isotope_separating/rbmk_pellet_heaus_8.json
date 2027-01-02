@@ -1,0 +1,42 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "type": "neoforge:components",
+    "items": "hbm:rbmk_pellet_heaus",
+    "components": {
+      "hbm:rbmk_pellet_grade": 8
+    }
+  },
+  "results": [
+    {
+      "id": "hbm:powder_xe135_tiny",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_australium_greater",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_au198",
+      "count": 1
+    },
+    {
+      "id": "minecraft:gold_nugget",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_pb209",
+      "count": 1
+    }
+  ],
+  "weights": [
+    1,
+    29,
+    35,
+    21,
+    14
+  ],
+  "solution": 600,
+  "consumption": 100,
+  "laser": "visible"
+}

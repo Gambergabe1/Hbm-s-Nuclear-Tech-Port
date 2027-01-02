@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "item": "hbm:meteorite_sword_bred"
+  },
+  "flux": 1000000,
+  "result": {
+    "id": "hbm:meteorite_sword_irradiated",
+    "count": 1
+  }
+}

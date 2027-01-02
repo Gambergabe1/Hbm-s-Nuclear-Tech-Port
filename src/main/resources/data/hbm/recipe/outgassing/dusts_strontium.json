@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:dusts/strontium"
+  },
+  "flux": 55000,
+  "result": {
+    "id": "hbm:powder_sr90",
+    "count": 1
+  }
+}

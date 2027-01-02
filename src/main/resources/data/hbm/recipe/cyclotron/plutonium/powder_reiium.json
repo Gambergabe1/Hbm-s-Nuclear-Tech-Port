@@ -1,0 +1,14 @@
+{
+  "type": "hbm:cyclotron",
+  "ingredient": {
+    "item": "hbm:powder_tennessine"
+  },
+  "box": {
+    "item": "hbm:part_plutonium"
+  },
+  "result": {
+    "id": "hbm:powder_reiium",
+    "count": 1
+  },
+  "antimatter": 100
+}

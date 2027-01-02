@@ -9,19 +9,24 @@ import com.hbm.recipe.BoilingRecipe;
 import com.hbm.recipe.CastingRecipe;
 import com.hbm.recipe.CentrifugeRecipe;
 import com.hbm.recipe.ChemistryRecipe;
+import com.hbm.recipe.ConversionRecipe;
 import com.hbm.recipe.CrucibleAlloyingRecipe;
 import com.hbm.recipe.CrucibleSmeltingRecipe;
 import com.hbm.recipe.CrystallizingRecipe;
+import com.hbm.recipe.CyclotronRecipe;
 import com.hbm.recipe.FluidEnergyRecipe;
 import com.hbm.recipe.FluidProcessRecipe;
 import com.hbm.recipe.FluidToItemRecipe;
 import com.hbm.recipe.GasCentrifugeRecipe;
+import com.hbm.recipe.IsotopeSeparatingRecipe;
 import com.hbm.recipe.LiquefyingRecipe;
 import com.hbm.recipe.MixingRecipe;
+import com.hbm.recipe.OutgassingRecipe;
 import com.hbm.recipe.PressRecipe;
 import com.hbm.recipe.RBMKPelletRecipe;
 import com.hbm.recipe.ShredderRecipe;
 import com.hbm.recipe.SolderingRecipe;
+import com.hbm.recipe.WasteDecayingRecipe;
 import com.hbm.recipe.WeldingRecipe;
 
 import net.minecraft.core.registries.Registries;
@@ -236,6 +241,55 @@ public final class HbmRecipeSerializers {
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, MixingRecipe.Serializer> MIXING_SERIALIZER =
         RECIPE_SERIALIZERS.register("mixing", MixingRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<CyclotronRecipe>> CYCLOTRON_TYPE =
+        RECIPE_TYPES.register("cyclotron", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "cyclotron")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, CyclotronRecipe.Serializer> CYCLOTRON_SERIALIZER =
+        RECIPE_SERIALIZERS.register("cyclotron", CyclotronRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<ConversionRecipe>> TRANSMUTING_TYPE =
+        RECIPE_TYPES.register("transmuting", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "transmuting")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, ConversionRecipe.Serializer> TRANSMUTING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("transmuting", () -> new ConversionRecipe.Serializer(ConversionRecipe.Kind.TRANSMUTING));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<ConversionRecipe>> BREEDING_TYPE =
+        RECIPE_TYPES.register("breeding", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "breeding")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, ConversionRecipe.Serializer> BREEDING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("breeding", () -> new ConversionRecipe.Serializer(ConversionRecipe.Kind.BREEDING));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<ConversionRecipe>> WASTE_COOLING_TYPE =
+        RECIPE_TYPES.register("waste_cooling", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "waste_cooling")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, ConversionRecipe.Serializer> WASTE_COOLING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("waste_cooling", () -> new ConversionRecipe.Serializer(ConversionRecipe.Kind.WASTE_COOLING));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<WasteDecayingRecipe>> WASTE_DECAYING_TYPE =
+        RECIPE_TYPES.register("waste_decaying", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "waste_decaying")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, WasteDecayingRecipe.Serializer> WASTE_DECAYING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("waste_decaying", WasteDecayingRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<IsotopeSeparatingRecipe>> ISOTOPE_SEPARATING_TYPE =
+        RECIPE_TYPES.register("isotope_separating", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "isotope_separating")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, IsotopeSeparatingRecipe.Serializer> ISOTOPE_SEPARATING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("isotope_separating", IsotopeSeparatingRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<OutgassingRecipe>> OUTGASSING_TYPE =
+        RECIPE_TYPES.register("outgassing", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "outgassing")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, OutgassingRecipe.Serializer> OUTGASSING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("outgassing", OutgassingRecipe.Serializer::new);
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<RBMKPelletRecipe>> RBMK_PELLET_SERIALIZER =
         RECIPE_SERIALIZERS.register("rbmk_pellets", () -> new net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<>(RBMKPelletRecipe::new));

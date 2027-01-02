@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:ingots/schrabidium"
+  },
+  "flux": 690000,
+  "result": {
+    "id": "hbm:ingot_solinium",
+    "count": 1
+  }
+}

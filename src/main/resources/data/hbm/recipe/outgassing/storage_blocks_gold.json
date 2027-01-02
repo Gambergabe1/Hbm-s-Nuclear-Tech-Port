@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:storage_blocks/gold"
+  },
+  "flux": 3600000,
+  "result": {
+    "id": "hbm:block_au198",
+    "count": 1
+  }
+}

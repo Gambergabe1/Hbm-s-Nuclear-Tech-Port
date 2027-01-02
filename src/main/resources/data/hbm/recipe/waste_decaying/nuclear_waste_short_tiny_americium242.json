@@ -1,0 +1,13 @@
+{
+  "type": "hbm:waste_decaying",
+  "ingredient": {
+    "item": "hbm:nuclear_waste_short_tiny_americium242"
+  },
+  "result": {
+    "id": "hbm:nuclear_waste_short_depleted_tiny_americium242",
+    "count": 1
+  },
+  "duration": 1800,
+  "liquid": 75,
+  "gas": 100
+}

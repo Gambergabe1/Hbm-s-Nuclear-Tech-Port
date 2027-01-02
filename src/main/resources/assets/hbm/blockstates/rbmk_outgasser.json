@@ -1,5 +1,27 @@
 {
-	"variants": {
-		"": { "model": "hbm:block/rbmk_outgasser" }
-	}
+  "multipart": [
+    {
+      "apply": {
+        "model": "hbm:block/rbmk_outgasser"
+      }
+    },
+    {
+      "when": {
+        "part": "3",
+        "lid": "concrete"
+      },
+      "apply": {
+        "model": "hbm:block/rbmk_outgasser_lid"
+      }
+    },
+    {
+      "when": {
+        "part": "3",
+        "lid": "glass"
+      },
+      "apply": {
+        "model": "hbm:block/rbmk_outgasser_lid_glass"
+      }
+    }
+  ]
 }

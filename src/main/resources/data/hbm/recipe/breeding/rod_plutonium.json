@@ -1,0 +1,11 @@
+{
+  "type": "hbm:breeding",
+  "ingredient": {
+    "item": "hbm:rod_uranium"
+  },
+  "result": {
+    "id": "hbm:rod_plutonium",
+    "count": 1
+  },
+  "heat": 4
+}

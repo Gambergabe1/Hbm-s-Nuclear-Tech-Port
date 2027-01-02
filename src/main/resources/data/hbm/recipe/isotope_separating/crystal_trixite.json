@@ -1,0 +1,33 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "item": "hbm:crystal_trixite"
+  },
+  "results": [
+    {
+      "id": "hbm:nugget_plutonium",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_cobalt",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_spark_mix",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_nitan_mix",
+      "count": 1
+    }
+  ],
+  "weights": [
+    42,
+    34,
+    6,
+    18
+  ],
+  "solution": 1200,
+  "consumption": 100,
+  "laser": "xray"
+}

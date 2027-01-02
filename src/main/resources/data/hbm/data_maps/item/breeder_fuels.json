@@ -1,0 +1,160 @@
+{
+  "values": {
+    "hbm:rod_u233": {
+      "heat": 2,
+      "operations": 2
+    },
+    "hbm:rod_dual_u233": {
+      "heat": 2,
+      "operations": 4
+    },
+    "hbm:rod_quad_u233": {
+      "heat": 2,
+      "operations": 8
+    },
+    "hbm:rod_u235": {
+      "heat": 2,
+      "operations": 3
+    },
+    "hbm:rod_dual_u235": {
+      "heat": 2,
+      "operations": 6
+    },
+    "hbm:rod_quad_u235": {
+      "heat": 2,
+      "operations": 12
+    },
+    "hbm:rod_u238": {
+      "heat": 1,
+      "operations": 1
+    },
+    "hbm:rod_dual_u238": {
+      "heat": 1,
+      "operations": 2
+    },
+    "hbm:rod_quad_u238": {
+      "heat": 1,
+      "operations": 4
+    },
+    "hbm:rod_neptunium": {
+      "heat": 2,
+      "operations": 3
+    },
+    "hbm:rod_dual_neptunium": {
+      "heat": 2,
+      "operations": 6
+    },
+    "hbm:rod_quad_neptunium": {
+      "heat": 2,
+      "operations": 12
+    },
+    "hbm:rod_pu238": {
+      "heat": 1,
+      "operations": 2
+    },
+    "hbm:rod_dual_pu238": {
+      "heat": 1,
+      "operations": 4
+    },
+    "hbm:rod_quad_pu238": {
+      "heat": 1,
+      "operations": 8
+    },
+    "hbm:rod_pu239": {
+      "heat": 3,
+      "operations": 5
+    },
+    "hbm:rod_dual_pu239": {
+      "heat": 3,
+      "operations": 10
+    },
+    "hbm:rod_quad_pu239": {
+      "heat": 3,
+      "operations": 20
+    },
+    "hbm:rod_pu240": {
+      "heat": 1,
+      "operations": 2
+    },
+    "hbm:rod_dual_pu240": {
+      "heat": 1,
+      "operations": 4
+    },
+    "hbm:rod_quad_pu240": {
+      "heat": 1,
+      "operations": 8
+    },
+    "hbm:rod_schrabidium": {
+      "heat": 3,
+      "operations": 10
+    },
+    "hbm:rod_dual_schrabidium": {
+      "heat": 3,
+      "operations": 20
+    },
+    "hbm:rod_quad_schrabidium": {
+      "heat": 3,
+      "operations": 40
+    },
+    "hbm:rod_solinium": {
+      "heat": 3,
+      "operations": 15
+    },
+    "hbm:rod_dual_solinium": {
+      "heat": 3,
+      "operations": 30
+    },
+    "hbm:rod_quad_solinium": {
+      "heat": 3,
+      "operations": 60
+    },
+    "hbm:rod_polonium": {
+      "heat": 4,
+      "operations": 2
+    },
+    "hbm:rod_dual_polonium": {
+      "heat": 4,
+      "operations": 4
+    },
+    "hbm:rod_quad_polonium": {
+      "heat": 4,
+      "operations": 8
+    },
+    "hbm:rod_tritium": {
+      "heat": 1,
+      "operations": 1
+    },
+    "hbm:rod_dual_tritium": {
+      "heat": 1,
+      "operations": 2
+    },
+    "hbm:rod_quad_tritium": {
+      "heat": 1,
+      "operations": 4
+    },
+    "hbm:rod_balefire": {
+      "heat": 2,
+      "operations": 150
+    },
+    "hbm:rod_dual_balefire": {
+      "heat": 2,
+      "operations": 300
+    },
+    "hbm:rod_quad_balefire": {
+      "heat": 2,
+      "operations": 600
+    },
+    "hbm:rod_balefire_blazing": {
+      "heat": 4,
+      "operations": 75
+    },
+    "hbm:rod_dual_balefire_blazing": {
+      "heat": 4,
+      "operations": 150
+    },
+    "hbm:rod_quad_balefire_blazing": {
+      "heat": 4,
+      "operations": 300
+    }
+  }
+}

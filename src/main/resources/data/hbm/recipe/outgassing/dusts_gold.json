@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:dusts/gold"
+  },
+  "flux": 360000,
+  "result": {
+    "id": "hbm:powder_au198",
+    "count": 1
+  }
+}

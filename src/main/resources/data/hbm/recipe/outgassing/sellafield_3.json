@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "item": "hbm:sellafield_3"
+  },
+  "flux": 64000,
+  "result": {
+    "id": "hbm:sellafield_4",
+    "count": 1
+  }
+}

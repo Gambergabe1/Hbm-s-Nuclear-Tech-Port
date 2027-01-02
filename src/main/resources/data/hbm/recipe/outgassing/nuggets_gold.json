@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:nuggets/gold"
+  },
+  "flux": 36000,
+  "result": {
+    "id": "hbm:nugget_au198",
+    "count": 1
+  }
+}

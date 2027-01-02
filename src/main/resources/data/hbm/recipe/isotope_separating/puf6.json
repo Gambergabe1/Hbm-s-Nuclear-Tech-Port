@@ -1,0 +1,29 @@
+{
+  "type": "hbm:isotope_separating",
+  "fluid": {
+    "fluid": "hbm:puf6",
+    "amount": 10
+  },
+  "results": [
+    {
+      "id": "hbm:nugget_pu238",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_pu239",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_pu240",
+      "count": 1
+    }
+  ],
+  "weights": [
+    3,
+    4,
+    2
+  ],
+  "solution": 10,
+  "consumption": 100,
+  "laser": "visible"
+}

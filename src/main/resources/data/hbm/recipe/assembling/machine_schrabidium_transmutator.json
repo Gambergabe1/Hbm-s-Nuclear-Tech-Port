@@ -1,0 +1,42 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/magnetized_tungsten",
+      "count": 1
+    },
+    {
+      "tag": "c:ingots/titanium",
+      "count": 24
+    },
+    {
+      "tag": "c:plates/advanced_alloy",
+      "count": 18
+    },
+    {
+      "tag": "c:welded_plates/steel",
+      "count": 12
+    },
+    {
+      "item": "hbm:plate_desh",
+      "count": 6
+    },
+    {
+      "tag": "c:ingots/rubber",
+      "count": 8
+    },
+    {
+      "item": "hbm:machine_battery",
+      "count": 5
+    },
+    {
+      "item": "hbm:circuit_advanced",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_schrabidium_transmutator",
+    "count": 1
+  },
+  "duration": 500
+}

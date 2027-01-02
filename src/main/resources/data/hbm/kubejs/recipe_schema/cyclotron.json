@@ -1,0 +1,29 @@
+{
+	"keys": [
+		{
+			"name": "result",
+			"role": "output",
+			"type": "item_stack"
+		},
+		{
+			"name": "ingredient",
+			"role": "input",
+			"type": "ingredient"
+		},
+		{
+			"name": "box",
+			"role": "input",
+			"type": "ingredient"
+		},
+		{
+			"name": "antimatter",
+			"role": "other",
+			"type": "non_negative_int",
+			"optional": 0
+		}
+	],
+	"unique": [
+		"ingredient",
+		"box"
+	]
+}

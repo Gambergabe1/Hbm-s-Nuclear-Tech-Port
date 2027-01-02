@@ -130,6 +130,10 @@ public class RBMKFuelRodBlockEntity extends AbstractRBMKBlockEntity implements C
                     other.receiveFlux(type, flux);
                     break;
                 }
+                if (column instanceof RBMKOutgasserBlockEntity outgasser) {
+                    outgasser.receiveFlux(type, flux);
+                    break;
+                }
                 if (column.columnType() == RBMKColumnType.REFLECTOR) {
                     receiveFlux(isModerated() ? NeutronType.SLOW : type, flux);
                     break;

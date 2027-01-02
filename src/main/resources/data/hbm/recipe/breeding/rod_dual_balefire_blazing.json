@@ -1,0 +1,11 @@
+{
+  "type": "hbm:breeding",
+  "ingredient": {
+    "item": "hbm:rod_dual_balefire"
+  },
+  "result": {
+    "id": "hbm:rod_dual_balefire_blazing",
+    "count": 1
+  },
+  "heat": 4
+}

@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "item": "minecraft:mushroom_stew"
+  },
+  "flux": 18000,
+  "result": {
+    "id": "hbm:glowing_stew",
+    "count": 1
+  }
+}

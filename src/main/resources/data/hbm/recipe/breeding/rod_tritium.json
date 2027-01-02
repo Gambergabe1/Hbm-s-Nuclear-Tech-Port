@@ -1,0 +1,11 @@
+{
+  "type": "hbm:breeding",
+  "ingredient": {
+    "item": "hbm:rod_lithium"
+  },
+  "result": {
+    "id": "hbm:rod_tritium",
+    "count": 1
+  },
+  "heat": 1
+}

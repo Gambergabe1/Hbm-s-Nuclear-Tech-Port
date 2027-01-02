@@ -1,0 +1,27 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "type": "neoforge:components",
+    "items": "hbm:rbmk_pellet_balefire",
+    "components": {
+      "hbm:rbmk_pellet_grade": 3
+    }
+  },
+  "results": [
+    {
+      "id": "hbm:powder_balefire",
+      "count": 1
+    },
+    {
+      "id": "hbm:nuclear_waste_tiny",
+      "count": 1
+    }
+  ],
+  "weights": [
+    30,
+    70
+  ],
+  "solution": 400,
+  "consumption": 100,
+  "laser": "gamma"
+}

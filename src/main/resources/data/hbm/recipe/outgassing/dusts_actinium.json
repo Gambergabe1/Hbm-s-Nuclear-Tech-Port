@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:dusts/actinium"
+  },
+  "flux": 450000,
+  "result": {
+    "id": "hbm:powder_ac227",
+    "count": 1
+  }
+}

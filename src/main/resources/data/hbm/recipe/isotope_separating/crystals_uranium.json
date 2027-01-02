@@ -1,0 +1,28 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "tag": "c:crystals/uranium"
+  },
+  "results": [
+    {
+      "id": "hbm:powder_uranium",
+      "count": 1
+    },
+    {
+      "id": "minecraft:gravel",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_ra226",
+      "count": 1
+    }
+  ],
+  "weights": [
+    65,
+    14,
+    21
+  ],
+  "solution": 900,
+  "consumption": 100,
+  "laser": "visible"
+}

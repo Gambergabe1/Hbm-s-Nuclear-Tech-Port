@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:machine_storage_drum"
+  },
+  "result": {
+    "id": "hbm:powder_advanced_alloy",
+    "count": 6
+  }
+}

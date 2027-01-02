@@ -1,0 +1,28 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "tag": "c:crystals/cobalt"
+  },
+  "results": [
+    {
+      "id": "hbm:powder_cobalt",
+      "count": 1
+    },
+    {
+      "id": "minecraft:gravel",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_copper",
+      "count": 1
+    }
+  ],
+  "weights": [
+    75,
+    16,
+    9
+  ],
+  "solution": 900,
+  "consumption": 100,
+  "laser": "visible"
+}

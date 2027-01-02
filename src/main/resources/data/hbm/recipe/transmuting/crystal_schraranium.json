@@ -1,0 +1,11 @@
+{
+  "type": "hbm:transmuting",
+  "ingredient": {
+    "tag": "c:crystals/uranium"
+  },
+  "result": {
+    "id": "hbm:crystal_schraranium",
+    "count": 1
+  },
+  "power": 5000000
+}

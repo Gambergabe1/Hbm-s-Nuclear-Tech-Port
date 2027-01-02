@@ -1,0 +1,33 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "item": "minecraft:gravel"
+  },
+  "results": [
+    {
+      "id": "minecraft:flint",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_boron",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_lithium",
+      "count": 1
+    },
+    {
+      "id": "hbm:fluorite",
+      "count": 1
+    }
+  ],
+  "weights": [
+    80,
+    5,
+    10,
+    5
+  ],
+  "solution": 1000,
+  "consumption": 250,
+  "laser": "uv"
+}

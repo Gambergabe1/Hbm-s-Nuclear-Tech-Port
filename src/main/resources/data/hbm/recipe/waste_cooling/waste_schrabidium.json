@@ -1,0 +1,11 @@
+{
+  "type": "hbm:waste_cooling",
+  "ingredient": {
+    "item": "hbm:waste_schrabidium_hot"
+  },
+  "result": {
+    "id": "hbm:waste_schrabidium",
+    "count": 1
+  },
+  "duration": 72000
+}

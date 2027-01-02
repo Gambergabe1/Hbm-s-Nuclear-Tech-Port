@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:dusts/lithium"
+  },
+  "flux": 1200,
+  "fluid_result": {
+    "id": "hbm:tritium",
+    "amount": 800
+  }
+}

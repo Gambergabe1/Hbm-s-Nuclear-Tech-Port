@@ -1,0 +1,33 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "item": "hbm:waste_mycelium"
+  },
+  "results": [
+    {
+      "id": "minecraft:dirt",
+      "count": 1
+    },
+    {
+      "id": "minecraft:gravel",
+      "count": 1
+    },
+    {
+      "id": "hbm:mush",
+      "count": 1
+    },
+    {
+      "id": "hbm:nuclear_waste_tiny",
+      "count": 1
+    }
+  ],
+  "weights": [
+    100,
+    50,
+    35,
+    15
+  ],
+  "solution": 1000,
+  "consumption": 640,
+  "laser": "xray"
+}

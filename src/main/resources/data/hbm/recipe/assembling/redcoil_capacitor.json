@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/gold",
+      "count": 3
+    },
+    {
+      "item": "hbm:fuse",
+      "count": 1
+    },
+    {
+      "tag": "c:wires/advanced_alloy",
+      "count": 4
+    },
+    {
+      "item": "hbm:coil_advanced_alloy",
+      "count": 6
+    },
+    {
+      "item": "minecraft:redstone_block",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:redcoil_capacitor",
+    "count": 1
+  },
+  "duration": 200
+}

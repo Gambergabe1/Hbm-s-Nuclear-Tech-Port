@@ -1,0 +1,11 @@
+{
+  "type": "hbm:breeding",
+  "ingredient": {
+    "item": "hbm:rod_quad_plutonium"
+  },
+  "result": {
+    "id": "hbm:rod_quad_waste",
+    "count": 1
+  },
+  "heat": 4
+}

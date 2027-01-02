@@ -1,0 +1,11 @@
+{
+  "type": "hbm:breeding",
+  "ingredient": {
+    "item": "hbm:sellafield_slaked"
+  },
+  "result": {
+    "id": "hbm:sellafield_0",
+    "count": 1
+  },
+  "heat": 2
+}

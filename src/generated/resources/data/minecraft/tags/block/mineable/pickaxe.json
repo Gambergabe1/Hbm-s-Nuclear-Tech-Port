@@ -513,6 +513,14 @@
     "hbm:nuke_fleija",
     "hbm:nuke_prototype",
     "hbm:nuke_solinium",
-    "hbm:nuke_n2"
+    "hbm:nuke_n2",
+    "hbm:machine_cyclotron",
+    "hbm:machine_schrabidium_transmutator",
+    "hbm:machine_reactor",
+    "hbm:machine_waste_drum",
+    "hbm:machine_storage_drum",
+    "hbm:machine_silex",
+    "hbm:machine_fel",
+    "hbm:rbmk_outgasser"
   ]
 }

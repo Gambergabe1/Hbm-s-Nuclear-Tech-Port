@@ -9,6 +9,7 @@ import com.hbm.block.BatteryStorageBlock;
 import com.hbm.block.BlastFurnaceBlock;
 import com.hbm.block.BlastFurnaceExtensionBlock;
 import com.hbm.block.BoilerBlock;
+import com.hbm.block.BreederBlock;
 import com.hbm.block.BurnerPressBlock;
 import com.hbm.block.CatalyticCrackerBlock;
 import com.hbm.block.CatalyticReformerBlock;
@@ -21,6 +22,7 @@ import com.hbm.block.ConnectedCableBlock;
 import com.hbm.block.ConnectedDuctBlock;
 import com.hbm.block.CoolingTowerBlock;
 import com.hbm.block.CrystallizerBlock;
+import com.hbm.block.CyclotronBlock;
 import com.hbm.block.DeadPlantBlock;
 import com.hbm.block.DeshCrateBlock;
 import com.hbm.block.DieselGeneratorBlock;
@@ -38,6 +40,7 @@ import com.hbm.block.FluidTankBlock;
 import com.hbm.block.FrackingTowerBlock;
 import com.hbm.block.FractionSpacerBlock;
 import com.hbm.block.FractionTowerBlock;
+import com.hbm.block.FreeElectronLaserBlock;
 import com.hbm.block.GasBlock;
 import com.hbm.block.GasCentrifugeBlock;
 import com.hbm.block.GasFlareBlock;
@@ -65,12 +68,16 @@ import com.hbm.block.RadialEngineBlock;
 import com.hbm.block.RefineryBlock;
 import com.hbm.block.SafeBlock;
 import com.hbm.block.ShredderBlock;
+import com.hbm.block.SilexBlock;
 import com.hbm.block.SolderingStationBlock;
 import com.hbm.block.SolidifierBlock;
 import com.hbm.block.SteelCrateBlock;
+import com.hbm.block.StorageDrumBlock;
 import com.hbm.block.TransformerChargerBlock;
+import com.hbm.block.TransmutatorBlock;
 import com.hbm.block.TurbineBlock;
 import com.hbm.block.VacuumDistilleryBlock;
+import com.hbm.block.WasteDrumBlock;
 import com.hbm.block.foundry.CrucibleBlock;
 import com.hbm.block.foundry.FoundryChannelBlock;
 import com.hbm.block.foundry.FoundryMoldBlock;
@@ -605,6 +612,34 @@ public final class HbmBlocks {
                 .strength(5.0F, 30.0F)
                 .sound(SoundType.METAL)
         )
+    );
+    public static final DeferredBlock<CyclotronBlock> MACHINE_CYCLOTRON = BLOCKS.register(
+        "machine_cyclotron",
+        () -> new CyclotronBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL))
+    );
+    public static final DeferredBlock<TransmutatorBlock> MACHINE_TRANSMUTATOR = BLOCKS.register(
+        "machine_schrabidium_transmutator",
+        () -> new TransmutatorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(5.0F, 60.0F).sound(SoundType.METAL))
+    );
+    public static final DeferredBlock<BreederBlock> MACHINE_REACTOR = BLOCKS.register(
+        "machine_reactor",
+        () -> new BreederBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL))
+    );
+    public static final DeferredBlock<WasteDrumBlock> MACHINE_WASTE_DRUM = BLOCKS.register(
+        "machine_waste_drum",
+        () -> new WasteDrumBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL))
+    );
+    public static final DeferredBlock<StorageDrumBlock> MACHINE_STORAGE_DRUM = BLOCKS.register(
+        "machine_storage_drum",
+        () -> new StorageDrumBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL).noOcclusion())
+    );
+    public static final DeferredBlock<SilexBlock> MACHINE_SILEX = BLOCKS.register(
+        "machine_silex",
+        () -> new SilexBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL))
+    );
+    public static final DeferredBlock<FreeElectronLaserBlock> MACHINE_FEL = BLOCKS.register(
+        "machine_fel",
+        () -> new FreeElectronLaserBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.METAL))
     );
     public static final DeferredBlock<CrystallizerBlock> MACHINE_CRYSTALLIZER = BLOCKS.register(
         "machine_crystallizer",

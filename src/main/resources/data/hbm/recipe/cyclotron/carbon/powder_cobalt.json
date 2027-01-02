@@ -1,0 +1,14 @@
+{
+  "type": "hbm:cyclotron",
+  "ingredient": {
+    "tag": "c:dusts/titanium"
+  },
+  "box": {
+    "item": "hbm:part_carbon"
+  },
+  "result": {
+    "id": "hbm:powder_cobalt",
+    "count": 1
+  },
+  "antimatter": 10
+}

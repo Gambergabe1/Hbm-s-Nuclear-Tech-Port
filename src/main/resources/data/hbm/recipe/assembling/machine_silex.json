@@ -1,0 +1,34 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:glass_quartz",
+      "count": 16
+    },
+    {
+      "tag": "c:cast_plates/steel",
+      "count": 8
+    },
+    {
+      "tag": "c:ingots/desh",
+      "count": 4
+    },
+    {
+      "tag": "c:ingots/rubber",
+      "count": 8
+    },
+    {
+      "tag": "c:pipes/steel",
+      "count": 8
+    },
+    {
+      "tag": "c:crystals/diamond",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_silex",
+    "count": 1
+  },
+  "duration": 400
+}

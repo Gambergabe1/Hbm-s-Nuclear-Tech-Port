@@ -1,0 +1,13 @@
+{
+  "type": "hbm:waste_decaying",
+  "ingredient": {
+    "item": "hbm:nuclear_waste_short_plutonium239"
+  },
+  "result": {
+    "id": "hbm:nuclear_waste_short_depleted_plutonium239",
+    "count": 1
+  },
+  "duration": 18000,
+  "liquid": 250,
+  "gas": 1000
+}

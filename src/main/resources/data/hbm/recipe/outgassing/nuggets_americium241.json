@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:nuggets/americium241"
+  },
+  "flux": 75000,
+  "result": {
+    "id": "hbm:nugget_am242",
+    "count": 1
+  }
+}

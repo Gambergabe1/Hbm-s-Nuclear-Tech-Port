@@ -1,0 +1,11 @@
+{
+  "type": "hbm:breeding",
+  "ingredient": {
+    "item": "hbm:rod_th232"
+  },
+  "result": {
+    "id": "hbm:rod_thorium_fuel",
+    "count": 1
+  },
+  "heat": 2
+}

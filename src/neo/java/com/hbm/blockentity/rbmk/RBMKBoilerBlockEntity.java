@@ -9,7 +9,6 @@ import com.hbm.registry.HbmItems;
 import com.hbm.registry.HbmRBMKBlocks;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -23,7 +22,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
@@ -143,7 +141,7 @@ public class RBMKBoilerBlockEntity extends AbstractRBMKBlockEntity implements Me
     public void serverTick() {
         boil();
         if (!steam.isEmpty()) {
-            exportSteam();
+            exportFluid(steam, fluidHandler);
         }
         super.serverTick();
     }
@@ -167,33 +165,6 @@ public class RBMKBoilerBlockEntity extends AbstractRBMKBlockEntity implements Me
         // As in 1.12.2, steam that does not fit is vented.
         steam.fill(new FluidStack(steamType.fluid(), produced), IFluidHandler.FluidAction.EXECUTE);
         heat -= water * heatPerWater;
-    }
-
-    /** Steam leaves through the top, and around a fluid loader placed up to two blocks below the column. */
-    private void exportSteam() {
-        push(worldPosition.above(RBMKColumnBlock.HEIGHT), Direction.DOWN);
-        for (int depth = 1; depth <= 2; depth++) {
-            BlockPos loader = worldPosition.below(depth);
-            if (level == null || !level.getBlockState(loader).is(HbmRBMKBlocks.RBMK_LOADER.get())) {
-                continue;
-            }
-            for (Direction direction : Direction.values()) {
-                if (direction != Direction.UP || depth == 2) {
-                    push(loader.relative(direction), direction.getOpposite());
-                }
-            }
-        }
-    }
-
-    private void push(BlockPos pos, Direction side) {
-        if (level == null || steam.isEmpty() || !level.isLoaded(pos)) {
-            return;
-        }
-        IFluidHandler target = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, side);
-        if (target != null && target != fluidHandler) {
-            int accepted = target.fill(steam.getFluid().copy(), IFluidHandler.FluidAction.EXECUTE);
-            steam.drain(accepted, IFluidHandler.FluidAction.EXECUTE);
-        }
     }
 
     public SteamType getSteamType() {

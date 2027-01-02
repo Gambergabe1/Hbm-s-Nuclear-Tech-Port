@@ -1,0 +1,11 @@
+{
+  "type": "hbm:breeding",
+  "ingredient": {
+    "item": "hbm:rod_neptunium"
+  },
+  "result": {
+    "id": "hbm:rod_pu238",
+    "count": 1
+  },
+  "heat": 3
+}

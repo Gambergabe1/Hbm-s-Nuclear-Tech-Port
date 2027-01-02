@@ -1,0 +1,14 @@
+{
+  "type": "hbm:cyclotron",
+  "ingredient": {
+    "item": "hbm:pellet_charged"
+  },
+  "box": {
+    "item": "hbm:part_plutonium"
+  },
+  "result": {
+    "id": "hbm:nugget_schrabidium",
+    "count": 6
+  },
+  "antimatter": 200
+}

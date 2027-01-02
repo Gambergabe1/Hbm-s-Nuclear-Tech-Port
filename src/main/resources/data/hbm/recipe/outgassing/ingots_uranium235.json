@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:ingots/uranium235"
+  },
+  "flux": 100000,
+  "result": {
+    "id": "hbm:ingot_neptunium_fuel",
+    "count": 1
+  }
+}

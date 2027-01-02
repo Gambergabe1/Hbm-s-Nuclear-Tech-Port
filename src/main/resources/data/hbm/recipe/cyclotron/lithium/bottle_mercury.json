@@ -1,0 +1,14 @@
+{
+  "type": "hbm:cyclotron",
+  "ingredient": {
+    "tag": "c:dusts/gold"
+  },
+  "box": {
+    "item": "hbm:part_lithium"
+  },
+  "result": {
+    "id": "hbm:bottle_mercury",
+    "count": 1
+  },
+  "antimatter": 50
+}

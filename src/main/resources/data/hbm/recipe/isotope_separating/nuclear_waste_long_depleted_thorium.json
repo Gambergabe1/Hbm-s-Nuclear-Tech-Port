@@ -1,0 +1,33 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "item": "hbm:nuclear_waste_long_depleted_thorium"
+  },
+  "results": [
+    {
+      "id": "hbm:nugget_lead",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_bismuth",
+      "count": 1
+    },
+    {
+      "id": "hbm:dust",
+      "count": 1
+    },
+    {
+      "id": "hbm:nuclear_waste_tiny",
+      "count": 1
+    }
+  ],
+  "weights": [
+    35,
+    40,
+    15,
+    10
+  ],
+  "solution": 900,
+  "consumption": 100,
+  "laser": "radio"
+}

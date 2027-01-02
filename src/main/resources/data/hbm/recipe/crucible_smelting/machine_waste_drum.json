@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:machine_waste_drum"
+  },
+  "results": [
+    {
+      "material": "hbm:lead",
+      "amount": 802
+    },
+    {
+      "material": "hbm:steel",
+      "amount": 648
+    },
+    {
+      "material": "hbm:iron",
+      "amount": 108
+    }
+  ]
+}

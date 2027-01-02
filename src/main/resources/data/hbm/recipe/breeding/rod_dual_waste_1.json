@@ -1,0 +1,11 @@
+{
+  "type": "hbm:breeding",
+  "ingredient": {
+    "item": "hbm:rod_dual_pu240"
+  },
+  "result": {
+    "id": "hbm:rod_dual_waste",
+    "count": 1
+  },
+  "heat": 3
+}

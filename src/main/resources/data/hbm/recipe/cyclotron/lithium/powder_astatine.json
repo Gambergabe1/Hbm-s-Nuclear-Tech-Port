@@ -1,0 +1,14 @@
+{
+  "type": "hbm:cyclotron",
+  "ingredient": {
+    "tag": "c:dusts/polonium"
+  },
+  "box": {
+    "item": "hbm:part_lithium"
+  },
+  "result": {
+    "id": "hbm:powder_astatine",
+    "count": 1
+  },
+  "antimatter": 50
+}

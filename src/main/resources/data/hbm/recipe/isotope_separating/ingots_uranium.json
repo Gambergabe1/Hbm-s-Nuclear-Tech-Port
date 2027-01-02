@@ -1,0 +1,28 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": [
+    {
+      "tag": "c:ingots/uranium"
+    },
+    {
+      "tag": "c:dusts/uranium"
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:nugget_u235",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_u238",
+      "count": 1
+    }
+  ],
+  "weights": [
+    1,
+    8
+  ],
+  "solution": 900,
+  "consumption": 100,
+  "laser": "uv"
+}

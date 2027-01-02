@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "item": "hbm:nugget_unobtainium_lesser"
+  },
+  "flux": 32000,
+  "result": {
+    "id": "hbm:nugget_unobtainium",
+    "count": 1
+  }
+}

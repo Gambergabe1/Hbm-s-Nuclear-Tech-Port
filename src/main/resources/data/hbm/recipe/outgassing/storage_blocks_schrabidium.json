@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:storage_blocks/schrabidium"
+  },
+  "flux": 6900000,
+  "result": {
+    "id": "hbm:block_solinium",
+    "count": 1
+  }
+}

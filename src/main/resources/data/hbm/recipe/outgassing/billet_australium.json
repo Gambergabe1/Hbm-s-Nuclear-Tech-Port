@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "item": "hbm:billet_australium"
+  },
+  "flux": 60000,
+  "result": {
+    "id": "hbm:billet_australium_lesser",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:nuggets/plutonium239"
+  },
+  "flux": 21000,
+  "result": {
+    "id": "hbm:nugget_pu240",
+    "count": 1
+  }
+}

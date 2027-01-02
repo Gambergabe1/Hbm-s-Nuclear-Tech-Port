@@ -1,0 +1,38 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "item": "hbm:mush_block"
+  },
+  "results": [
+    {
+      "id": "hbm:biomass_compressed",
+      "count": 1
+    },
+    {
+      "id": "hbm:mush",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_poison",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_radspice",
+      "count": 1
+    },
+    {
+      "id": "hbm:egg_balefire_shard",
+      "count": 1
+    }
+  ],
+  "weights": [
+    110,
+    80,
+    6,
+    3,
+    1
+  ],
+  "solution": 100,
+  "consumption": 640,
+  "laser": "drx"
+}

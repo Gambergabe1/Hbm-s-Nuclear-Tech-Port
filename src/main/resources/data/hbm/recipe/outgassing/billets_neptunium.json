@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:billets/neptunium"
+  },
+  "flux": 85000,
+  "result": {
+    "id": "hbm:billet_pu238",
+    "count": 1
+  }
+}

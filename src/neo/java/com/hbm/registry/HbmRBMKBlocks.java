@@ -9,6 +9,7 @@ import com.hbm.blockentity.rbmk.RBMKColumnType;
 import com.hbm.blockentity.rbmk.RBMKConsoleBlockEntity;
 import com.hbm.blockentity.rbmk.RBMKControlRodBlockEntity;
 import com.hbm.blockentity.rbmk.RBMKFuelRodBlockEntity;
+import com.hbm.blockentity.rbmk.RBMKOutgasserBlockEntity;
 import com.hbm.blockentity.rbmk.RBMKPassiveBlockEntity;
 
 import net.minecraft.core.registries.Registries;
@@ -42,6 +43,7 @@ public class HbmRBMKBlocks {
     public static final DeferredBlock<RBMKColumnBlock> RBMK_REFLECTOR = column("rbmk_reflector", RBMKColumnType.REFLECTOR, false);
     public static final DeferredBlock<RBMKColumnBlock> RBMK_ABSORBER = column("rbmk_absorber", RBMKColumnType.ABSORBER, false);
     public static final DeferredBlock<RBMKColumnBlock> RBMK_MODERATOR = column("rbmk_moderator", RBMKColumnType.MODERATOR, true);
+    public static final DeferredBlock<RBMKColumnBlock> RBMK_OUTGASSER = column("rbmk_outgasser", RBMKColumnType.OUTGASSER, false);
     public static final DeferredBlock<RBMKConsoleBlock> RBMK_CONSOLE = block("rbmk_console", () -> new RBMKConsoleBlock(metal(5.0F, 6.0F)));
     public static final DeferredBlock<Block> RBMK_LOADER = block("rbmk_loader", () -> new Block(metal(50.0F, 36.0F)));
 
@@ -57,6 +59,8 @@ public class HbmRBMKBlocks {
         blockEntity("rbmk_control", RBMKControlRodBlockEntity::new, RBMK_CONTROL, RBMK_CONTROL_MOD);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RBMKBoilerBlockEntity>> RBMK_BOILER_BE =
         blockEntity("rbmk_boiler", RBMKBoilerBlockEntity::new, RBMK_BOILER);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RBMKOutgasserBlockEntity>> RBMK_OUTGASSER_BE =
+        blockEntity("rbmk_outgasser", RBMKOutgasserBlockEntity::new, RBMK_OUTGASSER);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RBMKPassiveBlockEntity>> RBMK_COLUMN_BE =
         blockEntity("rbmk_column", RBMKPassiveBlockEntity::new, RBMK_BLANK, RBMK_MODERATOR, RBMK_REFLECTOR, RBMK_ABSORBER);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RBMKConsoleBlockEntity>> RBMK_CONSOLE_BE =

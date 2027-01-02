@@ -1,0 +1,42 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "type": "neoforge:components",
+    "items": "hbm:rbmk_pellet_flashlead",
+    "components": {
+      "hbm:rbmk_pellet_grade": 3
+    }
+  },
+  "results": [
+    {
+      "id": "hbm:nugget_au198",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_pb209",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_bismuth",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_mercury",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_gh336",
+      "count": 1
+    }
+  ],
+  "weights": [
+    14,
+    14,
+    19,
+    19,
+    34
+  ],
+  "solution": 600,
+  "consumption": 100,
+  "laser": "xray"
+}

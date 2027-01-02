@@ -8,7 +8,8 @@ public enum RBMKColumnType {
     BOILER(40),
     MODERATOR(50),
     ABSORBER(60),
-    REFLECTOR(70);
+    REFLECTOR(70),
+    OUTGASSER(80);
 
     private final int consoleTextureX;
 

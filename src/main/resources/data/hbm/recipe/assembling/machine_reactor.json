@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:reactor_core",
+      "count": 1
+    },
+    {
+      "tag": "c:ingots/steel",
+      "count": 12
+    },
+    {
+      "tag": "c:plates/lead",
+      "count": 16
+    },
+    {
+      "item": "hbm:reinforced_glass",
+      "count": 4
+    },
+    {
+      "tag": "c:ingots/asbestos",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_reactor",
+    "count": 1
+  },
+  "duration": 150
+}

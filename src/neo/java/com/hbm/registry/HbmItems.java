@@ -27,6 +27,7 @@ import com.hbm.item.HotItem;
 import com.hbm.item.InsertArmorModItem;
 import com.hbm.item.InstantMedicalItem;
 import com.hbm.item.KitItem;
+import com.hbm.item.LaserCrystalItem;
 import com.hbm.item.LaserDetonatorItem;
 import com.hbm.item.LodestoneArmorModItem;
 import com.hbm.item.LoreItem;
@@ -36,6 +37,7 @@ import com.hbm.item.ModularArmorItem;
 import com.hbm.item.MoldItem;
 import com.hbm.item.PadsArmorModItem;
 import com.hbm.item.RadiationMeterItem;
+import com.hbm.item.RedcoilCapacitorItem;
 import com.hbm.item.ReviveArmorModItem;
 import com.hbm.item.ScrapsItem;
 import com.hbm.item.ServoArmorModItem;
@@ -46,6 +48,7 @@ import com.hbm.item.machine.AssemblyTemplateItem;
 import com.hbm.item.machine.ChemistryTemplateItem;
 import com.hbm.item.machine.CrucibleTemplateItem;
 import com.hbm.item.machine.TemplateFolderItem;
+import com.hbm.machine.Wavelength;
 import com.hbm.util.HbmEffectUtil;
 
 import net.minecraft.ChatFormatting;
@@ -69,6 +72,7 @@ import net.minecraft.world.item.DiggerItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
@@ -382,6 +386,7 @@ public final class HbmItems {
     public static final DeferredItem<Item> BILLET_LES = registerLorePartItem("billet_les");
     public static final DeferredItem<Item> BILLET_SCHRABIDIUM_FUEL = registerLorePartItem("billet_schrabidium_fuel");
     public static final DeferredItem<Item> BILLET_HES = registerLorePartItem("billet_hes");
+    public static final DeferredItem<RedcoilCapacitorItem> REDCOIL_CAPACITOR = registerRedcoilCapacitor();
     public static final DeferredItem<Item> EUPHEMIUM_CAPACITOR = registerLoreControlItem("euphemium_capacitor", properties -> properties.stacksTo(1));
     public static final DeferredItem<Item> FACTORY_CORE_TITANIUM = registerLoreItem("factory_core_titanium", properties -> properties.stacksTo(1));
     public static final DeferredItem<Item> FACTORY_CORE_ADVANCED = registerLoreItem("factory_core_advanced", properties -> properties.stacksTo(1));
@@ -585,6 +590,16 @@ public final class HbmItems {
     public static final DeferredItem<Item> TRINITITE = registerLorePartItem("trinitite");
     public static final DeferredItem<Item> NUCLEAR_WASTE = registerLorePartItem("nuclear_waste");
     public static final DeferredItem<Item> NUCLEAR_WASTE_TINY = registerLorePartItem("nuclear_waste_tiny");
+
+    static {
+        // What was in the rod decides what comes out of the waste.
+        registerWaste("nuclear_waste_long", "thorium", "uranium233", "uranium235", "neptunium", "schrabidium");
+        registerWaste(
+            "nuclear_waste_short",
+            "uranium233", "uranium235", "neptunium", "plutonium239", "plutonium240", "plutonium241", "americium242", "schrabidium"
+        );
+    }
+
     public static final DeferredItem<Item> NUCLEAR_WASTE_VITRIFIED = registerLorePartItem("nuclear_waste_vitrified");
     public static final DeferredItem<Item> NUCLEAR_WASTE_VITRIFIED_TINY = registerLorePartItem("nuclear_waste_vitrified_tiny");
     public static final DeferredItem<Item> WASTE_URANIUM = registerLorePartItem("waste_uranium");
@@ -863,6 +878,7 @@ public final class HbmItems {
             InstantMedicalItem.grayTooltip("Removes negative effects")
         )
     );
+    public static final DeferredItem<LoreItem> GLOWING_STEW = registerGlowingStew();
     public static final DeferredItem<Item> RADAWAY = registerInstantConsumableItem(
         "radaway",
         properties -> properties.stacksTo(16),
@@ -1630,6 +1646,13 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> MACHINE_GASCENT = ITEMS.registerSimpleBlockItem("machine_gascent", HbmBlocks.MACHINE_GASCENT);
     public static final DeferredItem<BlockItem> MACHINE_SOLDERING_STATION = ITEMS.registerSimpleBlockItem("machine_soldering_station", HbmBlocks.MACHINE_SOLDERING_STATION);
     public static final DeferredItem<BlockItem> MACHINE_CRYSTALLIZER = ITEMS.registerSimpleBlockItem("machine_crystallizer", HbmBlocks.MACHINE_CRYSTALLIZER);
+    public static final DeferredItem<BlockItem> MACHINE_CYCLOTRON = ITEMS.registerSimpleBlockItem("machine_cyclotron", HbmBlocks.MACHINE_CYCLOTRON);
+    public static final DeferredItem<BlockItem> MACHINE_TRANSMUTATOR = ITEMS.registerSimpleBlockItem("machine_schrabidium_transmutator", HbmBlocks.MACHINE_TRANSMUTATOR);
+    public static final DeferredItem<BlockItem> MACHINE_REACTOR = ITEMS.registerSimpleBlockItem("machine_reactor", HbmBlocks.MACHINE_REACTOR);
+    public static final DeferredItem<BlockItem> MACHINE_WASTE_DRUM = ITEMS.registerSimpleBlockItem("machine_waste_drum", HbmBlocks.MACHINE_WASTE_DRUM);
+    public static final DeferredItem<BlockItem> MACHINE_STORAGE_DRUM = ITEMS.registerSimpleBlockItem("machine_storage_drum", HbmBlocks.MACHINE_STORAGE_DRUM);
+    public static final DeferredItem<BlockItem> MACHINE_SILEX = ITEMS.registerSimpleBlockItem("machine_silex", HbmBlocks.MACHINE_SILEX);
+    public static final DeferredItem<BlockItem> MACHINE_FEL = ITEMS.registerSimpleBlockItem("machine_fel", HbmBlocks.MACHINE_FEL);
     public static final DeferredItem<BlockItem> HEAT_BOILER = ITEMS.registerSimpleBlockItem("heat_boiler", HbmBlocks.HEAT_BOILER);
     public static final DeferredItem<BlockItem> MACHINE_TURBINE = ITEMS.registerSimpleBlockItem("machine_turbine", HbmBlocks.MACHINE_TURBINE);
     public static final DeferredItem<BlockItem> MACHINE_LARGE_TURBINE = ITEMS.registerSimpleBlockItem("machine_large_turbine", HbmBlocks.MACHINE_LARGE_TURBINE);
@@ -2046,6 +2069,7 @@ public final class HbmItems {
     public static final DeferredItem<Item> RAG_PISS = registerSimplePartItem("rag_piss");
     public static final DeferredItem<Item> RING_PULL = registerSimpleConsumableItem("ring_pull");
     public static final DeferredItem<Item> COIN_MASKMAN = registerSimpleConsumableItem("coin_maskman");
+    public static final DeferredItem<Item> BOOK_OF_BOXCARS = registerLoreControlItem("book_of_", properties -> properties.stacksTo(1));
     public static final DeferredItem<Item> COIN_RADIATION = registerSimpleConsumableItem("coin_radiation");
     public static final DeferredItem<Item> COIN_WORM = registerSimpleConsumableItem("coin_worm");
     public static final DeferredItem<Item> COIN_UFO = registerSimpleConsumableItem("coin_ufo");
@@ -3092,14 +3116,14 @@ public final class HbmItems {
     public static final DeferredItem<Item> DRILLBIT_FERRO_DIAMOND = registerSimpleControlItem("drillbit_ferro_diamond");
     public static final DeferredItem<Item> DRILLBIT_DNT = registerSimpleControlItem("drillbit_dnt");
     public static final DeferredItem<Item> DRILLBIT_DNT_DIAMOND = registerSimpleControlItem("drillbit_dnt_diamond");
-    public static final DeferredItem<Item> LASER_CRYSTAL_NANO = registerSimpleControlItem("laser_crystal_nano");
-    public static final DeferredItem<Item> LASER_CRYSTAL_PENTACENE = registerSimpleControlItem("laser_crystal_pentacene");
-    public static final DeferredItem<Item> LASER_CRYSTAL_CO2 = registerSimpleControlItem("laser_crystal_co2");
-    public static final DeferredItem<Item> LASER_CRYSTAL_BISMUTH = registerSimpleControlItem("laser_crystal_bismuth");
-    public static final DeferredItem<Item> LASER_CRYSTAL_CMB = registerSimpleControlItem("laser_crystal_cmb");
-    public static final DeferredItem<Item> LASER_CRYSTAL_DEM = registerSimpleControlItem("laser_crystal_dem");
-    public static final DeferredItem<Item> LASER_CRYSTAL_BALE = registerSimpleControlItem("laser_crystal_bale");
-    public static final DeferredItem<Item> LASER_CRYSTAL_DIGAMMA = registerSimpleControlItem("laser_crystal_digamma");
+    public static final DeferredItem<Item> LASER_CRYSTAL_NANO = registerLaserCrystal("laser_crystal_nano", Wavelength.RADIO);
+    public static final DeferredItem<Item> LASER_CRYSTAL_PENTACENE = registerLaserCrystal("laser_crystal_pentacene", Wavelength.MICRO);
+    public static final DeferredItem<Item> LASER_CRYSTAL_CO2 = registerLaserCrystal("laser_crystal_co2", Wavelength.INFRARED);
+    public static final DeferredItem<Item> LASER_CRYSTAL_BISMUTH = registerLaserCrystal("laser_crystal_bismuth", Wavelength.VISIBLE);
+    public static final DeferredItem<Item> LASER_CRYSTAL_CMB = registerLaserCrystal("laser_crystal_cmb", Wavelength.ULTRAVIOLET);
+    public static final DeferredItem<Item> LASER_CRYSTAL_DEM = registerLaserCrystal("laser_crystal_dem", Wavelength.XRAY);
+    public static final DeferredItem<Item> LASER_CRYSTAL_BALE = registerLaserCrystal("laser_crystal_bale", Wavelength.GAMMA);
+    public static final DeferredItem<Item> LASER_CRYSTAL_DIGAMMA = registerLaserCrystal("laser_crystal_digamma", Wavelength.DIGAMMA);
     public static final DeferredItem<Item> TURRET_LIGHT_AMMO = registerSimpleWeaponItem("turret_light_ammo");
     public static final DeferredItem<Item> TURRET_HEAVY_AMMO = registerSimpleWeaponItem("turret_heavy_ammo");
     public static final DeferredItem<Item> TURRET_ROCKET_AMMO = registerSimpleWeaponItem("turret_rocket_ammo");
@@ -3872,6 +3896,14 @@ public final class HbmItems {
         registerMold("mold_cbuckshot", "item.hbm.casing_buckshot", 1);
     }
 
+    private static void registerWaste(String name, String... fuels) {
+        for (String form : new String[] {"", "_tiny", "_depleted", "_depleted_tiny"}) {
+            for (String fuel : fuels) {
+                registerLorePartItem(name + form + "_" + fuel);
+            }
+        }
+    }
+
     private static void registerMold(String name, String shape, int count) {
         CONTROL_TAB_DYNAMIC_ITEMS.add(ITEMS.registerItem(name, properties -> new MoldItem(properties, shape, count), new Item.Properties().stacksTo(1)));
     }
@@ -3915,6 +3947,18 @@ public final class HbmItems {
         return registerSimpleControlItem(name, UnaryOperator.identity());
     }
 
+    private static DeferredItem<RedcoilCapacitorItem> registerRedcoilCapacitor() {
+        DeferredItem<RedcoilCapacitorItem> item = ITEMS.registerItem("redcoil_capacitor", RedcoilCapacitorItem::new);
+        CONTROL_TAB_DYNAMIC_ITEMS.add(item);
+        return item;
+    }
+
+    private static DeferredItem<Item> registerLaserCrystal(String name, Wavelength wavelength) {
+        DeferredItem<Item> item = ITEMS.register(name, () -> new LaserCrystalItem(new Item.Properties().stacksTo(1), wavelength));
+        CONTROL_TAB_DYNAMIC_ITEMS.add(item);
+        return item;
+    }
+
     private static DeferredItem<Item> registerPellet(String name, int heat, DeferredItem<Item> decayed, long halfLife, int halfLives) {
         DeferredItem<Item> item = ITEMS.register(name, () -> new com.hbm.item.RTGPelletItem(new Item.Properties(), heat, decayed, halfLife, halfLives));
         CONTROL_TAB_DYNAMIC_ITEMS.add(item);
@@ -3941,6 +3985,17 @@ public final class HbmItems {
             () -> new CraftingRemainderItem(new Item.Properties().stacksTo(stackSize), remainder)
         );
         CONTROL_TAB_DYNAMIC_ITEMS.add(item);
+        return item;
+    }
+
+    private static DeferredItem<LoreItem> registerGlowingStew() {
+        DeferredItem<LoreItem> item = ITEMS.register("glowing_stew", () -> new LoreItem(new Item.Properties().stacksTo(1).food(
+            new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).usingConvertsTo(Items.BOWL)
+                .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 40), 1.0F)
+                .effect(() -> new MobEffectInstance(HbmMobEffects.RADAWAY, 80), 1.0F)
+                .build()
+        )));
+        CONSUMABLE_TAB_DYNAMIC_ITEMS.add(item);
         return item;
     }
 

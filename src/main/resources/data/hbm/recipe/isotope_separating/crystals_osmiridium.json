@@ -1,0 +1,28 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "tag": "c:crystals/osmiridium"
+  },
+  "results": [
+    {
+      "id": "hbm:nugget_osmiridium",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_schrabidium",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_bismuth",
+      "count": 1
+    }
+  ],
+  "weights": [
+    90,
+    8,
+    2
+  ],
+  "solution": 1200,
+  "consumption": 100,
+  "laser": "gamma"
+}

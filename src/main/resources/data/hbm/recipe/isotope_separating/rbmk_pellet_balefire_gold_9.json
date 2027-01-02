@@ -1,0 +1,32 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "type": "neoforge:components",
+    "items": "hbm:rbmk_pellet_balefire_gold",
+    "components": {
+      "hbm:rbmk_pellet_grade": 9
+    }
+  },
+  "results": [
+    {
+      "id": "hbm:nugget_au198",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_balefire",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_xe135_tiny",
+      "count": 1
+    }
+  ],
+  "weights": [
+    20,
+    70,
+    10
+  ],
+  "solution": 600,
+  "consumption": 100,
+  "laser": "xray"
+}

@@ -1,0 +1,43 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "item": "hbm:trinitite"
+  },
+  "results": [
+    {
+      "id": "minecraft:sand",
+      "count": 1
+    },
+    {
+      "id": "minecraft:gravel",
+      "count": 1
+    },
+    {
+      "id": "hbm:nuclear_waste_tiny",
+      "count": 1
+    },
+    {
+      "id": "hbm:falloutitem",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_sr90_tiny",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_i131_tiny",
+      "count": 1
+    }
+  ],
+  "weights": [
+    81,
+    70,
+    30,
+    12,
+    4,
+    3
+  ],
+  "solution": 100,
+  "consumption": 640,
+  "laser": "micro"
+}

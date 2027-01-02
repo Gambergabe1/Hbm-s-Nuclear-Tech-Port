@@ -1,0 +1,13 @@
+{
+  "type": "hbm:waste_decaying",
+  "ingredient": {
+    "item": "hbm:ingot_au198"
+  },
+  "result": {
+    "id": "hbm:bottle_mercury",
+    "count": 1
+  },
+  "duration": 180,
+  "liquid": 500,
+  "gas": 500
+}

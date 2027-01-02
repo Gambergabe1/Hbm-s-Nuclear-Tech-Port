@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "item": "hbm:nugget_australium"
+  },
+  "flux": 12000,
+  "result": {
+    "id": "hbm:nugget_australium_lesser",
+    "count": 1
+  }
+}

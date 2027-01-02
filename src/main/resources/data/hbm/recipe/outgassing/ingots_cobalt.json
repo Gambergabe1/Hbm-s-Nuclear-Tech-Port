@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:ingots/cobalt"
+  },
+  "flux": 50000,
+  "result": {
+    "id": "hbm:ingot_co60",
+    "count": 1
+  }
+}

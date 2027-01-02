@@ -1,0 +1,11 @@
+{
+  "type": "hbm:waste_cooling",
+  "ingredient": {
+    "item": "hbm:waste_plutonium_hot"
+  },
+  "result": {
+    "id": "hbm:waste_plutonium",
+    "count": 1
+  },
+  "duration": 72000
+}

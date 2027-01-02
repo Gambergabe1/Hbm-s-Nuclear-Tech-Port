@@ -1,0 +1,11 @@
+{
+  "type": "hbm:breeding",
+  "ingredient": {
+    "item": "hbm:rod_quad_cobalt"
+  },
+  "result": {
+    "id": "hbm:rod_quad_co60",
+    "count": 1
+  },
+  "heat": 2
+}

@@ -1,0 +1,37 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "type": "neoforge:components",
+    "items": "hbm:rbmk_pellet_zfb_bismuth",
+    "components": {
+      "hbm:rbmk_pellet_grade": 3
+    }
+  },
+  "results": [
+    {
+      "id": "hbm:nugget_uranium",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_pu241",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_bismuth",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_zirconium",
+      "count": 1
+    }
+  ],
+  "weights": [
+    20,
+    20,
+    110,
+    150
+  ],
+  "solution": 600,
+  "consumption": 100,
+  "laser": "visible"
+}

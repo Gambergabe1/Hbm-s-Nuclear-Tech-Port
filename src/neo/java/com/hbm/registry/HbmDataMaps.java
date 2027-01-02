@@ -147,6 +147,25 @@ public final class HbmDataMaps {
         .builder(ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "radiation_mutations"), Registries.ENTITY_TYPE, Mutation.CODEC)
         .build();
 
+    /**
+     * What a fuel does in a breeding reactor.
+     *
+     * @param heat       how hot it gets; recipes that need more do not run, and those that need less run faster
+     * @param operations how many items one piece of fuel is good for
+     */
+    public record BreederFuel(int heat, int operations) {
+        private static final Codec<BreederFuel> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            ExtraCodecs.POSITIVE_INT.fieldOf("heat").forGetter(BreederFuel::heat),
+            ExtraCodecs.POSITIVE_INT.fieldOf("operations").forGetter(BreederFuel::operations)
+        ).apply(instance, BreederFuel::new));
+    }
+
+    /** {@code data/hbm/data_maps/item/breeder_fuels.json}. */
+    public static final DataMapType<Item, BreederFuel> BREEDER_FUELS = DataMapType
+        .builder(ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "breeder_fuels"), Registries.ITEM, BreederFuel.CODEC)
+        .synced(BreederFuel.CODEC, true)
+        .build();
+
     private HbmDataMaps() {
     }
 
@@ -156,6 +175,7 @@ public final class HbmDataMaps {
         event.register(COMBUSTION_FUELS);
         event.register(FIREBOX_FUELS);
         event.register(MOLDS);
+        event.register(BREEDER_FUELS);
         event.register(HAZARDS);
         event.register(RADIATION_MUTATIONS);
     }
@@ -185,6 +205,12 @@ public final class HbmDataMaps {
     @Nullable
     public static Mold mold(ItemStack stack) {
         return stack.getItemHolder().getData(MOLDS);
+    }
+
+    /** Null if breeding reactors do not run on the item. */
+    @Nullable
+    public static BreederFuel breederFuel(ItemStack stack) {
+        return stack.getItemHolder().getData(BREEDER_FUELS);
     }
 
     public static int blastFurnaceFuel(ItemStack stack) {

@@ -158,6 +158,10 @@ public final class RBMKFuel {
 
     /** Moves heat from the core to the hull, and lets an overheated hull fail. */
     public RBMKFuelState diffuseHeat(RBMKFuelState state) {
+        return diffuseHeat(state, 1.0D);
+    }
+
+    public RBMKFuelState diffuseHeat(RBMKFuelState state, double speed) {
         double core = state.coreHeat();
         double hull = state.hullHeat();
         double meltdown = state.meltdown();
@@ -166,7 +170,7 @@ public final class RBMKFuel {
             meltdown += 0.05D * hull / meltingPoint;
         }
         if (core > hull) {
-            double transfer = (core - hull) / 2.0D * diffusion * RBMKConfig.fuelDiffusionModifier();
+            double transfer = (core - hull) / 2.0D * diffusion * RBMKConfig.fuelDiffusionModifier() * speed;
             core -= transfer * (1.0D - 0.3D * (meltdown / 100.0D));
             hull += transfer;
         }
@@ -175,6 +179,10 @@ public final class RBMKFuel {
 
     /** Hands one tick of hull heat to the column. A failed hull dumps everything, which the column does not survive. */
     public HeatResult provideHeat(RBMKFuelState state, double columnHeat) {
+        return provideHeat(state, columnHeat, 1.0D);
+    }
+
+    public HeatResult provideHeat(RBMKFuelState state, double columnHeat, double speed) {
         if (state.meltdown() >= 100.0D) {
             double average = (columnHeat + state.hullHeat() + state.coreHeat()) / 3.0D;
             return new HeatResult(new RBMKFuelState(state.yield(), state.xenon(), average, average, 100.0D), average);
@@ -183,7 +191,7 @@ public final class RBMKFuel {
             return new HeatResult(state, 0.0D);
         }
 
-        double provided = (state.hullHeat() - columnHeat) / 2.0D * RBMKConfig.fuelHeatProvision();
+        double provided = (state.hullHeat() - columnHeat) / 2.0D * RBMKConfig.fuelHeatProvision() * speed;
         return new HeatResult(
             new RBMKFuelState(state.yield(), state.xenon(), state.coreHeat(), state.hullHeat() - provided, state.meltdown()),
             provided
