@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "hbm:pipes_steel"
+    },
+    "B": {
+      "tag": "c:storage_blocks/beryllium"
+    },
+    "I": {
+      "tag": "c:ingots/desh"
+    },
+    "C": {
+      "item": "hbm:mechanism_rifle_2"
+    },
+    "M": {
+      "item": "hbm:motor"
+    }
+  },
+  "pattern": [
+    "PIB",
+    "PCM",
+    "PIB"
+  ],
+  "result": {
+    "id": "hbm:gun_avenger",
+    "count": 1
+  }
+}

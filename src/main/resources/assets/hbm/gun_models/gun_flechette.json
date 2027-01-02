@@ -1,0 +1,60 @@
+{
+  "scale": 0.17,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/flechette.obj",
+      "part": "body",
+      "texture": "hbm:textures/models/weapons/flechette_body.png"
+    },
+    {
+      "model": "hbm:models/weapons/flechette.obj",
+      "part": "chamber",
+      "texture": "hbm:textures/models/weapons/flechette_chamber.png"
+    },
+    {
+      "model": "hbm:models/weapons/flechette.obj",
+      "part": "barrel",
+      "texture": "hbm:textures/models/weapons/flechette_barrel.png"
+    },
+    {
+      "model": "hbm:models/weapons/flechette.obj",
+      "part": "gren_tube",
+      "texture": "hbm:textures/models/weapons/flechette_gren_tube.png"
+    },
+    {
+      "model": "hbm:models/weapons/flechette.obj",
+      "part": "grenades",
+      "texture": "hbm:textures/models/weapons/flechette_grenades.png"
+    },
+    {
+      "model": "hbm:models/weapons/flechette.obj",
+      "part": "pivot",
+      "texture": "hbm:textures/models/weapons/flechette_pivot.png"
+    },
+    {
+      "model": "hbm:models/weapons/flechette.obj",
+      "part": "top",
+      "texture": "hbm:textures/models/weapons/flechette_top.png"
+    },
+    {
+      "model": "hbm:models/weapons/flechette.obj",
+      "part": "drum",
+      "texture": "hbm:textures/models/weapons/flechette_drum.png"
+    },
+    {
+      "model": "hbm:models/weapons/flechette.obj",
+      "part": "base",
+      "texture": "hbm:textures/models/weapons/flechette_base.png"
+    },
+    {
+      "model": "hbm:models/weapons/flechette.obj",
+      "part": "trigger",
+      "texture": "hbm:textures/models/weapons/flechette_trigger.png"
+    },
+    {
+      "model": "hbm:models/weapons/flechette.obj",
+      "part": "stock",
+      "texture": "hbm:textures/models/weapons/flechette_stock.png"
+    }
+  ]
+}

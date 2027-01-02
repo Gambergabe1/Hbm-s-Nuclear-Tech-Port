@@ -1,0 +1,13 @@
+{
+  "values": [
+    "hbm:ammo_50bmg",
+    "hbm:ammo_50bmg_incendiary",
+    "hbm:ammo_50bmg_phosphorus",
+    "hbm:ammo_50bmg_explosive",
+    "hbm:ammo_50bmg_ap",
+    "hbm:ammo_50bmg_du",
+    "hbm:ammo_50bmg_star",
+    "hbm:ammo_50bmg_chlorophyte",
+    "hbm:ammo_50bmg_sleek"
+  ]
+}

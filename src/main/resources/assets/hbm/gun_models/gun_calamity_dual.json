@@ -1,0 +1,27 @@
+{
+  "scale": 0.34,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/cal_dual_stock.obj",
+      "texture": "hbm:textures/models/weapons/modelcaldualstock.png"
+    },
+    {
+      "model": "hbm:models/weapons/cal_barrel.obj",
+      "texture": "hbm:textures/models/weapons/modelcalbarrel.png",
+      "offset": [
+        -0.125,
+        0,
+        0.35
+      ]
+    },
+    {
+      "model": "hbm:models/weapons/cal_barrel.obj",
+      "texture": "hbm:textures/models/weapons/modelcalbarrel.png",
+      "offset": [
+        -0.125,
+        0,
+        -0.35
+      ]
+    }
+  ]
+}

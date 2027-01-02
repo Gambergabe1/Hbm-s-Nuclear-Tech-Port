@@ -1,0 +1,9 @@
+{
+  "scale": 0.118,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/thompson.obj",
+      "texture": "hbm:textures/models/weapons/thompson.png"
+    }
+  ]
+}

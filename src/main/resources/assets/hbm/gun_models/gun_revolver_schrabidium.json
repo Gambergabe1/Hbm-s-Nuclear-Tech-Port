@@ -1,0 +1,43 @@
+{
+  "scale": 1.02,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/python.obj",
+      "part": "Body",
+      "texture": "hbm:textures/models/weapons/ff/schrabidium.png"
+    },
+    {
+      "model": "hbm:models/weapons/python.obj",
+      "part": "Body",
+      "texture": "hbm:textures/models/weapons/ff/schrabidium_e.png",
+      "glow": true
+    },
+    {
+      "model": "hbm:models/weapons/python.obj",
+      "part": "Cylinder",
+      "texture": "hbm:textures/models/weapons/ff/schrabidium.png"
+    },
+    {
+      "model": "hbm:models/weapons/python.obj",
+      "part": "Cylinder",
+      "texture": "hbm:textures/models/weapons/ff/schrabidium_e.png",
+      "glow": true
+    },
+    {
+      "model": "hbm:models/weapons/python.obj",
+      "part": "Grip",
+      "texture": "hbm:textures/models/weapons/ff/gun_dark.png"
+    },
+    {
+      "model": "hbm:models/weapons/python.obj",
+      "part": "Hammer",
+      "texture": "hbm:textures/models/weapons/ff/schrabidium.png"
+    },
+    {
+      "model": "hbm:models/weapons/python.obj",
+      "part": "Hammer",
+      "texture": "hbm:textures/models/weapons/ff/schrabidium_e.png",
+      "glow": true
+    }
+  ]
+}

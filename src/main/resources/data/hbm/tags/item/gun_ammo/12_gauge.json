@@ -1,0 +1,10 @@
+{
+  "values": [
+    "hbm:ammo_12gauge",
+    "hbm:ammo_12gauge_incendiary",
+    "hbm:ammo_12gauge_shrapnel",
+    "hbm:ammo_12gauge_du",
+    "hbm:ammo_12gauge_marauder",
+    "hbm:ammo_12gauge_sleek"
+  ]
+}

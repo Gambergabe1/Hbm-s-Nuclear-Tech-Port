@@ -1,0 +1,15 @@
+{
+  "values": [
+    "hbm:ammo_grenade",
+    "hbm:ammo_grenade_he",
+    "hbm:ammo_grenade_incendiary",
+    "hbm:ammo_grenade_phosphorus",
+    "hbm:ammo_grenade_toxic",
+    "hbm:ammo_grenade_concussion",
+    "hbm:ammo_grenade_finned",
+    "hbm:ammo_grenade_sleek",
+    "hbm:ammo_grenade_nuclear",
+    "hbm:ammo_grenade_tracer",
+    "hbm:ammo_grenade_kampf"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "hbm:pipes_steel"
+    },
+    "B": {
+      "tag": "c:storage_blocks/steel"
+    },
+    "I": {
+      "tag": "hbm:ingots/any_plastic"
+    },
+    "C": {
+      "item": "hbm:mechanism_rifle_2"
+    },
+    "M": {
+      "item": "hbm:motor"
+    }
+  },
+  "pattern": [
+    "PIB",
+    "PCM",
+    "PIB"
+  ],
+  "result": {
+    "id": "hbm:gun_minigun",
+    "count": 1
+  }
+}

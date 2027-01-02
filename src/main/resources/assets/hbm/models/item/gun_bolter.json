@@ -1,6 +1,95 @@
 {
-	"parent": "item/generated",
-	"textures": {
-		"layer0": "hbm:items/gun_bolter"
-	}
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "side",
+  "base": {
+    "parent": "minecraft:builtin/entity",
+    "display": {
+      "firstperson_righthand": {
+        "rotation": [
+          0,
+          -5,
+          0
+        ],
+        "translation": [
+          -1.59,
+          -2.521,
+          -5.715
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "thirdperson_righthand": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "translation": [
+          0.22,
+          -2.72,
+          -2.344
+        ],
+        "scale": [
+          0.9706,
+          0.9706,
+          0.9706
+        ]
+      },
+      "ground": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "translation": [
+          0.2,
+          -3.2,
+          -3.04
+        ],
+        "scale": [
+          0.8824,
+          0.8824,
+          0.8824
+        ]
+      },
+      "fixed": {
+        "rotation": [
+          0,
+          -90,
+          0
+        ],
+        "translation": [
+          0,
+          -0.576,
+          0
+        ],
+        "scale": [
+          0.8467,
+          0.8467,
+          0.8467
+        ]
+      },
+      "gui": {
+        "rotation": [
+          90,
+          45,
+          -90
+        ],
+        "translation": [
+          -1.6,
+          -2.4,
+          -8
+        ],
+        "scale": [
+          0.8824,
+          0.8824,
+          0.8824
+        ]
+      }
+    }
+  },
+  "perspectives": {}
 }

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "S": {
+      "item": "hbm:stamp_iron_flat"
+    },
+    "I": {
+      "item": "hbm:plate_polymer"
+    },
+    "C": {
+      "item": "hbm:casing_50"
+    }
+  },
+  "pattern": [
+    "RSR",
+    "III",
+    " C "
+  ],
+  "result": {
+    "id": "hbm:stamp_50",
+    "count": 1
+  }
+}

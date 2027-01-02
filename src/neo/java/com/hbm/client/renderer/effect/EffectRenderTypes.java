@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 
 /** For explosions, which shine through fog and ignore the light around them. */
-final class EffectRenderTypes extends RenderStateShard {
+public final class EffectRenderTypes extends RenderStateShard {
     private static final int BUFFER_SIZE = 1 << 20;
     private static final ShaderStateShard SHADER = new ShaderStateShard(GameRenderer::getPositionTexColorShader);
 
@@ -19,6 +19,14 @@ final class EffectRenderTypes extends RenderStateShard {
     static final RenderType ASH = create("hbm_ash", "textures/entity/fallout.png", TRANSLUCENT_TRANSPARENCY);
     static final RenderType SCHRABIDIUM_SPHERE = createSphere("hbm_schrabidium_sphere", "textures/models/explosion/blastfleija.png");
     static final RenderType SOLINIUM_SPHERE = createSphere("hbm_solinium_sphere", "textures/models/explosion/blastsolinium.png");
+    /** Light without a texture. */
+    public static final RenderType GLOW = RenderType.create("hbm_glow", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 1536, false, true,
+        RenderType.CompositeState.builder()
+            .setShaderState(RenderStateShard.POSITION_COLOR_SHADER)
+            .setTransparencyState(LIGHTNING_TRANSPARENCY)
+            .setCullState(NO_CULL)
+            .setWriteMaskState(COLOR_WRITE)
+            .createCompositeState(false));
 
     private EffectRenderTypes() {
         super("", () -> {

@@ -1,0 +1,9 @@
+{
+  "scale": 0.34,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/flamer.obj",
+      "texture": "hbm:textures/models/weapons/flamer.png"
+    }
+  ]
+}

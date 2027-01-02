@@ -1,0 +1,17 @@
+{
+  "values": [
+    "hbm:ammo_4gauge",
+    "hbm:ammo_4gauge_slug",
+    "hbm:ammo_4gauge_flechette",
+    "hbm:ammo_4gauge_flechette_phosphorus",
+    "hbm:ammo_4gauge_explosive",
+    "hbm:ammo_4gauge_semtex",
+    "hbm:ammo_4gauge_balefire",
+    "hbm:ammo_4gauge_kampf",
+    "hbm:ammo_4gauge_canister",
+    "hbm:ammo_4gauge_sleek",
+    "hbm:ammo_4gauge_claw",
+    "hbm:ammo_4gauge_vampire",
+    "hbm:ammo_4gauge_void"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "scale": 0.4,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/jade_shotgun.obj",
+      "texture": "hbm:textures/models/weapons/jade_shotgun.png"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "tag": "hbm:dusts/any_propellant"
+    },
+    "C": {
+      "item": "hbm:casing_9"
+    },
+    "P": {
+      "item": "hbm:primer_9"
+    }
+  },
+  "pattern": [
+    "G",
+    "C",
+    "P"
+  ],
+  "result": {
+    "id": "hbm:ammo_556_k",
+    "count": 32
+  }
+}

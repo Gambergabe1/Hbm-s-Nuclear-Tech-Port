@@ -1,6 +1,85 @@
 {
-	"parent": "item/generated",
-	"textures": {
-		"layer0": "hbm:items/gun_revolver_saturnite"
-	}
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "minecraft:builtin/entity",
+    "display": {
+      "firstperson_righthand": {
+        "rotation": [
+          0.34,
+          9.05,
+          -4.26
+        ],
+        "translation": [
+          3.306,
+          0.901,
+          -3.8
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "thirdperson_righthand": {
+        "rotation": [
+          5,
+          0,
+          0
+        ],
+        "translation": [
+          0,
+          -0.332,
+          -5.515
+        ],
+        "scale": [
+          0.8088,
+          0.8088,
+          0.8088
+        ]
+      },
+      "ground": {
+        "rotation": [
+          0,
+          -90,
+          0
+        ],
+        "translation": [
+          -4,
+          -2,
+          -4
+        ],
+        "scale": [
+          0.7353,
+          0.7353,
+          0.7353
+        ]
+      },
+      "fixed": {
+        "rotation": [
+          90,
+          -85,
+          90
+        ],
+        "translation": [
+          -0.051,
+          0.099,
+          0.023
+        ],
+        "scale": [
+          1.0642,
+          1.0642,
+          1.0642
+        ]
+      }
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "hbm:items/gun_revolver_saturnite"
+      }
+    }
+  }
 }

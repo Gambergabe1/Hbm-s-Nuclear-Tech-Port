@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/gold"
+    },
+    "G": {
+      "item": "hbm:cordite"
+    },
+    "C": {
+      "item": "hbm:casing_357"
+    },
+    "P": {
+      "item": "hbm:primer_357"
+    }
+  },
+  "pattern": [
+    " I",
+    "GC",
+    " P"
+  ],
+  "result": {
+    "id": "hbm:assembly_gold",
+    "count": 24
+  }
+}

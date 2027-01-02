@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "hbm:pellet_flechette"
+    },
+    "G": {
+      "tag": "hbm:dusts/any_smokeless"
+    },
+    "C": {
+      "item": "hbm:casing_50"
+    },
+    "P": {
+      "item": "hbm:primer_50"
+    },
+    "L": {
+      "tag": "hbm:ingots/any_rubber"
+    }
+  },
+  "pattern": [
+    " I ",
+    "GCL",
+    " P "
+  ],
+  "result": {
+    "id": "hbm:ammo_4gauge_flechette",
+    "count": 12
+  }
+}

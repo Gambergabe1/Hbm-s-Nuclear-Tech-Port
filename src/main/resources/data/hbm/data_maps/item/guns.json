@@ -1,0 +1,947 @@
+{
+  "values": {
+    "hbm:gun_revolver_iron": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_revolver_iron_ammo",
+          "hbm:ammo_357_desh"
+        ],
+        "magazine": {
+          "capacity": 6,
+          "reload_time": 10
+        },
+        "sounds": {
+          "shot": "hbm:weapon.revolvershoot",
+          "reload": "hbm:weapon.revolverreload"
+        }
+      },
+      "crosshair": "classic"
+    },
+    "hbm:gun_revolver": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_revolver_ammo",
+          "hbm:ammo_357_desh"
+        ],
+        "magazine": {
+          "capacity": 6,
+          "reload_time": 10
+        },
+        "sounds": {
+          "shot": "hbm:weapon.revolvershoot",
+          "reload": "hbm:weapon.revolverreload"
+        }
+      },
+      "crosshair": "classic"
+    },
+    "hbm:gun_revolver_saturnite": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_revolver_ammo",
+          "hbm:ammo_357_desh"
+        ],
+        "magazine": {
+          "capacity": 6,
+          "reload_time": 10
+        },
+        "modifiers": {
+          "fire": 3
+        },
+        "sounds": {
+          "shot": "hbm:weapon.revolvershoot",
+          "reload": "hbm:weapon.revolverreload"
+        }
+      },
+      "crosshair": "classic"
+    },
+    "hbm:gun_revolver_gold": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_revolver_gold_ammo",
+          "hbm:ammo_357_desh"
+        ],
+        "magazine": {
+          "capacity": 6,
+          "reload_time": 10
+        },
+        "sounds": {
+          "shot": "hbm:weapon.revolvershoot",
+          "reload": "hbm:weapon.revolverreload"
+        }
+      },
+      "crosshair": "classic"
+    },
+    "hbm:gun_revolver_lead": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_revolver_lead_ammo",
+          "hbm:ammo_357_desh"
+        ],
+        "magazine": {
+          "capacity": 6,
+          "reload_time": 10
+        },
+        "sounds": {
+          "shot": "hbm:weapon.revolvershoot",
+          "reload": "hbm:weapon.revolverreload"
+        }
+      },
+      "crosshair": "classic"
+    },
+    "hbm:gun_revolver_schrabidium": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_revolver_schrabidium_ammo",
+          "hbm:ammo_357_desh"
+        ],
+        "magazine": {
+          "capacity": 6,
+          "reload_time": 10
+        },
+        "sounds": {
+          "shot": "hbm:weapon.schrabidiumshoot",
+          "reload": "hbm:weapon.revolverreload"
+        }
+      },
+      "crosshair": "classic"
+    },
+    "hbm:gun_revolver_cursed": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_revolver_cursed_ammo",
+          "hbm:ammo_357_desh"
+        ],
+        "interval": 7,
+        "magazine": {
+          "capacity": 17,
+          "reload_time": 10
+        },
+        "sounds": {
+          "shot": "hbm:weapon.heavyshoot",
+          "reload": "hbm:weapon.revolverreload"
+        }
+      },
+      "crosshair": "classic"
+    },
+    "hbm:gun_revolver_nightmare": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_revolver_nightmare_ammo",
+          "hbm:ammo_357_desh"
+        ],
+        "magazine": {
+          "capacity": 6,
+          "reload_time": 10
+        },
+        "sounds": {
+          "shot": "hbm:weapon.schrabidiumshoot",
+          "reload": "hbm:weapon.revolverreload"
+        }
+      },
+      "crosshair": "classic"
+    },
+    "hbm:gun_revolver_nightmare2": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_revolver_nightmare2_ammo"
+        ],
+        "magazine": {
+          "capacity": 6,
+          "reload_time": 10
+        },
+        "sounds": {
+          "shot": "hbm:weapon.schrabidiumshoot",
+          "reload": "hbm:weapon.revolverreload"
+        }
+      },
+      "crosshair": "none"
+    },
+    "hbm:gun_revolver_pip": {
+      "primary": {
+        "ammo": [
+          "hbm:ammo_44_pip",
+          "#hbm:gun_ammo/44_magnum"
+        ],
+        "magazine": {
+          "capacity": 6,
+          "reload_time": 10
+        },
+        "sounds": {
+          "shot": "hbm:weapon.revolvershootalt",
+          "reload": "hbm:weapon.revolverreload"
+        }
+      },
+      "crosshair": "classic"
+    },
+    "hbm:gun_revolver_nopip": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/44_magnum"
+        ],
+        "magazine": {
+          "capacity": 6,
+          "reload_time": 10
+        },
+        "sounds": {
+          "shot": "hbm:weapon.revolvershootalt",
+          "reload": "hbm:weapon.revolverreload"
+        }
+      },
+      "crosshair": "classic"
+    },
+    "hbm:gun_revolver_blackjack": {
+      "primary": {
+        "ammo": [
+          "hbm:ammo_44_bj",
+          "#hbm:gun_ammo/44_magnum"
+        ],
+        "magazine": {
+          "capacity": 5,
+          "reload_time": 10
+        },
+        "sounds": {
+          "shot": "hbm:weapon.revolvershootalt",
+          "reload": "hbm:weapon.revolverreload"
+        }
+      },
+      "crosshair": "classic"
+    },
+    "hbm:gun_revolver_silver": {
+      "primary": {
+        "ammo": [
+          "hbm:ammo_44_silver",
+          "#hbm:gun_ammo/44_magnum"
+        ],
+        "magazine": {
+          "capacity": 6,
+          "reload_time": 10
+        },
+        "sounds": {
+          "shot": "hbm:weapon.revolvershootalt",
+          "reload": "hbm:weapon.revolverreload"
+        }
+      },
+      "crosshair": "classic"
+    },
+    "hbm:gun_revolver_red": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/44_magnum",
+          "hbm:ammo_44_pip",
+          "hbm:ammo_44_bj",
+          "hbm:ammo_44_silver"
+        ],
+        "magazine": {
+          "capacity": 64,
+          "reload_time": 10
+        },
+        "sounds": {
+          "shot": "hbm:weapon.revolvershootalt",
+          "reload": "hbm:weapon.revolverreload"
+        }
+      },
+      "crosshair": "classic"
+    },
+    "hbm:gun_deagle": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/50_ae"
+        ],
+        "magazine": {
+          "capacity": 7,
+          "reload_time": 10
+        },
+        "sounds": {
+          "shot": "hbm:weapon.deagleshoot",
+          "reload": "hbm:weapon.revolverreload"
+        }
+      },
+      "crosshair": "classic"
+    },
+    "hbm:gun_flechette": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/5_56_flechette",
+          "hbm:ammo_556_k"
+        ],
+        "interval": 3,
+        "automatic": true,
+        "magazine": {
+          "capacity": 30,
+          "reload_time": 25
+        },
+        "sounds": {
+          "shot": "hbm:weapon.hksshoot",
+          "reload": "hbm:weapon.magreload"
+        }
+      },
+      "secondary": {
+        "ammo": [
+          "#hbm:gun_ammo/grenade"
+        ],
+        "interval": 60,
+        "sounds": {
+          "shot": "hbm:weapon.glauncher"
+        }
+      },
+      "crosshair": "box"
+    },
+    "hbm:gun_ar15": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/50_bmg_flechette",
+          "#hbm:gun_ammo/50_bmg"
+        ],
+        "interval": 1,
+        "automatic": true,
+        "magazine": {
+          "capacity": 50
+        },
+        "sounds": {
+          "shot": "hbm:turret.howard_fire",
+          "loaded": "hbm:weapon.magreload"
+        }
+      }
+    },
+    "hbm:gun_uboinik": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/12_gauge"
+        ],
+        "interval": 8,
+        "magazine": {
+          "capacity": 6,
+          "reload_time": 10,
+          "single": true
+        },
+        "sounds": {
+          "shot": "hbm:weapon.shotgunshoot",
+          "loaded": "hbm:weapon.revolverreload"
+        }
+      },
+      "crosshair": "circle"
+    },
+    "hbm:gun_supershotgun": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/12_gauge"
+        ],
+        "interval": 26,
+        "rounds_per_shot": 2,
+        "sounds": {
+          "shot": "hbm:weapon.shottyshoot"
+        }
+      },
+      "crosshair": "circle"
+    },
+    "hbm:gun_jshotgun": {
+      "primary": {
+        "ammo": [
+          "hbm:ammo_12gauge_du"
+        ],
+        "interval": 8,
+        "magazine": {
+          "capacity": 2,
+          "reload_time": 30,
+          "single": true
+        },
+        "sounds": {
+          "shot": "hbm:weapon.shottyshoot"
+        }
+      },
+      "crosshair": "none"
+    },
+    "hbm:gun_ks23": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/4_gauge"
+        ],
+        "interval": 15,
+        "magazine": {
+          "capacity": 4,
+          "reload_time": 10,
+          "single": true
+        },
+        "sounds": {
+          "shot": "hbm:weapon.revolvershootalt",
+          "pitch": 0.65,
+          "loaded": "hbm:weapon.shotgunreload"
+        }
+      },
+      "crosshair": "circle"
+    },
+    "hbm:gun_sauer": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/4_gauge"
+        ],
+        "interval": 20,
+        "automatic": true,
+        "sounds": {
+          "shot": "hbm:weapon.sauergun"
+        }
+      },
+      "crosshair": "circle"
+    },
+    "hbm:gun_calamity": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/50_bmg"
+        ],
+        "interval": 6,
+        "automatic": true,
+        "magazine": {
+          "capacity": 50
+        },
+        "sounds": {
+          "shot": "hbm:weapon.calshoot",
+          "reload": "hbm:weapon.magreload"
+        }
+      },
+      "crosshair": "box"
+    },
+    "hbm:gun_calamity_dual": {
+      "primary": {
+        "ammo": [
+          "hbm:ammo_50bmg",
+          "hbm:ammo_50bmg_incendiary",
+          "hbm:ammo_50bmg_phosphorus",
+          "hbm:ammo_50bmg_explosive",
+          "hbm:ammo_50bmg_ap",
+          "hbm:ammo_50bmg_du",
+          "hbm:ammo_50bmg_chlorophyte",
+          "#hbm:gun_ammo/50_bmg"
+        ],
+        "interval": 3,
+        "automatic": true,
+        "magazine": {
+          "capacity": 100,
+          "reload_time": 30
+        },
+        "sounds": {
+          "shot": "hbm:weapon.calshoot",
+          "loaded": "hbm:weapon.magreload"
+        }
+      },
+      "crosshair": "box"
+    },
+    "hbm:gun_minigun": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/5mm"
+        ],
+        "interval": 1,
+        "automatic": true,
+        "rounds_per_shot": 5,
+        "spin_up": 20,
+        "sounds": {
+          "shot": "hbm:weapon.lacunaeshoot",
+          "start": "hbm:weapon.lacunaespinup",
+          "stop": "hbm:weapon.lacunaespindown"
+        }
+      },
+      "crosshair": "circle"
+    },
+    "hbm:gun_avenger": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/5mm"
+        ],
+        "interval": 1,
+        "automatic": true,
+        "rounds_per_shot": 5,
+        "spin_up": 20,
+        "sounds": {
+          "shot": "hbm:weapon.lacunaeshoot",
+          "start": "hbm:weapon.lacunaespinup",
+          "stop": "hbm:weapon.lacunaespindown"
+        }
+      },
+      "crosshair": "circle"
+    },
+    "hbm:gun_lacunae": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/5mm"
+        ],
+        "interval": 1,
+        "automatic": true,
+        "rounds_per_shot": 5,
+        "modifiers": {
+          "look": {
+            "shape": "bolt",
+            "color": "#4000BF"
+          }
+        },
+        "spin_up": 20,
+        "sounds": {
+          "shot": "hbm:weapon.lacunaeshoot",
+          "start": "hbm:weapon.lacunaespinup",
+          "stop": "hbm:weapon.lacunaespindown"
+        }
+      },
+      "crosshair": "circle"
+    },
+    "hbm:gun_bolt_action": {
+      "primary": {
+        "ammo": [
+          "hbm:ammo_20gauge_slug",
+          "#hbm:gun_ammo/20_gauge"
+        ],
+        "interval": 25,
+        "magazine": {
+          "capacity": 1,
+          "reload_time": 10,
+          "single": true
+        },
+        "sounds": {
+          "shot": "hbm:weapon.revolvershoot",
+          "pitch": 0.75,
+          "loaded": "hbm:weapon.shotgunreload"
+        }
+      },
+      "crosshair": "circle"
+    },
+    "hbm:gun_bolt_action_green": {
+      "primary": {
+        "ammo": [
+          "hbm:ammo_20gauge_slug",
+          "#hbm:gun_ammo/20_gauge"
+        ],
+        "interval": 25,
+        "magazine": {
+          "capacity": 1,
+          "reload_time": 10,
+          "single": true
+        },
+        "sounds": {
+          "shot": "hbm:weapon.revolvershoot",
+          "pitch": 0.75,
+          "loaded": "hbm:weapon.shotgunreload"
+        }
+      },
+      "crosshair": "circle"
+    },
+    "hbm:gun_uzi": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/22_lr"
+        ],
+        "interval": 1,
+        "automatic": true,
+        "magazine": {
+          "capacity": 32
+        },
+        "sounds": {
+          "shot": "hbm:weapon.uzishoot",
+          "reload": "hbm:weapon.magreload"
+        }
+      }
+    },
+    "hbm:gun_uzi_silencer": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/22_lr"
+        ],
+        "interval": 1,
+        "automatic": true,
+        "magazine": {
+          "capacity": 32
+        },
+        "sounds": {
+          "shot": "hbm:weapon.silencershoot",
+          "reload": "hbm:weapon.magreload"
+        }
+      }
+    },
+    "hbm:gun_uzi_saturnite": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/22_lr"
+        ],
+        "interval": 1,
+        "automatic": true,
+        "magazine": {
+          "capacity": 32
+        },
+        "modifiers": {
+          "fire": 3
+        },
+        "sounds": {
+          "shot": "hbm:weapon.uzishoot",
+          "reload": "hbm:weapon.magreload"
+        }
+      }
+    },
+    "hbm:gun_uzi_saturnite_silencer": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/22_lr"
+        ],
+        "interval": 1,
+        "automatic": true,
+        "magazine": {
+          "capacity": 32
+        },
+        "modifiers": {
+          "fire": 3
+        },
+        "sounds": {
+          "shot": "hbm:weapon.silencershoot",
+          "reload": "hbm:weapon.magreload"
+        }
+      }
+    },
+    "hbm:gun_mp40": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/9mm"
+        ],
+        "interval": 2,
+        "automatic": true,
+        "magazine": {
+          "capacity": 32
+        },
+        "sounds": {
+          "shot": "hbm:weapon.rifleshoot",
+          "reload": "hbm:weapon.magreload"
+        }
+      },
+      "crosshair": "split"
+    },
+    "hbm:gun_thompson": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/9mm"
+        ],
+        "interval": 2,
+        "automatic": true,
+        "magazine": {
+          "capacity": 30
+        },
+        "sounds": {
+          "shot": "hbm:weapon.rifleshoot",
+          "reload": "hbm:weapon.magreload"
+        }
+      },
+      "crosshair": "split"
+    },
+    "hbm:gun_rpg": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/rocket"
+        ],
+        "interval": 30,
+        "magazine": {
+          "capacity": 1,
+          "reload_time": 30,
+          "single": true
+        },
+        "sounds": {
+          "shot": "hbm:weapon.rpgshoot",
+          "reload": "hbm:weapon.rpgreload"
+        }
+      },
+      "crosshair": "circumflex"
+    },
+    "hbm:gun_karl": {
+      "primary": {
+        "ammo": [
+          "hbm:ammo_rocket_he",
+          "hbm:ammo_rocket_emp",
+          "hbm:ammo_rocket_sleek",
+          "hbm:ammo_rocket_toxic",
+          "hbm:ammo_rocket_canister",
+          "hbm:ammo_rocket_nuclear",
+          "hbm:ammo_rocket_rpc"
+        ],
+        "interval": 30,
+        "magazine": {
+          "capacity": 1,
+          "single": true
+        },
+        "sounds": {
+          "shot": "hbm:weapon.rpgshoot",
+          "reload": "hbm:weapon.rpgreload"
+        }
+      },
+      "crosshair": "circumflex"
+    },
+    "hbm:gun_panzerschreck": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/rocket"
+        ],
+        "interval": 30,
+        "magazine": {
+          "capacity": 1,
+          "reload_time": 25,
+          "single": true
+        },
+        "sounds": {
+          "shot": "hbm:weapon.rpgshoot",
+          "reload": "hbm:weapon.rpgreload"
+        }
+      },
+      "crosshair": "circumflex"
+    },
+    "hbm:gun_quadro": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/rocket"
+        ],
+        "interval": 5,
+        "magazine": {
+          "capacity": 4,
+          "reload_time": 100
+        },
+        "modifiers": {
+          "guided": true
+        },
+        "sounds": {
+          "shot": "hbm:weapon.rpgshoot",
+          "reload": "hbm:weapon.quadroreload"
+        }
+      },
+      "crosshair": "circumflex"
+    },
+    "hbm:gun_lever_action": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/20_gauge"
+        ],
+        "interval": 25,
+        "magazine": {
+          "capacity": 6,
+          "reload_time": 10,
+          "single": true
+        },
+        "sounds": {
+          "shot": "hbm:weapon.revolvershootalt",
+          "pitch": 0.75,
+          "loaded": "hbm:weapon.shotgunreload"
+        }
+      },
+      "crosshair": "circle"
+    },
+    "hbm:gun_lever_action_dark": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/20_gauge"
+        ],
+        "interval": 25,
+        "magazine": {
+          "capacity": 6,
+          "reload_time": 10,
+          "single": true
+        },
+        "sounds": {
+          "shot": "hbm:weapon.revolvershootalt",
+          "pitch": 0.75,
+          "loaded": "hbm:weapon.shotgunreload"
+        }
+      },
+      "crosshair": "circle"
+    },
+    "hbm:gun_hk69": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/grenade"
+        ],
+        "interval": 30,
+        "magazine": {
+          "capacity": 1,
+          "reload_time": 40,
+          "single": true
+        },
+        "sounds": {
+          "shot": "hbm:weapon.hkshoot",
+          "reload": "hbm:weapon.hkreload"
+        }
+      },
+      "crosshair": "circumflex"
+    },
+    "hbm:gun_fatman": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/mini_nuke"
+        ],
+        "interval": 20,
+        "magazine": {
+          "capacity": 1,
+          "reload_time": 120
+        },
+        "sounds": {
+          "shot": "hbm:weapon.fatmanshoot",
+          "reload": "hbm:weapon.fatmanreload"
+        }
+      },
+      "crosshair": "circumflex"
+    },
+    "hbm:gun_proto": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/mini_nuke"
+        ],
+        "interval": 20,
+        "rounds_per_shot": 8,
+        "magazine": {
+          "capacity": 8,
+          "reload_time": 120
+        },
+        "modifiers": {
+          "spread": 20
+        },
+        "sounds": {
+          "shot": "hbm:weapon.fatmanshoot",
+          "reload": "hbm:weapon.fatmanreload"
+        }
+      },
+      "crosshair": "circumflex"
+    },
+    "hbm:gun_mirv": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/mirv"
+        ],
+        "interval": 20,
+        "magazine": {
+          "capacity": 1,
+          "reload_time": 120
+        },
+        "sounds": {
+          "shot": "hbm:weapon.fatmanshoot",
+          "reload": "hbm:weapon.fatmanreload"
+        }
+      },
+      "crosshair": "circumflex"
+    },
+    "hbm:gun_bf": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_bf_ammo"
+        ],
+        "interval": 20,
+        "magazine": {
+          "capacity": 1,
+          "reload_time": 120
+        },
+        "sounds": {
+          "shot": "hbm:weapon.fatmanshoot",
+          "reload": "hbm:weapon.fatmanreload"
+        }
+      },
+      "crosshair": "circumflex"
+    },
+    "hbm:gun_zomg": {
+      "primary": {
+        "ammo": [
+          "hbm:nugget_euphemium"
+        ],
+        "interval": 1,
+        "automatic": true,
+        "magazine": {
+          "capacity": 1000,
+          "reload_time": 10
+        },
+        "sounds": {
+          "shot": "hbm:weapon.zomgshoot",
+          "reload": "hbm:weapon.b92reload"
+        }
+      },
+      "crosshair": "arrows"
+    },
+    "hbm:gun_mp": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_mp_ammo",
+          "#hbm:gun_ammo/5_56"
+        ],
+        "interval": 2,
+        "automatic": true,
+        "magazine": {
+          "capacity": 40
+        },
+        "sounds": {
+          "shot": "hbm:weapon.hksshoot",
+          "reload": "hbm:weapon.magreload"
+        }
+      }
+    },
+    "hbm:gun_bolter": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/75_bolt"
+        ],
+        "interval": 2,
+        "automatic": true,
+        "magazine": {
+          "capacity": 30,
+          "reload_time": 40
+        },
+        "sounds": {
+          "shot": "hbm:weapon.hksshoot",
+          "reload": "hbm:weapon.magreload"
+        }
+      },
+      "crosshair": "none"
+    },
+    "hbm:gun_flamer": {
+      "primary": {
+        "ammo": [
+          "#hbm:gun_ammo/flamer_fuel"
+        ],
+        "interval": 1,
+        "automatic": true,
+        "magazine": {
+          "capacity": 100
+        },
+        "sounds": {
+          "shot": "hbm:weapon.flamethrowershoot",
+          "reload": "hbm:weapon.flamerreload"
+        }
+      },
+      "crosshair": "circle"
+    },
+    "hbm:gun_osipr": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_osipr_ammo"
+        ],
+        "interval": 2,
+        "automatic": true,
+        "magazine": {
+          "capacity": 30
+        },
+        "sounds": {
+          "shot": "hbm:weapon.osiprshoot",
+          "reload": "hbm:weapon.osiprreload"
+        }
+      },
+      "secondary": {
+        "ammo": [
+          "hbm:gun_osipr_ammo2"
+        ],
+        "interval": 15,
+        "charge_time": 20,
+        "sounds": {
+          "shot": "hbm:weapon.singflyby",
+          "start": "hbm:weapon.osiprcharging"
+        }
+      },
+      "crosshair": "arrows"
+    },
+    "hbm:gun_emp": {
+      "primary": {
+        "ammo": [
+          "hbm:gun_emp_ammo"
+        ],
+        "interval": 30,
+        "sounds": {
+          "shot": "hbm:weapon.teslashoot"
+        }
+      },
+      "crosshair": "split"
+    }
+  }
+}

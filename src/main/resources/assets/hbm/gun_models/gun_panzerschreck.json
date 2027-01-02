@@ -1,0 +1,9 @@
+{
+  "scale": 0.765,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/panzerschreck.obj",
+      "texture": "hbm:textures/models/weapons/modelpanzerschreck.png"
+    }
+  ]
+}

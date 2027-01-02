@@ -1,0 +1,9 @@
+{
+  "values": [
+    "hbm:ammo_fuel",
+    "hbm:ammo_fuel_napalm",
+    "hbm:ammo_fuel_phosphorus",
+    "hbm:ammo_fuel_vaporizer",
+    "hbm:ammo_fuel_gas"
+  ]
+}

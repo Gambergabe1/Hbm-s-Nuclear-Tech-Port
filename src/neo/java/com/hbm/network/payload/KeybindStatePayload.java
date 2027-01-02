@@ -1,5 +1,6 @@
 package com.hbm.network.payload;
 
+import com.hbm.gun.GunHandler;
 import com.hbm.HbmNuclearTech;
 import com.hbm.attachment.HbmAttachmentAccess;
 import com.hbm.attachment.HbmKey;
@@ -45,7 +46,9 @@ public record KeybindStatePayload(HbmKey key, boolean pressed) implements Custom
                 return;
             }
 
-            if (payload.key() == HbmKey.TOGGLE_JETPACK) {
+            if (payload.key() == HbmKey.RELOAD) {
+                GunHandler.onReload(player);
+            } else if (payload.key() == HbmKey.TOGGLE_JETPACK) {
                 HbmNetwork.sendHudNotification(player, playerData.isBackpackEnabled() ? "Jetpack ON" : "Jetpack OFF");
             } else if (payload.key() == HbmKey.TOGGLE_HEAD) {
                 HbmNetwork.sendHudNotification(player, playerData.isHudEnabled() ? "HUD ON" : "HUD OFF");

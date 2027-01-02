@@ -1,5 +1,7 @@
 package com.hbm.registry;
 
+import com.hbm.gun.Ammunition;
+import com.hbm.gun.Gun;
 import com.hbm.HbmNuclearTech;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -169,6 +171,13 @@ public final class HbmDataMaps {
     private HbmDataMaps() {
     }
 
+    /** Items that shoot. */
+    public static final DataMapType<Item, Gun> GUNS = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "guns"), Registries.ITEM, Gun.CODEC).synced(Gun.CODEC, true).build();
+    /** Items that guns can fire; which guns is up to the guns. */
+    public static final DataMapType<Item, Ammunition> AMMUNITION = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "ammunition"), Registries.ITEM, Ammunition.CODEC).synced(Ammunition.CODEC, true).build();
+
     public static void register(RegisterDataMapTypesEvent event) {
         event.register(BLAST_FURNACE_FUELS);
         event.register(FLARE_FUELS);
@@ -178,6 +187,8 @@ public final class HbmDataMaps {
         event.register(BREEDER_FUELS);
         event.register(HAZARDS);
         event.register(RADIATION_MUTATIONS);
+        event.register(GUNS);
+        event.register(AMMUNITION);
     }
 
     public static int flareFuel(FluidStack fluid) {

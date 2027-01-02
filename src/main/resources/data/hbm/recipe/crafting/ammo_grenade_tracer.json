@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": {
+      "tag": "c:dusts/lapis"
+    },
+    "G": {
+      "tag": "hbm:dusts/any_smokeless"
+    },
+    "C": {
+      "item": "hbm:casing_50"
+    },
+    "P": {
+      "item": "hbm:primer_50"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    " T ",
+    "GCI",
+    " P "
+  ],
+  "result": {
+    "id": "hbm:ammo_grenade_tracer",
+    "count": 2
+  }
+}

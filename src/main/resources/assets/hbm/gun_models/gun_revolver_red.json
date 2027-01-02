@@ -1,0 +1,9 @@
+{
+  "scale": 0.476,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/pip.obj",
+      "texture": "hbm:textures/models/weapons/modelpipred.png"
+    }
+  ]
+}

@@ -3,6 +3,7 @@ package com.hbm.client;
 import com.hbm.HbmNuclearTech;
 import com.hbm.client.model.CyberCrabModel;
 import com.hbm.client.model.ObjModel;
+import com.hbm.client.renderer.item.GunRenderer;
 import com.hbm.client.overlay.HbmGuiLayers;
 import com.hbm.client.particle.CoolingTowerParticle;
 import com.hbm.client.renderer.CyberCrabRenderer;
@@ -98,6 +99,8 @@ import com.hbm.item.ScrapsItem;
 import com.hbm.item.rbmk.RBMKPelletItem;
 import com.hbm.menu.OilDrillMenu;
 import com.hbm.recipe.FoundryRecipes;
+import com.hbm.client.renderer.projectile.BulletRenderer;
+import com.hbm.client.renderer.projectile.FallingStructureRenderer;
 import com.hbm.registry.HbmBlockEntityTypes;
 import com.hbm.registry.HbmBlocks;
 import com.hbm.registry.HbmEntityTypes;
@@ -154,6 +157,8 @@ public final class HbmClientEvents {
         event.registerEntityRenderer(HbmEntityTypes.FALLOUT.get(), FalloutRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.ENERGY_SPHERE.get(), EnergySphereRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.MUSHROOM_CLOUD.get(), MushroomCloudRenderer::new);
+        event.registerEntityRenderer(HbmEntityTypes.BULLET.get(), BulletRenderer::new);
+        event.registerEntityRenderer(HbmEntityTypes.FALLING_STRUCTURE.get(), FallingStructureRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.ENTITY_CHOPPER_MINE.get(), context -> new ThrownItemRenderer<>(context, 1.0F, false));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_PRESS.get(), PressBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_EPRESS.get(), PressBlockEntityRenderer::new);
@@ -290,6 +295,7 @@ public final class HbmClientEvents {
 
     public static void registerReloadListeners(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener((ResourceManagerReloadListener) ObjModel::onResourceReload);
+        event.registerReloadListener(new GunRenderer.Loader());
     }
 
     public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/lead"
+    },
+    "G": {
+      "item": "hbm:cordite"
+    },
+    "C": {
+      "item": "hbm:casing_50"
+    },
+    "P": {
+      "item": "hbm:primer_50"
+    }
+  },
+  "pattern": [
+    " I",
+    "GC",
+    " P"
+  ],
+  "result": {
+    "id": "hbm:assembly_actionexpress",
+    "count": 12
+  }
+}

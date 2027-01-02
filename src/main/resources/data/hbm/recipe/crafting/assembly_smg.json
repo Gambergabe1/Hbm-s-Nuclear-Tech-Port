@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/lead"
+    },
+    "G": {
+      "tag": "hbm:dusts/any_smokeless"
+    },
+    "C": {
+      "item": "hbm:casing_9"
+    },
+    "P": {
+      "item": "hbm:primer_9"
+    }
+  },
+  "pattern": [
+    " I",
+    "GC",
+    " P"
+  ],
+  "result": {
+    "id": "hbm:assembly_smg",
+    "count": 32
+  }
+}

@@ -1,6 +1,9 @@
 package com.hbm.registry;
 
 import com.hbm.HbmNuclearTech;
+import com.hbm.effect.BangMobEffect;
+import com.hbm.effect.LeadPoisoningMobEffect;
+import com.hbm.effect.PhosphorusMobEffect;
 import com.hbm.effect.PotionSicknessMobEffect;
 import com.hbm.effect.RadawayMobEffect;
 import com.hbm.effect.RadiationMobEffect;
@@ -35,6 +38,20 @@ public final class HbmMobEffects {
     public static final DeferredHolder<MobEffect, PotionSicknessMobEffect> POTION_SICKNESS = MOB_EFFECTS.register(
         "potionsickness",
         () -> new PotionSicknessMobEffect(0xFF8080)
+    );
+    /** Keeps burning, whatever one tries against it. */
+    public static final DeferredHolder<MobEffect, MobEffect> PHOSPHORUS = MOB_EFFECTS.register(
+        "phosphorus",
+        () -> new PhosphorusMobEffect(0xFF3A00)
+    );
+    public static final DeferredHolder<MobEffect, MobEffect> LEAD = MOB_EFFECTS.register(
+        "lead",
+        () -> new LeadPoisoningMobEffect(0x767682)
+    );
+    /** Blows up whoever has it once it runs out. */
+    public static final DeferredHolder<MobEffect, MobEffect> BANG = MOB_EFFECTS.register(
+        "bang",
+        () -> new BangMobEffect(0x111111)
     );
 
     private HbmMobEffects() {

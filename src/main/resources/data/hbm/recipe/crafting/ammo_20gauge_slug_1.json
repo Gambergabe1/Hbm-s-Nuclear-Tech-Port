@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/lead"
+    },
+    "G": {
+      "tag": "hbm:dusts/any_smokeless"
+    },
+    "C": {
+      "item": "hbm:casing_buckshot"
+    },
+    "P": {
+      "item": "hbm:primer_buckshot"
+    },
+    "L": {
+      "tag": "c:plates/copper"
+    }
+  },
+  "pattern": [
+    " I ",
+    "GCL",
+    " P "
+  ],
+  "result": {
+    "id": "hbm:ammo_20gauge_slug",
+    "count": 12
+  }
+}

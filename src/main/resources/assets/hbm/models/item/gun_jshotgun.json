@@ -1,0 +1,95 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "side",
+  "base": {
+    "parent": "minecraft:builtin/entity",
+    "display": {
+      "firstperson_righthand": {
+        "rotation": [
+          -180,
+          -10.2,
+          -180
+        ],
+        "translation": [
+          -1.936,
+          -7.936,
+          2.596
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "thirdperson_righthand": {
+        "rotation": [
+          -180,
+          -5.2,
+          -180
+        ],
+        "translation": [
+          -2.717,
+          -7.616,
+          3.012
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "ground": {
+        "rotation": [
+          -180,
+          -5.2,
+          -180
+        ],
+        "translation": [
+          -1.63,
+          -3.546,
+          1.999
+        ],
+        "scale": [
+          0.6,
+          0.6,
+          0.6
+        ]
+      },
+      "fixed": {
+        "rotation": [
+          -180,
+          84.8,
+          -180
+        ],
+        "translation": [
+          -5.644,
+          -8.334,
+          -2.705
+        ],
+        "scale": [
+          0.8634,
+          0.8634,
+          0.8634
+        ]
+      },
+      "gui": {
+        "rotation": [
+          -81.94,
+          -49.72,
+          -83.84
+        ],
+        "translation": [
+          -2.509,
+          -7.383,
+          2.303
+        ],
+        "scale": [
+          0.8475,
+          0.8475,
+          0.8475
+        ]
+      }
+    }
+  },
+  "perspectives": {}
+}

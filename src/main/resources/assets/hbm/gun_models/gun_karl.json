@@ -1,0 +1,9 @@
+{
+  "scale": 0.51,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/gustav.obj",
+      "texture": "hbm:textures/models/weapons/modelgustavyellow.png"
+    }
+  ]
+}

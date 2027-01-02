@@ -1,6 +1,95 @@
 {
-	"parent": "item/generated",
-	"textures": {
-		"layer0": "hbm:items/gun_ar15"
-	}
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "side",
+  "base": {
+    "parent": "minecraft:builtin/entity",
+    "display": {
+      "firstperson_righthand": {
+        "rotation": [
+          -175,
+          5,
+          -180
+        ],
+        "translation": [
+          1.13,
+          -3.697,
+          -13.661
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "thirdperson_righthand": {
+        "rotation": [
+          -180,
+          0,
+          -180
+        ],
+        "translation": [
+          0,
+          -3.16,
+          -5.16
+        ],
+        "scale": [
+          0.4044,
+          0.4044,
+          0.4044
+        ]
+      },
+      "ground": {
+        "rotation": [
+          -180,
+          0,
+          -180
+        ],
+        "translation": [
+          0,
+          -3.6,
+          -5.6
+        ],
+        "scale": [
+          0.3676,
+          0.3676,
+          0.3676
+        ]
+      },
+      "fixed": {
+        "rotation": [
+          0,
+          90,
+          0
+        ],
+        "translation": [
+          0.16,
+          -0.937,
+          -0.019
+        ],
+        "scale": [
+          0.2174,
+          0.2174,
+          0.2174
+        ]
+      },
+      "gui": {
+        "rotation": [
+          -90,
+          -50,
+          -90
+        ],
+        "translation": [
+          -1.6,
+          -1.6,
+          -8
+        ],
+        "scale": [
+          0.2941,
+          0.2941,
+          0.2941
+        ]
+      }
+    }
+  },
+  "perspectives": {}
 }

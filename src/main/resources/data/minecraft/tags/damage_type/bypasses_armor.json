@@ -1,6 +1,8 @@
 {
   "values": [
     "hbm:euthanized_self",
-    "hbm:euthanized_self_2"
+    "hbm:euthanized_self_2",
+    "hbm:lead",
+    "hbm:bang"
   ]
 }

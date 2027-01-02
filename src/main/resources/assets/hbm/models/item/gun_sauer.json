@@ -1,6 +1,95 @@
 {
-	"parent": "item/generated",
-	"textures": {
-		"layer0": "hbm:items/gun_uboinik"
-	}
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "side",
+  "base": {
+    "parent": "minecraft:builtin/entity",
+    "display": {
+      "firstperson_righthand": {
+        "rotation": [
+          -5,
+          -10,
+          0
+        ],
+        "translation": [
+          6.57,
+          -10.212,
+          10.985
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "thirdperson_righthand": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "translation": [
+          0,
+          -1.4,
+          2.76
+        ],
+        "scale": [
+          0.3235,
+          0.3235,
+          0.3235
+        ]
+      },
+      "ground": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "translation": [
+          0,
+          -2,
+          1.6
+        ],
+        "scale": [
+          0.2941,
+          0.2941,
+          0.2941
+        ]
+      },
+      "fixed": {
+        "rotation": [
+          0,
+          -90,
+          0
+        ],
+        "translation": [
+          -2.533,
+          -0.543,
+          0
+        ],
+        "scale": [
+          0.1863,
+          0.1863,
+          0.1863
+        ]
+      },
+      "gui": {
+        "rotation": [
+          90,
+          50,
+          -90
+        ],
+        "translation": [
+          1.216,
+          -2.624,
+          -8
+        ],
+        "scale": [
+          0.2353,
+          0.2353,
+          0.2353
+        ]
+      }
+    }
+  },
+  "perspectives": {}
 }

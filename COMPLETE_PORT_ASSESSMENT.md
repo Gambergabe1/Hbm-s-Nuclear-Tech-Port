@@ -17,20 +17,38 @@ This replaces the 2026-11-03 section, which was written without a compiler.
   its GUIs. Armor, mobs, larger cable and pipe networks and most other GUIs have **not**
   been exercised in game.
 
-**Coverage:** 1,929 / 2,322 legacy item declarations (83.1%) and 597 / 990
+**Coverage:** 1,935 / 2,322 legacy item declarations (83.3%) and 597 / 990
 block declarations (60.3%) have a registered counterpart. **Registered does not
-mean working:** most bulk-ported items are inert, and the large systems (guns,
-missiles, most machines, worldgen structures) are still missing.
+mean working:** many bulk-ported items are inert, and large systems (missiles,
+turrets, energy guns, many machines, worldgen structures) are still missing.
 
-**Survival progression:** 1,810 of 2,726 mod items can now be obtained in
+**Survival progression:** 1,926 of 2,732 mod items can now be obtained in
 survival, up from 205 at the start of this session, according to a script that
-follows ores, drops and recipes. It is a static check, not a playthrough. 490
+follows ores, drops and recipes. It is a static check, not a playthrough. 402
 items have a recipe but are still out of reach. Silicon, microchips, the gas
 centrifuge and enriched uranium can now be made. What holds back most of the
-rest is balefire, ammunition, combine steel and the fusion reactor's products.
+rest is balefire, combine steel and the fusion reactor's products.
 The first schrabidium comes from a nuclear bomb, as in the original: fallout
 turns some of the uranium ore it reaches into schrabidium ore. In a scripted run
 Little Boy made 40 scorched and 1 schrabidium ore out of 86 that survived it.
+- **Guns:** 52 guns and 149 kinds of ammunition shoot, reload, wear out and show
+  their crosshair, ammunition counter and tooltip, with the old 3D models in
+  hand, on the ground and in frames. New are the super and occult shotguns, both
+  miniguns, the CZ33 Abaddon and the Overwatch pulse rifle. Ammunition pierces,
+  ricochets, homes in, splits, burns, poisons, drains batteries, drops boxcars
+  and sets off nuclear explosions, as its item did in the original.
+  - In scripted runs eight guns were fired and reloaded, and some 20 kinds of
+    ammunition were tried on a target. All 52 were looked at in first and third
+    person. The rest of the guns and ammunition use the same code and the values
+    of the original, but have not been fired one by one. Sounds have not been
+    heard, and nobody has played with them in multiplayer.
+  - Missing: the energy and special guns (gauss, egon, vortex, B92 and others),
+    reload and lever animations, aiming down sights, and repair kits. Gas masks
+    do not protect from gas rounds yet.
+  - The Thompson was unfinished in the original, with a black texture and a cat
+    for a model. It has its own model and a new texture here.
+  - Ammunition of every basic calibre can be crafted in survival. It could not
+    before, because the recipe converter skipped everything with a casing.
 - **Isotope machines:** cyclotron, schrabidium transmutator, breeding reactor,
   spent fuel pool drum, nuclear waste storage drum, SILEX with the free electron
   laser and its crystals, and the RBMK irradiation channel (outgasser), with
@@ -218,8 +236,8 @@ facing for 11 decoration blocks.
 **Known gaps:**
 - Ability effects on tools and swords (vein mining, on-hit effects) are missing.
 - Placeholder looks: satellites, `boxcar` and
-  `boat` need their 3D models. Six guns have no icon and three ammo items have
-  no model.
+  `boat` need their 3D models. Three turret and mob ammunition items have no
+  model.
 - Not registered: `chocolate_milk`, 7 special `ItemSyringe` items, 7
   long-capacity batteries, `BlockDepthOre`, pipes, doors.
 

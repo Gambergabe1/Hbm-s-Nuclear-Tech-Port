@@ -1,0 +1,13 @@
+{
+  "scale": 0.34,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/cal_barrel.obj",
+      "texture": "hbm:textures/models/weapons/modelcalbarrel.png"
+    },
+    {
+      "model": "hbm:models/weapons/cal_stock.obj",
+      "texture": "hbm:textures/models/weapons/modelcalstock.png"
+    }
+  ]
+}

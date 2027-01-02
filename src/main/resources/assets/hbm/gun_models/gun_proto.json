@@ -1,0 +1,16 @@
+{
+  "scale": 0.68,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/fatman.obj",
+      "part": "body",
+      "texture": "hbm:textures/models/weapons/fatmanlauncher.png"
+    },
+    {
+      "model": "hbm:models/weapons/fatman.obj",
+      "part": "round_1",
+      "texture": "hbm:textures/models/weapons/fatmanlauncher.png",
+      "rounds": 1
+    }
+  ]
+}

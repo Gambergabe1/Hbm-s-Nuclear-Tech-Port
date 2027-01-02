@@ -2,7 +2,10 @@ package com.hbm.bootstrap;
 
 import com.hbm.HbmNuclearTech;
 import com.hbm.client.HbmClientEvents;
+import com.hbm.client.GunClient;
+import com.hbm.client.renderer.item.GunRenderer;
 import com.hbm.client.HbmClientInput;
+import com.hbm.gun.GunHandler;
 import com.hbm.entity.HbmEntityEvents;
 import com.hbm.event.HbmArmorEvents;
 import com.hbm.event.HbmCapabilityEvents;
@@ -40,6 +43,8 @@ public final class HbmBootstrap {
         NeoForge.EVENT_BUS.addListener(HbmArmorEvents::onItemEaten);
         NeoForge.EVENT_BUS.addListener(com.hbm.util.HazardHandler::onLivingTick);
         NeoForge.EVENT_BUS.addListener(com.hbm.radiation.ChunkRadiation::onLevelTick);
+        NeoForge.EVENT_BUS.addListener(GunHandler::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(GunHandler::onPlayerLoggedOut);
         if (FMLEnvironment.dist.isClient()) {
             modEventBus.addListener(HbmClientEvents::registerEntityRenderers);
             modEventBus.addListener(HbmClientEvents::registerLayerDefinitions);
@@ -52,8 +57,14 @@ public final class HbmBootstrap {
             modEventBus.addListener(HbmClientEvents::registerItemColors);
             modEventBus.addListener(HbmClientEvents::registerAdditionalModels);
             modEventBus.addListener(HbmClientEvents::registerReloadListeners);
+            modEventBus.addListener(GunRenderer::registerClientExtensions);
             modEventBus.addListener(HbmClientEvents::clientSetup);
             NeoForge.EVENT_BUS.addListener(HbmClientInput::onClientTick);
+            NeoForge.EVENT_BUS.addListener(GunClient::onClientTick);
+            NeoForge.EVENT_BUS.addListener(GunClient::onEntityJoin);
+            NeoForge.EVENT_BUS.addListener(GunClient::onInteract);
+            NeoForge.EVENT_BUS.addListener(GunClient::onRenderLayer);
+            NeoForge.EVENT_BUS.addListener(GunClient::addTooltip);
             NeoForge.EVENT_BUS.addListener(HbmClientEvents::onClientLogout);
             NeoForge.EVENT_BUS.addListener(HbmClientEvents::onRecipesUpdated);
             NeoForge.EVENT_BUS.addListener(com.hbm.util.HazardHandler::addTooltip);

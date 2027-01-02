@@ -1,0 +1,13 @@
+{
+  "scale": 0.34,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/uzi.obj",
+      "texture": "hbm:textures/models/weapons/modeluzi.png"
+    },
+    {
+      "model": "hbm:models/weapons/uzi_silencer.obj",
+      "texture": "hbm:textures/models/weapons/modeluzisilencer.png"
+    }
+  ]
+}

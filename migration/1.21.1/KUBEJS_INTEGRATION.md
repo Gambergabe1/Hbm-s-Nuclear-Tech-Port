@@ -172,6 +172,82 @@ event.recipes.hbm.outgassing('minecraft:brick').flux(300).fluidResult(Fluid.of('
 Breeding reactor fuels are the data map `hbm:breeder_fuels` (item to `heat` and
 how many `operations` it lasts).
 
+## Guns and ammunition
+
+Guns and ammunition are two item data maps, `hbm:guns` and `hbm:ammunition`.
+Both work for any item, also one of your own or from another mod, and both are
+synced to clients. Add entries from a server script; `/reload` applies them.
+
+```js
+// kubejs/startup_scripts/guns.js, for a gun of your own
+StartupEvents.registry('item', event => {
+  event.create('flintlock').maxDamage(500)
+})
+```
+
+```js
+// kubejs/server_scripts/guns.js
+ServerEvents.generateData('after_mods', event => {
+  event.json('hbm:data_maps/item/ammunition', { values: {
+    // flint as a slow, weak bullet
+    'minecraft:flint': { damage: 7, velocity: 3 },
+    // a shell with 8 pellets that set fire to what they hit
+    'minecraft:blaze_powder': {
+      damage: { min: 3, max: 5 }, projectiles: 8, spread: 0.05, lifetime: 60,
+      look: { shape: 'pellet' }, hit: { fire: 5 }
+    },
+    // a homing rocket
+    'minecraft:firework_rocket': {
+      damage: 10, velocity: 2, lifetime: 300, homing: { range: 64, angle: 60 },
+      look: { shape: 'rocket' }, impact: { explosion: { radius: 3, breaks_blocks: false } }
+    }
+  }})
+
+  event.json('hbm:data_maps/item/guns', { values: {
+    'kubejs:flintlock': {
+      primary: {
+        ammo: ['minecraft:flint', '#hbm:gun_ammo/9mm'],
+        interval: 8, magazine: { capacity: 4, reload_time: 15, single: true },
+        sounds: { shot: 'hbm:weapon.revolvershoot', loaded: 'hbm:weapon.revolverreload' }
+      },
+      crosshair: 'circle'
+    }
+  }})
+
+  // every gun that takes .44 Magnum now takes flint as well
+  event.json('hbm:tags/item/gun_ammo/44_magnum', { values: ['minecraft:flint'] })
+})
+```
+
+Notes:
+
+- An entry replaces the built-in one for that item completely.
+- **Gun**: `primary`, optional `secondary` (use button) and `crosshair` (`none`,
+  `cross`, `fluted_cross`, `classic`, `circle`, `split`, `arrows`, `box`,
+  `circumflex`, `radiation`).
+- **Mode**: `ammo` (items and `#tags`, first match is used first), `interval` in
+  ticks (10), `automatic`, `rounds_per_shot`, `magazine` (without one the gun
+  shoots straight from the inventory), `charge_time`, `spin_up`, `sounds`
+  (`shot`, `pitch`, `reload`, `loaded`, `start`, `stop`) and `modifiers`
+  (`damage`, `spread`, `fire`, `guided`, `look`, `particle`), which change the
+  ammunition for this gun only.
+- **Ammunition**, in flight: `damage`, `rounds` per item, `projectiles`, `wear`
+  (10), `velocity` (5), `spread` (0.005), `gravity`, `lifetime` (100), `pierces`,
+  `breaks_glass`, `breaks_blocks`, `guided`, `ricochet`, `homing`, `split`,
+  `particle`, `look`.
+- On a creature, `hit`: `fire`, `effects`, `true_damage`, `radiation`,
+  `armor_damage`, `kill_chance`, `empties_inventory`, `drops`. Where it ends,
+  `impact`: `explosion`, `nuclear`, `energy_sphere`, `annihilates`, `emp`,
+  `shrapnel`, `mushroom_cloud`, `burst`, `gas`, `barrage`, `jolt`, `particles`.
+  The built-in files show each of them in use:
+  `data/hbm/data_maps/item/ammunition.json` and `guns.json`.
+- Each shot costs the gun `wear` points of durability. A worn-out gun stops
+  firing but does not break. An item without durability never wears out.
+- Calibres are tags: `#hbm:gun_ammo/<calibre>`, for example `44_magnum`, `5_56`,
+  `9mm`, `12_gauge`, `rocket`, `grenade`, `mini_nuke`.
+- Held guns of this mod are drawn from `assets/<namespace>/gun_models/<item>.json`
+  in a resource pack. Items from KubeJS use their normal item model.
+
 ## Radiation, bombs and kits
 
 What an item does to whoever carries it is the data map `hbm:hazards`:

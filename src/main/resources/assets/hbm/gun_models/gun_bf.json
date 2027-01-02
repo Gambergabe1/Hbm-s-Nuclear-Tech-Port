@@ -1,0 +1,14 @@
+{
+  "scale": 0.68,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/bflauncher.obj",
+      "texture": "hbm:textures/models/weapons/bflauncher.png"
+    },
+    {
+      "model": "hbm:models/weapons/bflauncher.obj",
+      "texture": "hbm:textures/models/weapons/bflauncher_e.png",
+      "glow": true
+    }
+  ]
+}

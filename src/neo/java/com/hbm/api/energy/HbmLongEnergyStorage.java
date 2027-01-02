@@ -119,13 +119,18 @@ public class HbmLongEnergyStorage {
         return (int) Math.min(Integer.MAX_VALUE, Math.max(0L, value));
     }
 
-    private final class LongEnergyView implements IEnergyStorage {
+    private final class LongEnergyView implements DrainableEnergyStorage {
         private final BooleanSupplier canReceive;
         private final BooleanSupplier canExtract;
 
         private LongEnergyView(BooleanSupplier canReceive, BooleanSupplier canExtract) {
             this.canReceive = canReceive;
             this.canExtract = canExtract;
+        }
+
+        @Override
+        public void drain() {
+            setEnergyStored(0L);
         }
 
         @Override

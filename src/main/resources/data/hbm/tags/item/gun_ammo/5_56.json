@@ -1,0 +1,14 @@
+{
+  "values": [
+    "hbm:ammo_556",
+    "hbm:gun_mp_ammo",
+    "hbm:ammo_556_tracer",
+    "hbm:ammo_556_phosphorus",
+    "hbm:ammo_556_ap",
+    "hbm:ammo_556_du",
+    "hbm:ammo_556_star",
+    "hbm:ammo_556_chlorophyte",
+    "hbm:ammo_556_sleek",
+    "hbm:ammo_556_k"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "scale": 0.136,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/deagle.obj",
+      "texture": "hbm:textures/models/weapons/deagle.png"
+    }
+  ]
+}

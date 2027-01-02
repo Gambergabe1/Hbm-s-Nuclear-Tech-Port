@@ -1,0 +1,9 @@
+{
+  "scale": 0.34,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/bolt_action.obj",
+      "texture": "hbm:textures/models/weapons/modelboltactiongreen.png"
+    }
+  ]
+}

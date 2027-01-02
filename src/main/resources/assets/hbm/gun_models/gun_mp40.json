@@ -1,0 +1,9 @@
+{
+  "scale": 0.34,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/mp40.obj",
+      "texture": "hbm:textures/models/weapons/modelmp40.png"
+    }
+  ]
+}

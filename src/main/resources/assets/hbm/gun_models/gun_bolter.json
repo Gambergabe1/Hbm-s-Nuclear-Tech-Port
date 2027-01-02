@@ -1,0 +1,20 @@
+{
+  "scale": 0.17,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/bolter.obj",
+      "part": "Body",
+      "texture": "hbm:textures/models/weapons/bolter.png"
+    },
+    {
+      "model": "hbm:models/weapons/bolter.obj",
+      "part": "Mag",
+      "texture": "hbm:textures/models/weapons/bolter.png"
+    },
+    {
+      "model": "hbm:models/weapons/bolter.obj",
+      "part": "Bullet",
+      "texture": "hbm:textures/models/weapons/bolter.png"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 package com.hbm.registry;
 
+import com.hbm.gun.GunItem;
 import com.hbm.HbmNuclearTech;
 import com.hbm.armor.ArmorModSlot;
 import com.hbm.armor.HbmHazardClass;
@@ -2575,52 +2576,58 @@ public final class HbmItems {
     public static final DeferredItem<Item> GRENADE_IF_NULL = registerSimpleWeaponItem("grenade_if_null");
 
     // --- Bulk-ported gun items (ItemGunBase; no firing/ammo-compatibility system yet, durability preserved where the legacy declaration set one) ---
-    public static final DeferredItem<Item> GUN_REVOLVER_IRON = registerDurableWeaponItem("gun_revolver_iron", 100);
-    public static final DeferredItem<Item> GUN_REVOLVER = registerDurableWeaponItem("gun_revolver", 0);
-    public static final DeferredItem<Item> GUN_REVOLVER_SATURNITE = registerDurableWeaponItem("gun_revolver_saturnite", 0);
-    public static final DeferredItem<Item> GUN_REVOLVER_GOLD = registerDurableWeaponItem("gun_revolver_gold", 1000);
-    public static final DeferredItem<Item> GUN_REVOLVER_LEAD = registerDurableWeaponItem("gun_revolver_lead", 250);
-    public static final DeferredItem<Item> GUN_REVOLVER_SCHRABIDIUM = registerDurableWeaponItem("gun_revolver_schrabidium", 20000);
-    public static final DeferredItem<Item> GUN_REVOLVER_CURSED = registerDurableWeaponItem("gun_revolver_cursed", 5000);
-    public static final DeferredItem<Item> GUN_REVOLVER_NIGHTMARE = registerDurableWeaponItem("gun_revolver_nightmare", 6);
-    public static final DeferredItem<Item> GUN_REVOLVER_NIGHTMARE2 = registerDurableWeaponItem("gun_revolver_nightmare2", 6);
-    public static final DeferredItem<Item> GUN_REVOLVER_PIP = registerDurableWeaponItem("gun_revolver_pip", 1000);
-    public static final DeferredItem<Item> GUN_REVOLVER_NOPIP = registerDurableWeaponItem("gun_revolver_nopip", 1000);
-    public static final DeferredItem<Item> GUN_REVOLVER_BLACKJACK = registerDurableWeaponItem("gun_revolver_blackjack", 1000);
-    public static final DeferredItem<Item> GUN_REVOLVER_SILVER = registerDurableWeaponItem("gun_revolver_silver", 1000);
-    public static final DeferredItem<Item> GUN_REVOLVER_RED = registerDurableWeaponItem("gun_revolver_red", 1000);
-    public static final DeferredItem<Item> GUN_DEAGLE = registerDurableWeaponItem("gun_deagle", 0);
-    public static final DeferredItem<Item> GUN_FLECHETTE = registerDurableWeaponItem("gun_flechette", 0);
-    public static final DeferredItem<Item> GUN_AR15 = registerDurableWeaponItem("gun_ar15", 0);
-    public static final DeferredItem<Item> GUN_UBOINIK = registerDurableWeaponItem("gun_uboinik", 0);
-    public static final DeferredItem<Item> GUN_KS23 = registerDurableWeaponItem("gun_ks23", 0);
-    public static final DeferredItem<Item> GUN_SAUER = registerDurableWeaponItem("gun_sauer", 0);
-    public static final DeferredItem<Item> GUN_CALAMITY = registerDurableWeaponItem("gun_calamity", 0);
-    public static final DeferredItem<Item> GUN_CALAMITY_DUAL = registerDurableWeaponItem("gun_calamity_dual", 0);
-    public static final DeferredItem<Item> GUN_BOLT_ACTION = registerDurableWeaponItem("gun_bolt_action", 0);
-    public static final DeferredItem<Item> GUN_BOLT_ACTION_GREEN = registerDurableWeaponItem("gun_bolt_action_green", 0);
-    public static final DeferredItem<Item> GUN_UZI = registerDurableWeaponItem("gun_uzi", 0);
-    public static final DeferredItem<Item> GUN_UZI_SILENCER = registerDurableWeaponItem("gun_uzi_silencer", 0);
-    public static final DeferredItem<Item> GUN_UZI_SATURNITE = registerDurableWeaponItem("gun_uzi_saturnite", 0);
-    public static final DeferredItem<Item> GUN_UZI_SATURNITE_SILENCER = registerDurableWeaponItem("gun_uzi_saturnite_silencer", 0);
-    public static final DeferredItem<Item> GUN_MP40 = registerDurableWeaponItem("gun_mp40", 0);
-    public static final DeferredItem<Item> GUN_THOMPSON = registerDurableWeaponItem("gun_thompson", 0);
-    public static final DeferredItem<Item> GUN_RPG = registerDurableWeaponItem("gun_rpg", 0);
-    public static final DeferredItem<Item> GUN_KARL = registerDurableWeaponItem("gun_karl", 0);
-    public static final DeferredItem<Item> GUN_PANZERSCHRECK = registerDurableWeaponItem("gun_panzerschreck", 0);
-    public static final DeferredItem<Item> GUN_QUADRO = registerDurableWeaponItem("gun_quadro", 0);
-    public static final DeferredItem<Item> GUN_LEVER_ACTION = registerDurableWeaponItem("gun_lever_action", 0);
-    public static final DeferredItem<Item> GUN_LEVER_ACTION_DARK = registerDurableWeaponItem("gun_lever_action_dark", 0);
-    public static final DeferredItem<Item> GUN_HK69 = registerDurableWeaponItem("gun_hk69", 0);
-    public static final DeferredItem<Item> GUN_FATMAN = registerDurableWeaponItem("gun_fatman", 0);
-    public static final DeferredItem<Item> GUN_PROTO = registerDurableWeaponItem("gun_proto", 0);
-    public static final DeferredItem<Item> GUN_MIRV = registerDurableWeaponItem("gun_mirv", 0);
-    public static final DeferredItem<Item> GUN_BF = registerDurableWeaponItem("gun_bf", 0);
-    public static final DeferredItem<Item> GUN_ZOMG = registerDurableWeaponItem("gun_zomg", 0);
-    public static final DeferredItem<Item> GUN_MP = registerDurableWeaponItem("gun_mp", 0);
-    public static final DeferredItem<Item> GUN_BOLTER = registerDurableWeaponItem("gun_bolter", 0);
-    public static final DeferredItem<Item> GUN_FLAMER = registerDurableWeaponItem("gun_flamer", 0);
-    public static final DeferredItem<Item> GUN_EMP = registerDurableWeaponItem("gun_emp", 0);
+    public static final DeferredItem<Item> GUN_SUPERSHOTGUN = registerGunItem("gun_supershotgun", 3000);
+    public static final DeferredItem<Item> GUN_JSHOTGUN = registerGunItem("gun_jshotgun", 3000);
+    public static final DeferredItem<Item> GUN_MINIGUN = registerGunItem("gun_minigun", 10000);
+    public static final DeferredItem<Item> GUN_AVENGER = registerGunItem("gun_avenger", 15000);
+    public static final DeferredItem<Item> GUN_LACUNAE = registerGunItem("gun_lacunae", 25000);
+    public static final DeferredItem<Item> GUN_OSIPR = registerGunItem("gun_osipr", 10000);
+    public static final DeferredItem<Item> GUN_REVOLVER_IRON = registerGunItem("gun_revolver_iron", 2000);
+    public static final DeferredItem<Item> GUN_REVOLVER = registerGunItem("gun_revolver", 3500);
+    public static final DeferredItem<Item> GUN_REVOLVER_SATURNITE = registerGunItem("gun_revolver_saturnite", 3500);
+    public static final DeferredItem<Item> GUN_REVOLVER_GOLD = registerGunItem("gun_revolver_gold", 2500);
+    public static final DeferredItem<Item> GUN_REVOLVER_LEAD = registerGunItem("gun_revolver_lead", 2000);
+    public static final DeferredItem<Item> GUN_REVOLVER_SCHRABIDIUM = registerGunItem("gun_revolver_schrabidium", 7500);
+    public static final DeferredItem<Item> GUN_REVOLVER_CURSED = registerGunItem("gun_revolver_cursed", 5000);
+    public static final DeferredItem<Item> GUN_REVOLVER_NIGHTMARE = registerGunItem("gun_revolver_nightmare", 4000);
+    public static final DeferredItem<Item> GUN_REVOLVER_NIGHTMARE2 = registerGunItem("gun_revolver_nightmare2", 4000);
+    public static final DeferredItem<Item> GUN_REVOLVER_PIP = registerGunItem("gun_revolver_pip", 4000);
+    public static final DeferredItem<Item> GUN_REVOLVER_NOPIP = registerGunItem("gun_revolver_nopip", 2500);
+    public static final DeferredItem<Item> GUN_REVOLVER_BLACKJACK = registerGunItem("gun_revolver_blackjack", 4000);
+    public static final DeferredItem<Item> GUN_REVOLVER_SILVER = registerGunItem("gun_revolver_silver", 4000);
+    public static final DeferredItem<Item> GUN_REVOLVER_RED = registerGunItem("gun_revolver_red", 4000);
+    public static final DeferredItem<Item> GUN_DEAGLE = registerGunItem("gun_deagle", 2500);
+    public static final DeferredItem<Item> GUN_FLECHETTE = registerGunItem("gun_flechette", 7000);
+    public static final DeferredItem<Item> GUN_AR15 = registerGunItem("gun_ar15", 100000);
+    public static final DeferredItem<Item> GUN_UBOINIK = registerGunItem("gun_uboinik", 1500);
+    public static final DeferredItem<Item> GUN_KS23 = registerGunItem("gun_ks23", 3000);
+    public static final DeferredItem<Item> GUN_SAUER = registerGunItem("gun_sauer", 3000);
+    public static final DeferredItem<Item> GUN_CALAMITY = registerGunItem("gun_calamity", 2000);
+    public static final DeferredItem<Item> GUN_CALAMITY_DUAL = registerGunItem("gun_calamity_dual", 3500);
+    public static final DeferredItem<Item> GUN_BOLT_ACTION = registerGunItem("gun_bolt_action", 3000);
+    public static final DeferredItem<Item> GUN_BOLT_ACTION_GREEN = registerGunItem("gun_bolt_action_green", 2500);
+    public static final DeferredItem<Item> GUN_UZI = registerGunItem("gun_uzi", 3000);
+    public static final DeferredItem<Item> GUN_UZI_SILENCER = registerGunItem("gun_uzi_silencer", 3000);
+    public static final DeferredItem<Item> GUN_UZI_SATURNITE = registerGunItem("gun_uzi_saturnite", 4500);
+    public static final DeferredItem<Item> GUN_UZI_SATURNITE_SILENCER = registerGunItem("gun_uzi_saturnite_silencer", 4500);
+    public static final DeferredItem<Item> GUN_MP40 = registerGunItem("gun_mp40", 2500);
+    public static final DeferredItem<Item> GUN_THOMPSON = registerGunItem("gun_thompson", 2500);
+    public static final DeferredItem<Item> GUN_RPG = registerGunItem("gun_rpg", 140);
+    public static final DeferredItem<Item> GUN_KARL = registerGunItem("gun_karl", 500);
+    public static final DeferredItem<Item> GUN_PANZERSCHRECK = registerGunItem("gun_panzerschreck", 260);
+    public static final DeferredItem<Item> GUN_QUADRO = registerGunItem("gun_quadro", 500);
+    public static final DeferredItem<Item> GUN_LEVER_ACTION = registerGunItem("gun_lever_action", 2000);
+    public static final DeferredItem<Item> GUN_LEVER_ACTION_DARK = registerGunItem("gun_lever_action_dark", 2500);
+    public static final DeferredItem<Item> GUN_HK69 = registerGunItem("gun_hk69", 300);
+    public static final DeferredItem<Item> GUN_FATMAN = registerGunItem("gun_fatman", 1000);
+    public static final DeferredItem<Item> GUN_PROTO = registerGunItem("gun_proto", 1000);
+    public static final DeferredItem<Item> GUN_MIRV = registerGunItem("gun_mirv", 1000);
+    public static final DeferredItem<Item> GUN_BF = registerGunItem("gun_bf", 1000);
+    public static final DeferredItem<Item> GUN_ZOMG = registerGunItem("gun_zomg", 100000);
+    public static final DeferredItem<Item> GUN_MP = registerGunItem("gun_mp", 10000);
+    public static final DeferredItem<Item> GUN_BOLTER = registerGunItem("gun_bolter", 10000);
+    public static final DeferredItem<Item> GUN_FLAMER = registerGunItem("gun_flamer", 1000);
+    public static final DeferredItem<Item> GUN_EMP = registerGunItem("gun_emp", 1500);
 
     // --- Bulk-ported standard missile items (ItemMissileStandard) ---
     public static final DeferredItem<Item> MISSILE_GENERIC = registerSimpleMissileItem("missile_generic");
@@ -4135,6 +4142,12 @@ public final class HbmItems {
             }
             return new Item(properties);
         });
+        WEAPON_TAB_DYNAMIC_ITEMS.add(item);
+        return item;
+    }
+
+    private static DeferredItem<Item> registerGunItem(String name, int durability) {
+        DeferredItem<Item> item = ITEMS.register(name, () -> new GunItem(new Item.Properties().durability(durability)));
         WEAPON_TAB_DYNAMIC_ITEMS.add(item);
         return item;
     }

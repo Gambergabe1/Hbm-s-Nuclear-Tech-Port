@@ -1,0 +1,16 @@
+{
+  "values": [
+    "hbm:ammo_rocket",
+    "hbm:ammo_rocket_he",
+    "hbm:ammo_rocket_incendiary",
+    "hbm:ammo_rocket_phosphorus",
+    "hbm:ammo_rocket_shrapnel",
+    "hbm:ammo_rocket_emp",
+    "hbm:ammo_rocket_glare",
+    "hbm:ammo_rocket_toxic",
+    "hbm:ammo_rocket_canister",
+    "hbm:ammo_rocket_sleek",
+    "hbm:ammo_rocket_nuclear",
+    "hbm:ammo_rocket_rpc"
+  ]
+}

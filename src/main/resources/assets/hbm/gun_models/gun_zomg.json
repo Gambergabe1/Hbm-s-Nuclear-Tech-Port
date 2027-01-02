@@ -1,0 +1,14 @@
+{
+  "scale": 0.51,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/zomg.obj",
+      "texture": "hbm:textures/models/weapons/modelzomg.png"
+    },
+    {
+      "model": "hbm:models/weapons/zomg.obj",
+      "texture": "hbm:textures/models/weapons/modelzomg_e.png",
+      "glow": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "scale": 1.36,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/supershotty.obj",
+      "part": "Barrel",
+      "texture": "hbm:textures/models/misc/universaldark.png"
+    },
+    {
+      "model": "hbm:models/weapons/supershotty.obj",
+      "part": "Shells",
+      "texture": "hbm:textures/models/misc/universaldark.png"
+    },
+    {
+      "model": "hbm:models/weapons/supershotty.obj",
+      "part": "Handle",
+      "texture": "hbm:textures/models/misc/universaldark.png"
+    }
+  ]
+}

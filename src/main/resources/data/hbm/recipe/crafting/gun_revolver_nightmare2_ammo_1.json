@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "hbm:powder_power"
+    },
+    "C": {
+      "item": "hbm:casing_buckshot"
+    },
+    "P": {
+      "item": "hbm:primer_buckshot"
+    }
+  },
+  "pattern": [
+    "I",
+    "C",
+    "P"
+  ],
+  "result": {
+    "id": "hbm:gun_revolver_nightmare2_ammo",
+    "count": 12
+  }
+}

@@ -110,13 +110,18 @@ public class HbmEnergyStorage extends EnergyStorage {
         changeListener.run();
     }
 
-    private final class EnergyView implements IEnergyStorage {
+    private final class EnergyView implements DrainableEnergyStorage {
         private final BooleanSupplier canReceive;
         private final BooleanSupplier canExtract;
 
         private EnergyView(BooleanSupplier canReceive, BooleanSupplier canExtract) {
             this.canReceive = canReceive;
             this.canExtract = canExtract;
+        }
+
+        @Override
+        public void drain() {
+            setEnergyStored(0);
         }
 
         @Override

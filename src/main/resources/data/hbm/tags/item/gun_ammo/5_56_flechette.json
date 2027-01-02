@@ -1,0 +1,10 @@
+{
+  "values": [
+    "hbm:ammo_556_flechette",
+    "hbm:ammo_556_flechette_incendiary",
+    "hbm:ammo_556_flechette_phosphorus",
+    "hbm:ammo_556_flechette_du",
+    "hbm:ammo_556_flechette_chlorophyte",
+    "hbm:ammo_556_flechette_sleek"
+  ]
+}

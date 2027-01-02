@@ -1,0 +1,51 @@
+{
+  "scale": 0.17,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/empray.obj",
+      "part": "body",
+      "texture": "hbm:textures/models/weapons/modelempray.png"
+    },
+    {
+      "model": "hbm:models/weapons/empray.obj",
+      "part": "body",
+      "texture": "hbm:textures/models/weapons/modelempray_e.png",
+      "glow": true
+    },
+    {
+      "model": "hbm:models/weapons/empray.obj",
+      "part": "spindle",
+      "texture": "hbm:textures/models/weapons/modelempray.png",
+      "spin": {
+        "pivot": [
+          0,
+          0.625,
+          0
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "model": "hbm:models/weapons/empray.obj",
+      "part": "spindle",
+      "texture": "hbm:textures/models/weapons/modelempray_e.png",
+      "spin": {
+        "pivot": [
+          0,
+          0.625,
+          0
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ]
+      },
+      "glow": true
+    }
+  ]
+}

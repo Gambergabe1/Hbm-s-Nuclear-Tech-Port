@@ -1,5 +1,6 @@
 package com.hbm.registry;
 
+import com.hbm.block.BalefireBlock;
 import com.hbm.HbmNuclearTech;
 import com.hbm.armor.HbmHazardClass;
 import com.hbm.block.AnvilBlock;
@@ -1404,6 +1405,12 @@ public final class HbmBlocks {
     // --- BlockFallingBase / BlockHazardFalling. The hazard variants do not emit radiation yet. ---
     public static final DeferredBlock<Block> BLOCK_SCRAP = registerFallingBlock("block_scrap", MapColor.DIRT, 2.5F, 5.0F, SoundType.GRAVEL, false);
     public static final DeferredBlock<Block> BLOCK_ELECTRICAL_SCRAP = registerFallingBlock("block_electrical_scrap", MapColor.METAL, 2.5F, 5.0F, SoundType.METAL, true);
+    public static final DeferredBlock<BalefireBlock> BALEFIRE = BLOCKS.registerBlock(
+        "balefire",
+        BalefireBlock::new,
+        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).replaceable().noCollission().instabreak().lightLevel(state -> 15)
+            .sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY).noLootTable()
+    );
     public static final DeferredBlock<Block> ORE_OIL_SAND = registerFallingBlock("ore_oil_sand", MapColor.SAND, 0.5F, 1.0F, SoundType.SAND, false);
     public static final DeferredBlock<Block> GRAVEL_OBSIDIAN = registerFallingBlock("gravel_obsidian", MapColor.METAL, 5.0F, 600.0F, SoundType.GRAVEL, true);
     public static final DeferredBlock<Block> GRAVEL_DIAMOND = registerFallingBlock("gravel_diamond", MapColor.DIRT, 0.6F, 0.6F, SoundType.GRAVEL, false);

@@ -1,0 +1,20 @@
+{
+  "scale": 0.68,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/sauergun.obj",
+      "part": "Lever",
+      "texture": "hbm:textures/models/weapons/sauergun.png"
+    },
+    {
+      "model": "hbm:models/weapons/sauergun.obj",
+      "part": "Shell",
+      "texture": "hbm:textures/models/weapons/sauergun.png"
+    },
+    {
+      "model": "hbm:models/weapons/sauergun.obj",
+      "part": "Gun",
+      "texture": "hbm:textures/models/weapons/sauergun.png"
+    }
+  ]
+}

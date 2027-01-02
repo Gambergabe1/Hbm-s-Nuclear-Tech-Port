@@ -1,5 +1,7 @@
 package com.hbm.registry;
 
+import com.hbm.entity.projectile.BulletEntity;
+import com.hbm.entity.projectile.FallingStructureEntity;
 import com.hbm.HbmNuclearTech;
 import com.hbm.entity.effect.BuriedFalloutEntity;
 import com.hbm.entity.effect.EnergySphereEntity;
@@ -141,6 +143,25 @@ public final class HbmEntityTypes {
             .updateInterval(20)
             .fireImmune()
             .build("mushroom_cloud")
+    );
+    /** Flies the same on both sides, so it is only tracked when it changes its course. */
+    public static final DeferredHolder<EntityType<?>, EntityType<BulletEntity>> BULLET = ENTITY_TYPES.register(
+        "bullet",
+        () -> EntityType.Builder.<BulletEntity>of(BulletEntity::new, MobCategory.MISC)
+            .sized(0.25F, 0.25F)
+            .clientTrackingRange(12)
+            .updateInterval(1000)
+            .noSave()
+            .build("bullet")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<FallingStructureEntity>> FALLING_STRUCTURE = ENTITY_TYPES.register(
+        "falling_structure",
+        () -> EntityType.Builder.<FallingStructureEntity>of(FallingStructureEntity::new, MobCategory.MISC)
+            .sized(1.0F, 1.0F)
+            .clientTrackingRange(12)
+            .updateInterval(1000)
+            .fireImmune()
+            .build("falling_structure")
     );
 
     private HbmEntityTypes() {

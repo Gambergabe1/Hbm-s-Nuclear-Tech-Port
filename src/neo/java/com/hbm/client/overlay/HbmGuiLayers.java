@@ -9,6 +9,7 @@ import com.hbm.api.block.LookInfo;
 import com.hbm.block.AbstractMultiblockMachineBlock;
 import com.hbm.HbmNuclearTech;
 import com.hbm.block.FluidBarrelBlock;
+import com.hbm.client.GunClient;
 import com.hbm.client.state.HbmClientState;
 import com.hbm.registry.HbmBlocks;
 
@@ -32,6 +33,7 @@ public final class HbmGuiLayers {
     private static final ResourceLocation STATUS_LAYER = ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "status_hud");
     private static final ResourceLocation LOOK_LAYER = ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "look_overlay");
     private static final ResourceLocation NOTIFICATION_LAYER = ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "hud_notifications");
+    private static final ResourceLocation AMMUNITION_LAYER = ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "ammunition");
     private static final int PANEL_BACKGROUND = 0xB0141922;
     private static final int PANEL_BORDER = 0xAA54606E;
     private static final int PANEL_TEXT = 0xFFE7EDF2;
@@ -43,6 +45,7 @@ public final class HbmGuiLayers {
 
     public static void register(RegisterGuiLayersEvent event) {
         event.registerAbove(VanillaGuiLayers.HOTBAR, STATUS_LAYER, HbmGuiLayers::renderStatusLayer);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, AMMUNITION_LAYER, GunClient::renderAmmunition);
         event.registerAbove(VanillaGuiLayers.CROSSHAIR, LOOK_LAYER, HbmGuiLayers::renderLookOverlay);
         event.registerAbove(VanillaGuiLayers.OVERLAY_MESSAGE, NOTIFICATION_LAYER, HbmGuiLayers::renderNotificationLayer);
     }

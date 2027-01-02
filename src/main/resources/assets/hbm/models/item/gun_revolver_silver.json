@@ -1,6 +1,85 @@
 {
-	"parent": "item/generated",
-	"textures": {
-		"layer0": "hbm:items/gun_revolver_silver"
-	}
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "minecraft:builtin/entity",
+    "display": {
+      "firstperson_righthand": {
+        "rotation": [
+          -25,
+          80,
+          -160
+        ],
+        "translation": [
+          5.047,
+          -2.141,
+          -8.264
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "thirdperson_righthand": {
+        "rotation": [
+          180,
+          90,
+          0
+        ],
+        "translation": [
+          -0.44,
+          0.8,
+          1
+        ],
+        "scale": [
+          0.6933,
+          0.6933,
+          0.6933
+        ]
+      },
+      "ground": {
+        "rotation": [
+          180,
+          90,
+          0
+        ],
+        "translation": [
+          -0.4,
+          0,
+          0
+        ],
+        "scale": [
+          0.6303,
+          0.6303,
+          0.6303
+        ]
+      },
+      "fixed": {
+        "rotation": [
+          0,
+          0,
+          180
+        ],
+        "translation": [
+          -0.4,
+          -0.7,
+          0
+        ],
+        "scale": [
+          0.8403,
+          0.8403,
+          0.8403
+        ]
+      }
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "hbm:items/gun_revolver_silver"
+      }
+    }
+  }
 }

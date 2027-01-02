@@ -1,0 +1,9 @@
+{
+  "values": [
+    "hbm:ammo_9mm",
+    "hbm:ammo_9mm_ap",
+    "hbm:ammo_9mm_du",
+    "hbm:ammo_9mm_chlorophyte",
+    "hbm:ammo_9mm_rocket"
+  ]
+}

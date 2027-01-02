@@ -1,0 +1,9 @@
+{
+  "values": [
+    "hbm:ammo_5mm",
+    "hbm:ammo_5mm_explosive",
+    "hbm:ammo_5mm_du",
+    "hbm:ammo_5mm_star",
+    "hbm:ammo_5mm_chlorophyte"
+  ]
+}

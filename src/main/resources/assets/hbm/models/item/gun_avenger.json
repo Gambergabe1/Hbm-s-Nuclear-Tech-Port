@@ -1,6 +1,85 @@
 {
-	"parent": "item/generated",
-	"textures": {
-		"layer0": "hbm:items/gun_avenger"
-	}
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "minecraft:builtin/entity",
+    "display": {
+      "firstperson_righthand": {
+        "rotation": [
+          155,
+          -80,
+          -25
+        ],
+        "translation": [
+          1.117,
+          1.372,
+          0.564
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "thirdperson_righthand": {
+        "rotation": [
+          -175,
+          -85,
+          0
+        ],
+        "translation": [
+          -2.25,
+          -1.865,
+          -11.02
+        ],
+        "scale": [
+          1.6176,
+          1.6176,
+          1.6176
+        ]
+      },
+      "ground": {
+        "rotation": [
+          0,
+          0,
+          -180
+        ],
+        "translation": [
+          0,
+          10,
+          0
+        ],
+        "scale": [
+          1.4706,
+          1.4706,
+          1.4706
+        ]
+      },
+      "fixed": {
+        "rotation": [
+          -179.56,
+          4.98,
+          -5.02
+        ],
+        "translation": [
+          0.177,
+          1.375,
+          0.538
+        ],
+        "scale": [
+          0.6671,
+          0.6671,
+          0.6671
+        ]
+      }
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "hbm:items/gun_avenger"
+      }
+    }
+  }
 }

@@ -1,0 +1,4292 @@
+{
+  "values": {
+    "hbm:gun_revolver_iron_ammo": {
+      "damage": {
+        "min": 2,
+        "max": 4
+      },
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:gun_revolver_ammo": {
+      "damage": {
+        "min": 3,
+        "max": 5
+      },
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:gun_revolver_lead_ammo": {
+      "damage": {
+        "min": 2,
+        "max": 3
+      },
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:radiation",
+            "duration": 200,
+            "amplifier": 4
+          },
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:gun_revolver_gold_ammo": {
+      "damage": {
+        "min": 10,
+        "max": 15
+      },
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:gun_revolver_cursed_ammo": {
+      "damage": {
+        "min": 12,
+        "max": 15
+      },
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:gun_revolver_schrabidium_ammo": {
+      "damage": {
+        "min": 1000000,
+        "max": 10000000
+      },
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:gun_revolver_nightmare_ammo": {
+      "damage": {
+        "min": 1,
+        "max": 50
+      },
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:gun_revolver_nightmare2_ammo": {
+      "damage": {
+        "min": 50,
+        "max": 150
+      },
+      "projectiles": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 4,
+        "max_inclusive": 6
+      },
+      "velocity": 5,
+      "spread": 0.05,
+      "pierces": true,
+      "breaks_glass": true,
+      "breaks_blocks": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "bolt",
+        "color": "#FFFF00"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_357_desh": {
+      "damage": {
+        "min": 15,
+        "max": 17
+      },
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_20gauge": {
+      "damage": {
+        "min": 1,
+        "max": 3
+      },
+      "projectiles": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 5,
+        "max_inclusive": 8
+      },
+      "velocity": 5,
+      "spread": 0.05,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 15,
+        "chance": 0.65,
+        "steep_chance": 0.05,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "pellet"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.1
+          }
+        ]
+      }
+    },
+    "hbm:ammo_20gauge_slug": {
+      "damage": {
+        "min": 10,
+        "max": 15
+      },
+      "wear": 7,
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_20gauge_flechette": {
+      "damage": {
+        "min": 3,
+        "max": 6
+      },
+      "projectiles": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 5,
+        "max_inclusive": 8
+      },
+      "wear": 15,
+      "velocity": 5,
+      "spread": 0.05,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 15,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "flechette"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.1
+          }
+        ]
+      }
+    },
+    "hbm:ammo_20gauge_incendiary": {
+      "damage": {
+        "min": 1,
+        "max": 4
+      },
+      "projectiles": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 5,
+        "max_inclusive": 8
+      },
+      "wear": 15,
+      "velocity": 5,
+      "spread": 0.05,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 15,
+        "chance": 0.65,
+        "steep_chance": 0.05,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "pellet"
+      },
+      "hit": {
+        "fire": 5,
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.1
+          }
+        ]
+      }
+    },
+    "hbm:ammo_20gauge_shrapnel": {
+      "damage": {
+        "min": 2,
+        "max": 6
+      },
+      "projectiles": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 5,
+        "max_inclusive": 8
+      },
+      "wear": 15,
+      "velocity": 5,
+      "spread": 0.05,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 15,
+        "chance": 0.95,
+        "steep_chance": 0.8,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "pellet"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.1
+          }
+        ]
+      }
+    },
+    "hbm:ammo_20gauge_explosive": {
+      "damage": {
+        "min": 6,
+        "max": 8
+      },
+      "projectiles": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 5,
+        "max_inclusive": 8
+      },
+      "wear": 25,
+      "velocity": 5,
+      "spread": 0.05,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 15,
+        "chance": 0.65,
+        "steep_chance": 0.05,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "pellet"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.1
+          }
+        ]
+      },
+      "impact": {
+        "explosion": {
+          "radius": 0.5
+        }
+      }
+    },
+    "hbm:ammo_20gauge_caustic": {
+      "damage": {
+        "min": 2,
+        "max": 6
+      },
+      "projectiles": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 5,
+        "max_inclusive": 8
+      },
+      "wear": 25,
+      "velocity": 5,
+      "spread": 0.05,
+      "breaks_glass": true,
+      "look": {
+        "shape": "pellet"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "minecraft:poison",
+            "duration": 200,
+            "amplifier": 1
+          },
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.1
+          }
+        ],
+        "armor_damage": 5
+      }
+    },
+    "hbm:ammo_20gauge_shock": {
+      "damage": {
+        "min": 4,
+        "max": 8
+      },
+      "projectiles": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 5,
+        "max_inclusive": 8
+      },
+      "wear": 25,
+      "velocity": 5,
+      "spread": 0.05,
+      "breaks_glass": true,
+      "look": {
+        "shape": "pellet"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "minecraft:slowness",
+            "duration": 200,
+            "amplifier": 1
+          },
+          {
+            "id": "minecraft:weakness",
+            "duration": 200,
+            "amplifier": 4
+          },
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.1
+          }
+        ]
+      },
+      "impact": {
+        "emp": 2
+      }
+    },
+    "hbm:ammo_20gauge_wither": {
+      "damage": {
+        "min": 4,
+        "max": 8
+      },
+      "projectiles": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 5,
+        "max_inclusive": 8
+      },
+      "velocity": 5,
+      "spread": 0.05,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 15,
+        "chance": 0.65,
+        "steep_chance": 0.05,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "pellet"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "minecraft:wither",
+            "duration": 200,
+            "amplifier": 2
+          },
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.1
+          }
+        ]
+      }
+    },
+    "hbm:ammo_20gauge_sleek": {
+      "wear": 50,
+      "velocity": 5,
+      "spread": 0,
+      "particle": {
+        "type": "minecraft:dust",
+        "color": [
+          1,
+          0,
+          0
+        ],
+        "scale": 1.0
+      },
+      "look": {
+        "shape": "bolt",
+        "color": "#4000BF"
+      },
+      "impact": {
+        "barrage": {
+          "ammo": "hbm:ammo_556_flechette_du",
+          "count": 100,
+          "height": 22,
+          "radius": 4,
+          "speed": 0.5,
+          "spread": 0.1
+        }
+      }
+    },
+    "hbm:ammo_shell": {
+      "damage": {
+        "min": 25,
+        "max": 35
+      },
+      "velocity": 3,
+      "spread": 0.005,
+      "gravity": 0.005,
+      "lifetime": 300,
+      "ricochet": {
+        "angle": 10,
+        "chance": 1,
+        "steep_chance": 0.02,
+        "speed": 0.8,
+        "sound": "hbm:weapon.gbounce"
+      },
+      "particle": {
+        "type": "minecraft:smoke"
+      },
+      "look": {
+        "shape": "grenade"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 4,
+          "breaks_blocks": false
+        }
+      }
+    },
+    "hbm:ammo_shell_explosive": {
+      "damage": {
+        "min": 35,
+        "max": 45
+      },
+      "velocity": 3,
+      "spread": 0.005,
+      "gravity": 0.005,
+      "lifetime": 300,
+      "ricochet": {
+        "angle": 10,
+        "chance": 1,
+        "steep_chance": 0.02,
+        "speed": 0.8,
+        "sound": "hbm:weapon.gbounce"
+      },
+      "particle": {
+        "type": "minecraft:smoke"
+      },
+      "look": {
+        "shape": "grenade"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 4
+        }
+      }
+    },
+    "hbm:ammo_shell_apfsds_t": {
+      "damage": {
+        "min": 50,
+        "max": 55
+      },
+      "velocity": 3,
+      "spread": 0.005,
+      "gravity": 0.005,
+      "lifetime": 300,
+      "pierces": true,
+      "ricochet": {
+        "angle": 10,
+        "chance": 1,
+        "steep_chance": 0.02,
+        "speed": 0.8,
+        "sound": "hbm:weapon.gbounce"
+      },
+      "particle": {
+        "type": "minecraft:smoke"
+      },
+      "look": {
+        "shape": "dart"
+      }
+    },
+    "hbm:ammo_shell_apfsds_du": {
+      "damage": {
+        "min": 70,
+        "max": 80
+      },
+      "velocity": 3,
+      "spread": 0.005,
+      "gravity": 0.005,
+      "lifetime": 300,
+      "pierces": true,
+      "ricochet": {
+        "angle": 10,
+        "chance": 1,
+        "steep_chance": 0.02,
+        "speed": 0.8,
+        "sound": "hbm:weapon.gbounce"
+      },
+      "particle": {
+        "type": "minecraft:smoke"
+      },
+      "look": {
+        "shape": "dart"
+      }
+    },
+    "hbm:ammo_shell_w9": {
+      "damage": {
+        "min": 100,
+        "max": 150
+      },
+      "velocity": 3,
+      "spread": 0.005,
+      "gravity": 0.005,
+      "lifetime": 300,
+      "ricochet": {
+        "angle": 10,
+        "chance": 1,
+        "steep_chance": 0.02,
+        "speed": 0.8,
+        "sound": "hbm:weapon.gbounce"
+      },
+      "particle": {
+        "type": "minecraft:smoke"
+      },
+      "look": {
+        "shape": "grenade"
+      },
+      "impact": {
+        "nuclear": 25
+      }
+    },
+    "hbm:ammo_dgk": {
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_rocket": {
+      "damage": {
+        "min": 10,
+        "max": 15
+      },
+      "velocity": 2,
+      "spread": 0.005,
+      "gravity": 0.005,
+      "lifetime": 300,
+      "ricochet": {
+        "angle": 10,
+        "chance": 1,
+        "steep_chance": 0.02,
+        "speed": 0.8,
+        "sound": "hbm:weapon.gbounce"
+      },
+      "look": {
+        "shape": "rocket"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 4
+        }
+      }
+    },
+    "hbm:ammo_rocket_he": {
+      "damage": {
+        "min": 10,
+        "max": 15
+      },
+      "wear": 15,
+      "velocity": 2,
+      "spread": 0.005,
+      "gravity": 0.005,
+      "lifetime": 300,
+      "ricochet": {
+        "angle": 10,
+        "chance": 1,
+        "steep_chance": 0.02,
+        "speed": 0.8,
+        "sound": "hbm:weapon.gbounce"
+      },
+      "look": {
+        "shape": "rocket",
+        "texture": "hbm:textures/entity/modelrockethe.png"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 6.5
+        }
+      }
+    },
+    "hbm:ammo_rocket_incendiary": {
+      "damage": {
+        "min": 10,
+        "max": 15
+      },
+      "wear": 15,
+      "velocity": 2,
+      "spread": 0.005,
+      "gravity": 0.005,
+      "lifetime": 300,
+      "ricochet": {
+        "angle": 10,
+        "chance": 1,
+        "steep_chance": 0.02,
+        "speed": 0.8,
+        "sound": "hbm:weapon.gbounce"
+      },
+      "look": {
+        "shape": "rocket",
+        "texture": "hbm:textures/entity/modelrocketincendiary.png"
+      },
+      "hit": {
+        "fire": 5
+      },
+      "impact": {
+        "explosion": {
+          "radius": 4
+        }
+      }
+    },
+    "hbm:ammo_rocket_phosphorus": {
+      "damage": {
+        "min": 10,
+        "max": 15
+      },
+      "wear": 15,
+      "velocity": 2,
+      "spread": 0.005,
+      "gravity": 0.005,
+      "lifetime": 300,
+      "ricochet": {
+        "angle": 10,
+        "chance": 1,
+        "steep_chance": 0.02,
+        "speed": 0.8,
+        "sound": "hbm:weapon.gbounce"
+      },
+      "look": {
+        "shape": "rocket",
+        "texture": "hbm:textures/entity/modelrocketphosphorus.png"
+      },
+      "hit": {
+        "fire": 5
+      },
+      "impact": {
+        "explosion": {
+          "radius": 4
+        },
+        "burst": {
+          "radius": 10,
+          "fire": 5,
+          "effects": [
+            {
+              "id": "hbm:phosphorus",
+              "duration": 1200
+            }
+          ]
+        },
+        "particles": {
+          "type": {
+            "type": "minecraft:flame"
+          },
+          "count": 100,
+          "speed": 0.5
+        }
+      }
+    },
+    "hbm:ammo_rocket_shrapnel": {
+      "damage": {
+        "min": 10,
+        "max": 15
+      },
+      "velocity": 2,
+      "spread": 0.005,
+      "gravity": 0.005,
+      "lifetime": 300,
+      "ricochet": {
+        "angle": 10,
+        "chance": 1,
+        "steep_chance": 0.02,
+        "speed": 0.8,
+        "sound": "hbm:weapon.gbounce"
+      },
+      "look": {
+        "shape": "rocket",
+        "texture": "hbm:textures/entity/modelrocketshrapnel.png"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 4
+        },
+        "shrapnel": 25
+      }
+    },
+    "hbm:ammo_rocket_emp": {
+      "damage": {
+        "min": 10,
+        "max": 15
+      },
+      "velocity": 2,
+      "spread": 0.005,
+      "gravity": 0.005,
+      "lifetime": 300,
+      "ricochet": {
+        "angle": 10,
+        "chance": 1,
+        "steep_chance": 0.02,
+        "speed": 0.8,
+        "sound": "hbm:weapon.gbounce"
+      },
+      "look": {
+        "shape": "rocket",
+        "texture": "hbm:textures/entity/modelrocketemp.png"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 2.5
+        },
+        "emp": 10
+      }
+    },
+    "hbm:ammo_rocket_glare": {
+      "damage": {
+        "min": 10,
+        "max": 15
+      },
+      "wear": 20,
+      "velocity": 5,
+      "spread": 0.005,
+      "gravity": 0.005,
+      "lifetime": 300,
+      "ricochet": {
+        "angle": 10,
+        "chance": 1,
+        "steep_chance": 0.02,
+        "speed": 0.8,
+        "sound": "hbm:weapon.gbounce"
+      },
+      "look": {
+        "shape": "rocket",
+        "texture": "hbm:textures/entity/modelrocketglare.png"
+      },
+      "hit": {
+        "fire": 5
+      },
+      "impact": {
+        "explosion": {
+          "radius": 4
+        }
+      }
+    },
+    "hbm:ammo_rocket_sleek": {
+      "damage": {
+        "min": 10,
+        "max": 15
+      },
+      "velocity": 2,
+      "spread": 0.005,
+      "lifetime": 300,
+      "ricochet": {
+        "angle": 10,
+        "chance": 1,
+        "steep_chance": 0.02,
+        "speed": 0.8,
+        "sound": "hbm:weapon.gbounce"
+      },
+      "look": {
+        "shape": "rocket",
+        "texture": "hbm:textures/entity/modelrocketsleek.png"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 10
+        },
+        "jolt": 6.5
+      }
+    },
+    "hbm:ammo_rocket_nuclear": {
+      "damage": {
+        "min": 10,
+        "max": 15
+      },
+      "wear": 35,
+      "velocity": 1.5,
+      "spread": 0.005,
+      "gravity": 0.005,
+      "lifetime": 300,
+      "ricochet": {
+        "angle": 10,
+        "chance": 1,
+        "steep_chance": 0.02,
+        "speed": 0.8,
+        "sound": "hbm:weapon.gbounce"
+      },
+      "look": {
+        "shape": "rocket",
+        "texture": "hbm:textures/entity/modelrocketnuclear.png"
+      },
+      "impact": {
+        "nuclear": 25
+      }
+    },
+    "hbm:ammo_rocket_rpc": {
+      "damage": {
+        "min": 20,
+        "max": 25
+      },
+      "wear": 15,
+      "velocity": 3,
+      "spread": 0.005,
+      "lifetime": 300,
+      "pierces": true,
+      "ricochet": {
+        "angle": 90,
+        "chance": 1,
+        "steep_chance": 0.02,
+        "speed": 0.8,
+        "sound": "hbm:weapon.gbounce",
+        "cuts": true
+      },
+      "look": {
+        "shape": "saw_blade"
+      }
+    },
+    "hbm:ammo_rocket_toxic": {
+      "damage": {
+        "min": 10,
+        "max": 15
+      },
+      "velocity": 1.5,
+      "spread": 0.005,
+      "gravity": 0.005,
+      "lifetime": 300,
+      "ricochet": {
+        "angle": 10,
+        "chance": 1,
+        "steep_chance": 0.02,
+        "speed": 0.8,
+        "sound": "hbm:weapon.gbounce"
+      },
+      "look": {
+        "shape": "rocket",
+        "texture": "hbm:textures/entity/modelrocketnuclear.png"
+      },
+      "impact": {
+        "gas": {
+          "radius": 6,
+          "duration": 600,
+          "color": "#C8E646",
+          "effects": [
+            {
+              "id": "minecraft:blindness",
+              "duration": 100
+            },
+            {
+              "id": "minecraft:poison",
+              "duration": 400,
+              "amplifier": 2
+            },
+            {
+              "id": "minecraft:wither",
+              "duration": 20,
+              "amplifier": 1
+            },
+            {
+              "id": "minecraft:slowness",
+              "duration": 600,
+              "amplifier": 1
+            },
+            {
+              "id": "minecraft:mining_fatigue",
+              "duration": 600,
+              "amplifier": 2
+            }
+          ]
+        }
+      }
+    },
+    "hbm:ammo_rocket_canister": {
+      "damage": {
+        "min": 10,
+        "max": 15
+      },
+      "velocity": 2,
+      "spread": 0.005,
+      "gravity": 0.005,
+      "lifetime": 300,
+      "ricochet": {
+        "angle": 10,
+        "chance": 1,
+        "steep_chance": 0.02,
+        "speed": 0.8,
+        "sound": "hbm:weapon.gbounce"
+      },
+      "split": {
+        "after": 10,
+        "into": [
+          {
+            "ammo": "hbm:ammo_44_ap",
+            "count": 50
+          }
+        ],
+        "speed": 0.25,
+        "spread": 0.1
+      },
+      "look": {
+        "shape": "rocket"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 2
+        }
+      }
+    },
+    "hbm:ammo_grenade": {
+      "damage": {
+        "min": 10,
+        "max": 15
+      },
+      "velocity": 2,
+      "spread": 0.005,
+      "gravity": 0.035,
+      "lifetime": 300,
+      "particle": {
+        "type": "minecraft:smoke"
+      },
+      "look": {
+        "shape": "grenade"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 2.5
+        }
+      }
+    },
+    "hbm:ammo_grenade_he": {
+      "damage": {
+        "min": 15,
+        "max": 20
+      },
+      "wear": 15,
+      "velocity": 2,
+      "spread": 0.005,
+      "gravity": 0.035,
+      "lifetime": 300,
+      "particle": {
+        "type": "minecraft:smoke"
+      },
+      "look": {
+        "shape": "grenade",
+        "texture": "hbm:textures/entity/modelgrenadehe.png"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 5
+        }
+      }
+    },
+    "hbm:ammo_grenade_incendiary": {
+      "damage": 15,
+      "wear": 15,
+      "velocity": 2,
+      "spread": 0.005,
+      "gravity": 0.035,
+      "lifetime": 300,
+      "particle": {
+        "type": "minecraft:smoke"
+      },
+      "look": {
+        "shape": "grenade"
+      },
+      "hit": {
+        "fire": 2
+      },
+      "impact": {
+        "explosion": {
+          "radius": 2.5
+        }
+      }
+    },
+    "hbm:ammo_grenade_phosphorus": {
+      "damage": 15,
+      "wear": 15,
+      "velocity": 2,
+      "spread": 0.005,
+      "gravity": 0.035,
+      "lifetime": 300,
+      "particle": {
+        "type": "minecraft:smoke"
+      },
+      "look": {
+        "shape": "grenade"
+      },
+      "hit": {
+        "fire": 2
+      },
+      "impact": {
+        "explosion": {
+          "radius": 2.5
+        },
+        "burst": {
+          "radius": 10,
+          "fire": 5,
+          "effects": [
+            {
+              "id": "hbm:phosphorus",
+              "duration": 1200
+            }
+          ]
+        },
+        "particles": {
+          "type": {
+            "type": "minecraft:flame"
+          },
+          "count": 100,
+          "speed": 0.5
+        }
+      }
+    },
+    "hbm:ammo_grenade_toxic": {
+      "damage": {
+        "min": 10,
+        "max": 15
+      },
+      "velocity": 2,
+      "spread": 0.005,
+      "gravity": 0.035,
+      "lifetime": 300,
+      "particle": {
+        "type": "minecraft:smoke"
+      },
+      "look": {
+        "shape": "grenade",
+        "texture": "hbm:textures/entity/modelgrenadetoxic.png"
+      },
+      "impact": {
+        "gas": {
+          "radius": 6,
+          "duration": 600,
+          "color": "#C8E646",
+          "effects": [
+            {
+              "id": "minecraft:blindness",
+              "duration": 100
+            },
+            {
+              "id": "minecraft:poison",
+              "duration": 400,
+              "amplifier": 2
+            },
+            {
+              "id": "minecraft:wither",
+              "duration": 20,
+              "amplifier": 1
+            },
+            {
+              "id": "minecraft:slowness",
+              "duration": 600,
+              "amplifier": 1
+            },
+            {
+              "id": "minecraft:mining_fatigue",
+              "duration": 600,
+              "amplifier": 2
+            }
+          ]
+        }
+      }
+    },
+    "hbm:ammo_grenade_sleek": {
+      "damage": {
+        "min": 10,
+        "max": 15
+      },
+      "velocity": 2,
+      "spread": 0.005,
+      "gravity": 0.035,
+      "lifetime": 300,
+      "particle": {
+        "type": "minecraft:smoke"
+      },
+      "look": {
+        "shape": "grenade",
+        "texture": "hbm:textures/entity/modelgrenadesleek.png"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 7.5
+        },
+        "jolt": 6.5
+      }
+    },
+    "hbm:ammo_grenade_concussion": {
+      "damage": {
+        "min": 15,
+        "max": 20
+      },
+      "velocity": 2,
+      "spread": 0.005,
+      "gravity": 0.035,
+      "lifetime": 300,
+      "particle": {
+        "type": "minecraft:smoke"
+      },
+      "look": {
+        "shape": "grenade",
+        "texture": "hbm:textures/entity/modelgrenadetoxic.png"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 10,
+          "breaks_blocks": false
+        }
+      }
+    },
+    "hbm:ammo_grenade_finned": {
+      "damage": {
+        "min": 10,
+        "max": 15
+      },
+      "velocity": 2,
+      "spread": 0.005,
+      "gravity": 0.02,
+      "lifetime": 300,
+      "particle": {
+        "type": "minecraft:smoke"
+      },
+      "look": {
+        "shape": "grenade",
+        "texture": "hbm:textures/entity/modelgrenadetraining.png"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 1.5
+        }
+      }
+    },
+    "hbm:ammo_grenade_nuclear": {
+      "damage": {
+        "min": 10,
+        "max": 15
+      },
+      "velocity": 4,
+      "spread": 0.005,
+      "gravity": 0.035,
+      "lifetime": 300,
+      "particle": {
+        "type": "minecraft:smoke"
+      },
+      "look": {
+        "shape": "grenade"
+      },
+      "impact": {
+        "nuclear": 15
+      }
+    },
+    "hbm:ammo_grenade_tracer": {
+      "velocity": 2,
+      "spread": 0.005,
+      "gravity": 0.035,
+      "lifetime": 300,
+      "particle": {
+        "type": "minecraft:dust",
+        "color": [
+          0,
+          0,
+          1
+        ],
+        "scale": 1.0
+      },
+      "look": {
+        "shape": "grenade",
+        "texture": "hbm:textures/entity/modelgrenadetraining.png"
+      }
+    },
+    "hbm:ammo_grenade_kampf": {
+      "wear": 15,
+      "velocity": 2,
+      "spread": 0,
+      "lifetime": 300,
+      "ricochet": {
+        "angle": 10,
+        "chance": 1,
+        "steep_chance": 0.02,
+        "speed": 0.8,
+        "sound": "hbm:weapon.gbounce"
+      },
+      "particle": {
+        "type": "minecraft:smoke"
+      },
+      "look": {
+        "shape": "grenade",
+        "texture": "hbm:textures/entity/modelgrenadesleek.png"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 3.5
+        }
+      }
+    },
+    "hbm:ammo_12gauge": {
+      "damage": {
+        "min": 1,
+        "max": 4
+      },
+      "projectiles": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 5,
+        "max_inclusive": 8
+      },
+      "velocity": 5,
+      "spread": 0.05,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 15,
+        "chance": 0.65,
+        "steep_chance": 0.05,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "pellet"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.1
+          }
+        ]
+      }
+    },
+    "hbm:ammo_12gauge_incendiary": {
+      "damage": {
+        "min": 1,
+        "max": 4
+      },
+      "projectiles": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 5,
+        "max_inclusive": 8
+      },
+      "wear": 15,
+      "velocity": 5,
+      "spread": 0.05,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 15,
+        "chance": 0.65,
+        "steep_chance": 0.05,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "pellet"
+      },
+      "hit": {
+        "fire": 5,
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.1
+          }
+        ]
+      }
+    },
+    "hbm:ammo_12gauge_shrapnel": {
+      "damage": {
+        "min": 2,
+        "max": 6
+      },
+      "projectiles": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 5,
+        "max_inclusive": 8
+      },
+      "wear": 15,
+      "velocity": 5,
+      "spread": 0.05,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 15,
+        "chance": 0.95,
+        "steep_chance": 0.8,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "pellet"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.1
+          }
+        ]
+      }
+    },
+    "hbm:ammo_12gauge_du": {
+      "damage": {
+        "min": 3,
+        "max": 8
+      },
+      "projectiles": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 5,
+        "max_inclusive": 8
+      },
+      "wear": 20,
+      "velocity": 5,
+      "spread": 0.05,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 15,
+        "chance": 0.65,
+        "steep_chance": 0.05,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "pellet"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.5
+          }
+        ]
+      }
+    },
+    "hbm:ammo_12gauge_marauder": {
+      "damage": {
+        "min": 100,
+        "max": 500
+      },
+      "projectiles": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 5,
+        "max_inclusive": 8
+      },
+      "wear": 20,
+      "velocity": 5,
+      "spread": 0.05,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 15,
+        "chance": 0.65,
+        "steep_chance": 0.05,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "pellet"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:bang",
+            "duration": 20
+          },
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.5
+          }
+        ]
+      }
+    },
+    "hbm:ammo_12gauge_sleek": {
+      "wear": 50,
+      "velocity": 5,
+      "spread": 0,
+      "particle": {
+        "type": "minecraft:dust",
+        "color": [
+          1,
+          0,
+          0
+        ],
+        "scale": 1.0
+      },
+      "look": {
+        "shape": "bolt",
+        "color": "#4000BF"
+      },
+      "impact": {
+        "barrage": {
+          "ammo": "hbm:ammo_556_flechette_du",
+          "count": 100,
+          "height": 22,
+          "radius": 4,
+          "speed": 0.5,
+          "spread": 0.1
+        }
+      }
+    },
+    "hbm:ammo_22lr": {
+      "damage": {
+        "min": 2,
+        "max": 4
+      },
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_22lr_ap": {
+      "damage": {
+        "min": 6,
+        "max": 8
+      },
+      "wear": 15,
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.1
+          }
+        ]
+      }
+    },
+    "hbm:ammo_44": {
+      "damage": {
+        "min": 5,
+        "max": 7
+      },
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_44_ap": {
+      "damage": {
+        "min": 7,
+        "max": 10
+      },
+      "wear": 15,
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.1
+          }
+        ]
+      }
+    },
+    "hbm:ammo_44_du": {
+      "damage": {
+        "min": 7,
+        "max": 10
+      },
+      "wear": 25,
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.5
+          }
+        ]
+      }
+    },
+    "hbm:ammo_44_phosphorus": {
+      "damage": {
+        "min": 5,
+        "max": 7
+      },
+      "wear": 15,
+      "velocity": 5,
+      "spread": 0.005,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "fire": 5,
+        "effects": [
+          {
+            "id": "hbm:phosphorus",
+            "duration": 400
+          },
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      },
+      "impact": {
+        "particles": {
+          "type": {
+            "type": "minecraft:flame"
+          },
+          "count": 15,
+          "speed": 0.05
+        }
+      }
+    },
+    "hbm:ammo_44_star": {
+      "damage": {
+        "min": 14,
+        "max": 20
+      },
+      "wear": 25,
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200
+          }
+        ]
+      }
+    },
+    "hbm:ammo_44_pip": {
+      "damage": {
+        "min": 4,
+        "max": 5
+      },
+      "wear": 25,
+      "velocity": 5,
+      "spread": 0.005,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ],
+        "drops": "boxcar"
+      }
+    },
+    "hbm:ammo_44_bj": {
+      "damage": {
+        "min": 4,
+        "max": 5
+      },
+      "wear": 25,
+      "velocity": 5,
+      "spread": 0.005,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ],
+        "drops": "boat"
+      }
+    },
+    "hbm:ammo_44_silver": {
+      "damage": {
+        "min": 4,
+        "max": 5
+      },
+      "wear": 25,
+      "velocity": 5,
+      "spread": 0.005,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ],
+        "drops": "building"
+      }
+    },
+    "hbm:ammo_44_rocket": {
+      "velocity": 5,
+      "spread": 0.005,
+      "gravity": 0.005,
+      "lifetime": 300,
+      "ricochet": {
+        "angle": 10,
+        "chance": 1,
+        "steep_chance": 0.02,
+        "speed": 0.8,
+        "sound": "hbm:weapon.gbounce"
+      },
+      "look": {
+        "shape": "rocket",
+        "texture": "hbm:textures/entity/modelrockethe.png"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 15
+        }
+      }
+    },
+    "hbm:ammo_9mm": {
+      "damage": {
+        "min": 2,
+        "max": 4
+      },
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_9mm_ap": {
+      "damage": {
+        "min": 6,
+        "max": 8
+      },
+      "wear": 15,
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.1
+          }
+        ]
+      }
+    },
+    "hbm:ammo_9mm_du": {
+      "damage": {
+        "min": 6,
+        "max": 8
+      },
+      "wear": 25,
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.5
+          }
+        ]
+      }
+    },
+    "hbm:ammo_9mm_rocket": {
+      "velocity": 5,
+      "spread": 0.005,
+      "gravity": 0.005,
+      "lifetime": 300,
+      "ricochet": {
+        "angle": 10,
+        "chance": 1,
+        "steep_chance": 0.02,
+        "speed": 0.8,
+        "sound": "hbm:weapon.gbounce"
+      },
+      "look": {
+        "shape": "rocket",
+        "texture": "hbm:textures/entity/modelrocketglare.png"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 7.5
+        }
+      }
+    },
+    "hbm:ammo_50bmg": {
+      "damage": {
+        "min": 15,
+        "max": 18
+      },
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_50bmg_incendiary": {
+      "damage": {
+        "min": 15,
+        "max": 18
+      },
+      "wear": 15,
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "fire": 5,
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_50bmg_phosphorus": {
+      "damage": {
+        "min": 15,
+        "max": 18
+      },
+      "wear": 15,
+      "velocity": 5,
+      "spread": 0.005,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "fire": 5,
+        "effects": [
+          {
+            "id": "hbm:phosphorus",
+            "duration": 400
+          },
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      },
+      "impact": {
+        "particles": {
+          "type": {
+            "type": "minecraft:flame"
+          },
+          "count": 15,
+          "speed": 0.05
+        }
+      }
+    },
+    "hbm:ammo_50bmg_explosive": {
+      "damage": {
+        "min": 20,
+        "max": 25
+      },
+      "wear": 25,
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      },
+      "impact": {
+        "explosion": {
+          "radius": 1
+        }
+      }
+    },
+    "hbm:ammo_50bmg_ap": {
+      "damage": {
+        "min": 25,
+        "max": 30
+      },
+      "wear": 15,
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.1
+          }
+        ]
+      }
+    },
+    "hbm:ammo_50bmg_du": {
+      "damage": {
+        "min": 40,
+        "max": 45
+      },
+      "wear": 25,
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.5
+          }
+        ]
+      }
+    },
+    "hbm:ammo_50bmg_star": {
+      "damage": {
+        "min": 50,
+        "max": 70
+      },
+      "wear": 25,
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200
+          }
+        ]
+      }
+    },
+    "hbm:ammo_50bmg_sleek": {
+      "damage": {
+        "min": 50,
+        "max": 70
+      },
+      "velocity": 5,
+      "spread": 0.005,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200
+          }
+        ]
+      },
+      "impact": {
+        "barrage": {
+          "ammo": "hbm:block_meteor_molten",
+          "height": 30
+        }
+      }
+    },
+    "hbm:ammo_50bmg_flechette": {
+      "damage": {
+        "min": 20,
+        "max": 25
+      },
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "flechette"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_50bmg_flechette_am": {
+      "damage": {
+        "min": 50,
+        "max": 65
+      },
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "flechette"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ],
+        "radiation": 100
+      }
+    },
+    "hbm:ammo_50bmg_flechette_po": {
+      "damage": {
+        "min": 30,
+        "max": 40
+      },
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "flechette"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ],
+        "radiation": 50
+      }
+    },
+    "hbm:ammo_5mm": {
+      "damage": {
+        "min": 3,
+        "max": 5
+      },
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_5mm_explosive": {
+      "damage": {
+        "min": 4,
+        "max": 7
+      },
+      "wear": 25,
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      },
+      "impact": {
+        "explosion": {
+          "radius": 1
+        }
+      }
+    },
+    "hbm:ammo_5mm_du": {
+      "damage": {
+        "min": 6,
+        "max": 10
+      },
+      "wear": 25,
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.5
+          }
+        ]
+      }
+    },
+    "hbm:ammo_5mm_star": {
+      "damage": {
+        "min": 12,
+        "max": 20
+      },
+      "wear": 25,
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200
+          }
+        ]
+      }
+    },
+    "hbm:ammo_50ae": {
+      "damage": {
+        "min": 15,
+        "max": 18
+      },
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_50ae_ap": {
+      "damage": {
+        "min": 20,
+        "max": 22
+      },
+      "wear": 15,
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.1
+          }
+        ]
+      }
+    },
+    "hbm:ammo_50ae_du": {
+      "damage": {
+        "min": 24,
+        "max": 28
+      },
+      "wear": 25,
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.5
+          }
+        ]
+      }
+    },
+    "hbm:ammo_50ae_star": {
+      "damage": {
+        "min": 48,
+        "max": 56
+      },
+      "wear": 25,
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200
+          }
+        ]
+      }
+    },
+    "hbm:ammo_4gauge": {
+      "damage": {
+        "min": 3,
+        "max": 6
+      },
+      "projectiles": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 10,
+        "max_inclusive": 16
+      },
+      "velocity": 5,
+      "spread": 0.05,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 15,
+        "chance": 0.65,
+        "steep_chance": 0.05,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "pellet"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.1
+          }
+        ]
+      }
+    },
+    "hbm:ammo_4gauge_slug": {
+      "damage": {
+        "min": 15,
+        "max": 20
+      },
+      "wear": 7,
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_4gauge_flechette": {
+      "damage": {
+        "min": 5,
+        "max": 8
+      },
+      "projectiles": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 10,
+        "max_inclusive": 16
+      },
+      "wear": 15,
+      "velocity": 5,
+      "spread": 0.05,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 15,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "flechette"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.1
+          }
+        ]
+      }
+    },
+    "hbm:ammo_4gauge_flechette_phosphorus": {
+      "damage": {
+        "min": 5,
+        "max": 8
+      },
+      "projectiles": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 10,
+        "max_inclusive": 16
+      },
+      "wear": 15,
+      "velocity": 5,
+      "spread": 0.05,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 15,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "flechette"
+      },
+      "hit": {
+        "fire": 5,
+        "effects": [
+          {
+            "id": "hbm:phosphorus",
+            "duration": 400
+          },
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.1
+          }
+        ]
+      },
+      "impact": {
+        "particles": {
+          "type": {
+            "type": "minecraft:flame"
+          },
+          "count": 15,
+          "speed": 0.05
+        }
+      }
+    },
+    "hbm:ammo_4gauge_explosive": {
+      "damage": {
+        "min": 10,
+        "max": 15
+      },
+      "wear": 25,
+      "velocity": 4,
+      "spread": 0.005,
+      "gravity": 0.07,
+      "lifetime": 300,
+      "particle": {
+        "type": "minecraft:smoke"
+      },
+      "look": {
+        "shape": "grenade",
+        "texture": "hbm:textures/entity/modelgrenadehe.png"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 2.5
+        }
+      }
+    },
+    "hbm:ammo_4gauge_semtex": {
+      "damage": {
+        "min": 10,
+        "max": 15
+      },
+      "wear": 25,
+      "velocity": 4,
+      "spread": 0.005,
+      "gravity": 0.07,
+      "lifetime": 300,
+      "particle": {
+        "type": "minecraft:smoke"
+      },
+      "look": {
+        "shape": "grenade",
+        "texture": "hbm:textures/entity/modelgrenadehe.png"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 4,
+          "hurts_creatures": false
+        }
+      }
+    },
+    "hbm:ammo_4gauge_balefire": {
+      "damage": {
+        "min": 10,
+        "max": 15
+      },
+      "wear": 25,
+      "velocity": 4,
+      "spread": 0.005,
+      "gravity": 0.07,
+      "lifetime": 300,
+      "particle": {
+        "type": "minecraft:smoke"
+      },
+      "look": {
+        "shape": "grenade",
+        "texture": "hbm:textures/entity/modelgrenadehe.png"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 6,
+          "balefire": true
+        }
+      }
+    },
+    "hbm:ammo_4gauge_kampf": {
+      "wear": 15,
+      "velocity": 2,
+      "spread": 0,
+      "lifetime": 300,
+      "ricochet": {
+        "angle": 10,
+        "chance": 1,
+        "steep_chance": 0.02,
+        "speed": 0.8,
+        "sound": "hbm:weapon.gbounce"
+      },
+      "particle": {
+        "type": "minecraft:smoke"
+      },
+      "look": {
+        "shape": "grenade",
+        "texture": "hbm:textures/entity/modelgrenadesleek.png"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 3.5
+        }
+      }
+    },
+    "hbm:ammo_4gauge_canister": {
+      "wear": 15,
+      "velocity": 2,
+      "spread": 0,
+      "lifetime": 300,
+      "ricochet": {
+        "angle": 10,
+        "chance": 1,
+        "steep_chance": 0.02,
+        "speed": 0.8,
+        "sound": "hbm:weapon.gbounce"
+      },
+      "particle": {
+        "type": "minecraft:smoke"
+      },
+      "split": {
+        "after": 10,
+        "into": [
+          {
+            "ammo": "hbm:ammo_44_ap",
+            "count": 50
+          }
+        ],
+        "speed": 0.25,
+        "spread": 0.1
+      },
+      "look": {
+        "shape": "grenade",
+        "texture": "hbm:textures/entity/modelgrenadesleek.png"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 1
+        }
+      }
+    },
+    "hbm:ammo_4gauge_sleek": {
+      "wear": 50,
+      "velocity": 5,
+      "spread": 0,
+      "particle": {
+        "type": "minecraft:dust",
+        "color": [
+          1,
+          0,
+          0
+        ],
+        "scale": 1.0
+      },
+      "look": {
+        "shape": "bolt",
+        "color": "#4000BF"
+      },
+      "impact": {
+        "barrage": {
+          "ammo": "hbm:ammo_556_flechette_du",
+          "count": 100,
+          "height": 22,
+          "radius": 4,
+          "speed": 0.5,
+          "spread": 0.1
+        }
+      }
+    },
+    "hbm:ammo_4gauge_claw": {
+      "damage": {
+        "min": 6,
+        "max": 9
+      },
+      "projectiles": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 20,
+        "max_inclusive": 32
+      },
+      "velocity": 5,
+      "spread": 0.05,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 15,
+        "chance": 0.65,
+        "steep_chance": 0.05,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "pellet"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200
+          }
+        ],
+        "true_damage": 2
+      }
+    },
+    "hbm:ammo_4gauge_vampire": {
+      "damage": {
+        "min": 6,
+        "max": 9
+      },
+      "projectiles": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 20,
+        "max_inclusive": 32
+      },
+      "velocity": 5,
+      "spread": 0.05,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 15,
+        "chance": 0.65,
+        "steep_chance": 0.05,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "flechette"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200
+          }
+        ]
+      }
+    },
+    "hbm:ammo_4gauge_void": {
+      "damage": {
+        "min": 6,
+        "max": 9
+      },
+      "projectiles": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 20,
+        "max_inclusive": 32
+      },
+      "velocity": 5,
+      "spread": 0.05,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 15,
+        "chance": 0.65,
+        "steep_chance": 0.05,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "pellet"
+      },
+      "hit": {
+        "empties_inventory": true
+      }
+    },
+    "hbm:gun_osipr_ammo": {
+      "damage": {
+        "min": 3,
+        "max": 5
+      },
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "bullet",
+        "texture": "hbm:textures/models/projectiles/emplacer.png"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:gun_osipr_ammo2": {
+      "damage": 1000,
+      "velocity": 2.25,
+      "spread": 0.0075,
+      "lifetime": 60,
+      "pierces": true,
+      "ricochet": {
+        "angle": 90,
+        "chance": 1,
+        "steep_chance": 1,
+        "speed": 1,
+        "sound": "hbm:weapon.singflyby"
+      },
+      "look": {
+        "shape": "orb",
+        "color": "#FFD28C"
+      }
+    },
+    "hbm:gun_xvl1456_ammo": {
+      "damage": {
+        "min": 6,
+        "max": 9
+      },
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.8,
+        "steep_chance": 0.05,
+        "speed": 0.8
+      },
+      "particle": {
+        "type": "minecraft:firework"
+      },
+      "look": {
+        "shape": "bullet",
+        "texture": "hbm:textures/models/projectiles/tau.png"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:gun_emp_ammo": {
+      "damage": {
+        "min": 10,
+        "max": 12
+      },
+      "velocity": 1,
+      "spread": 0,
+      "pierces": true,
+      "look": {
+        "shape": "orb"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "minecraft:slowness",
+            "duration": 200,
+            "amplifier": 1
+          },
+          {
+            "id": "minecraft:weakness",
+            "duration": 200,
+            "amplifier": 4
+          }
+        ]
+      },
+      "impact": {
+        "emp": 10
+      }
+    },
+    "hbm:ammo_fuel": {
+      "damage": {
+        "min": 2,
+        "max": 4
+      },
+      "rounds": 100,
+      "projectiles": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 3,
+        "max_inclusive": 5
+      },
+      "wear": 1,
+      "velocity": 0.75,
+      "spread": 0.025,
+      "gravity": 0.01,
+      "lifetime": 60,
+      "pierces": true,
+      "particle": {
+        "type": "minecraft:flame"
+      },
+      "look": {
+        "shape": "none"
+      },
+      "hit": {
+        "fire": 10
+      },
+      "impact": {
+        "particles": {
+          "type": {
+            "type": "minecraft:flame"
+          },
+          "count": 15,
+          "speed": 0.1
+        }
+      }
+    },
+    "hbm:ammo_fuel_napalm": {
+      "damage": {
+        "min": 4,
+        "max": 6
+      },
+      "rounds": 100,
+      "projectiles": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 3,
+        "max_inclusive": 5
+      },
+      "wear": 2,
+      "velocity": 0.75,
+      "spread": 0.025,
+      "gravity": 0.01,
+      "lifetime": 200,
+      "pierces": true,
+      "particle": {
+        "type": "minecraft:flame"
+      },
+      "look": {
+        "shape": "none"
+      },
+      "hit": {
+        "fire": 10
+      },
+      "impact": {
+        "particles": {
+          "type": {
+            "type": "minecraft:flame"
+          },
+          "count": 15,
+          "speed": 0.1
+        }
+      }
+    },
+    "hbm:ammo_fuel_phosphorus": {
+      "damage": {
+        "min": 4,
+        "max": 6
+      },
+      "rounds": 100,
+      "wear": 2,
+      "velocity": 0.75,
+      "spread": 0,
+      "gravity": 0.01,
+      "lifetime": 200,
+      "pierces": true,
+      "particle": {
+        "type": "minecraft:smoke"
+      },
+      "look": {
+        "shape": "none"
+      },
+      "hit": {
+        "fire": 10
+      },
+      "impact": {
+        "burst": {
+          "radius": 5,
+          "fire": 5,
+          "effects": [
+            {
+              "id": "hbm:phosphorus",
+              "duration": 1200
+            }
+          ]
+        },
+        "particles": {
+          "type": {
+            "type": "minecraft:flame"
+          },
+          "count": 25,
+          "speed": 0.25
+        }
+      }
+    },
+    "hbm:ammo_fuel_vaporizer": {
+      "damage": {
+        "min": 6,
+        "max": 10
+      },
+      "rounds": 100,
+      "projectiles": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 8,
+        "max_inclusive": 10
+      },
+      "wear": 4,
+      "velocity": 0.75,
+      "spread": 0.25,
+      "gravity": 0.01,
+      "lifetime": 15,
+      "pierces": true,
+      "particle": {
+        "type": "minecraft:flame"
+      },
+      "look": {
+        "shape": "none"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:phosphorus",
+            "duration": 400
+          }
+        ]
+      },
+      "impact": {
+        "particles": {
+          "type": {
+            "type": "minecraft:flame"
+          },
+          "count": 15,
+          "speed": 0.1
+        }
+      }
+    },
+    "hbm:ammo_fuel_gas": {
+      "rounds": 100,
+      "projectiles": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 5,
+        "max_inclusive": 7
+      },
+      "wear": 1,
+      "velocity": 0.75,
+      "spread": 0.05,
+      "lifetime": 60,
+      "pierces": true,
+      "particle": {
+        "type": "minecraft:cloud"
+      },
+      "look": {
+        "shape": "none"
+      },
+      "impact": {
+        "gas": {
+          "radius": 5,
+          "duration": 1200,
+          "color": "#8FA050",
+          "effects": [
+            {
+              "id": "minecraft:poison",
+              "duration": 100,
+              "amplifier": 2
+            },
+            {
+              "id": "minecraft:mining_fatigue",
+              "duration": 100,
+              "amplifier": 2
+            },
+            {
+              "id": "minecraft:weakness",
+              "duration": 100,
+              "amplifier": 4
+            }
+          ]
+        }
+      }
+    },
+    "hbm:ammo_556": {
+      "damage": {
+        "min": 2,
+        "max": 4
+      },
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:gun_mp_ammo": {
+      "damage": {
+        "min": 2,
+        "max": 4
+      },
+      "velocity": 5,
+      "spread": 0,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_556_phosphorus": {
+      "damage": {
+        "min": 2,
+        "max": 4
+      },
+      "wear": 15,
+      "velocity": 5,
+      "spread": 0.005,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "fire": 5,
+        "effects": [
+          {
+            "id": "hbm:phosphorus",
+            "duration": 400
+          },
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      },
+      "impact": {
+        "particles": {
+          "type": {
+            "type": "minecraft:flame"
+          },
+          "count": 15,
+          "speed": 0.05
+        }
+      }
+    },
+    "hbm:ammo_556_ap": {
+      "damage": {
+        "min": 4,
+        "max": 6
+      },
+      "wear": 15,
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.1
+          }
+        ]
+      }
+    },
+    "hbm:ammo_556_du": {
+      "damage": {
+        "min": 8,
+        "max": 10
+      },
+      "wear": 25,
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.5
+          }
+        ]
+      }
+    },
+    "hbm:ammo_556_star": {
+      "damage": {
+        "min": 15,
+        "max": 20
+      },
+      "wear": 25,
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200
+          }
+        ]
+      }
+    },
+    "hbm:ammo_556_sleek": {
+      "damage": {
+        "min": 15,
+        "max": 20
+      },
+      "velocity": 5,
+      "spread": 0.005,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200
+          }
+        ]
+      },
+      "impact": {
+        "barrage": {
+          "ammo": "hbm:block_meteor_molten",
+          "height": 30
+        }
+      }
+    },
+    "hbm:ammo_556_tracer": {
+      "damage": {
+        "min": 2,
+        "max": 4
+      },
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "particle": {
+        "type": "minecraft:dust",
+        "color": [
+          1,
+          0,
+          0
+        ],
+        "scale": 1.0
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_556_flechette": {
+      "damage": {
+        "min": 6,
+        "max": 8
+      },
+      "wear": 15,
+      "velocity": 5,
+      "spread": 0.005,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "flechette"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_556_flechette_incendiary": {
+      "damage": {
+        "min": 6,
+        "max": 8
+      },
+      "wear": 15,
+      "velocity": 5,
+      "spread": 0.005,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "flechette"
+      },
+      "hit": {
+        "fire": 5,
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_556_flechette_phosphorus": {
+      "damage": {
+        "min": 6,
+        "max": 8
+      },
+      "wear": 15,
+      "velocity": 5,
+      "spread": 0.005,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "flechette"
+      },
+      "hit": {
+        "fire": 5,
+        "effects": [
+          {
+            "id": "hbm:phosphorus",
+            "duration": 400
+          },
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      },
+      "impact": {
+        "particles": {
+          "type": {
+            "type": "minecraft:flame"
+          },
+          "count": 15,
+          "speed": 0.05
+        }
+      }
+    },
+    "hbm:ammo_556_flechette_du": {
+      "damage": {
+        "min": 12,
+        "max": 16
+      },
+      "wear": 25,
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "flechette"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.5
+          }
+        ]
+      }
+    },
+    "hbm:ammo_556_flechette_sleek": {
+      "damage": {
+        "min": 12,
+        "max": 16
+      },
+      "velocity": 5,
+      "spread": 0.005,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "flechette"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.5
+          }
+        ]
+      },
+      "impact": {
+        "barrage": {
+          "ammo": "hbm:block_meteor_molten",
+          "height": 30
+        }
+      }
+    },
+    "hbm:ammo_556_k": {
+      "velocity": 5,
+      "spread": 0.005,
+      "lifetime": 0,
+      "pierces": true,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_75bolt": {
+      "damage": {
+        "min": 24,
+        "max": 32
+      },
+      "rounds": 30,
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ],
+        "true_damage": 2
+      },
+      "impact": {
+        "explosion": {
+          "radius": 0.25
+        }
+      }
+    },
+    "hbm:ammo_75bolt_incendiary": {
+      "damage": {
+        "min": 26,
+        "max": 36
+      },
+      "rounds": 30,
+      "velocity": 5,
+      "spread": 0.005,
+      "breaks_glass": true,
+      "hit": {
+        "fire": 5,
+        "effects": [
+          {
+            "id": "hbm:phosphorus",
+            "duration": 400
+          },
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      },
+      "impact": {
+        "explosion": {
+          "radius": 0.25
+        },
+        "particles": {
+          "type": {
+            "type": "minecraft:flame"
+          },
+          "count": 15,
+          "speed": 0.05
+        }
+      }
+    },
+    "hbm:ammo_75bolt_he": {
+      "damage": {
+        "min": 32,
+        "max": 48
+      },
+      "rounds": 30,
+      "velocity": 5,
+      "spread": 0.005,
+      "pierces": true,
+      "breaks_glass": true,
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      },
+      "impact": {
+        "explosion": {
+          "radius": 2.5,
+          "breaks_blocks": false
+        }
+      }
+    },
+    "hbm:ammo_nuke": {
+      "damage": 1000,
+      "velocity": 3,
+      "spread": 0.005,
+      "gravity": 0.025,
+      "lifetime": 300,
+      "pierces": true,
+      "look": {
+        "shape": "nuke"
+      },
+      "impact": {
+        "nuclear": 35
+      }
+    },
+    "hbm:ammo_nuke_low": {
+      "damage": 1000,
+      "velocity": 3,
+      "spread": 0.005,
+      "gravity": 0.025,
+      "lifetime": 300,
+      "pierces": true,
+      "look": {
+        "shape": "nuke"
+      },
+      "impact": {
+        "nuclear": 20
+      }
+    },
+    "hbm:ammo_nuke_high": {
+      "damage": 1000,
+      "velocity": 3,
+      "spread": 0.005,
+      "gravity": 0.025,
+      "lifetime": 300,
+      "pierces": true,
+      "look": {
+        "shape": "nuke"
+      },
+      "impact": {
+        "nuclear": 50
+      }
+    },
+    "hbm:ammo_nuke_tots": {
+      "damage": 1000,
+      "projectiles": 8,
+      "velocity": 3,
+      "spread": 0.1,
+      "gravity": 0.025,
+      "lifetime": 300,
+      "pierces": true,
+      "look": {
+        "shape": "grenade"
+      },
+      "impact": {
+        "nuclear": 10
+      }
+    },
+    "hbm:ammo_nuke_safe": {
+      "damage": 1000,
+      "velocity": 3,
+      "spread": 0.005,
+      "gravity": 0.025,
+      "lifetime": 300,
+      "pierces": true,
+      "look": {
+        "shape": "nuke"
+      },
+      "impact": {
+        "mushroom_cloud": true
+      }
+    },
+    "hbm:ammo_nuke_pumpkin": {
+      "damage": 1000,
+      "velocity": 3,
+      "spread": 0.005,
+      "gravity": 0.025,
+      "lifetime": 300,
+      "pierces": true,
+      "look": {
+        "shape": "nuke"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 10
+        },
+        "particles": {
+          "type": {
+            "type": "minecraft:explosion"
+          },
+          "count": 45,
+          "speed": 0.5
+        }
+      }
+    },
+    "hbm:ammo_mirv": {
+      "damage": 1000,
+      "velocity": 9,
+      "spread": 0.005,
+      "gravity": 0.025,
+      "lifetime": 300,
+      "pierces": true,
+      "split": {
+        "after": 15,
+        "into": [
+          {
+            "ammo": "hbm:ammo_nuke",
+            "count": 6
+          }
+        ],
+        "speed": 0.1,
+        "spread": 0.1,
+        "falls": true
+      },
+      "look": {
+        "shape": "mirv"
+      },
+      "impact": {
+        "nuclear": 35
+      }
+    },
+    "hbm:ammo_mirv_low": {
+      "damage": 1000,
+      "velocity": 9,
+      "spread": 0.005,
+      "gravity": 0.025,
+      "lifetime": 300,
+      "pierces": true,
+      "split": {
+        "after": 15,
+        "into": [
+          {
+            "ammo": "hbm:ammo_nuke_low",
+            "count": 6
+          }
+        ],
+        "speed": 0.1,
+        "spread": 0.1,
+        "falls": true
+      },
+      "look": {
+        "shape": "mirv"
+      },
+      "impact": {
+        "nuclear": 20
+      }
+    },
+    "hbm:ammo_mirv_high": {
+      "damage": 1000,
+      "velocity": 9,
+      "spread": 0.005,
+      "gravity": 0.025,
+      "lifetime": 300,
+      "pierces": true,
+      "split": {
+        "after": 15,
+        "into": [
+          {
+            "ammo": "hbm:ammo_nuke_high",
+            "count": 6
+          }
+        ],
+        "speed": 0.1,
+        "spread": 0.1,
+        "falls": true
+      },
+      "look": {
+        "shape": "mirv"
+      },
+      "impact": {
+        "nuclear": 50
+      }
+    },
+    "hbm:ammo_mirv_safe": {
+      "damage": 1000,
+      "velocity": 9,
+      "spread": 0.005,
+      "gravity": 0.025,
+      "lifetime": 300,
+      "pierces": true,
+      "split": {
+        "after": 15,
+        "into": [
+          {
+            "ammo": "hbm:ammo_nuke_safe",
+            "count": 6
+          }
+        ],
+        "speed": 0.1,
+        "spread": 0.1,
+        "falls": true
+      },
+      "look": {
+        "shape": "mirv"
+      },
+      "impact": {
+        "mushroom_cloud": true
+      }
+    },
+    "hbm:ammo_mirv_special": {
+      "damage": 1000,
+      "velocity": 9,
+      "spread": 0.005,
+      "gravity": 0.025,
+      "lifetime": 300,
+      "pierces": true,
+      "split": {
+        "after": 15,
+        "into": [
+          {
+            "ammo": "hbm:ammo_nuke_low",
+            "count": 6
+          },
+          {
+            "ammo": "hbm:ammo_nuke_tots",
+            "count": 6
+          },
+          {
+            "ammo": "hbm:ammo_nuke",
+            "count": 6
+          },
+          {
+            "ammo": "hbm:gun_bf_ammo",
+            "count": 6
+          }
+        ],
+        "speed": 0.1,
+        "spread": 0.25,
+        "falls": true
+      },
+      "look": {
+        "shape": "mirv"
+      },
+      "impact": {
+        "nuclear": 35
+      }
+    },
+    "hbm:gun_bf_ammo": {
+      "damage": 1000,
+      "velocity": 3,
+      "spread": 0.005,
+      "gravity": 0.025,
+      "lifetime": 300,
+      "pierces": true,
+      "look": {
+        "shape": "baleflare"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 15,
+          "hurts_creatures": false,
+          "balefire": true
+        },
+        "shrapnel": 25,
+        "mushroom_cloud": true
+      }
+    },
+    "hbm:nugget_euphemium": {
+      "damage": {
+        "min": 10000,
+        "max": 25000
+      },
+      "rounds": 1000,
+      "projectiles": 5,
+      "wear": 1,
+      "velocity": 1,
+      "spread": 0.125,
+      "look": {
+        "shape": "bolt"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:bang",
+            "duration": 200
+          }
+        ]
+      },
+      "impact": {
+        "annihilates": 5
+      }
+    },
+    "hbm:ammo_22lr_chlorophyte": {
+      "damage": {
+        "min": 3,
+        "max": 6
+      },
+      "wear": 5,
+      "velocity": 5,
+      "spread": 0.005,
+      "breaks_glass": true,
+      "homing": {
+        "range": 200,
+        "angle": 45
+      },
+      "particle": {
+        "type": "minecraft:dust",
+        "color": [
+          0,
+          1,
+          0
+        ],
+        "scale": 1.0
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_44_chlorophyte": {
+      "damage": {
+        "min": 7.5,
+        "max": 10.5
+      },
+      "wear": 5,
+      "velocity": 5,
+      "spread": 0.005,
+      "breaks_glass": true,
+      "homing": {
+        "range": 200,
+        "angle": 45
+      },
+      "particle": {
+        "type": "minecraft:dust",
+        "color": [
+          0,
+          1,
+          0
+        ],
+        "scale": 1.0
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_9mm_chlorophyte": {
+      "damage": {
+        "min": 3,
+        "max": 6
+      },
+      "wear": 5,
+      "velocity": 5,
+      "spread": 0.005,
+      "breaks_glass": true,
+      "homing": {
+        "range": 200,
+        "angle": 45
+      },
+      "particle": {
+        "type": "minecraft:dust",
+        "color": [
+          0,
+          1,
+          0
+        ],
+        "scale": 1.0
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_50bmg_chlorophyte": {
+      "damage": {
+        "min": 22.5,
+        "max": 27
+      },
+      "wear": 5,
+      "velocity": 5,
+      "spread": 0.005,
+      "breaks_glass": true,
+      "homing": {
+        "range": 200,
+        "angle": 45
+      },
+      "particle": {
+        "type": "minecraft:dust",
+        "color": [
+          0,
+          1,
+          0
+        ],
+        "scale": 1.0
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_5mm_chlorophyte": {
+      "damage": {
+        "min": 4.5,
+        "max": 7.5
+      },
+      "wear": 5,
+      "velocity": 5,
+      "spread": 0.005,
+      "breaks_glass": true,
+      "homing": {
+        "range": 200,
+        "angle": 45
+      },
+      "particle": {
+        "type": "minecraft:dust",
+        "color": [
+          0,
+          1,
+          0
+        ],
+        "scale": 1.0
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_50ae_chlorophyte": {
+      "damage": {
+        "min": 22.5,
+        "max": 27
+      },
+      "wear": 5,
+      "velocity": 5,
+      "spread": 0.005,
+      "breaks_glass": true,
+      "homing": {
+        "range": 200,
+        "angle": 45
+      },
+      "particle": {
+        "type": "minecraft:dust",
+        "color": [
+          0,
+          1,
+          0
+        ],
+        "scale": 1.0
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_556_chlorophyte": {
+      "damage": {
+        "min": 3,
+        "max": 6
+      },
+      "wear": 5,
+      "velocity": 5,
+      "spread": 0.005,
+      "breaks_glass": true,
+      "homing": {
+        "range": 200,
+        "angle": 45
+      },
+      "particle": {
+        "type": "minecraft:dust",
+        "color": [
+          0,
+          1,
+          0
+        ],
+        "scale": 1.0
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_556_flechette_chlorophyte": {
+      "damage": {
+        "min": 9,
+        "max": 12
+      },
+      "wear": 7,
+      "velocity": 5,
+      "spread": 0.005,
+      "breaks_glass": true,
+      "homing": {
+        "range": 200,
+        "angle": 45
+      },
+      "particle": {
+        "type": "minecraft:dust",
+        "color": [
+          0,
+          1,
+          0
+        ],
+        "scale": 1.0
+      },
+      "look": {
+        "shape": "flechette"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:ammo_dart": {
+      "damage": {
+        "min": 1,
+        "max": 2
+      },
+      "velocity": 5,
+      "spread": 0,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      },
+      "look": {
+        "shape": "flechette"
+      },
+      "hit": {
+        "effects": [
+          {
+            "id": "minecraft:wither",
+            "duration": 1200,
+            "amplifier": 2
+          },
+          {
+            "id": "hbm:lead",
+            "duration": 200,
+            "chance": 0.05
+          }
+        ]
+      }
+    },
+    "hbm:block_meteor_molten": {
+      "damage": {
+        "min": 20,
+        "max": 30
+      },
+      "velocity": 1,
+      "spread": 0.005,
+      "gravity": 0.1,
+      "lifetime": 300,
+      "particle": {
+        "type": "minecraft:smoke"
+      },
+      "look": {
+        "shape": "meteor"
+      },
+      "hit": {
+        "fire": 3
+      },
+      "impact": {
+        "explosion": {
+          "radius": 2.5
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "values": [
+    "hbm:ammo_mirv",
+    "hbm:ammo_mirv_low",
+    "hbm:ammo_mirv_high",
+    "hbm:ammo_mirv_safe",
+    "hbm:ammo_mirv_special"
+  ]
+}

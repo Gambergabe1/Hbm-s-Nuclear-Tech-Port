@@ -1,0 +1,9 @@
+{
+  "scale": 0.17,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/ar15.obj",
+      "texture": "hbm:textures/models/weapons/carbine.png"
+    }
+  ]
+}

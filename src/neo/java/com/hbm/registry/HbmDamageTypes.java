@@ -14,6 +14,12 @@ public final class HbmDamageTypes {
     public static final ResourceKey<DamageType> RADIATION = key("radiation");
     public static final ResourceKey<DamageType> BLAST = key("blast");
     public static final ResourceKey<DamageType> NUCLEAR_BLAST = key("nuclear_blast");
+    public static final ResourceKey<DamageType> BULLET = key("bullet");
+    public static final ResourceKey<DamageType> LEAD = key("lead");
+    public static final ResourceKey<DamageType> BANG = key("bang");
+    public static final ResourceKey<DamageType> BOXCAR = key("boxcar");
+    public static final ResourceKey<DamageType> BUILDING = key("building");
+    public static final ResourceKey<DamageType> BOAT = key("boat");
 
     private static ResourceKey<DamageType> key(String name) {
         return ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, name));

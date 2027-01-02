@@ -1,0 +1,46 @@
+{
+  "scale": 0.68,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/nightmare2.obj",
+      "part": "body",
+      "texture": "hbm:textures/models/weapons/modelnightmare2.png"
+    },
+    {
+      "model": "hbm:models/weapons/nightmare2.obj",
+      "part": "round_1",
+      "texture": "hbm:textures/models/weapons/modelnightmare2.png",
+      "rounds": 1
+    },
+    {
+      "model": "hbm:models/weapons/nightmare2.obj",
+      "part": "round_2",
+      "texture": "hbm:textures/models/weapons/modelnightmare2.png",
+      "rounds": 2
+    },
+    {
+      "model": "hbm:models/weapons/nightmare2.obj",
+      "part": "round_3",
+      "texture": "hbm:textures/models/weapons/modelnightmare2.png",
+      "rounds": 3
+    },
+    {
+      "model": "hbm:models/weapons/nightmare2.obj",
+      "part": "round_4",
+      "texture": "hbm:textures/models/weapons/modelnightmare2.png",
+      "rounds": 4
+    },
+    {
+      "model": "hbm:models/weapons/nightmare2.obj",
+      "part": "round_5",
+      "texture": "hbm:textures/models/weapons/modelnightmare2.png",
+      "rounds": 5
+    },
+    {
+      "model": "hbm:models/weapons/nightmare2.obj",
+      "part": "round_6",
+      "texture": "hbm:textures/models/weapons/modelnightmare2.png",
+      "rounds": 6
+    }
+  ]
+}

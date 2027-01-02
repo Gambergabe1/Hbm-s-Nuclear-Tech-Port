@@ -1,0 +1,21 @@
+{
+  "scale": 0.68,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/quadro.obj",
+      "part": "Launcher",
+      "texture": "hbm:textures/models/weapons/quadro.png"
+    },
+    {
+      "model": "hbm:models/weapons/quadro.obj",
+      "part": "Rockets",
+      "texture": "hbm:textures/models/weapons/quadro_rocket.png",
+      "offset": [
+        0,
+        -1,
+        0
+      ],
+      "rounds": 1
+    }
+  ]
+}

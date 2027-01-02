@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "hbm:pellet_buckshot"
+    },
+    "G": {
+      "tag": "hbm:dusts/any_smokeless"
+    },
+    "C": {
+      "item": "hbm:casing_buckshot"
+    },
+    "P": {
+      "item": "hbm:primer_buckshot"
+    },
+    "L": {
+      "tag": "c:plates/copper"
+    }
+  },
+  "pattern": [
+    " I ",
+    "GCL",
+    " P "
+  ],
+  "result": {
+    "id": "hbm:ammo_20gauge",
+    "count": 12
+  }
+}

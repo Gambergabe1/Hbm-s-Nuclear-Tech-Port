@@ -1,0 +1,9 @@
+{
+  "scale": 0.68,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/mirvlauncher.obj",
+      "texture": "hbm:textures/models/weapons/mirvlauncher.png"
+    }
+  ]
+}

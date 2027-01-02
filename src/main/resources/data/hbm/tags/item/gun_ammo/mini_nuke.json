@@ -1,0 +1,10 @@
+{
+  "values": [
+    "hbm:ammo_nuke",
+    "hbm:ammo_nuke_low",
+    "hbm:ammo_nuke_high",
+    "hbm:ammo_nuke_tots",
+    "hbm:ammo_nuke_safe",
+    "hbm:ammo_nuke_pumpkin"
+  ]
+}

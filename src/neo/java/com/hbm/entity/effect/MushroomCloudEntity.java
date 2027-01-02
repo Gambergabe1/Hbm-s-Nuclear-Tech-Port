@@ -52,7 +52,7 @@ public class MushroomCloudEntity extends AbstractExplosionEntity {
         noCulling = true;
     }
 
-    static void spawn(ServerLevel level, Vec3 pos, int radius) {
+    public static void spawn(ServerLevel level, Vec3 pos, int radius) {
         MushroomCloudEntity cloud = new MushroomCloudEntity(HbmEntityTypes.MUSHROOM_CLOUD.get(), level);
         cloud.setPos(pos);
         cloud.entityData.set(SCALE, Mth.clamp(radius * 0.01F, 0.25F, 5.0F));

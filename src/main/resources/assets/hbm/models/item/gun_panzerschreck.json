@@ -1,6 +1,85 @@
 {
-	"parent": "item/generated",
-	"textures": {
-		"layer0": "hbm:items/gun_panzerschreck"
-	}
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "minecraft:builtin/entity",
+    "display": {
+      "firstperson_righthand": {
+        "rotation": [
+          175,
+          90,
+          0
+        ],
+        "translation": [
+          0.314,
+          4.43,
+          9.56
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "thirdperson_righthand": {
+        "rotation": [
+          180,
+          90,
+          0
+        ],
+        "translation": [
+          0,
+          2.252,
+          8.48
+        ],
+        "scale": [
+          1.2222,
+          1.2222,
+          1.2222
+        ]
+      },
+      "ground": {
+        "rotation": [
+          180,
+          90,
+          0
+        ],
+        "translation": [
+          0,
+          1.32,
+          6.8
+        ],
+        "scale": [
+          1.1111,
+          1.1111,
+          1.1111
+        ]
+      },
+      "fixed": {
+        "rotation": [
+          0,
+          0,
+          180
+        ],
+        "translation": [
+          0.53,
+          0.353,
+          1.149
+        ],
+        "scale": [
+          0.4621,
+          0.4621,
+          0.4621
+        ]
+      }
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "hbm:items/gun_panzerschreck"
+      }
+    }
+  }
 }

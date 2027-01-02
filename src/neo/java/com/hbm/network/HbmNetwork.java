@@ -1,5 +1,6 @@
 package com.hbm.network;
 
+import com.hbm.network.payload.GunTriggerPayload;
 import com.hbm.network.payload.TemplatePayload;
 import com.hbm.attachment.HbmAttachmentAccess;
 import com.hbm.network.payload.AnvilCraftPayload;
@@ -46,6 +47,7 @@ public final class HbmNetwork {
         registrar.playToServer(RBMKConsolePayload.TYPE, RBMKConsolePayload.STREAM_CODEC, RBMKConsolePayload::handle);
         registrar.playToServer(AnvilCraftPayload.TYPE, AnvilCraftPayload.STREAM_CODEC, AnvilCraftPayload::handle);
         registrar.playToServer(MachineSettingPayload.TYPE, MachineSettingPayload.STREAM_CODEC, MachineSettingPayload::handle);
+        registrar.playToServer(GunTriggerPayload.TYPE, GunTriggerPayload.STREAM_CODEC, GunTriggerPayload::handle);
         registrar.playToServer(TemplatePayload.TYPE, TemplatePayload.STREAM_CODEC, TemplatePayload::handle);
     }
 

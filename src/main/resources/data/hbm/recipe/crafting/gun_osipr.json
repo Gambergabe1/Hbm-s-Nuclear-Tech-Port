@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:plates/combine_steel"
+    },
+    "T": {
+      "tag": "c:ingots/tungsten"
+    },
+    "W": {
+      "item": "hbm:wire_magnetizedtungsten"
+    },
+    "I": {
+      "item": "hbm:mechanism_rifle_2"
+    },
+    "M": {
+      "item": "hbm:coil_magnetized_tungsten"
+    }
+  },
+  "pattern": [
+    "CCT",
+    "WWI",
+    "MCC"
+  ],
+  "result": {
+    "id": "hbm:gun_osipr",
+    "count": 1
+  }
+}

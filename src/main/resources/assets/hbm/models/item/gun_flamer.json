@@ -1,6 +1,95 @@
 {
-	"parent": "item/generated",
-	"textures": {
-		"layer0": "hbm:items/gun_flamer"
-	}
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "side",
+  "base": {
+    "parent": "minecraft:builtin/entity",
+    "display": {
+      "firstperson_righthand": {
+        "rotation": [
+          -179.92,
+          4.53,
+          177.88
+        ],
+        "translation": [
+          1.13,
+          -4.029,
+          -1.501
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "thirdperson_righthand": {
+        "rotation": [
+          -180,
+          0,
+          -180
+        ],
+        "translation": [
+          0,
+          -2.456,
+          1
+        ],
+        "scale": [
+          0.5662,
+          0.5662,
+          0.5662
+        ]
+      },
+      "ground": {
+        "rotation": [
+          -180,
+          0,
+          -180
+        ],
+        "translation": [
+          0,
+          -2.96,
+          0
+        ],
+        "scale": [
+          0.5147,
+          0.5147,
+          0.5147
+        ]
+      },
+      "fixed": {
+        "rotation": [
+          0,
+          90,
+          0
+        ],
+        "translation": [
+          -1.47,
+          -1.16,
+          -0.544
+        ],
+        "scale": [
+          0.3334,
+          0.3334,
+          0.3334
+        ]
+      },
+      "gui": {
+        "rotation": [
+          -90,
+          -50,
+          -90
+        ],
+        "translation": [
+          -0.384,
+          -2.304,
+          0
+        ],
+        "scale": [
+          0.3529,
+          0.3529,
+          0.3529
+        ]
+      }
+    }
+  },
+  "perspectives": {}
 }

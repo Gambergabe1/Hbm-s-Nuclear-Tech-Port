@@ -1,0 +1,14 @@
+{
+  "values": [
+    "hbm:ammo_20gauge",
+    "hbm:ammo_20gauge_slug",
+    "hbm:ammo_20gauge_flechette",
+    "hbm:ammo_20gauge_incendiary",
+    "hbm:ammo_20gauge_shrapnel",
+    "hbm:ammo_20gauge_explosive",
+    "hbm:ammo_20gauge_caustic",
+    "hbm:ammo_20gauge_shock",
+    "hbm:ammo_20gauge_wither",
+    "hbm:ammo_20gauge_sleek"
+  ]
+}
