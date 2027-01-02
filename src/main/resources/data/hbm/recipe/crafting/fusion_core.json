@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:ingots/polymer"
+    },
+    "F": {
+      "item": "hbm:energy_core"
+    },
+    "A": {
+      "item": "hbm:plate_paa"
+    },
+    "C": {
+      "item": "hbm:circuit_advanced"
+    }
+  },
+  "pattern": [
+    "PAA",
+    "PFC",
+    "PAA"
+  ],
+  "result": {
+    "id": "hbm:fusion_core",
+    "count": 1
+  }
+}

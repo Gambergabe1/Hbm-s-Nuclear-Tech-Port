@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "hbm:starmetal_pickaxe"
+    },
+    "S": {
+      "item": "hbm:starmetal_shovel"
+    },
+    "C": {
+      "tag": "c:ingots/cobalt"
+    },
+    "F": {
+      "item": "hbm:fusion_core"
+    },
+    "D": {
+      "tag": "c:ingots/desh"
+    },
+    "M": {
+      "item": "hbm:motor_desh"
+    }
+  },
+  "pattern": [
+    "BDS",
+    "CDC",
+    "FMF"
+  ],
+  "result": {
+    "id": "hbm:drax",
+    "count": 1
+  }
+}

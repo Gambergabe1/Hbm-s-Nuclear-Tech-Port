@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "item": "minecraft:wheat"
+    },
+    "E": {
+      "item": "minecraft:egg"
+    },
+    "M": {
+      "item": "minecraft:milk_bucket"
+    },
+    "P": {
+      "item": "hbm:demon_core_open"
+    }
+  },
+  "pattern": [
+    "WEW",
+    "MPM",
+    "WEW"
+  ],
+  "result": {
+    "id": "hbm:bomb_waffle",
+    "count": 1
+  }
+}

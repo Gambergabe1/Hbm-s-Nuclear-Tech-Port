@@ -1931,6 +1931,57 @@
     },
     "hbm:ingot_electronium": {
       "explosion_radius": 30
+    },
+    "hbm:brick_asbestos": {
+      "asbestos": 1
+    },
+    "hbm:tile_lab_broken": {
+      "asbestos": 1
+    },
+    "hbm:tile_lab_broken_slab": {
+      "asbestos": 0.5
+    },
+    "hbm:tile_lab_broken_stairs": {
+      "asbestos": 0.75
+    },
+    "hbm:concrete_asbestos": {
+      "asbestos": 1
+    },
+    "hbm:deco_asbestos": {
+      "asbestos": 0.75
+    },
+    "hbm:powder_coltan_ore": {
+      "asbestos": 3
+    },
+    "hbm:ingot_asbestos": {
+      "asbestos": 1
+    },
+    "hbm:powder_asbestos": {
+      "asbestos": 3
+    },
+    "hbm:waste_log": {
+      "coal": 2
+    },
+    "hbm:waste_planks": {
+      "coal": 1
+    },
+    "hbm:part_carbon": {
+      "coal": 2
+    },
+    "hbm:powder_coal": {
+      "coal": 3
+    },
+    "hbm:pile_rod_uranium": {
+      "radiation": 0.525
+    },
+    "hbm:pile_rod_plutonium": {
+      "radiation": 11.25
+    },
+    "hbm:pile_rod_source": {
+      "radiation": 33.75
+    },
+    "hbm:demon_core_open": {
+      "radiation": 5.0
     }
   }
 }

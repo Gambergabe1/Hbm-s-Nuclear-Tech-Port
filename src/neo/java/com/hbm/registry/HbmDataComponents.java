@@ -81,6 +81,16 @@ public final class HbmDataComponents {
     /** How much the lens of a stabilizer has been through. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> LENS_WEAR = register("lens_wear", builder -> builder.persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG));
 
+    /** Which of its abilities a tool uses, counted from 1; 0 is none. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> TOOL_MODE = register("tool_mode", builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** How many strikes the blade of a crucible has left. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CRUCIBLE_CHARGES = register("crucible_charges", builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    /** Where a compass points to. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<GlobalPos>> COMPASS_TARGET = register("compass_target", builder -> builder.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
+    /** MK Unicorn is on it. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> CONTAMINATED = register("contaminated", builder -> builder.persistent(Unit.CODEC));
+
     private static <T> DeferredHolder<DataComponentType<?>, DataComponentType<T>> register(String name, UnaryOperator<DataComponentType.Builder<T>> builder) {
         return COMPONENTS.register(name, () -> builder.apply(DataComponentType.builder()).build());
     }

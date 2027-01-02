@@ -3,6 +3,7 @@
     "hbm:bullet",
     "hbm:tau",
     "hbm:gluon",
-    "hbm:black_hole"
+    "hbm:black_hole",
+    "hbm:bolt"
   ]
 }

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:ingots/starmetal"
+    },
+    "C": {
+      "item": "hbm:crystal_trixite"
+    },
+    "I": {
+      "tag": "c:ingots/saturnite"
+    },
+    "D": {
+      "item": "hbm:drax"
+    },
+    "F": {
+      "item": "hbm:fusion_core"
+    },
+    "E": {
+      "item": "hbm:circuit_capacitor_board"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "IDI",
+    "FEF"
+  ],
+  "result": {
+    "id": "hbm:drax_mk2",
+    "count": 1
+  }
+}

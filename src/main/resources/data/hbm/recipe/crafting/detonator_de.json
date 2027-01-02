@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": {
+      "item": "minecraft:tnt"
+    },
+    "D": {
+      "item": "hbm:detonator_deadman"
+    }
+  },
+  "pattern": [
+    "T",
+    "D",
+    "T"
+  ],
+  "result": {
+    "id": "hbm:detonator_de",
+    "count": 1
+  }
+}

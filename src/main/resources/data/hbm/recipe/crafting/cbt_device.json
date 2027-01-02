@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:bolt_tungsten"
+    },
+    {
+      "item": "hbm:wrench"
+    }
+  ],
+  "result": {
+    "id": "hbm:cbt_device",
+    "count": 1
+  }
+}

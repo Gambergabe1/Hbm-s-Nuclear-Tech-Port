@@ -26,15 +26,17 @@ public record GunModel(float scale, List<Part> parts) {
     /**
      * @param part the object of the model to draw, or all of them
      * @param rounds how many rounds have to be loaded for the part to be there
+     * @param charged whether the part is only there while the item is charged
      * @param glow lit no matter how dark it is
      */
-    public record Part(ResourceLocation model, Optional<String> part, ResourceLocation texture, Vector3f offset, int rounds, boolean glow, Optional<Spin> spin) {
+    public record Part(ResourceLocation model, Optional<String> part, ResourceLocation texture, Vector3f offset, int rounds, boolean charged, boolean glow, Optional<Spin> spin) {
         private static final Codec<Part> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ResourceLocation.CODEC.fieldOf("model").forGetter(Part::model),
             Codec.STRING.optionalFieldOf("part").forGetter(Part::part),
             ResourceLocation.CODEC.fieldOf("texture").forGetter(Part::texture),
             ExtraCodecs.VECTOR3F.optionalFieldOf("offset", ORIGIN).forGetter(Part::offset),
             Codec.INT.optionalFieldOf("rounds", 0).forGetter(Part::rounds),
+            Codec.BOOL.optionalFieldOf("charged", false).forGetter(Part::charged),
             Codec.BOOL.optionalFieldOf("glow", false).forGetter(Part::glow),
             Spin.CODEC.optionalFieldOf("spin").forGetter(Part::spin)
         ).apply(instance, Part::new));

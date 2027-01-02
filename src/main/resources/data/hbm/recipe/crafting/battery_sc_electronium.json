@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "item": "hbm:nugget_u238m2"
+    },
+    "B": {
+      "item": "hbm:glitch"
+    },
+    "P": {
+      "item": "hbm:ingot_electronium"
+    },
+    "C": {
+      "item": "hbm:battery_sc_yharonite"
+    }
+  },
+  "pattern": [
+    "NBN",
+    "PCP",
+    "NBN"
+  ],
+  "result": {
+    "id": "hbm:battery_sc_electronium",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "values": [
+    "hbm:stone_depth",
+    "hbm:stone_depth_nether",
+    "hbm:depth_brick",
+    "hbm:depth_tiles",
+    "hbm:depth_nether_brick",
+    "hbm:depth_nether_tiles",
+    "hbm:depth_dnt"
+  ]
+}

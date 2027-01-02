@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Q": {
+      "item": "hbm:glass_quartz"
+    },
+    "D": {
+      "tag": "c:ingots/combine_steel"
+    },
+    "B": {
+      "item": "hbm:demon_core_open"
+    },
+    "S": {
+      "tag": "c:nuggets/ghiorsium336"
+    }
+  },
+  "pattern": [
+    "QDQ",
+    "SBS",
+    "QDQ"
+  ],
+  "result": {
+    "id": "hbm:laser_crystal_dem",
+    "count": 1
+  }
+}

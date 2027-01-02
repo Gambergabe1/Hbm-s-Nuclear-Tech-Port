@@ -22,6 +22,19 @@ public final class HbmTags {
     public static final TagKey<Item> DIGAMMA_PROTECTION = modItem("digamma_protection");
 
     /** What may surround the coils of a particle accelerator. */
+    /** Only some tools and explosions get through these. */
+    public static final TagKey<Block> DEPTH_ROCK = modBlock("depth_rock");
+    /** Blocks that there is too much of to mine all that are connected. */
+    public static final TagKey<Block> VEIN_MINER_IMMUNE = modBlock("vein_miner_immune");
+    /** Held, it keeps one away from dangerous items: no burns and much less radiation. */
+    public static final TagKey<Item> REACHERS = modItem("reachers");
+    /** Helmets with which one can eat metal. */
+    public static final TagKey<Item> IRON_TEETH = modItem("iron_teeth");
+    /** Loads a bolt gun. */
+    public static final TagKey<Item> BOLTS = modItem("bolts");
+    /** What a chainsaw gets out of creatures. */
+    public static final TagKey<Item> CHAINSAW_DROPS = modItem("chainsaw_drops");
+
     public static final TagKey<Block> COLLIDER_PLATING = modBlock("collider_plating");
     /** What its analysis chamber is made of. */
     public static final TagKey<Block> COLLIDER_ANALYSIS = modBlock("collider_analysis");

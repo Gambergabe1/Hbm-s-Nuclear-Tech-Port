@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "hbm:bolt_steel"
+    },
+    "I": {
+      "tag": "c:ingots/tungsten"
+    },
+    "P": {
+      "tag": "hbm:ingots/any_rubber"
+    }
+  },
+  "pattern": [
+    "BIB",
+    "P P",
+    "B B"
+  ],
+  "result": {
+    "id": "hbm:reacher",
+    "count": 1
+  }
+}

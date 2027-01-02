@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:ingots/polymer"
+    },
+    "R": {
+      "item": "hbm:bolt_durasteel"
+    },
+    "B": {
+      "item": "hbm:battery_lithium"
+    }
+  },
+  "pattern": [
+    "RPR",
+    "RPR",
+    " B "
+  ],
+  "result": {
+    "id": "hbm:elec_sword",
+    "count": 1
+  }
+}

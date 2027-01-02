@@ -46,6 +46,10 @@ public final class HbmToolTiers {
     public static final Tier METEORITE = unbreakable(50.0F, 0.0F, Tiers.NETHERITE, 200, () -> HbmItems.PLATE_PAA.get());
     public static final Tier MESE_GAVEL = unbreakable(50.0F, 0.0F, Tiers.NETHERITE, 200, () -> HbmItems.PLATE_PAA.get());
 
+    public static final Tier ELECTERRA = unbreakable(20.0F, 12.0F, Tiers.NETHERITE, 2, null);
+    public static final Tier CRUCIBLE = simple(10000, 50.0F, 100.0F, Tiers.NETHERITE, 200, null);
+    public static final Tier MULTITOOL = simple(5000, 25.0F, 5.0F, Tiers.NETHERITE, 25, null);
+
     private static Tier simple(
         int uses,
         float speed,

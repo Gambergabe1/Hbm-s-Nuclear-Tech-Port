@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuging",
+  "ingredient": {
+    "item": "hbm:watz_pellet_depleted_hes"
+  },
+  "results": [
+    {
+      "id": "hbm:ingot_mud",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_solinium",
+      "count": 17
+    },
+    {
+      "id": "hbm:nugget_euphemium",
+      "count": 1
+    },
+    {
+      "id": "hbm:nuclear_waste",
+      "count": 2
+    }
+  ]
+}

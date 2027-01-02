@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "hbm:plate_dineutronium"
+    },
+    "C": {
+      "item": "hbm:weaponized_starblaster_cell"
+    },
+    "E": {
+      "item": "hbm:component_emitter"
+    },
+    "B": {
+      "item": "hbm:gun_b92"
+    },
+    "S": {
+      "item": "hbm:singularity_spark"
+    }
+  },
+  "pattern": [
+    "PCE",
+    "SEB",
+    "PCE"
+  ],
+  "result": {
+    "id": "hbm:gun_b93",
+    "count": 1
+  }
+}

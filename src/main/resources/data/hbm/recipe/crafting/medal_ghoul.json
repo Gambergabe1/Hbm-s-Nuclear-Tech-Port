@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "hbm:nugget_u238m2"
+    },
+    "B": {
+      "item": "hbm:pribris_digamma"
+    },
+    "E": {
+      "item": "hbm:glitch"
+    },
+    "F": {
+      "item": "hbm:medal_liquidator"
+    }
+  },
+  "pattern": [
+    "GEG",
+    "BFB",
+    "GEG"
+  ],
+  "result": {
+    "id": "hbm:medal_ghoul",
+    "count": 1
+  }
+}

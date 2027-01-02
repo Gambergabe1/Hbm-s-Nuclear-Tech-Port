@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "hbm:singularity_spark"
+    },
+    "V": {
+      "item": "hbm:battery_spark_cell_2500"
+    },
+    "O": {
+      "item": "hbm:ingot_osmiridium"
+    },
+    "P": {
+      "item": "hbm:plate_dineutronium"
+    }
+  },
+  "pattern": [
+    "OPO",
+    "VSV",
+    "OPO"
+  ],
+  "result": {
+    "id": "hbm:battery_spark_cell_10000",
+    "count": 1
+  }
+}

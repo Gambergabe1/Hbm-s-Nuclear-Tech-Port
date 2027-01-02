@@ -1,0 +1,29 @@
+{
+  "values": [
+    "hbm:ammo_12gauge",
+    "hbm:ammo_12gauge_shrapnel",
+    "hbm:ammo_12gauge_du",
+    "hbm:ammo_20gauge",
+    "hbm:ammo_20gauge_flechette",
+    "hbm:ammo_20gauge_slug",
+    "hbm:ammo_9mm",
+    "hbm:ammo_9mm_ap",
+    "hbm:ammo_5mm",
+    "hbm:ammo_5mm_du",
+    "hbm:ammo_556",
+    "hbm:ammo_556_phosphorus",
+    "hbm:ammo_556_flechette",
+    "hbm:ammo_556_flechette_phosphorus",
+    "hbm:ammo_50bmg",
+    "hbm:ammo_50bmg_incendiary",
+    "hbm:ammo_50bmg_ap",
+    "hbm:ammo_grenade",
+    "hbm:ammo_grenade_concussion",
+    "hbm:ammo_grenade_phosphorus",
+    "hbm:ammo_rocket",
+    "hbm:ammo_rocket_glare",
+    "hbm:ammo_rocket_phosphorus",
+    "hbm:ammo_rocket_rpc",
+    "hbm:syringe_metal_stimpak"
+  ]
+}

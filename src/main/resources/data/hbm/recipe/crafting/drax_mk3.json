@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "hbm:block_euphemium_cluster"
+    },
+    "C": {
+      "tag": "c:crystals/schrabidium"
+    },
+    "D": {
+      "item": "hbm:drax_mk2"
+    },
+    "S": {
+      "item": "hbm:circuit_quantum"
+    },
+    "B": {
+      "item": "hbm:battery_spark"
+    }
+  },
+  "pattern": [
+    "ECE",
+    "CDC",
+    "SBS"
+  ],
+  "result": {
+    "id": "hbm:drax_mk3",
+    "count": 1
+  }
+}

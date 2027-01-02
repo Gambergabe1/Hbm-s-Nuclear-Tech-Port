@@ -134,12 +134,8 @@ public final class HbmEffectUtil {
         return Math.max(resistance, 1.0F);
     }
 
-    public static void applyGasExposure(LivingEntity livingEntity, HbmHazardClass hazard) {
-        if (livingEntity.level().isClientSide()) {
-            return;
-        }
-
-        boolean protectedFromGas = false;
+    /** Whether a filter keeps it out, which wears the filter down. */
+    public static boolean isProtectedFrom(LivingEntity livingEntity, HbmHazardClass hazard) {
         ItemStack helmet = livingEntity.getItemBySlot(EquipmentSlot.HEAD);
         if (!helmet.isEmpty()) {
             ItemStack filter = HbmArmorUtil.getGasMaskFilterRecursively(helmet);
@@ -155,15 +151,22 @@ public final class HbmEffectUtil {
                 }
 
                 if (!blacklist.contains(hazard)) {
-                    protectedFromGas = true;
                     if (livingEntity.getRandom().nextInt(20) == 0) {
                         HbmArmorUtil.damageGasMaskFilter(livingEntity, 1);
                     }
+                    return true;
                 }
             }
         }
+        return false;
+    }
 
-        if (!protectedFromGas) {
+    public static void applyGasExposure(LivingEntity livingEntity, HbmHazardClass hazard) {
+        if (livingEntity.level().isClientSide()) {
+            return;
+        }
+
+        if (!isProtectedFrom(livingEntity, hazard)) {
             applyHazardEffects(livingEntity, hazard);
         }
     }

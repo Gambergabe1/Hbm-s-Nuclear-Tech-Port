@@ -32,6 +32,9 @@ public final class HbmDamageTypes {
     public static final ResourceKey<DamageType> CORE_RADIATION = key("core_radiation");
     public static final ResourceKey<DamageType> SINGULARITY = key("singularity");
 
+    /** Driven in with a bolt gun. */
+    public static final ResourceKey<DamageType> BOLT = key("bolt");
+    public static final ResourceKey<DamageType> MKU = key("mku");
     public static final ResourceKey<DamageType> DIGAMMA = key("digamma");
 
     private static ResourceKey<DamageType> key(String name) {

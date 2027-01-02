@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "tag": "c:ingots/aluminium"
+    },
+    "G": {
+      "item": "hbm:gas_mask_filter"
+    },
+    "C": {
+      "tag": "c:ingots/asbestos"
+    },
+    "B": {
+      "item": "hbm:circuit_analog"
+    }
+  },
+  "pattern": [
+    "WGW",
+    "WCW",
+    "WBW"
+  ],
+  "result": {
+    "id": "hbm:lung_diagnostic",
+    "count": 1
+  }
+}

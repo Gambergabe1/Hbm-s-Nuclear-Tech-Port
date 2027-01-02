@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:dusts/lapis"
+    },
+    "C": {
+      "tag": "c:dusts/coal"
+    },
+    "R": {
+      "tag": "c:dusts/advanced_alloy"
+    },
+    "Y": {
+      "tag": "c:dusts/gold"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    }
+  },
+  "pattern": [
+    " C ",
+    "RPY",
+    " B "
+  ],
+  "result": {
+    "id": "hbm:polaroid",
+    "count": 1
+  }
+}

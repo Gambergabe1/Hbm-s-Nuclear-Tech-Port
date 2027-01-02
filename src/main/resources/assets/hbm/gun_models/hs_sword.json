@@ -1,0 +1,9 @@
+{
+  "scale": 0.5,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/hs_sword.obj",
+      "texture": "hbm:textures/models/weapons/hs_sword.png"
+    }
+  ]
+}

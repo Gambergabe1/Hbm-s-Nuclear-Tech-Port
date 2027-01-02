@@ -1,12 +1,39 @@
 package com.hbm.registry;
 
+import com.hbm.item.AnalyzerItem;
 import com.hbm.item.BalefireAndSteelItem;
+import com.hbm.item.BoltgunItem;
 import com.hbm.item.BoxcarsBookItem;
 import com.hbm.item.BrittleSpadeItem;
+import com.hbm.item.BuildingWandItem;
+import com.hbm.item.CanteenItem;
+import com.hbm.item.CleavingSwordItem;
+import com.hbm.item.ColtassItem;
+import com.hbm.item.CrucibleItem;
+import com.hbm.item.DeadmanDetonatorItem;
 import com.hbm.item.DesignatorItem;
+import com.hbm.item.DropReactionItem;
+import com.hbm.item.EffectFoodItem;
+import com.hbm.item.FusionCoreItem;
+import com.hbm.item.GlitchItem;
+import com.hbm.item.GunKitItem;
 import com.hbm.item.InfiniteWaterItem;
+import com.hbm.item.InjectionItem;
+import com.hbm.item.LungDiagnosticItem;
+import com.hbm.item.MatchstickItem;
+import com.hbm.item.MeltdownToolItem;
+import com.hbm.item.OilDetectorItem;
+import com.hbm.item.PancakeItem;
+import com.hbm.item.PolaroidItem;
+import com.hbm.item.PotatosItem;
+import com.hbm.item.PowerFistItem;
+import com.hbm.item.PoweredToolItem;
+import com.hbm.item.RagItem;
+import com.hbm.item.RedstoneSwordItem;
+import com.hbm.item.RiggedCellItem;
 import com.hbm.item.RodOfDiscordItem;
 import com.hbm.item.StabilizerLensItem;
+import com.hbm.item.StopperItem;
 import com.hbm.item.TurretControllerItem;
 import com.hbm.item.TurretChipItem;
 import com.hbm.gun.DartGunItem;
@@ -63,8 +90,13 @@ import com.hbm.item.machine.ChemistryTemplateItem;
 import com.hbm.item.machine.CrucibleTemplateItem;
 import com.hbm.item.machine.TemplateFolderItem;
 import com.hbm.machine.Wavelength;
+import com.hbm.radiation.Disease;
 import com.hbm.util.HbmEffectUtil;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.tags.BlockTags;
+import net.neoforged.neoforge.common.ItemAbilities;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -2787,15 +2819,173 @@ public final class HbmItems {
     public static final DeferredItem<Item> NUKE_ADVANCED_KIT = registerKit("nuke_advanced_kit", CONSUMABLE_TAB_DYNAMIC_ITEMS);
     public static final DeferredItem<Item> LETTER = registerSimpleConsumableItem("letter", properties -> properties.stacksTo(1));
 
-    // --- Bulk-ported multitool passive items (ItemMultitoolPassive; hidden-from-creative like their legacy setCreativeTab(null)) ---
-    public static final DeferredItem<Item> MULTITOOL_HIT = ITEMS.register("multitool_hit", () -> new Item(new Item.Properties().stacksTo(1)));
-    public static final DeferredItem<Item> MULTITOOL_EXT = ITEMS.register("multitool_ext", () -> new Item(new Item.Properties().stacksTo(1)));
-    public static final DeferredItem<Item> MULTITOOL_MINER = ITEMS.register("multitool_miner", () -> new Item(new Item.Properties().stacksTo(1)));
-    public static final DeferredItem<Item> MULTITOOL_BEAM = ITEMS.register("multitool_beam", () -> new Item(new Item.Properties().stacksTo(1)));
-    public static final DeferredItem<Item> MULTITOOL_SKY = ITEMS.register("multitool_sky", () -> new Item(new Item.Properties().stacksTo(1)));
-    public static final DeferredItem<Item> MULTITOOL_MEGA = ITEMS.register("multitool_mega", () -> new Item(new Item.Properties().stacksTo(1)));
-    public static final DeferredItem<Item> MULTITOOL_JOULE = ITEMS.register("multitool_joule", () -> new Item(new Item.Properties().stacksTo(1)));
-    public static final DeferredItem<Item> MULTITOOL_DECON = ITEMS.register("multitool_decon", () -> new Item(new Item.Properties().stacksTo(1)));
+    // --- Electric tools: no durability, but every use takes energy. ---
+    private static final int ELEC_CAPACITY = 500_000;
+    public static final DeferredItem<Item> ELEC_SWORD = registerToolItem("elec_sword",
+        properties -> new PoweredToolItem(HbmToolTiers.ELEC, null, ItemAbilities.DEFAULT_SWORD_ACTIONS, ELEC_CAPACITY, 1000, 100, properties), () -> weaponProperties(15.0D, -2.4D, 0.0D));
+    public static final DeferredItem<Item> ELEC_PICKAXE = registerToolItem("elec_pickaxe",
+        properties -> new PoweredToolItem(HbmToolTiers.ELEC, BlockTags.MINEABLE_WITH_PICKAXE, ItemAbilities.DEFAULT_PICKAXE_ACTIONS, ELEC_CAPACITY, 1000, 100, properties), () -> weaponProperties(10.0D, -2.8D, 0.0D));
+    public static final DeferredItem<Item> ELEC_AXE = registerToolItem("elec_axe",
+        properties -> new PoweredToolItem(HbmToolTiers.ELEC, BlockTags.MINEABLE_WITH_AXE, ItemAbilities.DEFAULT_AXE_ACTIONS, ELEC_CAPACITY, 1000, 100, properties), () -> weaponProperties(12.5D, -2.8D, 0.0D));
+    public static final DeferredItem<Item> ELEC_SHOVEL = registerToolItem("elec_shovel",
+        properties -> new PoweredToolItem(HbmToolTiers.ELEC, BlockTags.MINEABLE_WITH_SHOVEL, ItemAbilities.DEFAULT_SHOVEL_ACTIONS, ELEC_CAPACITY, 1000, 100, properties), () -> weaponProperties(7.5D, -2.8D, 0.0D));
+    public static final DeferredItem<Item> DRAX = registerDrax("drax", 15.0D, 500_000_000, 100_000, 5_000);
+    public static final DeferredItem<Item> DRAX_MK2 = registerDrax("drax_mk2", 20.0D, 1_000_000_000, 250_000, 7_500);
+    public static final DeferredItem<Item> DRAX_MK3 = registerDrax("drax_mk3", 20.0D, Integer.MAX_VALUE, 500_000, 10_000);
+
+    private static DeferredItem<Item> registerDrax(String name, double attackDamage, int capacity, int chargeRate, int consumption) {
+        return registerToolItem(name, properties -> new PoweredToolItem(HbmToolTiers.ELECTERRA, HbmTags.modBlock("mineable/miner"),
+            ItemAbilities.DEFAULT_PICKAXE_ACTIONS, capacity, chargeRate, consumption, properties), () -> weaponProperties(attackDamage, -2.8D, -0.05D));
+    }
+
+    // --- Weapons and tools with behaviour of their own ---
+    public static final DeferredItem<Item> REDSTONE_SWORD = registerToolItem("redstone_sword", properties -> new RedstoneSwordItem(Tiers.STONE, properties), () -> weaponProperties(4.0D, -2.4D, 0.0D));
+    public static final DeferredItem<Item> BIG_SWORD = registerSwordItem("big_sword", Tiers.DIAMOND);
+    public static final DeferredItem<Item> SCHRABIDIUM_HOE = registerHoeItem("schrabidium_hoe", HbmToolTiers.SCHRABIDIUM);
+    public static final DeferredItem<Item> MATCHSTICK = registerControlItem("matchstick", MatchstickItem::new, UnaryOperator.identity());
+    public static final DeferredItem<Item> CRUCIBLE = registerToolItem("crucible", properties -> new CrucibleItem(HbmToolTiers.CRUCIBLE, properties), () -> new Item.Properties().rarity(Rarity.RARE));
+    public static final DeferredItem<Item> HS_SWORD = registerToolItem("hs_sword", properties -> new CleavingSwordItem(HbmToolTiers.CRUCIBLE, properties), () -> weaponProperties(10.0D, -2.4D, 1.0D));
+    public static final DeferredItem<Item> HF_SWORD = registerToolItem("hf_sword", properties -> new CleavingSwordItem(HbmToolTiers.CRUCIBLE, properties), () -> weaponProperties(15.0D, -2.4D, 1.0D));
+    public static final DeferredItem<Item> BOLTGUN = registerControlItem("boltgun", BoltgunItem::new, properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> GUN_KIT_1 = registerConsumable("gun_kit_1", properties -> new GunKitItem(properties.stacksTo(16), 0.1F, HbmSoundEvents.ITEM_SPRAY));
+    public static final DeferredItem<Item> GUN_KIT_2 = registerConsumable("gun_kit_2", properties -> new GunKitItem(properties.stacksTo(16), 0.5F, HbmSoundEvents.ITEM_REPAIR));
+    public static final DeferredItem<Item> WEAPONIZED_STARBLASTER_CELL = registerWeaponItem("weaponized_starblaster_cell", properties -> new RiggedCellItem(properties.stacksTo(1)));
+    public static final DeferredItem<Item> GUN_MOIST_NUGGET = registerConsumable("gun_moist_nugget", properties -> new LoreItem(properties.food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.6F).build())));
+
+    // --- Diagnostics and other tools ---
+    public static final DeferredItem<Item> OIL_DETECTOR = registerConsumable("oil_detector", properties -> new OilDetectorItem(properties.stacksTo(1)));
+    public static final DeferredItem<Item> COLTASS = registerConsumable("coltass", properties -> new ColtassItem(properties.stacksTo(1)));
+    public static final DeferredItem<Item> LUNG_DIAGNOSTIC = registerConsumable("lung_diagnostic", properties -> new LungDiagnosticItem(properties.stacksTo(1)));
+    public static final DeferredItem<Item> ANALYZER = registerConsumable("analyzer", properties -> new AnalyzerItem(properties.stacksTo(1)));
+    public static final DeferredItem<Item> MELTDOWN_TOOL = registerConsumable("meltdown_tool", properties -> new MeltdownToolItem(properties.stacksTo(1)));
+    public static final DeferredItem<Item> REACHER = registerConsumable("reacher", properties -> new LoreItem(properties.stacksTo(1)));
+    public static final DeferredItem<Item> WAND_K = registerConsumable("wand_k", properties -> new BuildingWandItem(properties.stacksTo(1)));
+    public static final DeferredItem<Item> DETONATOR_DEADMAN = registerNukeItem("detonator_deadman", () -> new DeadmanDetonatorItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> DETONATOR_DE = registerNukeItem("detonator_de", () -> new LoreItem(new Item.Properties().stacksTo(1)));
+
+    // --- Things to drink, eat and inject ---
+    private static DeferredItem<Item> registerConsumable(String name, Function<Item.Properties, Item> factory) {
+        DeferredItem<Item> item = ITEMS.registerItem(name, factory);
+        CONSUMABLE_TAB_DYNAMIC_ITEMS.add(item);
+        return item;
+    }
+
+    private static DeferredItem<Item> registerMeal(String name, int nutrition, float saturation, java.util.function.Consumer<LivingEntity> effect, UnaryOperator<Item.Properties> propertiesFactory) {
+        return registerConsumable(name, properties -> new EffectFoodItem(
+            propertiesFactory.apply(properties).food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).alwaysEdible().build()), effect));
+    }
+
+    public static final DeferredItem<Item> CANTEEN_13 = registerConsumable("canteen_13", properties -> new CanteenItem(properties.durability(60), 5.0F, List.of()));
+    public static final DeferredItem<Item> CANTEEN_VODKA = registerConsumable("canteen_vodka", properties -> new CanteenItem(properties.durability(180), 0.0F, List.of(
+        () -> new MobEffectInstance(MobEffects.CONFUSION, 200, 0),
+        () -> new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 2)
+    )));
+    public static final DeferredItem<Item> CANTEEN_FAB = registerConsumable("canteen_fab", properties -> new CanteenItem(properties.durability(120), 10.0F, List.of(
+        () -> new MobEffectInstance(MobEffects.CONFUSION, 300, 0),
+        () -> new MobEffectInstance(MobEffects.DAMAGE_BOOST, 1200, 2),
+        () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1200, 2),
+        () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 1)
+    )));
+    public static final DeferredItem<Item> SYRINGE_TAINT = registerConsumable("syringe_taint", properties -> new InjectionItem(properties, HbmSoundEvents.ITEM_SYRINGE, living -> {
+        living.addEffect(new MobEffectInstance(HbmMobEffects.TAINT, 1200, 0));
+        living.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 100, 0));
+    }, List.of(() -> new ItemStack(HbmItems.SYRINGE_METAL_EMPTY.get()), () -> new ItemStack(HbmItems.BOTTLE2_EMPTY.get()))));
+    public static final DeferredItem<Item> SYRINGE_MKUNICORN = registerConsumable("syringe_mkunicorn",
+        properties -> new InjectionItem(properties.stacksTo(1), HbmSoundEvents.ITEM_SYRINGE, Disease::infect, List.of()));
+    public static final DeferredItem<Item> EUPHEMIUM_STOPPER = registerConsumable("euphemium_stopper", properties -> new StopperItem(properties.stacksTo(1).rarity(Rarity.EPIC)));
+    public static final DeferredItem<Item> CBT_DEVICE = registerInstantConsumableItem("cbt_device", properties -> properties.stacksTo(1),
+        (level, living) -> living.addEffect(new MobEffectInstance(HbmMobEffects.BANG, 30, 0)), HbmSoundEvents.ITEM_VICE);
+    public static final DeferredItem<Item> CHOCOLATE_MILK = registerInstantConsumableItem("chocolate_milk", UnaryOperator.identity(),
+        (level, living) -> level.explode(living, living.getX(), living.getY(), living.getZ(), 50.0F, true, net.minecraft.world.level.Level.ExplosionInteraction.TNT), net.minecraft.sounds.SoundEvents.GENERIC_DRINK);
+    public static final DeferredItem<Item> PEAS = registerConsumable("peas", properties -> new LoreItem(properties));
+    public static final DeferredItem<Item> PANCAKE = registerConsumable("pancake",
+        properties -> new PancakeItem(properties.food(new FoodProperties.Builder().nutrition(20).saturationModifier(20.0F).alwaysEdible().build())));
+    public static final DeferredItem<Item> APPLE_EUPHEMIUM = registerMeal("apple_euphemium", 20, 100.0F, living -> {
+        living.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, MobEffectInstance.INFINITE_DURATION, 127));
+        living.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, MobEffectInstance.INFINITE_DURATION, 0));
+        living.addEffect(new MobEffectInstance(MobEffects.SATURATION, MobEffectInstance.INFINITE_DURATION, 0));
+    }, properties -> properties.stacksTo(1).rarity(Rarity.EPIC).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+    public static final DeferredItem<Item> BALEFIRE_SCRAMBLED = registerMeal("balefire_scrambled", 30, 0.6F, living -> eatBalefire(living, 15, 4, 25), properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> BALEFIRE_AND_HAM = registerMeal("balefire_and_ham", 60, 0.6F, living -> eatBalefire(living, 60, 16, 50), properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> TEM_FLAKES = registerMeal("tem_flakes", 0, 0.0F, living -> living.heal(2.0F), UnaryOperator.identity());
+    public static final DeferredItem<Item> TEM_FLAKES1 = registerMeal("tem_flakes1", 0, 0.0F, living -> living.heal(2.0F), UnaryOperator.identity());
+    public static final DeferredItem<Item> TEM_FLAKES2 = registerMeal("tem_flakes2", 0, 0.0F, living -> living.heal(living.getMaxHealth()), UnaryOperator.identity());
+
+    /** Whoever eats it is fine. */
+    private static void eatBalefire(LivingEntity living, int minutes, int radaway, int radius) {
+        living.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 100, 0));
+        living.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, minutes * 60 * 20, 10));
+        living.addEffect(new MobEffectInstance(HbmMobEffects.RADAWAY, minutes * 60 * 20, radaway));
+        if (living.level() instanceof net.minecraft.server.level.ServerLevel level) {
+            com.hbm.gun.BulletImpact.explodeBalefire(level, living, living.position(), radius);
+        }
+    }
+
+    // --- Batteries whose capacity does not fit Forge Energy are as large as it allows ---
+    public static final DeferredItem<Item> BATTERY_SPARK_CELL_25 = registerBatteryItem("battery_spark_cell_25", Integer.MAX_VALUE, 2_000_000, 2_000_000);
+    public static final DeferredItem<Item> BATTERY_SPARK_CELL_100 = registerBatteryItem("battery_spark_cell_100", Integer.MAX_VALUE, 5_000_000, 5_000_000);
+    public static final DeferredItem<Item> BATTERY_SPARK_CELL_1000 = registerBatteryItem("battery_spark_cell_1000", Integer.MAX_VALUE, 50_000_000, 50_000_000);
+    public static final DeferredItem<Item> BATTERY_SPARK_CELL_2500 = registerBatteryItem("battery_spark_cell_2500", Integer.MAX_VALUE, 500_000_000, 500_000_000);
+    public static final DeferredItem<Item> BATTERY_SPARK_CELL_10000 = registerBatteryItem("battery_spark_cell_10000", Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE);
+    public static final DeferredItem<Item> BATTERY_SPARK_CELL_POWER = registerBatteryItem("battery_spark_cell_power", Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE);
+    /** Only given by commands, like it always was. */
+    public static final DeferredItem<Item> MEMORY = ITEMS.registerItem("memory", properties -> new BatteryItem(properties.stacksTo(1), Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE));
+    public static final DeferredItem<Item> BATTERY_POTATOS = registerControlItem("battery_potatos", properties -> new PotatosItem(properties, 5_000, 0, 100), properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> HEV_BATTERY = registerControlItem("hev_battery", properties -> new FusionCoreItem(properties, 150_000), properties -> properties.stacksTo(4));
+    public static final DeferredItem<Item> FUSION_CORE = registerControlItem("fusion_core", properties -> new FusionCoreItem(properties, 2_500_000), properties -> properties.stacksTo(1));
+
+    // --- Chicago Pile rods, pellets for the Watz reactor ---
+    public static final DeferredItem<Item> PILE_ROD_URANIUM = registerLoreControlItem("pile_rod_uranium", UnaryOperator.identity());
+    public static final DeferredItem<Item> PILE_ROD_PLUTONIUM = registerLoreControlItem("pile_rod_plutonium", UnaryOperator.identity());
+    public static final DeferredItem<Item> PILE_ROD_SOURCE = registerLoreControlItem("pile_rod_source", UnaryOperator.identity());
+    public static final DeferredItem<Item> PILE_ROD_BORON = registerLoreControlItem("pile_rod_boron", UnaryOperator.identity());
+
+    static {
+        for (String fuel : new String[] {"schrabidium", "hes", "mes", "les", "hen", "meu", "mep", "lead", "boron", "du", "pu241", "amf", "amrg"}) {
+            registerLoreControlItem("watz_pellet_" + fuel, properties -> properties.stacksTo(16));
+            registerLoreControlItem("watz_pellet_depleted_" + fuel, properties -> properties.stacksTo(16));
+        }
+    }
+
+    // --- Odds and ends ---
+    public static final DeferredItem<Item> DEMON_CORE_OPEN = registerNukeItem("demon_core_open", () -> new DropReactionItem(new Item.Properties(), item -> {
+        if (!item.level().isClientSide() && item.onGround()) {
+            item.setItem(new ItemStack(HbmItems.DEMON_CORE_CLOSED.get(), item.getItem().getCount()));
+            item.spawnAtLocation(HbmRBMKItems.SCREWDRIVER.get());
+        }
+    }));
+    public static final DeferredItem<Item> BETA = ITEMS.registerItem("beta", properties -> new DropReactionItem(properties.stacksTo(1), net.minecraft.world.entity.Entity::discard));
+    public static final DeferredItem<Item> POLAROID = ITEMS.registerItem("polaroid", properties -> new PolaroidItem(properties.stacksTo(1)));
+    public static final DeferredItem<Item> GLITCH = ITEMS.registerItem("glitch", properties -> new GlitchItem(properties.stacksTo(1)));
+    public static final DeferredItem<Item> RAG = ITEMS.registerItem("rag", properties -> new RagItem(properties, () -> HbmItems.RAG_DAMP.get(), () -> HbmItems.RAG_PISS.get()));
+
+    static {
+        PARTS_TAB_DYNAMIC_ITEMS.add(RAG);
+        CONSUMABLE_TAB_DYNAMIC_ITEMS.addAll(List.of(POLAROID, GLITCH));
+        for (String tier : new String[] {"clay", "stone", "iron", "silver", "gold", "desh", "schrab", "buff", "dnt"}) {
+            registerLoreConsumableItem("coin_siege_" + tier, UnaryOperator.identity());
+        }
+    }
+
+    // --- Power fist: every function is an item, only the first is in the creative menu ---
+    public static final DeferredItem<Item> MULTITOOL_DIG = registerPowerFist("multitool_dig", PowerFistItem.Mode.DIG);
+    public static final DeferredItem<Item> MULTITOOL_SILK = registerPowerFist("multitool_silk", PowerFistItem.Mode.SILK);
+    public static final DeferredItem<Item> MULTITOOL_EXT = registerPowerFist("multitool_ext", PowerFistItem.Mode.EXT);
+    public static final DeferredItem<Item> MULTITOOL_MINER = registerPowerFist("multitool_miner", PowerFistItem.Mode.MINER);
+    public static final DeferredItem<Item> MULTITOOL_HIT = registerPowerFist("multitool_hit", PowerFistItem.Mode.HIT);
+    public static final DeferredItem<Item> MULTITOOL_BEAM = registerPowerFist("multitool_beam", PowerFistItem.Mode.BEAM);
+    public static final DeferredItem<Item> MULTITOOL_SKY = registerPowerFist("multitool_sky", PowerFistItem.Mode.SKY);
+    public static final DeferredItem<Item> MULTITOOL_MEGA = registerPowerFist("multitool_mega", PowerFistItem.Mode.MEGA);
+    public static final DeferredItem<Item> MULTITOOL_JOULE = registerPowerFist("multitool_joule", PowerFistItem.Mode.JOULE);
+    public static final DeferredItem<Item> MULTITOOL_DECON = registerPowerFist("multitool_decon", PowerFistItem.Mode.DECON);
+
+    private static DeferredItem<Item> registerPowerFist(String name, PowerFistItem.Mode mode) {
+        DeferredItem<Item> item = ITEMS.register(name, () -> new PowerFistItem(weaponProperties(mode.damage(), -2.4D, 0.0D).durability(5000), mode));
+        if (mode == PowerFistItem.Mode.DIG) {
+            WEAPON_TAB_DYNAMIC_ITEMS.add(item);
+        }
+        return item;
+    }
 
     // --- Bulk-ported swords/hoes using HbmToolTiers (ModSword/ModHoe) ---
     public static final DeferredItem<Item> CROWBAR = registerSwordItem("crowbar", HbmToolTiers.STEEL);
@@ -3315,8 +3505,7 @@ public final class HbmItems {
     public static final DeferredItem<Item> SOPSIGN = registerSwordItem("sopsign", HbmToolTiers.ALLOY);
     public static final DeferredItem<Item> CHERNOBYLSIGN = registerSwordItem("chernobylsign", HbmToolTiers.ALLOY);
 
-    // --- Bulk-ported ItemSwordAbility items (tiered swords/gavels; on-hit ability
-    //     effects from WeaponAbility not yet ported, same caveat as WeaponSpecial) ---
+    // --- Swords and gavels; what they do beyond damage is in the tool_abilities data map ---
     public static final DeferredItem<Item> TITANIUM_SWORD = registerSwordItem("titanium_sword", HbmToolTiers.TITANIUM, 6.5D, 0.0D);
     public static final DeferredItem<Item> STEEL_SWORD = registerSwordItem("steel_sword", HbmToolTiers.STEEL, 6.0D, 0.0D);
     public static final DeferredItem<Item> ALLOY_SWORD = registerSwordItem("alloy_sword", HbmToolTiers.ALLOY, 9.0D, 0.0D);
@@ -3328,9 +3517,7 @@ public final class HbmItems {
     public static final DeferredItem<Item> SCHRABIDIUM_SWORD = registerSwordItem("schrabidium_sword", HbmToolTiers.SCHRABIDIUM, 150.0D, 0.0D);
     public static final DeferredItem<Item> MESE_GAVEL = registerSwordItem("mese_gavel", HbmToolTiers.MESE_GAVEL, 250.0D, 1.5D);
 
-    // --- Bulk-ported ItemToolAbility items (tiered pickaxes/axes/shovels; break
-    //     abilities like RecursionAbility from ToolAbility not ported yet, same
-    //     caveat as ItemSwordAbility above) ---
+    // --- Pickaxes, axes and shovels ---
     public static final DeferredItem<Item> TITANIUM_PICKAXE = registerPickaxeItem("titanium_pickaxe", HbmToolTiers.TITANIUM, 4.5D, 0.0D);
     public static final DeferredItem<Item> TITANIUM_AXE = registerAxeItem("titanium_axe", HbmToolTiers.TITANIUM, 5.5D, 0.0D);
     public static final DeferredItem<Item> TITANIUM_SHOVEL = registerShovelItem("titanium_shovel", HbmToolTiers.TITANIUM, 3.5D, 0.0D);

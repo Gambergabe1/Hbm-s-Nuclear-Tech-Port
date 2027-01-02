@@ -17,6 +17,7 @@ import com.hbm.missile.Missile;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -39,6 +40,22 @@ import java.util.Locale;
 public final class HbmDataMaps {
     private static final Codec<Integer> TICKS = ExtraCodecs.POSITIVE_INT;
     private static final Codec<Integer> ENERGY = ExtraCodecs.POSITIVE_INT;
+
+    /** What the decontaminator turns a block into, and how likely each attempt is to succeed. */
+    public record Decontamination(Holder<Block> into, float chance) {
+        public static final Codec<Decontamination> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            net.minecraft.core.registries.BuiltInRegistries.BLOCK.holderByNameCodec().fieldOf("into").forGetter(Decontamination::into),
+            Codec.floatRange(0.0F, 1.0F).optionalFieldOf("chance", 1.0F).forGetter(Decontamination::chance)
+        ).apply(instance, Decontamination::new));
+    }
+
+    /** {@code data/hbm/data_maps/block/decontamination.json}. */
+    public static final DataMapType<Block, Decontamination> DECONTAMINATION = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "decontamination"), Registries.BLOCK, Decontamination.CODEC).synced(Decontamination.CODEC, true).build();
+
+    /** What tools do besides digging and hitting. */
+    public static final DataMapType<Item, com.hbm.tool.ToolAbilities> TOOL_ABILITIES = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "tool_abilities"), Registries.ITEM, com.hbm.tool.ToolAbilities.CODEC).synced(com.hbm.tool.ToolAbilities.CODEC, true).build();
 
     /** How many ticks an item keeps the blast furnace running; {@code data/hbm/data_maps/item/blast_furnace_fuels.json}. */
     public static final DataMapType<Item, Integer> BLAST_FURNACE_FUELS = DataMapType
@@ -128,15 +145,19 @@ public final class HbmDataMaps {
      * @param blinding  whether looking at it blinds
      * @param digamma   in DRX/s for a single item
      * @param explosionRadius how large it blows up after some time, or 0 if it does not
+     * @param asbestos  how much asbestos gets into the lungs
+     * @param coal      how much coal dust gets into the lungs
      */
-    public record Hazards(float radiation, float heat, boolean blinding, float digamma, int explosionRadius) {
-        public static final Hazards NONE = new Hazards(0.0F, 0.0F, false, 0.0F, 0);
+    public record Hazards(float radiation, float heat, boolean blinding, float digamma, int explosionRadius, float asbestos, float coal) {
+        public static final Hazards NONE = new Hazards(0.0F, 0.0F, false, 0.0F, 0, 0.0F, 0.0F);
         private static final Codec<Hazards> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ExtraCodecs.POSITIVE_FLOAT.optionalFieldOf("radiation", 0.0F).forGetter(Hazards::radiation),
             ExtraCodecs.POSITIVE_FLOAT.optionalFieldOf("heat", 0.0F).forGetter(Hazards::heat),
             Codec.BOOL.optionalFieldOf("blinding", false).forGetter(Hazards::blinding),
             ExtraCodecs.POSITIVE_FLOAT.optionalFieldOf("digamma", 0.0F).forGetter(Hazards::digamma),
-            ExtraCodecs.POSITIVE_INT.optionalFieldOf("explosion_radius", 0).forGetter(Hazards::explosionRadius)
+            ExtraCodecs.POSITIVE_INT.optionalFieldOf("explosion_radius", 0).forGetter(Hazards::explosionRadius),
+            ExtraCodecs.POSITIVE_FLOAT.optionalFieldOf("asbestos", 0.0F).forGetter(Hazards::asbestos),
+            ExtraCodecs.POSITIVE_FLOAT.optionalFieldOf("coal", 0.0F).forGetter(Hazards::coal)
         ).apply(instance, Hazards::new));
     }
 
@@ -236,6 +257,8 @@ public final class HbmDataMaps {
         ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "safe_cores"), Registries.ITEM, SafeCore.CODEC).synced(SafeCore.CODEC, true).build();
 
     public static void register(RegisterDataMapTypesEvent event) {
+        event.register(TOOL_ABILITIES);
+        event.register(DECONTAMINATION);
         event.register(BLAST_FURNACE_FUELS);
         event.register(FLARE_FUELS);
         event.register(COMBUSTION_FUELS);

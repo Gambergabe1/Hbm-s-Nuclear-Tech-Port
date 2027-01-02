@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:pile_rod_uranium"
+  },
+  "results": [
+    {
+      "material": "hbm:uranium",
+      "amount": 144
+    },
+    {
+      "material": "hbm:iron",
+      "amount": 144
+    }
+  ]
+}

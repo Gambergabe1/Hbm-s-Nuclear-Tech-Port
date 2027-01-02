@@ -230,6 +230,12 @@ public final class BulletImpact {
         }
     }
 
+    /** A large explosion that leaves balefire everywhere, and does not hurt whoever is the cause. */
+    public static void explodeBalefire(ServerLevel level, @Nullable Entity cause, Vec3 pos, int radius) {
+        EnergySphereEntity.detonate(level, pos, radius, false);
+        spreadBalefire(level, pos, radius);
+    }
+
     private static void spreadBalefire(ServerLevel level, Vec3 pos, float radius) {
         int reach = (int) Math.ceil(radius);
         BlockPos center = BlockPos.containing(pos);

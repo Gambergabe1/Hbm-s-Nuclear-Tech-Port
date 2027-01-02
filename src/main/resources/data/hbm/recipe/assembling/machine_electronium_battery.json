@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:ingot_electronium",
+      "count": 64
+    },
+    {
+      "tag": "c:dusts/osmiridium",
+      "count": 48
+    },
+    {
+      "item": "hbm:battery_spark_cell_10000",
+      "count": 1
+    },
+    {
+      "tag": "c:ingots/gold198",
+      "count": 32
+    },
+    {
+      "item": "hbm:nugget_u238m2",
+      "count": 16
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_electronium_battery",
+    "count": 1
+  },
+  "duration": 6400
+}

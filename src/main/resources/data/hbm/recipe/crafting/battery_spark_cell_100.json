@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "item": "hbm:wire_magnetizedtungsten"
+    },
+    "P": {
+      "item": "hbm:plate_dineutronium"
+    },
+    "S": {
+      "item": "hbm:powder_spark_mix"
+    },
+    "B": {
+      "item": "hbm:battery_spark_cell_25"
+    }
+  },
+  "pattern": [
+    "W W",
+    "BPB",
+    "SSS"
+  ],
+  "result": {
+    "id": "hbm:battery_spark_cell_100",
+    "count": 1
+  }
+}

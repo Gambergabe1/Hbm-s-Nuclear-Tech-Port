@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "hbm:egg_balefire"
+    },
+    {
+      "item": "hbm:powder_radspice"
+    }
+  ],
+  "result": {
+    "id": "hbm:balefire_scrambled",
+    "count": 1
+  }
+}

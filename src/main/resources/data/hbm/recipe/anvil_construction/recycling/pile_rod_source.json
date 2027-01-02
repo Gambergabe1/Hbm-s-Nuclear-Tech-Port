@@ -1,0 +1,20 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "item": "hbm:pile_rod_source",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:billet_ra226be",
+      "count": 3
+    },
+    {
+      "id": "hbm:plate_iron",
+      "count": 2
+    }
+  ],
+  "tier": 3
+}

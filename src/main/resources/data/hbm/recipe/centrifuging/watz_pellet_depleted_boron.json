@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuging",
+  "ingredient": {
+    "item": "hbm:watz_pellet_depleted_boron"
+  },
+  "results": [
+    {
+      "id": "hbm:ingot_mud",
+      "count": 1
+    },
+    {
+      "id": "hbm:powder_coal_tiny",
+      "count": 12
+    },
+    {
+      "id": "hbm:nugget_co60",
+      "count": 6
+    },
+    {
+      "id": "hbm:nuclear_waste",
+      "count": 2
+    }
+  ]
+}

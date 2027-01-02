@@ -1,0 +1,900 @@
+{
+  "values": {
+    "hbm:chainsaw": {
+      "break": [
+        {
+          "type": "silk_touch"
+        },
+        {
+          "type": "vein_miner",
+          "level": 5
+        }
+      ],
+      "hit": [
+        {
+          "type": "chainsaw",
+          "level": 4
+        },
+        {
+          "type": "beheader"
+        }
+      ]
+    },
+    "hbm:titanium_axe": {
+      "hit": [
+        {
+          "type": "beheader"
+        }
+      ]
+    },
+    "hbm:steel_pickaxe": {
+      "break": [
+        {
+          "type": "vein_miner",
+          "level": 2
+        }
+      ]
+    },
+    "hbm:steel_axe": {
+      "break": [
+        {
+          "type": "vein_miner",
+          "level": 2
+        }
+      ],
+      "hit": [
+        {
+          "type": "beheader"
+        }
+      ]
+    },
+    "hbm:steel_shovel": {
+      "break": [
+        {
+          "type": "vein_miner",
+          "level": 2
+        }
+      ]
+    },
+    "hbm:alloy_sword": {
+      "hit": [
+        {
+          "type": "stun",
+          "level": 2
+        }
+      ]
+    },
+    "hbm:alloy_pickaxe": {
+      "break": [
+        {
+          "type": "vein_miner",
+          "level": 3
+        },
+        {
+          "type": "silk_touch"
+        }
+      ]
+    },
+    "hbm:alloy_axe": {
+      "break": [
+        {
+          "type": "vein_miner",
+          "level": 3
+        }
+      ],
+      "hit": [
+        {
+          "type": "beheader"
+        }
+      ]
+    },
+    "hbm:alloy_shovel": {
+      "break": [
+        {
+          "type": "vein_miner",
+          "level": 3
+        }
+      ]
+    },
+    "hbm:elec_sword": {
+      "hit": [
+        {
+          "type": "stun",
+          "level": 5
+        }
+      ]
+    },
+    "hbm:elec_pickaxe": {
+      "break": [
+        {
+          "type": "hammer",
+          "level": 2
+        },
+        {
+          "type": "vein_miner",
+          "level": 5
+        },
+        {
+          "type": "silk_touch"
+        },
+        {
+          "type": "fortune",
+          "level": 2
+        }
+      ]
+    },
+    "hbm:elec_axe": {
+      "break": [
+        {
+          "type": "hammer",
+          "level": 2
+        },
+        {
+          "type": "vein_miner",
+          "level": 5
+        },
+        {
+          "type": "silk_touch"
+        },
+        {
+          "type": "fortune",
+          "level": 2
+        }
+      ],
+      "hit": [
+        {
+          "type": "chainsaw",
+          "level": 6
+        },
+        {
+          "type": "beheader"
+        }
+      ]
+    },
+    "hbm:elec_shovel": {
+      "break": [
+        {
+          "type": "hammer",
+          "level": 2
+        },
+        {
+          "type": "vein_miner",
+          "level": 5
+        },
+        {
+          "type": "silk_touch"
+        },
+        {
+          "type": "fortune",
+          "level": 2
+        }
+      ]
+    },
+    "hbm:desh_sword": {
+      "hit": [
+        {
+          "type": "stun",
+          "level": 2
+        }
+      ]
+    },
+    "hbm:desh_pickaxe": {
+      "break": [
+        {
+          "type": "hammer",
+          "level": 1
+        },
+        {
+          "type": "vein_miner",
+          "level": 3
+        },
+        {
+          "type": "silk_touch"
+        },
+        {
+          "type": "fortune",
+          "level": 2
+        }
+      ]
+    },
+    "hbm:desh_axe": {
+      "break": [
+        {
+          "type": "hammer",
+          "level": 1
+        },
+        {
+          "type": "vein_miner",
+          "level": 3
+        },
+        {
+          "type": "silk_touch"
+        },
+        {
+          "type": "fortune",
+          "level": 2
+        }
+      ],
+      "hit": [
+        {
+          "type": "beheader"
+        }
+      ]
+    },
+    "hbm:desh_shovel": {
+      "break": [
+        {
+          "type": "hammer",
+          "level": 1
+        },
+        {
+          "type": "vein_miner",
+          "level": 3
+        },
+        {
+          "type": "silk_touch"
+        },
+        {
+          "type": "fortune",
+          "level": 2
+        }
+      ]
+    },
+    "hbm:cobalt_pickaxe": {
+      "break": [
+        {
+          "type": "vein_miner",
+          "level": 4
+        },
+        {
+          "type": "silk_touch"
+        },
+        {
+          "type": "fortune",
+          "level": 1
+        }
+      ]
+    },
+    "hbm:cobalt_axe": {
+      "break": [
+        {
+          "type": "vein_miner",
+          "level": 4
+        },
+        {
+          "type": "silk_touch"
+        },
+        {
+          "type": "fortune",
+          "level": 1
+        }
+      ],
+      "hit": [
+        {
+          "type": "beheader"
+        }
+      ]
+    },
+    "hbm:cobalt_shovel": {
+      "break": [
+        {
+          "type": "vein_miner",
+          "level": 4
+        },
+        {
+          "type": "silk_touch"
+        },
+        {
+          "type": "fortune",
+          "level": 1
+        }
+      ]
+    },
+    "hbm:centri_stick": {
+      "break": [
+        {
+          "type": "centrifuge"
+        }
+      ]
+    },
+    "hbm:smashing_hammer": {
+      "break": [
+        {
+          "type": "shredder"
+        }
+      ]
+    },
+    "hbm:drax": {
+      "break": [
+        {
+          "type": "smelter"
+        },
+        {
+          "type": "shredder"
+        },
+        {
+          "type": "fortune",
+          "level": 2
+        },
+        {
+          "type": "hammer",
+          "level": 1
+        },
+        {
+          "type": "hammer",
+          "level": 2
+        },
+        {
+          "type": "vein_miner",
+          "level": 5
+        }
+      ]
+    },
+    "hbm:drax_mk2": {
+      "break": [
+        {
+          "type": "smelter"
+        },
+        {
+          "type": "shredder"
+        },
+        {
+          "type": "centrifuge"
+        },
+        {
+          "type": "fortune",
+          "level": 3
+        },
+        {
+          "type": "hammer",
+          "level": 1
+        },
+        {
+          "type": "hammer",
+          "level": 2
+        },
+        {
+          "type": "hammer",
+          "level": 3
+        },
+        {
+          "type": "vein_miner",
+          "level": 7
+        }
+      ]
+    },
+    "hbm:drax_mk3": {
+      "break": [
+        {
+          "type": "smelter"
+        },
+        {
+          "type": "shredder"
+        },
+        {
+          "type": "centrifuge"
+        },
+        {
+          "type": "crystallizer"
+        },
+        {
+          "type": "silk_touch"
+        },
+        {
+          "type": "fortune",
+          "level": 4
+        },
+        {
+          "type": "hammer",
+          "level": 1
+        },
+        {
+          "type": "hammer",
+          "level": 2
+        },
+        {
+          "type": "hammer",
+          "level": 3
+        },
+        {
+          "type": "hammer",
+          "level": 4
+        },
+        {
+          "type": "vein_miner",
+          "level": 9
+        }
+      ]
+    },
+    "hbm:cobalt_decorated_pickaxe": {
+      "break": [
+        {
+          "type": "vein_miner",
+          "level": 4
+        },
+        {
+          "type": "hammer",
+          "level": 1
+        },
+        {
+          "type": "silk_touch"
+        },
+        {
+          "type": "fortune",
+          "level": 3
+        }
+      ]
+    },
+    "hbm:cobalt_decorated_axe": {
+      "break": [
+        {
+          "type": "vein_miner",
+          "level": 4
+        },
+        {
+          "type": "hammer",
+          "level": 1
+        },
+        {
+          "type": "silk_touch"
+        },
+        {
+          "type": "fortune",
+          "level": 3
+        }
+      ],
+      "hit": [
+        {
+          "type": "beheader"
+        }
+      ]
+    },
+    "hbm:cobalt_decorated_shovel": {
+      "break": [
+        {
+          "type": "vein_miner",
+          "level": 4
+        },
+        {
+          "type": "hammer",
+          "level": 1
+        },
+        {
+          "type": "silk_touch"
+        },
+        {
+          "type": "fortune",
+          "level": 3
+        }
+      ]
+    },
+    "hbm:starmetal_sword": {
+      "hit": [
+        {
+          "type": "beheader"
+        },
+        {
+          "type": "stun",
+          "level": 3
+        }
+      ]
+    },
+    "hbm:starmetal_pickaxe": {
+      "break": [
+        {
+          "type": "vein_miner",
+          "level": 6
+        },
+        {
+          "type": "hammer",
+          "level": 2
+        },
+        {
+          "type": "silk_touch"
+        },
+        {
+          "type": "fortune",
+          "level": 5
+        }
+      ],
+      "hit": [
+        {
+          "type": "stun",
+          "level": 3
+        }
+      ]
+    },
+    "hbm:starmetal_axe": {
+      "break": [
+        {
+          "type": "vein_miner",
+          "level": 6
+        },
+        {
+          "type": "hammer",
+          "level": 2
+        },
+        {
+          "type": "silk_touch"
+        },
+        {
+          "type": "fortune",
+          "level": 5
+        }
+      ],
+      "hit": [
+        {
+          "type": "stun",
+          "level": 3
+        },
+        {
+          "type": "beheader"
+        }
+      ]
+    },
+    "hbm:starmetal_shovel": {
+      "break": [
+        {
+          "type": "vein_miner",
+          "level": 6
+        },
+        {
+          "type": "hammer",
+          "level": 2
+        },
+        {
+          "type": "silk_touch"
+        },
+        {
+          "type": "fortune",
+          "level": 5
+        }
+      ],
+      "hit": [
+        {
+          "type": "stun",
+          "level": 3
+        }
+      ]
+    },
+    "hbm:cmb_sword": {
+      "hit": [
+        {
+          "type": "stun",
+          "level": 2
+        },
+        {
+          "type": "vampire",
+          "level": 2
+        }
+      ]
+    },
+    "hbm:cmb_pickaxe": {
+      "break": [
+        {
+          "type": "vein_miner",
+          "level": 5
+        },
+        {
+          "type": "smelter"
+        },
+        {
+          "type": "silk_touch"
+        },
+        {
+          "type": "fortune",
+          "level": 3
+        }
+      ]
+    },
+    "hbm:cmb_axe": {
+      "break": [
+        {
+          "type": "vein_miner",
+          "level": 5
+        },
+        {
+          "type": "smelter"
+        },
+        {
+          "type": "silk_touch"
+        },
+        {
+          "type": "fortune",
+          "level": 3
+        }
+      ],
+      "hit": [
+        {
+          "type": "beheader"
+        }
+      ]
+    },
+    "hbm:cmb_shovel": {
+      "break": [
+        {
+          "type": "vein_miner",
+          "level": 5
+        },
+        {
+          "type": "smelter"
+        },
+        {
+          "type": "silk_touch"
+        },
+        {
+          "type": "fortune",
+          "level": 3
+        }
+      ]
+    },
+    "hbm:bismuth_pickaxe": {
+      "break": [
+        {
+          "type": "hammer",
+          "level": 2
+        },
+        {
+          "type": "vein_miner",
+          "level": 4
+        },
+        {
+          "type": "shredder"
+        },
+        {
+          "type": "fortune",
+          "level": 2
+        },
+        {
+          "type": "silk_touch"
+        }
+      ],
+      "hit": [
+        {
+          "type": "stun",
+          "level": 5
+        },
+        {
+          "type": "vampire",
+          "level": 2
+        },
+        {
+          "type": "beheader"
+        }
+      ],
+      "depth_rock": true
+    },
+    "hbm:volcanic_pickaxe": {
+      "break": [
+        {
+          "type": "hammer",
+          "level": 2
+        },
+        {
+          "type": "vein_miner",
+          "level": 4
+        },
+        {
+          "type": "smelter"
+        },
+        {
+          "type": "fortune",
+          "level": 3
+        },
+        {
+          "type": "silk_touch"
+        }
+      ],
+      "hit": [
+        {
+          "type": "fire",
+          "level": 5
+        },
+        {
+          "type": "vampire",
+          "level": 2
+        },
+        {
+          "type": "beheader"
+        }
+      ],
+      "depth_rock": true
+    },
+    "hbm:chlorophyte_pickaxe": {
+      "break": [
+        {
+          "type": "hammer",
+          "level": 2
+        },
+        {
+          "type": "fortune",
+          "level": 4
+        },
+        {
+          "type": "centrifuge"
+        },
+        {
+          "type": "mercury"
+        }
+      ],
+      "hit": [
+        {
+          "type": "stun",
+          "level": 10
+        },
+        {
+          "type": "vampire",
+          "level": 5
+        },
+        {
+          "type": "beheader"
+        }
+      ],
+      "depth_rock": true
+    },
+    "hbm:mese_pickaxe": {
+      "break": [
+        {
+          "type": "hammer",
+          "level": 3
+        },
+        {
+          "type": "vein_miner",
+          "level": 5
+        },
+        {
+          "type": "crystallizer"
+        },
+        {
+          "type": "silk_touch"
+        },
+        {
+          "type": "fortune",
+          "level": 9
+        },
+        {
+          "type": "explosion",
+          "level": 2.5
+        },
+        {
+          "type": "explosion",
+          "level": 5
+        },
+        {
+          "type": "explosion",
+          "level": 10
+        },
+        {
+          "type": "explosion",
+          "level": 15
+        }
+      ],
+      "hit": [
+        {
+          "type": "stun",
+          "level": 10
+        },
+        {
+          "type": "phosphorus",
+          "level": 60
+        }
+      ],
+      "depth_rock": true
+    },
+    "hbm:schrabidium_sword": {
+      "hit": [
+        {
+          "type": "radiation",
+          "level": 50
+        },
+        {
+          "type": "vampire",
+          "level": 2
+        }
+      ]
+    },
+    "hbm:schrabidium_pickaxe": {
+      "break": [
+        {
+          "type": "hammer",
+          "level": 2
+        },
+        {
+          "type": "vein_miner",
+          "level": 10
+        },
+        {
+          "type": "silk_touch"
+        },
+        {
+          "type": "fortune",
+          "level": 5
+        },
+        {
+          "type": "smelter"
+        },
+        {
+          "type": "shredder"
+        }
+      ]
+    },
+    "hbm:schrabidium_axe": {
+      "break": [
+        {
+          "type": "hammer",
+          "level": 2
+        },
+        {
+          "type": "vein_miner",
+          "level": 10
+        },
+        {
+          "type": "silk_touch"
+        },
+        {
+          "type": "fortune",
+          "level": 5
+        },
+        {
+          "type": "smelter"
+        },
+        {
+          "type": "shredder"
+        }
+      ],
+      "hit": [
+        {
+          "type": "beheader"
+        }
+      ]
+    },
+    "hbm:schrabidium_shovel": {
+      "break": [
+        {
+          "type": "hammer",
+          "level": 2
+        },
+        {
+          "type": "vein_miner",
+          "level": 10
+        },
+        {
+          "type": "silk_touch"
+        },
+        {
+          "type": "fortune",
+          "level": 5
+        },
+        {
+          "type": "smelter"
+        },
+        {
+          "type": "shredder"
+        }
+      ]
+    },
+    "hbm:mese_gavel": {
+      "hit": [
+        {
+          "type": "phosphorus",
+          "level": 60
+        },
+        {
+          "type": "radiation",
+          "level": 500
+        },
+        {
+          "type": "stun",
+          "level": 10
+        },
+        {
+          "type": "vampire",
+          "level": 50
+        },
+        {
+          "type": "beheader"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:demon_core_closed"
+    },
+    {
+      "item": "hbm:screwdriver"
+    }
+  ],
+  "result": {
+    "id": "hbm:demon_core_open",
+    "count": 1
+  }
+}

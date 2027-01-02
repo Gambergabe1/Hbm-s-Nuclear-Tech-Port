@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "V": {
+      "item": "hbm:canteen_vodka"
+    },
+    "M": {
+      "item": "hbm:powder_magic"
+    }
+  },
+  "pattern": [
+    "VMV",
+    "MVM",
+    "VMV"
+  ],
+  "result": {
+    "id": "hbm:canteen_fab",
+    "count": 1
+  }
+}

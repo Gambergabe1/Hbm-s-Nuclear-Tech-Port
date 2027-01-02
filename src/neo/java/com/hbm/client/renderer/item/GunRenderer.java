@@ -4,6 +4,8 @@ import com.hbm.HbmNuclearTech;
 import com.hbm.client.GunClient;
 import com.hbm.gun.GunItem;
 import com.hbm.gun.LoadedMagazine;
+import com.hbm.item.CrucibleItem;
+import com.hbm.item.MeshItem;
 import com.hbm.registry.HbmDataComponents;
 import com.google.gson.JsonElement;
 import com.google.gson.Gson;
@@ -36,7 +38,7 @@ import org.joml.Vector3f;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Guns in hands, in frames and on the ground. In inventories most of them are flat icons. */
+/** Guns and some other items in hands, in frames and on the ground. In inventories most of them are flat icons. */
 public final class GunRenderer extends BlockEntityWithoutLevelRenderer {
     private static final Map<ResourceLocation, GunModel> MODELS = new HashMap<>();
 
@@ -61,6 +63,18 @@ public final class GunRenderer extends BlockEntityWithoutLevelRenderer {
 
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
         Item[] guns = BuiltInRegistries.ITEM.stream().filter(GunItem.class::isInstance).toArray(Item[]::new);
+        Item[] others = BuiltInRegistries.ITEM.stream().filter(MeshItem.class::isInstance).toArray(Item[]::new);
+        event.registerItem(new IClientItemExtensions() {
+            private GunRenderer renderer;
+
+            @Override
+            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                if (renderer == null) {
+                    renderer = new GunRenderer(Minecraft.getInstance());
+                }
+                return renderer;
+            }
+        }, others);
         event.registerItem(new IClientItemExtensions() {
             private GunRenderer renderer;
 
@@ -100,7 +114,7 @@ public final class GunRenderer extends BlockEntityWithoutLevelRenderer {
         poseStack.translate(0.5F, 0.5F, 0.5F);
         poseStack.scale(model.scale(), model.scale(), model.scale());
         for (GunModel.Part part : model.parts()) {
-            if (rounds < part.rounds()) {
+            if (rounds < part.rounds() || part.charged() && stack.getItem() instanceof CrucibleItem && CrucibleItem.charges(stack) == 0) {
                 continue;
             }
             poseStack.pushPose();

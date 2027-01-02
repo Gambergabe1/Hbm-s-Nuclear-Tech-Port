@@ -1,0 +1,96 @@
+{
+  "values": {
+    "hbm:waste_earth": {
+      "into": "minecraft:grass_block",
+      "chance": 0.67
+    },
+    "hbm:waste_dirt": {
+      "into": "minecraft:dirt",
+      "chance": 0.67
+    },
+    "hbm:waste_sand": {
+      "into": "minecraft:sand",
+      "chance": 0.67
+    },
+    "hbm:waste_sand_red": {
+      "into": "minecraft:red_sand",
+      "chance": 0.67
+    },
+    "hbm:waste_sandstone": {
+      "into": "minecraft:sandstone",
+      "chance": 0.67
+    },
+    "hbm:waste_sandstone_red": {
+      "into": "minecraft:red_sandstone",
+      "chance": 0.67
+    },
+    "hbm:waste_terracotta": {
+      "into": "minecraft:terracotta",
+      "chance": 0.67
+    },
+    "hbm:waste_grass_tall": {
+      "into": "minecraft:short_grass",
+      "chance": 0.67
+    },
+    "hbm:waste_gravel": {
+      "into": "minecraft:gravel",
+      "chance": 0.67
+    },
+    "hbm:waste_mycelium": {
+      "into": "minecraft:mycelium",
+      "chance": 0.2
+    },
+    "hbm:waste_snow_block": {
+      "into": "minecraft:snow_block",
+      "chance": 0.67
+    },
+    "hbm:waste_ice": {
+      "into": "minecraft:ice",
+      "chance": 0.67
+    },
+    "hbm:waste_trinitite": {
+      "into": "minecraft:sand",
+      "chance": 0.33
+    },
+    "hbm:waste_trinitite_red": {
+      "into": "minecraft:red_sand",
+      "chance": 0.33
+    },
+    "hbm:waste_log": {
+      "into": "minecraft:oak_log",
+      "chance": 0.67
+    },
+    "hbm:waste_planks": {
+      "into": "minecraft:oak_planks",
+      "chance": 0.67
+    },
+    "hbm:block_trinitite": {
+      "into": "hbm:block_lead",
+      "chance": 0.1
+    },
+    "hbm:sellafield_core": {
+      "into": "hbm:sellafield_4",
+      "chance": 0.1
+    },
+    "hbm:sellafield_4": {
+      "into": "hbm:sellafield_3",
+      "chance": 0.2
+    },
+    "hbm:sellafield_3": {
+      "into": "hbm:sellafield_2",
+      "chance": 0.2
+    },
+    "hbm:sellafield_2": {
+      "into": "hbm:sellafield_1",
+      "chance": 0.2
+    },
+    "hbm:sellafield_1": {
+      "into": "hbm:sellafield_0",
+      "chance": 0.2
+    },
+    "hbm:sellafield_0": {
+      "into": "hbm:sellafield_slaked",
+      "chance": 0.2
+    }
+  }
+}

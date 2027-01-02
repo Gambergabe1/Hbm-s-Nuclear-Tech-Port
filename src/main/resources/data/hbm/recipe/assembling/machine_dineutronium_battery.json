@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/dineutronium",
+      "count": 48
+    },
+    {
+      "item": "hbm:powder_spark_mix",
+      "count": 32
+    },
+    {
+      "item": "hbm:battery_spark_cell_1000",
+      "count": 1
+    },
+    {
+      "tag": "c:ingots/combine_steel",
+      "count": 24
+    },
+    {
+      "item": "hbm:coil_magnetized_tungsten",
+      "count": 12
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_dineutronium_battery",
+    "count": 1
+  },
+  "duration": 4800
+}

@@ -20,6 +20,7 @@ import com.hbm.network.HbmNetworkEvents;
 import com.hbm.registry.HbmCreativeTabs;
 import com.hbm.registry.HbmDataMaps;
 import com.hbm.safe.SafeCore;
+import com.hbm.tool.ToolAbilities;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -53,6 +54,11 @@ public final class HbmBootstrap {
         NeoForge.EVENT_BUS.addListener(com.hbm.radiation.Instability::onEntityTick);
         NeoForge.EVENT_BUS.addListener(com.hbm.event.HbmAdvancementEvents::onDeath);
         NeoForge.EVENT_BUS.addListener(com.hbm.item.GrenadeItem::onRightClickItem);
+        NeoForge.EVENT_BUS.addListener(ToolAbilities::onUse);
+        NeoForge.EVENT_BUS.addListener(ToolAbilities::onBreakSpeed);
+        NeoForge.EVENT_BUS.addListener(ToolAbilities::onBlockBroken);
+        NeoForge.EVENT_BUS.addListener(ToolAbilities::onDrops);
+        NeoForge.EVENT_BUS.addListener(ToolAbilities::onDamage);
         NeoForge.EVENT_BUS.addListener(GunHandler::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(GunHandler::onPlayerLoggedOut);
         if (FMLEnvironment.dist.isClient()) {
@@ -78,6 +84,7 @@ public final class HbmBootstrap {
             NeoForge.EVENT_BUS.addListener(GunClient::onInteract);
             NeoForge.EVENT_BUS.addListener(GunClient::onRenderLayer);
             NeoForge.EVENT_BUS.addListener(GunClient::addTooltip);
+            NeoForge.EVENT_BUS.addListener(ToolAbilities::addTooltip);
             NeoForge.EVENT_BUS.addListener(MissileTooltip::addTooltip);
             NeoForge.EVENT_BUS.addListener(FusionShield::addTooltip);
             NeoForge.EVENT_BUS.addListener(SafeCore::addTooltip);

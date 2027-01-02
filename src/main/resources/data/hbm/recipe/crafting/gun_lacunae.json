@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": {
+      "item": "hbm:syringe_taint"
+    },
+    "I": {
+      "tag": "c:ingots/starmetal"
+    },
+    "L": {
+      "item": "hbm:gun_minigun"
+    },
+    "P": {
+      "item": "hbm:pellet_rtg"
+    },
+    "R": {
+      "item": "hbm:machine_rtg_grey"
+    }
+  },
+  "pattern": [
+    "TIT",
+    "ILI",
+    "PRP"
+  ],
+  "result": {
+    "id": "hbm:gun_lacunae",
+    "count": 1
+  }
+}

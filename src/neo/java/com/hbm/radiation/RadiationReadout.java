@@ -91,6 +91,29 @@ public final class RadiationReadout {
             depletion < 25.0D ? ChatFormatting.GREEN : depletion < 50.0D ? ChatFormatting.YELLOW : depletion < 75.0D ? ChatFormatting.GOLD : ChatFormatting.RED);
     }
 
+    public static void sendLungDiagnostic(Player player) {
+        HbmLivingData data = HbmAttachmentAccess.living(player);
+        float asbestos = 1.0F - Math.min((float) data.getAsbestos() / Disease.MAX_LUNG_DAMAGE, 1.0F);
+        float coal = 1.0F - Math.min((float) data.getBlacklung() / Disease.MAX_LUNG_DAMAGE, 1.0F);
+        title(player, "lung_scanner.title", "☣", ChatFormatting.WHITE);
+        health(player, "lung_scanner.player_asbestos_health", asbestos);
+        health(player, "lung_scanner.player_coal_health", coal);
+        health(player, "lung_scanner.player_total_health", asbestos * coal);
+        int contagion = data.getContagion();
+        player.sendSystemMessage(Component.translatable("lung_scanner.player_mku").withStyle(ChatFormatting.YELLOW)
+            .append(Component.translatable(contagion > 0 ? "lung_scanner.pos" : "lung_scanner.neg")));
+        if (contagion > 0) {
+            int seconds = contagion / 20;
+            line(player, "lung_scanner.player_mku_duration", ChatFormatting.YELLOW,
+                String.format(Locale.ROOT, "%d:%02d:%02d", seconds / 3600, seconds / 60 % 60, seconds % 60), ChatFormatting.RED);
+        }
+    }
+
+    private static void health(Player player, String key, float health) {
+        line(player, key, ChatFormatting.YELLOW, String.format(Locale.ROOT, "%.2f%%", health * 100.0F),
+            health > 0.75F ? ChatFormatting.GREEN : health > 0.5F ? ChatFormatting.YELLOW : health > 0.25F ? ChatFormatting.GOLD : ChatFormatting.RED);
+    }
+
     private static void title(Player player, String key, String symbol, ChatFormatting color) {
         player.sendSystemMessage(Component.literal("===== " + symbol + " ").append(Component.translatable(key)).append(" " + symbol + " =====").withStyle(color));
     }

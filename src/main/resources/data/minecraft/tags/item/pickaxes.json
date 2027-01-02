@@ -1,0 +1,23 @@
+{
+  "values": [
+    "hbm:titanium_pickaxe",
+    "hbm:steel_pickaxe",
+    "hbm:alloy_pickaxe",
+    "hbm:desh_pickaxe",
+    "hbm:cobalt_pickaxe",
+    "hbm:cobalt_decorated_pickaxe",
+    "hbm:starmetal_pickaxe",
+    "hbm:cmb_pickaxe",
+    "hbm:schrabidium_pickaxe",
+    "hbm:centri_stick",
+    "hbm:smashing_hammer",
+    "hbm:bismuth_pickaxe",
+    "hbm:volcanic_pickaxe",
+    "hbm:chlorophyte_pickaxe",
+    "hbm:mese_pickaxe",
+    "hbm:drax",
+    "hbm:drax_mk2",
+    "hbm:drax_mk3",
+    "hbm:elec_pickaxe"
+  ]
+}

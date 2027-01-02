@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/titanium"
+    },
+    "R": {
+      "tag": "c:plates/tung_car"
+    },
+    "C": {
+      "item": "hbm:man_core"
+    },
+    "S": {
+      "item": "hbm:screwdriver"
+    }
+  },
+  "pattern": [
+    "PRP",
+    " CS",
+    "PRP"
+  ],
+  "result": {
+    "id": "hbm:demon_core_open",
+    "count": 1
+  }
+}

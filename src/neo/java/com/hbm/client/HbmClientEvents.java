@@ -130,6 +130,8 @@ import com.hbm.recipe.FoundryRecipes;
 import com.hbm.client.renderer.projectile.BulletRenderer;
 import com.hbm.client.renderer.projectile.FallingStructureRenderer;
 import com.hbm.client.renderer.projectile.GrenadeRenderer;
+import com.hbm.item.PolaroidItem;
+import com.hbm.registry.HbmDataComponents;
 import com.hbm.registry.HbmBlockEntityTypes;
 import com.hbm.registry.HbmBlocks;
 import com.hbm.registry.HbmEntityTypes;
@@ -145,6 +147,8 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.client.renderer.item.CompassItemPropertyFunction;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -371,6 +375,13 @@ public final class HbmClientEvents {
             ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "grade"),
             (stack, level, entity, seed) -> RBMKPelletItem.grade(stack) / (float) RBMKPelletItem.GRADES
         )));
+        event.enqueueWork(() -> {
+            ItemProperties.register(HbmItems.COLTASS.get(), ResourceLocation.withDefaultNamespace("angle"),
+                new CompassItemPropertyFunction((level, stack, entity) -> stack.get(HbmDataComponents.COMPASS_TARGET)));
+            for (ItemLike item : new ItemLike[] {HbmItems.POLAROID, HbmItems.GLITCH}) {
+                ItemProperties.register(item.asItem(), ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "picture"), (stack, level, entity, seed) -> PolaroidItem.PICTURE / 18.0F);
+            }
+        });
     }
 
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {

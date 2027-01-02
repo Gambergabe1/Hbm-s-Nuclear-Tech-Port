@@ -17,12 +17,13 @@ import com.hbm.blockentity.rbmk.RBMKBoilerBlockEntity;
 import com.hbm.blockentity.rbmk.RBMKFuelRodBlockEntity;
 import com.hbm.blockentity.rbmk.RBMKOutgasserBlockEntity;
 import com.hbm.blockentity.safe.SafeCoreBlockEntity;
-import com.hbm.item.BatteryItem;
+import com.hbm.item.EnergyItem;
 import com.hbm.registry.HbmBlockEntityTypes;
 import com.hbm.registry.HbmBlocks;
 import com.hbm.registry.HbmItems;
 import com.hbm.registry.HbmRBMKBlocks;
 
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
@@ -36,22 +37,8 @@ public final class HbmCapabilityEvents {
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         HbmFluidContainers.register(event);
-        event.registerItem(
-            Capabilities.EnergyStorage.ITEM,
-            (stack, context) -> stack.getItem() instanceof BatteryItem batteryItem ? batteryItem.createEnergyStorage(stack) : null,
-            HbmItems.BATTERY_GENERIC.get(),
-            HbmItems.BATTERY_RED_CELL.get(),
-            HbmItems.BATTERY_RED_CELL_6.get(),
-            HbmItems.BATTERY_RED_CELL_24.get(),
-            HbmItems.BATTERY_ADVANCED.get(),
-            HbmItems.BATTERY_ADVANCED_CELL.get(),
-            HbmItems.BATTERY_ADVANCED_CELL_4.get(),
-            HbmItems.BATTERY_ADVANCED_CELL_12.get(),
-            HbmItems.BATTERY_LITHIUM.get(),
-            HbmItems.BATTERY_LITHIUM_CELL.get(),
-            HbmItems.BATTERY_LITHIUM_CELL_3.get(),
-            HbmItems.BATTERY_LITHIUM_CELL_6.get()
-        );
+        HbmItems.ITEMS.getEntries().stream().map(holder -> (Item) holder.get()).filter(EnergyItem.class::isInstance).forEach(item -> event.registerItem(
+            Capabilities.EnergyStorage.ITEM, (stack, context) -> new EnergyItem.Storage((EnergyItem) item, stack), item));
         event.registerBlockEntity(
             Capabilities.EnergyStorage.BLOCK,
             HbmBlockEntityTypes.MACHINE_EPRESS.get(),

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "U": {
+      "tag": "c:billets/uranium"
+    }
+  },
+  "pattern": [
+    " U ",
+    "PUP",
+    " U "
+  ],
+  "result": {
+    "id": "hbm:pile_rod_uranium",
+    "count": 1
+  }
+}

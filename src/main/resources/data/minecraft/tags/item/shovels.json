@@ -1,0 +1,14 @@
+{
+  "values": [
+    "hbm:titanium_shovel",
+    "hbm:steel_shovel",
+    "hbm:alloy_shovel",
+    "hbm:desh_shovel",
+    "hbm:cobalt_shovel",
+    "hbm:cobalt_decorated_shovel",
+    "hbm:starmetal_shovel",
+    "hbm:cmb_shovel",
+    "hbm:schrabidium_shovel",
+    "hbm:elec_shovel"
+  ]
+}

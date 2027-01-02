@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dusts/coal"
+    },
+    {
+      "tag": "c:dusts/euphemium"
+    },
+    {
+      "item": "hbm:canteen_fab"
+    }
+  ],
+  "result": {
+    "id": "hbm:five_htp",
+    "count": 1
+  }
+}

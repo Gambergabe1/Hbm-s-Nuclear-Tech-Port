@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuging",
+  "ingredient": {
+    "item": "hbm:watz_pellet_depleted_amrg"
+  },
+  "results": [
+    {
+      "id": "hbm:ingot_mud",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget_gh336",
+      "count": 15
+    },
+    {
+      "id": "hbm:nugget_bismuth",
+      "count": 5
+    },
+    {
+      "id": "hbm:nuclear_waste",
+      "count": 2
+    }
+  ]
+}

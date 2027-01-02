@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "tag": "c:ingots/dura_steel"
+    },
+    "P": {
+      "item": "hbm:piston_pneumatic"
+    },
+    "R": {
+      "tag": "c:ingots/rubber"
+    },
+    "S": {
+      "tag": "c:shells/steel"
+    }
+  },
+  "pattern": [
+    "DPS",
+    " RD",
+    " D "
+  ],
+  "result": {
+    "id": "hbm:boltgun",
+    "count": 1
+  }
+}

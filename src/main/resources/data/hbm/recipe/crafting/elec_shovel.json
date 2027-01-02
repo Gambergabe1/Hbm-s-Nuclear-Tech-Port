@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:ingots/polymer"
+    },
+    "R": {
+      "item": "hbm:bolt_durasteel"
+    },
+    "M": {
+      "item": "hbm:motor"
+    },
+    "B": {
+      "item": "hbm:battery_lithium"
+    }
+  },
+  "pattern": [
+    "  P",
+    "RRM",
+    "  B"
+  ],
+  "result": {
+    "id": "hbm:elec_shovel",
+    "count": 1
+  }
+}

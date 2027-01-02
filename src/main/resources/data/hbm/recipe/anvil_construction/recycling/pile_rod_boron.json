@@ -1,0 +1,20 @@
+{
+  "type": "hbm:anvil_construction",
+  "ingredients": [
+    {
+      "item": "hbm:pile_rod_boron",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:ingot_boron",
+      "count": 2
+    },
+    {
+      "id": "minecraft:stick",
+      "count": 2
+    }
+  ],
+  "tier": 3
+}

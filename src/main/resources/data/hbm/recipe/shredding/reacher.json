@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:reacher"
+  },
+  "result": {
+    "id": "hbm:powder_tungsten",
+    "count": 1
+  }
+}

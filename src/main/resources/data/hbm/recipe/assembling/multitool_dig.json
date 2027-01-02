@@ -1,0 +1,46 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:rod_reiium",
+      "count": 1
+    },
+    {
+      "item": "hbm:rod_weidanium",
+      "count": 1
+    },
+    {
+      "item": "hbm:rod_australium",
+      "count": 1
+    },
+    {
+      "item": "hbm:rod_verticium",
+      "count": 1
+    },
+    {
+      "item": "hbm:rod_unobtainium",
+      "count": 1
+    },
+    {
+      "item": "hbm:rod_daffergon",
+      "count": 1
+    },
+    {
+      "tag": "hbm:ingots/any_plastic",
+      "count": 4
+    },
+    {
+      "item": "hbm:circuit_advanced",
+      "count": 1
+    },
+    {
+      "item": "hbm:ducttape",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:multitool_dig",
+    "count": 1
+  },
+  "duration": 600
+}

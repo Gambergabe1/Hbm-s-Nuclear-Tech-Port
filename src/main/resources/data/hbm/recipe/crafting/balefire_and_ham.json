@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:balefire_scrambled"
+    },
+    {
+      "item": "minecraft:cooked_beef"
+    },
+    {
+      "item": "hbm:powder_radspice"
+    }
+  ],
+  "result": {
+    "id": "hbm:balefire_and_ham",
+    "count": 1
+  }
+}

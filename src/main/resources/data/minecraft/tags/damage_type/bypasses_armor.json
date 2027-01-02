@@ -12,6 +12,8 @@
     "hbm:taint",
     "hbm:core_radiation",
     "hbm:singularity",
-    "hbm:digamma"
+    "hbm:digamma",
+    "hbm:bolt",
+    "hbm:mku"
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:pile_rod_plutonium"
+  },
+  "result": {
+    "id": "hbm:powder_plutonium",
+    "count": 2
+  }
+}

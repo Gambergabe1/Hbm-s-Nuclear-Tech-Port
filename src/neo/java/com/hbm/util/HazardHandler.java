@@ -6,11 +6,13 @@ import com.hbm.attachment.HbmLivingData;
 import com.hbm.config.RadiationConfig;
 import com.hbm.radiation.ChunkRadiation;
 import com.hbm.radiation.Digamma;
+import com.hbm.radiation.Disease;
 import com.hbm.radiation.Instability;
 import com.hbm.registry.HbmAdvancements;
 import com.hbm.registry.HbmDamageTypes;
 import com.hbm.registry.HbmDataComponents;
 import com.hbm.registry.HbmDataMaps;
+import com.hbm.registry.HbmTags;
 import com.google.common.collect.Iterables;
 
 import net.minecraft.ChatFormatting;
@@ -96,6 +98,7 @@ public final class HazardHandler {
             data.decreaseRads(RadiationConfig.passiveDrainPerSecond());
         }
 
+        Disease.tick((ServerLevel) living.level(), living, data);
         Digamma.tick((ServerLevel) living.level(), living, data.getDigamma());
 
         // Apply radiation effects
@@ -132,21 +135,30 @@ public final class HazardHandler {
         float heat = 0.0F;
         float digamma = 0.0F;
         boolean blinding = false;
+        float asbestos = 0.0F;
+        float coal = 0.0F;
         for (ItemStack stack : stacks) {
             if (!stack.isEmpty()) {
                 HbmDataMaps.Hazards hazards = HbmDataMaps.hazards(stack);
                 radiation += (hazards.radiation() + stack.getOrDefault(HbmDataComponents.ITEM_RADIATION, 0.0F)) * stack.getCount();
                 heat = Math.max(heat, hazards.heat());
                 blinding |= hazards.blinding();
+                asbestos += hazards.asbestos() * stack.getCount();
+                coal += hazards.coal() * stack.getCount();
                 digamma += hazards.digamma() * stack.getCount();
                 Instability.age((ServerLevel) living.level(), living, stack);
             }
+        }
+        if (living.isHolding(stack -> stack.is(HbmTags.REACHERS))) {
+            radiation = Math.min(radiation, (float) Math.sqrt(radiation));
+            heat = 0.0F;
         }
         HbmEffectUtil.applyRadiation(living, radiation);
         Digamma.apply(living, digamma);
         if (living instanceof Player player && (player.isCreative() || player.isSpectator())) {
             return;
         }
+        Disease.breatheDust(living, asbestos, coal);
         if (heat > 0.0F && !living.isInWaterRainOrBubble()) {
             living.igniteForSeconds(heat);
         }
@@ -188,6 +200,12 @@ public final class HazardHandler {
         if (hazards.heat() > 0.0F) {
             event.getToolTip().add(trait("trait.hot", ChatFormatting.GOLD));
         }
+        if (hazards.asbestos() > 0.0F) {
+            event.getToolTip().add(trait("trait.asbestos", ChatFormatting.WHITE).append(" " + format(hazards.asbestos() * stack.getCount())));
+        }
+        if (hazards.coal() > 0.0F) {
+            event.getToolTip().add(trait("trait.coal", ChatFormatting.DARK_GRAY).append(" " + format(hazards.coal() * stack.getCount())));
+        }
         if (hazards.blinding()) {
             event.getToolTip().add(trait("trait.blinding", ChatFormatting.DARK_AQUA));
         }
@@ -204,7 +222,7 @@ public final class HazardHandler {
         }
     }
 
-    private static Component trait(String key, ChatFormatting color) {
+    private static net.minecraft.network.chat.MutableComponent trait(String key, ChatFormatting color) {
         return Component.literal("[").append(Component.translatable(key)).append("]").withStyle(color);
     }
 

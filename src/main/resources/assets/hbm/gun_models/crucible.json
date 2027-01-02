@@ -1,0 +1,27 @@
+{
+  "scale": 0.115,
+  "parts": [
+    {
+      "model": "hbm:models/weapons/crucible.obj",
+      "texture": "hbm:textures/models/weapons/crucible_guard.png",
+      "part": "GuardLeft"
+    },
+    {
+      "model": "hbm:models/weapons/crucible.obj",
+      "texture": "hbm:textures/models/weapons/crucible_guard.png",
+      "part": "GuardRight"
+    },
+    {
+      "model": "hbm:models/weapons/crucible.obj",
+      "texture": "hbm:textures/models/weapons/crucible_hilt.png",
+      "part": "Hilt"
+    },
+    {
+      "model": "hbm:models/weapons/crucible.obj",
+      "texture": "hbm:textures/models/weapons/crucible_blade.png",
+      "part": "Blade",
+      "charged": true,
+      "glow": true
+    }
+  ]
+}

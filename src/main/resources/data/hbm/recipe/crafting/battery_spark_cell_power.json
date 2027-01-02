@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "hbm:singularity_spark"
+    },
+    "C": {
+      "item": "hbm:battery_spark_cell_10000"
+    },
+    "Y": {
+      "item": "hbm:billet_yharonite"
+    },
+    "P": {
+      "item": "hbm:plate_dineutronium"
+    }
+  },
+  "pattern": [
+    "YPY",
+    "CSC",
+    "YPY"
+  ],
+  "result": {
+    "id": "hbm:battery_spark_cell_power",
+    "count": 1
+  }
+}

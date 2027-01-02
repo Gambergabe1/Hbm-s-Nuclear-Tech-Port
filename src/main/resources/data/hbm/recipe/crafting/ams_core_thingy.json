@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "tag": "c:nuggets/gold"
+    },
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "S": {
+      "item": "hbm:battery_spark_cell_10000"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "N N",
+    " S "
+  ],
+  "result": {
+    "id": "hbm:ams_core_thingy",
+    "count": 1
+  }
+}

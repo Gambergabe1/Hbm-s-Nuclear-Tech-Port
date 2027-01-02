@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "hbm:blade_meteorite"
+    },
+    "E": {
+      "tag": "c:ingots/ghiorsium336"
+    },
+    "Y": {
+      "item": "hbm:billet_gh336"
+    },
+    "D": {
+      "item": "hbm:particle_dark"
+    },
+    "C": {
+      "item": "hbm:ingot_chainsteel"
+    }
+  },
+  "pattern": [
+    "MEM",
+    "YDY",
+    "YCY"
+  ],
+  "result": {
+    "id": "hbm:hs_sword",
+    "count": 1
+  }
+}
