@@ -1,0 +1,33 @@
+{
+  "parts": [
+    {
+      "bone": "body",
+      "model": "hbm:models/armor/rpa.obj",
+      "part": "Body",
+      "texture": "hbm:textures/armor/rpa_chest.png",
+      "scale": 1.05
+    },
+    {
+      "bone": "body",
+      "model": "hbm:models/armor/rpa.obj",
+      "part": "Body",
+      "texture": "hbm:textures/armor/rpa_chest_e.png",
+      "scale": 1.05,
+      "glow": true
+    },
+    {
+      "bone": "left_arm",
+      "model": "hbm:models/armor/rpa.obj",
+      "part": "LeftArm",
+      "texture": "hbm:textures/armor/rpa_arm.png",
+      "scale": 1.05
+    },
+    {
+      "bone": "right_arm",
+      "model": "hbm:models/armor/rpa.obj",
+      "part": "RightArm",
+      "texture": "hbm:textures/armor/rpa_arm.png",
+      "scale": 1.05
+    }
+  ]
+}

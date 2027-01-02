@@ -29,9 +29,9 @@ public class FusionCoreItem extends Item {
     public static boolean chargeArmor(Player player, int charge) {
         boolean any = false;
         for (ItemStack armor : player.getArmorSlots()) {
-            if (armor.getItem() instanceof EnergyItem item && item.getStoredEnergy(armor) < item.getCapacity()) {
+            if (armor.getItem() instanceof EnergyItem item && item.getStoredEnergy(armor) < item.getCapacity(armor)) {
                 if (!player.level().isClientSide()) {
-                    item.setStoredEnergy(armor, (int) Math.min((long) item.getStoredEnergy(armor) + charge, item.getCapacity()));
+                    item.setStoredEnergy(armor, (int) Math.min((long) item.getStoredEnergy(armor) + charge, item.getCapacity(armor)));
                 }
                 any = true;
             }

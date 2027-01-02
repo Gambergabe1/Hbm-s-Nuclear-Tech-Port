@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "hbm:ingots/any_rubber"
+    },
+    "C": {
+      "item": "hbm:cladding_lead"
+    },
+    "B": {
+      "item": "hbm:hazmat_helmet_grey"
+    },
+    "F": {
+      "item": "hbm:gas_mask_filter_mono"
+    }
+  },
+  "pattern": [
+    "III",
+    "CBC",
+    "IFI"
+  ],
+  "result": {
+    "id": "hbm:liquidator_helmet",
+    "count": 1
+  }
+}

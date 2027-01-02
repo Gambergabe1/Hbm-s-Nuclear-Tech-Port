@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "hbm:ingots/any_rubber"
+    },
+    "C": {
+      "item": "hbm:cladding_lead"
+    },
+    "B": {
+      "item": "hbm:hazmat_boots_grey"
+    }
+  },
+  "pattern": [
+    "ICI",
+    "IBI"
+  ],
+  "result": {
+    "id": "hbm:liquidator_boots",
+    "count": 1
+  }
+}

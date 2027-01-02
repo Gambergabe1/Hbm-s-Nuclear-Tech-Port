@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "hbm:plate_armor_hev"
+    },
+    "C": {
+      "item": "hbm:circuit_advanced"
+    },
+    "B": {
+      "item": "hbm:cobalt_helmet"
+    },
+    "I": {
+      "tag": "hbm:ingots/any_rubber"
+    },
+    "F": {
+      "item": "hbm:gas_mask_filter"
+    }
+  },
+  "pattern": [
+    "PCP",
+    "PBP",
+    "IFI"
+  ],
+  "result": {
+    "id": "hbm:hev_helmet",
+    "count": 1
+  }
+}

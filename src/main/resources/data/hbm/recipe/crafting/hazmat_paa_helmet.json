@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "hbm:plate_paa"
+    },
+    "I": {
+      "item": "hbm:liquidator_helmet"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "F": {
+      "item": "hbm:filter_coal"
+    }
+  },
+  "pattern": [
+    "EEE",
+    "EIE",
+    "FPF"
+  ],
+  "result": {
+    "id": "hbm:hazmat_paa_helmet",
+    "count": 1
+  }
+}

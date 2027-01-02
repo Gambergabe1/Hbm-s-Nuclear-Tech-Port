@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "hbm:motor_desh"
+    },
+    "P": {
+      "item": "hbm:plate_armor_fau"
+    },
+    "B": {
+      "item": "hbm:schrabidium_legs"
+    },
+    "D": {
+      "tag": "c:billets/polonium"
+    }
+  },
+  "pattern": [
+    "MPM",
+    "PBP",
+    "PDP"
+  ],
+  "result": {
+    "id": "hbm:fau_legs",
+    "count": 1
+  }
+}

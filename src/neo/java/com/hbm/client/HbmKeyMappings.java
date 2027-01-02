@@ -60,6 +60,13 @@ public final class HbmKeyMappings {
         CATEGORY
     );
 
+    private static final KeyMapping TOGGLE_HOVER_KEY = new KeyMapping(
+        CATEGORY + ".toggleHover",
+        InputConstants.Type.KEYSYM,
+        GLFW.GLFW_KEY_H,
+        CATEGORY
+    );
+
     private HbmKeyMappings() {
     }
 
@@ -72,6 +79,7 @@ public final class HbmKeyMappings {
         event.register(CRANE_LEFT_KEY);
         event.register(CRANE_RIGHT_KEY);
         event.register(CRANE_LOAD_KEY);
+        event.register(TOGGLE_HOVER_KEY);
     }
 
     public static boolean isPressed(Minecraft minecraft, HbmKey key) {
@@ -85,6 +93,7 @@ public final class HbmKeyMappings {
             case CRANE_LEFT -> CRANE_LEFT_KEY.isDown();
             case CRANE_RIGHT -> CRANE_RIGHT_KEY.isDown();
             case CRANE_LOAD -> CRANE_LOAD_KEY.isDown();
+            case TOGGLE_HOVER -> TOGGLE_HOVER_KEY.isDown();
         };
     }
 }

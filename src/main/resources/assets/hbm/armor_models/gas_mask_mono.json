@@ -1,0 +1,19 @@
+{
+  "parts": [
+    {
+      "bone": "head",
+      "model": "hbm:models/armor/m65.obj",
+      "part": "Mask",
+      "texture": "hbm:textures/armor/modelm65mono.png",
+      "scale": 1.1362
+    },
+    {
+      "bone": "head",
+      "model": "hbm:models/armor/m65.obj",
+      "part": "Filter",
+      "texture": "hbm:textures/armor/modelm65mono.png",
+      "scale": 1.1362,
+      "when": "filter"
+    }
+  ]
+}

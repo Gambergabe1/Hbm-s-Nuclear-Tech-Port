@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "hbm:mask_damp"
+  },
+  "result": {
+    "id": "hbm:mask_rag",
+    "count": 1
+  },
+  "experience": 0.3,
+  "cookingtime": 200
+}

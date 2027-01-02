@@ -1,0 +1,472 @@
+{
+  "values": {
+    "hbm:steel_plate": {
+      "protection": {
+        "modifier": 0.9,
+        "yield": 20
+      }
+    },
+    "hbm:titanium_plate": {
+      "protection": {
+        "modifier": 0.85,
+        "yield": 30
+      }
+    },
+    "hbm:alloy_plate": {
+      "protection": {
+        "modifier": 0.8,
+        "yield": 50
+      }
+    },
+    "hbm:cobalt_plate": {
+      "protection": {
+        "modifier": 0.75,
+        "yield": 75
+      }
+    },
+    "hbm:security_plate": {
+      "protection": {
+        "modifier": 0.65,
+        "projectiles": 0.5,
+        "yield": 100
+      }
+    },
+    "hbm:starmetal_plate": {
+      "protection": {
+        "modifier": 0.5,
+        "cap": 15,
+        "yield": 200
+      },
+      "features": [
+        "fireproof"
+      ]
+    },
+    "hbm:asbestos_plate": {
+      "protection": {
+        "threshold": 2
+      },
+      "features": [
+        "fireproof"
+      ]
+    },
+    "hbm:paa_plate": {
+      "effects": [
+        {
+          "effect": "minecraft:haste"
+        },
+        {
+          "effect": "minecraft:speed"
+        },
+        {
+          "effect": "minecraft:water_breathing"
+        }
+      ],
+      "protection": {
+        "modifier": 0.2,
+        "cap": 4,
+        "explosions": 0.5,
+        "yield": 200
+      },
+      "features": [
+        "fireproof"
+      ]
+    },
+    "hbm:cmb_plate": {
+      "effects": [
+        {
+          "effect": "minecraft:speed",
+          "amplifier": 2
+        },
+        {
+          "effect": "minecraft:haste"
+        },
+        {
+          "effect": "minecraft:strength"
+        }
+      ],
+      "protection": {
+        "threshold": 5,
+        "modifier": 0.4,
+        "cap": 5,
+        "yield": 400
+      },
+      "features": [
+        "fireproof"
+      ]
+    },
+    "hbm:schrabidium_plate": {
+      "effects": [
+        {
+          "effect": "minecraft:haste",
+          "amplifier": 2
+        },
+        {
+          "effect": "minecraft:strength",
+          "amplifier": 2
+        },
+        {
+          "effect": "minecraft:jump_boost",
+          "amplifier": 1
+        },
+        {
+          "effect": "minecraft:speed",
+          "amplifier": 2
+        }
+      ],
+      "protection": {
+        "modifier": 0.1,
+        "cap": 4,
+        "yield": 600
+      },
+      "features": [
+        "fireproof"
+      ]
+    },
+    "hbm:liquidator_plate": {
+      "protection": {
+        "threshold": 1,
+        "explosions": 0.25,
+        "yield": 80
+      },
+      "sounds": {
+        "step": "hbm:step.iron",
+        "jump": "hbm:step.iron_jump",
+        "land": "hbm:step.iron_land"
+      },
+      "features": [
+        "fireproof"
+      ]
+    },
+    "hbm:t45_plate": {
+      "effects": [
+        {
+          "effect": "minecraft:strength"
+        },
+        {
+          "effect": "minecraft:speed"
+        }
+      ],
+      "protection": {
+        "modifier": 0.5,
+        "cap": 20,
+        "explosions": 0.5,
+        "yield": 100
+      },
+      "resistances": {
+        "#minecraft:is_fall": 0.0
+      },
+      "features": [
+        "fireproof",
+        "vats"
+      ]
+    },
+    "hbm:ajr_plate": {
+      "effects": [
+        {
+          "effect": "minecraft:jump_boost"
+        },
+        {
+          "effect": "minecraft:strength"
+        }
+      ],
+      "protection": {
+        "threshold": 4,
+        "modifier": 0.25,
+        "cap": 6,
+        "explosions": 0.25,
+        "yield": 200
+      },
+      "resistances": {
+        "hbm:monoxide": 0.0,
+        "#minecraft:is_fall": 0.0
+      },
+      "sounds": {
+        "step": "hbm:step.iron",
+        "jump": "hbm:step.iron_jump",
+        "land": "hbm:step.iron_land"
+      },
+      "features": [
+        "fireproof",
+        "vats",
+        "geiger"
+      ]
+    },
+    "hbm:ajro_plate": {
+      "effects": [
+        {
+          "effect": "minecraft:jump_boost"
+        },
+        {
+          "effect": "minecraft:strength"
+        }
+      ],
+      "protection": {
+        "threshold": 4,
+        "modifier": 0.25,
+        "cap": 6,
+        "explosions": 0.25,
+        "yield": 200
+      },
+      "resistances": {
+        "hbm:monoxide": 0.0,
+        "#minecraft:is_fall": 0.0
+      },
+      "sounds": {
+        "step": "hbm:step.iron",
+        "jump": "hbm:step.iron_jump",
+        "land": "hbm:step.iron_land"
+      },
+      "features": [
+        "fireproof",
+        "vats",
+        "geiger",
+        "hard_landing"
+      ]
+    },
+    "hbm:hev_plate": {
+      "effects": [
+        {
+          "effect": "minecraft:jump_boost"
+        },
+        {
+          "effect": "minecraft:speed",
+          "amplifier": 1
+        },
+        {
+          "effect": "minecraft:water_breathing"
+        }
+      ],
+      "protection": {
+        "threshold": 2,
+        "modifier": 0.2,
+        "cap": 4,
+        "explosions": 0.25,
+        "yield": 400
+      },
+      "resistances": {
+        "#minecraft:is_fall": 0.5
+      },
+      "features": [
+        "fireproof",
+        "geiger",
+        "hud"
+      ]
+    },
+    "hbm:bj_plate": {
+      "effects": [
+        {
+          "effect": "minecraft:speed",
+          "amplifier": 1
+        },
+        {
+          "effect": "minecraft:jump_boost"
+        },
+        {
+          "effect": "minecraft:saturation"
+        },
+        {
+          "effect": "hbm:radx"
+        }
+      ],
+      "protection": {
+        "threshold": 4,
+        "modifier": 0.15,
+        "cap": 4,
+        "explosions": 0.5,
+        "yield": 500
+      },
+      "resistances": {
+        "#minecraft:is_fall": 0.0
+      },
+      "sounds": {
+        "step": "hbm:step.iron",
+        "jump": "hbm:step.iron_jump",
+        "land": "hbm:step.iron_land"
+      },
+      "features": [
+        "fireproof",
+        "vats",
+        "thermal",
+        "geiger",
+        "life_support"
+      ]
+    },
+    "hbm:bj_plate_jetpack": {
+      "effects": [
+        {
+          "effect": "minecraft:speed",
+          "amplifier": 1
+        },
+        {
+          "effect": "minecraft:jump_boost"
+        },
+        {
+          "effect": "minecraft:saturation"
+        },
+        {
+          "effect": "hbm:radx"
+        }
+      ],
+      "protection": {
+        "threshold": 4,
+        "modifier": 0.15,
+        "cap": 4,
+        "explosions": 0.5,
+        "yield": 500
+      },
+      "resistances": {
+        "#minecraft:is_fall": 0.0
+      },
+      "sounds": {
+        "step": "hbm:step.iron",
+        "jump": "hbm:step.iron_jump",
+        "land": "hbm:step.iron_land"
+      },
+      "features": [
+        "fireproof",
+        "vats",
+        "thermal",
+        "geiger",
+        "life_support",
+        "jetpack",
+        "glider"
+      ]
+    },
+    "hbm:rpa_plate": {
+      "effects": [
+        {
+          "effect": "hbm:radx"
+        },
+        {
+          "effect": "minecraft:strength",
+          "amplifier": 3
+        },
+        {
+          "effect": "minecraft:water_breathing"
+        }
+      ],
+      "protection": {
+        "threshold": 20,
+        "modifier": 0.1,
+        "cap": 6,
+        "explosions": 0.25,
+        "projectiles": 0.25,
+        "yield": 1500
+      },
+      "resistances": {
+        "hbm:monoxide": 0.0,
+        "#minecraft:is_fall": 0.0
+      },
+      "sounds": {
+        "step": "hbm:step.powered",
+        "jump": "hbm:step.powered",
+        "land": "hbm:step.powered"
+      },
+      "features": [
+        "fireproof",
+        "vats",
+        "geiger",
+        "hard_landing"
+      ]
+    },
+    "hbm:fau_plate": {
+      "effects": [
+        {
+          "effect": "minecraft:jump_boost",
+          "amplifier": 1
+        },
+        {
+          "effect": "minecraft:water_breathing"
+        }
+      ],
+      "protection": {
+        "threshold": 5,
+        "modifier": 0.05,
+        "cap": 4,
+        "explosions": 0.05,
+        "yield": 1000
+      },
+      "resistances": {
+        "hbm:monoxide": 0.0,
+        "#minecraft:is_fall": 0.0
+      },
+      "sounds": {
+        "step": "hbm:step.iron",
+        "jump": "hbm:step.iron_jump",
+        "land": "hbm:step.iron_land"
+      },
+      "features": [
+        "fireproof",
+        "geiger",
+        "thermal",
+        "hard_landing"
+      ]
+    },
+    "hbm:dns_plate": {
+      "effects": [
+        {
+          "effect": "minecraft:strength",
+          "amplifier": 9
+        },
+        {
+          "effect": "minecraft:haste",
+          "amplifier": 7
+        },
+        {
+          "effect": "minecraft:jump_boost",
+          "amplifier": 2
+        },
+        {
+          "effect": "minecraft:water_breathing"
+        }
+      ],
+      "protection": {
+        "cap": 5,
+        "explosions": 0.001
+      },
+      "sounds": {
+        "step": "hbm:step.iron",
+        "jump": "hbm:step.iron_jump",
+        "land": "hbm:step.iron_land"
+      },
+      "features": [
+        "fireproof",
+        "deflects",
+        "geiger",
+        "vats",
+        "thermal",
+        "hard_landing",
+        "rocket_boots",
+        "fast_fall",
+        "sprint_boost"
+      ]
+    },
+    "hbm:euphemium_plate": {
+      "effects": [
+        {
+          "effect": "minecraft:regeneration",
+          "amplifier": 127
+        },
+        {
+          "effect": "minecraft:resistance",
+          "amplifier": 127
+        },
+        {
+          "effect": "minecraft:fire_resistance",
+          "amplifier": 127
+        },
+        {
+          "effect": "minecraft:saturation",
+          "amplifier": 127
+        }
+      ],
+      "protection": {
+        "modifier": 0
+      },
+      "features": [
+        "fireproof",
+        "slow_fall"
+      ]
+    }
+  }
+}

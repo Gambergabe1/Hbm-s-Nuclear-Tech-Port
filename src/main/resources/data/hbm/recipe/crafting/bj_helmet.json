@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "B": {
+      "item": "minecraft:black_wool"
+    },
+    "C": {
+      "item": "hbm:circuit_advanced"
+    },
+    "I": {
+      "tag": "c:ingots/starmetal"
+    }
+  },
+  "pattern": [
+    "SBS",
+    " C ",
+    " I "
+  ],
+  "result": {
+    "id": "hbm:bj_helmet",
+    "count": 1
+  }
+}

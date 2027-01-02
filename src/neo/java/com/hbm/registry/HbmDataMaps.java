@@ -12,6 +12,8 @@ import com.hbm.gun.VolatileItem;
 import com.hbm.safe.SafeCore;
 import com.hbm.turret.Turret;
 import com.hbm.HbmNuclearTech;
+import com.hbm.armor.ArmorSet;
+import com.hbm.armor.HbmHazardClass;
 import com.hbm.gun.Grenade;
 import com.hbm.missile.Missile;
 import com.mojang.serialization.Codec;
@@ -36,6 +38,8 @@ import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Locale;
+
+import java.util.List;
 
 public final class HbmDataMaps {
     private static final Codec<Integer> TICKS = ExtraCodecs.POSITIVE_INT;
@@ -256,8 +260,17 @@ public final class HbmDataMaps {
     public static final DataMapType<Item, SafeCore> SAFE_CORES = DataMapType.builder(
         ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "safe_cores"), Registries.ITEM, SafeCore.CODEC).synced(SafeCore.CODEC, true).build();
 
+    /** The hazards that a helmet, or something built into it, keeps out without a filter. */
+    public static final DataMapType<Item, List<HbmHazardClass>> HAZARD_PROTECTION = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "hazard_protection"), Registries.ITEM, HbmHazardClass.CODEC.listOf()).synced(HbmHazardClass.CODEC.listOf(), true).build();
+    /** What a full set of armor does, by chestplate. */
+    public static final DataMapType<Item, ArmorSet> ARMOR_SETS = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "armor_sets"), Registries.ITEM, ArmorSet.CODEC).synced(ArmorSet.CODEC, true).build();
+
     public static void register(RegisterDataMapTypesEvent event) {
         event.register(TOOL_ABILITIES);
+        event.register(HAZARD_PROTECTION);
+        event.register(ARMOR_SETS);
         event.register(DECONTAMINATION);
         event.register(BLAST_FURNACE_FUELS);
         event.register(FLARE_FUELS);

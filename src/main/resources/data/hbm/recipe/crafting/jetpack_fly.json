@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "T": {
+      "item": "hbm:cap_aluminium"
+    },
+    "S": {
+      "item": "hbm:pipes_steel"
+    },
+    "L": {
+      "item": "hbm:jetpack_boost"
+    },
+    "W": {
+      "item": "hbm:thruster_small"
+    }
+  },
+  "pattern": [
+    "PTP",
+    "SLS",
+    "W W"
+  ],
+  "result": {
+    "id": "hbm:jetpack_fly",
+    "count": 1
+  }
+}

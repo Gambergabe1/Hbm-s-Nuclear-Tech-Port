@@ -1,5 +1,11 @@
 package com.hbm.registry;
 
+import com.hbm.item.JetpackItem;
+import com.hbm.item.JetpackTankItem;
+import com.hbm.item.LifeExtenderItem;
+import com.hbm.item.PoweredArmorItem;
+import com.hbm.item.SelfChargingBatteryItem;
+import com.hbm.item.WingsItem;
 import com.hbm.item.AnalyzerItem;
 import com.hbm.item.BalefireAndSteelItem;
 import com.hbm.item.BoltgunItem;
@@ -2967,6 +2973,98 @@ public final class HbmItems {
         }
     }
 
+    // --- Suits ---
+    private static final PoweredArmorItem.Power T45_POWER = new PoweredArmorItem.Power(1_000_000, 10_000, 1_000, 5);
+    public static final DeferredItem<Item> T45_HELMET = registerPoweredArmorItem("t45_helmet", HbmArmorMaterials.T45, ArmorItem.Type.HELMET, 0.2F, T45_POWER);
+    public static final DeferredItem<Item> T45_PLATE = registerPoweredArmorItem("t45_plate", HbmArmorMaterials.T45, ArmorItem.Type.CHESTPLATE, 0.4F, T45_POWER);
+    public static final DeferredItem<Item> T45_LEGS = registerPoweredArmorItem("t45_legs", HbmArmorMaterials.T45, ArmorItem.Type.LEGGINGS, 0.3F, T45_POWER);
+    public static final DeferredItem<Item> T45_BOOTS = registerPoweredArmorItem("t45_boots", HbmArmorMaterials.T45, ArmorItem.Type.BOOTS, 0.1F, T45_POWER);
+    private static final PoweredArmorItem.Power AJR_POWER = new PoweredArmorItem.Power(2_500_000, 10_000, 2_000, 25);
+    public static final DeferredItem<Item> AJR_HELMET = registerPoweredArmorItem("ajr_helmet", HbmArmorMaterials.AJR, ArmorItem.Type.HELMET, 0.26F, AJR_POWER);
+    public static final DeferredItem<Item> AJR_PLATE = registerPoweredArmorItem("ajr_plate", HbmArmorMaterials.AJR, ArmorItem.Type.CHESTPLATE, 0.52F, AJR_POWER);
+    public static final DeferredItem<Item> AJR_LEGS = registerPoweredArmorItem("ajr_legs", HbmArmorMaterials.AJR, ArmorItem.Type.LEGGINGS, 0.39F, AJR_POWER);
+    public static final DeferredItem<Item> AJR_BOOTS = registerPoweredArmorItem("ajr_boots", HbmArmorMaterials.AJR, ArmorItem.Type.BOOTS, 0.13F, AJR_POWER);
+    private static final PoweredArmorItem.Power AJRO_POWER = new PoweredArmorItem.Power(2_500_000, 10_000, 2_000, 25);
+    public static final DeferredItem<Item> AJRO_HELMET = registerPoweredArmorItem("ajro_helmet", HbmArmorMaterials.AJRO, ArmorItem.Type.HELMET, 0.26F, AJRO_POWER);
+    public static final DeferredItem<Item> AJRO_PLATE = registerPoweredArmorItem("ajro_plate", HbmArmorMaterials.AJRO, ArmorItem.Type.CHESTPLATE, 0.52F, AJRO_POWER);
+    public static final DeferredItem<Item> AJRO_LEGS = registerPoweredArmorItem("ajro_legs", HbmArmorMaterials.AJRO, ArmorItem.Type.LEGGINGS, 0.39F, AJRO_POWER);
+    public static final DeferredItem<Item> AJRO_BOOTS = registerPoweredArmorItem("ajro_boots", HbmArmorMaterials.AJRO, ArmorItem.Type.BOOTS, 0.13F, AJRO_POWER);
+    private static final PoweredArmorItem.Power HEV_POWER = new PoweredArmorItem.Power(5_000_000, 10_000, 2_500, 100);
+    public static final DeferredItem<Item> HEV_HELMET = registerPoweredArmorItem("hev_helmet", HbmArmorMaterials.HEV, ArmorItem.Type.HELMET, 0.32F, HEV_POWER);
+    public static final DeferredItem<Item> HEV_PLATE = registerPoweredArmorItem("hev_plate", HbmArmorMaterials.HEV, ArmorItem.Type.CHESTPLATE, 0.64F, HEV_POWER);
+    public static final DeferredItem<Item> HEV_LEGS = registerPoweredArmorItem("hev_legs", HbmArmorMaterials.HEV, ArmorItem.Type.LEGGINGS, 0.48F, HEV_POWER);
+    public static final DeferredItem<Item> HEV_BOOTS = registerPoweredArmorItem("hev_boots", HbmArmorMaterials.HEV, ArmorItem.Type.BOOTS, 0.16F, HEV_POWER);
+    private static final PoweredArmorItem.Power BJ_POWER = new PoweredArmorItem.Power(10_000_000, 10_000, 1_000, 100);
+    public static final DeferredItem<Item> BJ_HELMET = registerPoweredArmorItem("bj_helmet", HbmArmorMaterials.BJ, ArmorItem.Type.HELMET, 0.2F, BJ_POWER);
+    public static final DeferredItem<Item> BJ_PLATE = registerPoweredArmorItem("bj_plate", HbmArmorMaterials.BJ, ArmorItem.Type.CHESTPLATE, 0.4F, BJ_POWER);
+    public static final DeferredItem<Item> BJ_PLATE_JETPACK = registerPoweredArmorItem("bj_plate_jetpack", HbmArmorMaterials.BJ, ArmorItem.Type.CHESTPLATE, 0.4F, BJ_POWER);
+    public static final DeferredItem<Item> BJ_LEGS = registerPoweredArmorItem("bj_legs", HbmArmorMaterials.BJ, ArmorItem.Type.LEGGINGS, 0.3F, BJ_POWER);
+    public static final DeferredItem<Item> BJ_BOOTS = registerPoweredArmorItem("bj_boots", HbmArmorMaterials.BJ, ArmorItem.Type.BOOTS, 0.1F, BJ_POWER);
+    private static final PoweredArmorItem.Power RPA_POWER = new PoweredArmorItem.Power(50_000_000, 100_000, 20_000, 500);
+    public static final DeferredItem<Item> RPA_HELMET = registerPoweredArmorItem("rpa_helmet", HbmArmorMaterials.RPA, ArmorItem.Type.HELMET, 0.4F, RPA_POWER);
+    public static final DeferredItem<Item> RPA_PLATE = registerPoweredArmorItem("rpa_plate", HbmArmorMaterials.RPA, ArmorItem.Type.CHESTPLATE, 0.8F, RPA_POWER);
+    public static final DeferredItem<Item> RPA_LEGS = registerPoweredArmorItem("rpa_legs", HbmArmorMaterials.RPA, ArmorItem.Type.LEGGINGS, 0.6F, RPA_POWER);
+    public static final DeferredItem<Item> RPA_BOOTS = registerPoweredArmorItem("rpa_boots", HbmArmorMaterials.RPA, ArmorItem.Type.BOOTS, 0.2F, RPA_POWER);
+    private static final PoweredArmorItem.Power FAU_POWER = new PoweredArmorItem.Power(100_000_000, 100_000, 25_000, 1_000);
+    public static final DeferredItem<Item> FAU_HELMET = registerPoweredArmorItem("fau_helmet", HbmArmorMaterials.FAU, ArmorItem.Type.HELMET, 0.8F, FAU_POWER);
+    public static final DeferredItem<Item> FAU_PLATE = registerPoweredArmorItem("fau_plate", HbmArmorMaterials.FAU, ArmorItem.Type.CHESTPLATE, 1.6F, FAU_POWER);
+    public static final DeferredItem<Item> FAU_LEGS = registerPoweredArmorItem("fau_legs", HbmArmorMaterials.FAU, ArmorItem.Type.LEGGINGS, 1.2F, FAU_POWER);
+    public static final DeferredItem<Item> FAU_BOOTS = registerPoweredArmorItem("fau_boots", HbmArmorMaterials.FAU, ArmorItem.Type.BOOTS, 0.4F, FAU_POWER);
+    private static final PoweredArmorItem.Power DNS_POWER = new PoweredArmorItem.Power(1_000_000_000, 1_000_000, 100_000, 10_000);
+    public static final DeferredItem<Item> DNS_HELMET = registerPoweredArmorItem("dns_helmet", HbmArmorMaterials.DNS, ArmorItem.Type.HELMET, 1.2F, DNS_POWER);
+    public static final DeferredItem<Item> DNS_PLATE = registerPoweredArmorItem("dns_plate", HbmArmorMaterials.DNS, ArmorItem.Type.CHESTPLATE, 2.4F, DNS_POWER);
+    public static final DeferredItem<Item> DNS_LEGS = registerPoweredArmorItem("dns_legs", HbmArmorMaterials.DNS, ArmorItem.Type.LEGGINGS, 1.8F, DNS_POWER);
+    public static final DeferredItem<Item> DNS_BOOTS = registerPoweredArmorItem("dns_boots", HbmArmorMaterials.DNS, ArmorItem.Type.BOOTS, 0.6F, DNS_POWER);
+    public static final DeferredItem<Item> LIQUIDATOR_HELMET = registerConsumable("liquidator_helmet", properties -> new GasMaskArmorItem(HbmArmorMaterials.LIQUIDATOR, ArmorItem.Type.HELMET, liquidatorProperties(ArmorItem.Type.HELMET),
+        armorTexture("liquidator_helmet.png"), armorTexture("liquidator_helmet.png"), miscTexture("overlay_dark.png"), 0.48F, List.of()));
+    public static final DeferredItem<Item> LIQUIDATOR_PLATE = registerConsumable("liquidator_plate", properties -> new ModularArmorItem(HbmArmorMaterials.LIQUIDATOR, ArmorItem.Type.CHESTPLATE, liquidatorProperties(ArmorItem.Type.CHESTPLATE),
+        armorTexture("liquidator_1.png"), armorTexture("liquidator_1.png"), null, 0.96F));
+    public static final DeferredItem<Item> LIQUIDATOR_LEGS = registerConsumable("liquidator_legs", properties -> new ModularArmorItem(HbmArmorMaterials.LIQUIDATOR, ArmorItem.Type.LEGGINGS, liquidatorProperties(ArmorItem.Type.LEGGINGS),
+        armorTexture("liquidator_2.png"), armorTexture("liquidator_2.png"), null, 0.72F));
+    public static final DeferredItem<Item> LIQUIDATOR_BOOTS = registerConsumable("liquidator_boots", properties -> new ModularArmorItem(HbmArmorMaterials.LIQUIDATOR, ArmorItem.Type.BOOTS, liquidatorProperties(ArmorItem.Type.BOOTS),
+        armorTexture("liquidator_1.png"), armorTexture("liquidator_1.png"), null, 0.24F));
+    public static final DeferredItem<Item> EUPHEMIUM_HELMET = registerConsumable("euphemium_helmet", properties -> new ModularArmorItem(HbmArmorMaterials.EUPHEMIUM, ArmorItem.Type.HELMET, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC),
+        armorTexture("euphemium_1.png"), armorTexture("euphemium_1.png"), null, 2.0F));
+    public static final DeferredItem<Item> EUPHEMIUM_PLATE = registerConsumable("euphemium_plate", properties -> new ModularArmorItem(HbmArmorMaterials.EUPHEMIUM, ArmorItem.Type.CHESTPLATE, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC),
+        armorTexture("euphemium_1.png"), armorTexture("euphemium_1.png"), null, 4.0F));
+    public static final DeferredItem<Item> EUPHEMIUM_LEGS = registerConsumable("euphemium_legs", properties -> new ModularArmorItem(HbmArmorMaterials.EUPHEMIUM, ArmorItem.Type.LEGGINGS, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC),
+        armorTexture("euphemium_2.png"), armorTexture("euphemium_2.png"), null, 3.0F));
+    public static final DeferredItem<Item> EUPHEMIUM_BOOTS = registerConsumable("euphemium_boots", properties -> new ModularArmorItem(HbmArmorMaterials.EUPHEMIUM, ArmorItem.Type.BOOTS, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC),
+        armorTexture("euphemium_1.png"), armorTexture("euphemium_1.png"), null, 1.0F));
+
+    // --- Masks, capes and jackets ---
+    public static final DeferredItem<Item> GOGGLES = registerMask("goggles", "goggles.png", "overlay_goggles_0.png");
+    public static final DeferredItem<Item> ASHGLASSES = registerMask("ashglasses", "goggles.png", "overlay_goggles_0.png");
+    public static final DeferredItem<Item> MASK_DAMP = registerMask("mask_damp", "rag_damp.png", null);
+    public static final DeferredItem<Item> MASK_PISS = registerMask("mask_piss", "rag_piss.png", null);
+    public static final DeferredItem<Item> MASK_RAG = registerConsumable("mask_rag", properties -> new RagItem(new Item.Properties().stacksTo(1), MASK_DAMP, MASK_PISS));
+    public static final DeferredItem<Item> MASK_OF_INFAMY = registerMask("mask_of_infamy", "maskofinfamy.png", null);
+    /** Too fabulous to lie around. */
+    public static final DeferredItem<Item> NOSSY_HAT = registerConsumable("nossy_hat", properties -> new ModularArmorItem(ArmorMaterials.IRON, ArmorItem.Type.HELMET, HbmArmorMaterials.properties(ArmorMaterials.IRON, ArmorItem.Type.HELMET),
+        armorTexture("hat.png"), armorTexture("hat.png"), null, 0.0F) {
+        @Override
+        public boolean onEntityItemUpdate(ItemStack stack, net.minecraft.world.entity.item.ItemEntity entity) {
+            entity.discard();
+            return true;
+        }
+    });
+    public static final DeferredItem<Item> CAPE_RADIATION = registerArmorItem("cape_radiation", ArmorMaterials.CHAIN, ArmorItem.Type.CHESTPLATE, armorTexture("jackt.png"), armorTexture("jackt.png"), 0.0F);
+    public static final DeferredItem<Item> CAPE_GASMASK = registerArmorItem("cape_gasmask", ArmorMaterials.CHAIN, ArmorItem.Type.CHESTPLATE, armorTexture("jackt.png"), armorTexture("jackt.png"), 0.0F);
+    public static final DeferredItem<Item> CAPE_SCHRABIDIUM = registerArmorItem("cape_schrabidium", HbmArmorMaterials.SCHRABIDIUM, ArmorItem.Type.CHESTPLATE, armorTexture("jackt.png"), armorTexture("jackt.png"), 0.0F);
+    public static final DeferredItem<Item> JACKT = registerArmorItem("jackt", HbmArmorMaterials.ARMOR_STEEL, ArmorItem.Type.CHESTPLATE, armorTexture("jackt.png"), armorTexture("jackt.png"), 0.1F);
+    public static final DeferredItem<Item> JACKT2 = registerArmorItem("jackt2", HbmArmorMaterials.ARMOR_STEEL, ArmorItem.Type.CHESTPLATE, armorTexture("jackt2.png"), armorTexture("jackt2.png"), 0.1F);
+    public static final DeferredItem<Item> AUSTRALIUM_III = registerConsumable("australium_iii", properties -> new LifeExtenderItem(HbmArmorMaterials.AUSTRALIUM, HbmArmorMaterials.properties(HbmArmorMaterials.AUSTRALIUM, ArmorItem.Type.CHESTPLATE), armorTexture("australium_iii.png")));
+
+    // --- Flight ---
+    public static final DeferredItem<Item> JETPACK_FLY = registerConsumable("jetpack_fly", properties -> new JetpackItem(new Item.Properties().stacksTo(1), JetpackItem.Kind.FLY));
+    public static final DeferredItem<Item> JETPACK_BREAK = registerConsumable("jetpack_break", properties -> new JetpackItem(new Item.Properties().stacksTo(1), JetpackItem.Kind.BREAK));
+    public static final DeferredItem<Item> JETPACK_VECTOR = registerConsumable("jetpack_vector", properties -> new JetpackItem(new Item.Properties().stacksTo(1), JetpackItem.Kind.VECTOR));
+    public static final DeferredItem<Item> JETPACK_BOOST = registerConsumable("jetpack_boost", properties -> new JetpackItem(new Item.Properties().stacksTo(1), JetpackItem.Kind.BOOST));
+    public static final DeferredItem<Item> JETPACK_GLIDER = registerConsumable("jetpack_glider", properties -> new JetpackItem(new Item.Properties().stacksTo(1), JetpackItem.Kind.GLIDER));
+    public static final DeferredItem<Item> JETPACK_TANK = registerConsumable("jetpack_tank", properties -> new JetpackTankItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> WINGS_LIMP = registerConsumable("wings_limp", properties -> new WingsItem(HbmArmorMaterials.COBALT, HbmArmorMaterials.properties(HbmArmorMaterials.COBALT, ArmorItem.Type.CHESTPLATE), armorTexture("wings_murk.png"), false));
+    public static final DeferredItem<Item> WINGS_MURK = registerConsumable("wings_murk", properties -> new WingsItem(HbmArmorMaterials.COBALT, HbmArmorMaterials.properties(HbmArmorMaterials.COBALT, ArmorItem.Type.CHESTPLATE), armorTexture("wings_murk.png"), true));
+
     // --- Power fist: every function is an item, only the first is in the creative menu ---
     public static final DeferredItem<Item> MULTITOOL_DIG = registerPowerFist("multitool_dig", PowerFistItem.Mode.DIG);
     public static final DeferredItem<Item> MULTITOOL_SILK = registerPowerFist("multitool_silk", PowerFistItem.Mode.SILK);
@@ -3465,18 +3563,18 @@ public final class HbmItems {
     public static final DeferredItem<Item> SAT_MINER = registerSimpleControlItem("sat_miner");
     public static final DeferredItem<Item> SAT_GERALD = registerSimpleControlItem("sat_gerald");
     public static final DeferredItem<Item> SAT_CHIP = registerSimpleControlItem("sat_chip");
-    public static final DeferredItem<Item> BATTERY_SC_URANIUM = registerSimpleControlItem("battery_sc_uranium");
-    public static final DeferredItem<Item> BATTERY_SC_TECHNETIUM = registerSimpleControlItem("battery_sc_technetium");
-    public static final DeferredItem<Item> BATTERY_SC_PLUTONIUM = registerSimpleControlItem("battery_sc_plutonium");
-    public static final DeferredItem<Item> BATTERY_SC_POLONIUM = registerSimpleControlItem("battery_sc_polonium");
-    public static final DeferredItem<Item> BATTERY_SC_GOLD = registerSimpleControlItem("battery_sc_gold");
-    public static final DeferredItem<Item> BATTERY_SC_LEAD = registerSimpleControlItem("battery_sc_lead");
-    public static final DeferredItem<Item> BATTERY_SC_AMERICIUM = registerSimpleControlItem("battery_sc_americium");
-    public static final DeferredItem<Item> BATTERY_SC_BALEFIRE = registerSimpleControlItem("battery_sc_balefire");
-    public static final DeferredItem<Item> BATTERY_SC_SCHRABIDIUM = registerSimpleControlItem("battery_sc_schrabidium");
-    public static final DeferredItem<Item> BATTERY_SC_YHARONITE = registerSimpleControlItem("battery_sc_yharonite");
-    public static final DeferredItem<Item> BATTERY_SC_ELECTRONIUM = registerSimpleControlItem("battery_sc_electronium");
-    public static final DeferredItem<Item> BATTERY_CREATIVE = registerSimpleControlItem("battery_creative");
+    public static final DeferredItem<Item> BATTERY_SC_URANIUM = registerControlItem("battery_sc_uranium", properties -> new SelfChargingBatteryItem(properties, 5), properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> BATTERY_SC_TECHNETIUM = registerControlItem("battery_sc_technetium", properties -> new SelfChargingBatteryItem(properties, 25), properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> BATTERY_SC_PLUTONIUM = registerControlItem("battery_sc_plutonium", properties -> new SelfChargingBatteryItem(properties, 100), properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> BATTERY_SC_POLONIUM = registerControlItem("battery_sc_polonium", properties -> new SelfChargingBatteryItem(properties, 500), properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> BATTERY_SC_GOLD = registerControlItem("battery_sc_gold", properties -> new SelfChargingBatteryItem(properties, 2500), properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> BATTERY_SC_LEAD = registerControlItem("battery_sc_lead", properties -> new SelfChargingBatteryItem(properties, 5000), properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> BATTERY_SC_AMERICIUM = registerControlItem("battery_sc_americium", properties -> new SelfChargingBatteryItem(properties, 10000), properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> BATTERY_SC_BALEFIRE = registerControlItem("battery_sc_balefire", properties -> new SelfChargingBatteryItem(properties, 25000), properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> BATTERY_SC_SCHRABIDIUM = registerControlItem("battery_sc_schrabidium", properties -> new SelfChargingBatteryItem(properties, 50000), properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> BATTERY_SC_YHARONITE = registerControlItem("battery_sc_yharonite", properties -> new SelfChargingBatteryItem(properties, 500000), properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> BATTERY_SC_ELECTRONIUM = registerControlItem("battery_sc_electronium", properties -> new SelfChargingBatteryItem(properties, Integer.MAX_VALUE), properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> BATTERY_CREATIVE = registerControlItem("battery_creative", properties -> new SelfChargingBatteryItem(properties, Integer.MAX_VALUE), properties -> properties.stacksTo(1));
 
     // --- Bulk-ported shields (ModShield) using HbmToolTiers durability values ---
     public static final DeferredItem<Item> TITANIUM_SHIELD = registerShieldItem("titanium_shield", HbmToolTiers.TITANIUM.getUses());
@@ -4848,10 +4946,32 @@ public final class HbmItems {
     ) {
         DeferredItem<Item> item = ITEMS.register(
             name,
-            () -> new ModularArmorItem(material, type, new Item.Properties().stacksTo(1), outerTexture, innerTexture, null, radiationResistance)
+            () -> new ModularArmorItem(material, type, HbmArmorMaterials.properties(material, type), outerTexture, innerTexture, null, radiationResistance)
         );
         CONSUMABLE_TAB_DYNAMIC_ITEMS.add(item);
         return item;
+    }
+
+    private static DeferredItem<Item> registerPoweredArmorItem(String name, Holder<net.minecraft.world.item.ArmorMaterial> material, ArmorItem.Type type, float radiationResistance, PoweredArmorItem.Power power) {
+        return registerConsumable(name, properties -> new PoweredArmorItem(material, type, new Item.Properties(), armorTexture("starmetal_1.png"), radiationResistance, power));
+    }
+
+    private static DeferredItem<Item> registerMask(String name, String texture, @org.jetbrains.annotations.Nullable String overlay) {
+        return registerConsumable(name, properties -> new ModularArmorItem(ArmorMaterials.IRON, ArmorItem.Type.HELMET, HbmArmorMaterials.properties(ArmorMaterials.IRON, ArmorItem.Type.HELMET),
+            armorTexture(texture), armorTexture(texture), overlay == null ? null : miscTexture(overlay), 0.0F));
+    }
+
+    /** So heavy that nothing moves it, the wearer included. */
+    private static Item.Properties liquidatorProperties(ArmorItem.Type type) {
+        net.minecraft.world.entity.EquipmentSlotGroup slot = net.minecraft.world.entity.EquipmentSlotGroup.bySlot(type.getSlot());
+        ResourceLocation id = ResourceLocation.withDefaultNamespace("armor." + type.getName());
+        net.minecraft.world.item.ArmorMaterial material = HbmArmorMaterials.LIQUIDATOR.get();
+        return HbmArmorMaterials.properties(HbmArmorMaterials.LIQUIDATOR, type).attributes(net.minecraft.world.item.component.ItemAttributeModifiers.builder()
+            .add(Attributes.ARMOR, new AttributeModifier(id, material.getDefense(type), AttributeModifier.Operation.ADD_VALUE), slot)
+            .add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(id, material.toughness(), AttributeModifier.Operation.ADD_VALUE), slot)
+            .add(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(id, material.knockbackResistance(), AttributeModifier.Operation.ADD_VALUE), slot)
+            .add(Attributes.MOVEMENT_SPEED, new AttributeModifier(id, -0.1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), slot)
+            .build());
     }
 
     private static DeferredItem<Item> registerGasMaskArmorItem(
@@ -4865,7 +4985,7 @@ public final class HbmItems {
     ) {
         DeferredItem<Item> item = ITEMS.register(
             name,
-            () -> new GasMaskArmorItem(material, ArmorItem.Type.HELMET, new Item.Properties().stacksTo(1), outerTexture, innerTexture, overlayTexture, radiationResistance, hazardBlacklist)
+            () -> new GasMaskArmorItem(material, ArmorItem.Type.HELMET, HbmArmorMaterials.properties(material, ArmorItem.Type.HELMET), outerTexture, innerTexture, overlayTexture, radiationResistance, hazardBlacklist)
         );
         CONSUMABLE_TAB_DYNAMIC_ITEMS.add(item);
         return item;

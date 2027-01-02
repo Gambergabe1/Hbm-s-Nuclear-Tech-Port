@@ -1,6 +1,7 @@
 package com.hbm.api.fluid;
 
 import com.hbm.item.FluidContainerItem;
+import com.hbm.item.JetpackItem;
 import com.hbm.registry.HbmFluidItems;
 import com.hbm.registry.HbmFluids;
 import com.hbm.registry.HbmItems;
@@ -37,6 +38,9 @@ public final class HbmFluidContainers {
         for (FluidContainerItem item : HbmItems.fluidContainers()) {
             event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> item.createFluidHandler(stack), item);
         }
+
+        HbmItems.ITEMS.getEntries().stream().map(holder -> (Item) holder.get()).filter(JetpackItem.class::isInstance).forEach(jetpack ->
+            event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> ((JetpackItem) jetpack).createFluidHandler(stack), jetpack));
 
         HbmItems.INFINITE_WATER_TANKS.forEach(tank ->
             event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> tank.get().createFluidHandler(stack), tank));

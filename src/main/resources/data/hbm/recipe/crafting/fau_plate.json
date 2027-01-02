@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "hbm:motor_desh"
+    },
+    "C": {
+      "item": "hbm:demon_core_closed"
+    },
+    "P": {
+      "item": "hbm:plate_armor_fau"
+    },
+    "B": {
+      "item": "hbm:schrabidium_plate"
+    },
+    "S": {
+      "item": "hbm:ancient_scrap"
+    }
+  },
+  "pattern": [
+    "MCM",
+    "PBP",
+    "PSP"
+  ],
+  "result": {
+    "id": "hbm:fau_plate",
+    "count": 1
+  }
+}

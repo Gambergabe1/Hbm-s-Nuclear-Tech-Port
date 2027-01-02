@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "hbm:ingots/any_rubber"
+    },
+    "C": {
+      "item": "hbm:cladding_lead"
+    },
+    "B": {
+      "item": "hbm:hazmat_legs_grey"
+    }
+  },
+  "pattern": [
+    "III",
+    "CBC",
+    "I I"
+  ],
+  "result": {
+    "id": "hbm:liquidator_legs",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "parts": [
+    {
+      "bone": "cape",
+      "model": "hbm:models/armor/cape.obj",
+      "part": "Cape",
+      "texture": "hbm:textures/models/capes/capegasmask.png"
+    }
+  ]
+}

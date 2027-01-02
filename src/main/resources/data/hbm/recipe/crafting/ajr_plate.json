@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "hbm:motor_desh"
+    },
+    "P": {
+      "item": "hbm:plate_armor_ajr"
+    },
+    "T": {
+      "type": "neoforge:components",
+      "items": "hbm:gas_empty",
+      "components": {},
+      "strict": true
+    },
+    "B": {
+      "item": "hbm:alloy_plate"
+    }
+  },
+  "pattern": [
+    "MPM",
+    "TBT",
+    "PPP"
+  ],
+  "result": {
+    "id": "hbm:ajr_plate",
+    "count": 1
+  }
+}

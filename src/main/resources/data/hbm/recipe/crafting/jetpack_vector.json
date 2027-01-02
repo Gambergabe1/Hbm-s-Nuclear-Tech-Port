@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/titanium"
+    },
+    "T": {
+      "item": "hbm:circuit_advanced"
+    },
+    "S": {
+      "item": "hbm:motor"
+    },
+    "L": {
+      "item": "hbm:jetpack_fly"
+    },
+    "W": {
+      "item": "hbm:thruster_small"
+    }
+  },
+  "pattern": [
+    "PTP",
+    "SLS",
+    "W W"
+  ],
+  "result": {
+    "id": "hbm:jetpack_vector",
+    "count": 1
+  }
+}

@@ -1,5 +1,7 @@
 package com.hbm.client;
 
+import com.hbm.client.armor.ArmorMeshLayer;
+import com.hbm.client.armor.ArmorModels;
 import com.hbm.client.particle.CollisionParticle;
 import com.hbm.client.renderer.blockentity.DarkFusionComponentRenderer;
 import com.hbm.client.renderer.blockentity.DarkFusionCoreRenderer;
@@ -144,6 +146,8 @@ import com.hbm.registry.HbmRBMKBlocks;
 import com.hbm.registry.HbmRBMKItems;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
@@ -277,6 +281,18 @@ public final class HbmClientEvents {
         event.registerSpriteSet(HbmParticleTypes.COKER_SMOKE.get(), CoolingTowerParticle::smokeProvider);
     }
 
+    public static void addArmorLayers(EntityRenderersEvent.AddLayers event) {
+        event.getSkins().forEach(skin -> addArmorLayer(event.getSkin(skin)));
+        event.getEntityTypes().forEach(type -> addArmorLayer(event.getRenderer(type)));
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static void addArmorLayer(Object renderer) {
+        if (renderer instanceof LivingEntityRenderer living && living.getModel() instanceof HumanoidModel) {
+            living.addLayer(new ArmorMeshLayer(living));
+        }
+    }
+
     public static void registerKeyMappings(RegisterKeyMappingsEvent event) {
         HbmKeyMappings.register(event);
     }
@@ -361,6 +377,7 @@ public final class HbmClientEvents {
     public static void registerReloadListeners(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener((ResourceManagerReloadListener) ObjModel::onResourceReload);
         event.registerReloadListener(new GunRenderer.Loader());
+        event.registerReloadListener(new ArmorModels());
     }
 
     public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {

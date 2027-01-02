@@ -1,0 +1,16 @@
+{
+  "parts": [
+    {
+      "bone": "left_leg",
+      "model": "hbm:models/armor/ajr.obj",
+      "part": "LeftBoot",
+      "texture": "hbm:textures/armor/ajr_leg.png"
+    },
+    {
+      "bone": "right_leg",
+      "model": "hbm:models/armor/ajr.obj",
+      "part": "RightBoot",
+      "texture": "hbm:textures/armor/ajr_leg.png"
+    }
+  ]
+}

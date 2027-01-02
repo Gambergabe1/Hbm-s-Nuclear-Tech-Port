@@ -9,7 +9,8 @@ public enum HbmKey {
     CRANE_DOWN,
     CRANE_LEFT,
     CRANE_RIGHT,
-    CRANE_LOAD;
+    CRANE_LOAD,
+    TOGGLE_HOVER;
 
     private static final HbmKey[] VALUES = values();
 

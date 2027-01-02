@@ -1,0 +1,28 @@
+{
+  "values": [
+    "hbm:hazmat_boots",
+    "hbm:hazmat_boots_red",
+    "hbm:hazmat_boots_grey",
+    "hbm:hazmat_paa_boots",
+    "hbm:paa_boots",
+    "hbm:asbestos_boots",
+    "hbm:steel_boots",
+    "hbm:titanium_boots",
+    "hbm:alloy_boots",
+    "hbm:cobalt_boots",
+    "hbm:security_boots",
+    "hbm:starmetal_boots",
+    "hbm:cmb_boots",
+    "hbm:schrabidium_boots",
+    "hbm:t45_boots",
+    "hbm:ajr_boots",
+    "hbm:ajro_boots",
+    "hbm:hev_boots",
+    "hbm:bj_boots",
+    "hbm:rpa_boots",
+    "hbm:fau_boots",
+    "hbm:dns_boots",
+    "hbm:liquidator_boots",
+    "hbm:euphemium_boots"
+  ]
+}

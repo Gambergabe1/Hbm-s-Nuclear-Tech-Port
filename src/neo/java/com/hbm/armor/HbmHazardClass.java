@@ -1,6 +1,12 @@
 package com.hbm.armor;
 
-public enum HbmHazardClass {
+import com.mojang.serialization.Codec;
+
+import net.minecraft.util.StringRepresentable;
+
+import java.util.Locale;
+
+public enum HbmHazardClass implements StringRepresentable {
     PARTICLE_COARSE("hazard.particleCoarse"),
     PARTICLE_FINE("hazard.particleFine"),
     GAS_CHLORINE("hazard.gasChlorine"),
@@ -12,6 +18,7 @@ public enum HbmHazardClass {
     LIGHT("hazard.light"),
     SAND("hazard.sand");
 
+    public static final Codec<HbmHazardClass> CODEC = StringRepresentable.fromEnum(HbmHazardClass::values);
     private final String translationKey;
 
     HbmHazardClass(String translationKey) {
@@ -20,5 +27,10 @@ public enum HbmHazardClass {
 
     public String translationKey() {
         return translationKey;
+    }
+
+    @Override
+    public String getSerializedName() {
+        return name().toLowerCase(Locale.ROOT);
     }
 }

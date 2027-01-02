@@ -1,0 +1,16 @@
+{
+  "parts": [
+    {
+      "bone": "left_leg",
+      "model": "hbm:models/armor/hev.obj",
+      "part": "LeftFoot",
+      "texture": "hbm:textures/armor/hev_leg.png"
+    },
+    {
+      "bone": "right_leg",
+      "model": "hbm:models/armor/hev.obj",
+      "part": "RightFoot",
+      "texture": "hbm:textures/armor/hev_leg.png"
+    }
+  ]
+}

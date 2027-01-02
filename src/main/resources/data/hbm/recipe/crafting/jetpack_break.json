@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "T": {
+      "item": "hbm:cap_aluminium"
+    },
+    "S": {
+      "item": "hbm:coil_tungsten"
+    },
+    "L": {
+      "item": "hbm:jetpack_boost"
+    }
+  },
+  "pattern": [
+    "PTP",
+    "SLS",
+    "P P"
+  ],
+  "result": {
+    "id": "hbm:jetpack_break",
+    "count": 1
+  }
+}

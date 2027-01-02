@@ -50,6 +50,8 @@ public record KeybindStatePayload(HbmKey key, boolean pressed) implements Custom
                 GunHandler.onReload(player);
             } else if (payload.key() == HbmKey.TOGGLE_JETPACK) {
                 HbmNetwork.sendHudNotification(player, playerData.isBackpackEnabled() ? "Jetpack ON" : "Jetpack OFF");
+            } else if (payload.key() == HbmKey.TOGGLE_HOVER) {
+                HbmNetwork.sendHudNotification(player, playerData.isHovering() ? "Hover Mode ON" : "Hover Mode OFF");
             } else if (payload.key() == HbmKey.TOGGLE_HEAD) {
                 HbmNetwork.sendHudNotification(player, playerData.isHudEnabled() ? "HUD ON" : "HUD OFF");
             }

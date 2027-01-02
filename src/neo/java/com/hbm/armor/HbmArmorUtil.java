@@ -20,6 +20,7 @@ import com.hbm.util.HbmItemComponentUtil;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -28,10 +29,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.fluids.SimpleFluidContent;
 
 public final class HbmArmorUtil {
     public static final String MOD_SLOT_KEY = "mod_slot_";
     public static final String FILTER_KEY = "hfrFilter";
+    private static final String FLUID_KEY = "fluid";
 
     private HbmArmorUtil() {
     }
@@ -457,6 +460,9 @@ public final class HbmArmorUtil {
             HbmItemComponentUtil.putDamage(tag, stack.getDamageValue());
         }
 
+        if (stack.has(HbmDataComponents.FLUID)) {
+            SimpleFluidContent.CODEC.encodeStart(NbtOps.INSTANCE, stack.get(HbmDataComponents.FLUID)).result().ifPresent(fluid -> tag.put(FLUID_KEY, fluid));
+        }
         if (stack.getItem() instanceof FilteredMaskItem) {
             ItemStack filter = getGasMaskFilter(stack);
             if (!filter.isEmpty()) {
@@ -477,6 +483,9 @@ public final class HbmArmorUtil {
             gasMaskFilterItem.setFilterDamage(stack, HbmItemComponentUtil.getDamage(tag));
         } else if (HbmItemComponentUtil.hasDamage(tag)) {
             stack.setDamageValue(HbmItemComponentUtil.getDamage(tag));
+        }
+        if (tag.contains(FLUID_KEY)) {
+            SimpleFluidContent.CODEC.parse(NbtOps.INSTANCE, tag.get(FLUID_KEY)).result().ifPresent(fluid -> stack.set(HbmDataComponents.FLUID, fluid));
         }
         if (stack.getItem() instanceof FilteredMaskItem && tag.contains(FILTER_KEY, Tag.TAG_COMPOUND)) {
             setEncodedFilter(stack, tag.getCompound(FILTER_KEY));

@@ -38,6 +38,17 @@ public final class EffectRenderTypes extends RenderStateShard {
             .setWriteMaskState(COLOR_WRITE)
             .createCompositeState(false));
 
+    /** Lines that nothing is in front of. */
+    public static final RenderType OUTLINES = RenderType.create("hbm_outlines", DefaultVertexFormat.POSITION_COLOR_NORMAL, VertexFormat.Mode.LINES, 1536, false, false,
+        RenderType.CompositeState.builder()
+            .setShaderState(RENDERTYPE_LINES_SHADER)
+            .setLineState(new LineStateShard(java.util.OptionalDouble.of(2.0)))
+            .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+            .setDepthTestState(NO_DEPTH_TEST)
+            .setCullState(NO_CULL)
+            .setWriteMaskState(COLOR_WRITE)
+            .createCompositeState(false));
+
     private EffectRenderTypes() {
         super("", () -> {
         }, () -> {

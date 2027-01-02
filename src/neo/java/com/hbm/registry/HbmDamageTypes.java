@@ -33,6 +33,8 @@ public final class HbmDamageTypes {
     public static final ResourceKey<DamageType> SINGULARITY = key("singularity");
 
     /** Driven in with a bolt gun. */
+    public static final ResourceKey<DamageType> ELECTRICITY = key("electricity");
+    public static final ResourceKey<DamageType> LUNAR = key("lunar");
     public static final ResourceKey<DamageType> BOLT = key("bolt");
     public static final ResourceKey<DamageType> MKU = key("mku");
     public static final ResourceKey<DamageType> DIGAMMA = key("digamma");

@@ -1,0 +1,161 @@
+{
+  "values": {
+    "hbm:gas_mask": [
+      "light",
+      "sand"
+    ],
+    "hbm:gas_mask_m65": [
+      "sand"
+    ],
+    "hbm:mask_damp": [
+      "particle_coarse"
+    ],
+    "hbm:mask_piss": [
+      "particle_coarse",
+      "gas_chlorine"
+    ],
+    "hbm:goggles": [
+      "light",
+      "sand"
+    ],
+    "hbm:ashglasses": [
+      "light",
+      "sand"
+    ],
+    "hbm:attachment_mask": [
+      "sand"
+    ],
+    "hbm:spider_milk": [
+      "light"
+    ],
+    "hbm:asbestos_helmet": [
+      "light",
+      "sand"
+    ],
+    "hbm:hazmat_helmet": [
+      "sand"
+    ],
+    "hbm:hazmat_helmet_red": [
+      "light",
+      "sand"
+    ],
+    "hbm:hazmat_helmet_grey": [
+      "light",
+      "sand"
+    ],
+    "hbm:liquidator_helmet": [
+      "light",
+      "sand"
+    ],
+    "hbm:hazmat_paa_helmet": [
+      "particle_coarse",
+      "particle_fine",
+      "light",
+      "sand"
+    ],
+    "hbm:paa_helmet": [
+      "particle_coarse",
+      "particle_fine",
+      "gas_chlorine",
+      "bacteria",
+      "nerve_agent",
+      "gas_monoxide",
+      "light",
+      "sand"
+    ],
+    "hbm:t45_helmet": [
+      "particle_coarse",
+      "particle_fine",
+      "gas_chlorine",
+      "bacteria",
+      "nerve_agent",
+      "gas_monoxide",
+      "light",
+      "sand"
+    ],
+    "hbm:ajr_helmet": [
+      "particle_coarse",
+      "particle_fine",
+      "gas_chlorine",
+      "bacteria",
+      "nerve_agent",
+      "gas_monoxide",
+      "light",
+      "sand"
+    ],
+    "hbm:ajro_helmet": [
+      "particle_coarse",
+      "particle_fine",
+      "gas_chlorine",
+      "bacteria",
+      "nerve_agent",
+      "gas_monoxide",
+      "light",
+      "sand"
+    ],
+    "hbm:rpa_helmet": [
+      "particle_coarse",
+      "particle_fine",
+      "gas_chlorine",
+      "bacteria",
+      "nerve_agent",
+      "gas_monoxide",
+      "light",
+      "sand"
+    ],
+    "hbm:hev_helmet": [
+      "particle_coarse",
+      "particle_fine",
+      "gas_chlorine",
+      "bacteria",
+      "nerve_agent",
+      "gas_monoxide",
+      "light",
+      "sand"
+    ],
+    "hbm:schrabidium_helmet": [
+      "particle_coarse",
+      "particle_fine",
+      "gas_chlorine",
+      "bacteria",
+      "nerve_agent",
+      "gas_monoxide",
+      "light",
+      "sand"
+    ],
+    "hbm:fau_helmet": [
+      "rad_gas",
+      "particle_coarse",
+      "particle_fine",
+      "gas_chlorine",
+      "bacteria",
+      "nerve_agent",
+      "gas_monoxide",
+      "light",
+      "sand"
+    ],
+    "hbm:dns_helmet": [
+      "rad_gas",
+      "particle_coarse",
+      "particle_fine",
+      "gas_chlorine",
+      "bacteria",
+      "nerve_agent",
+      "gas_monoxide",
+      "light",
+      "sand",
+      "gas_corrosive"
+    ],
+    "hbm:euphemium_helmet": [
+      "rad_gas",
+      "particle_coarse",
+      "particle_fine",
+      "gas_chlorine",
+      "bacteria",
+      "nerve_agent",
+      "gas_monoxide",
+      "light",
+      "sand"
+    ]
+  }
+}

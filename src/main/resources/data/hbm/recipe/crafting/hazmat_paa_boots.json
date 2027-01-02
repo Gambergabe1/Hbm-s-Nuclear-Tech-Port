@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "hbm:plate_paa"
+    },
+    "I": {
+      "item": "hbm:liquidator_boots"
+    }
+  },
+  "pattern": [
+    "E E",
+    "EIE"
+  ],
+  "result": {
+    "id": "hbm:hazmat_paa_boots",
+    "count": 1
+  }
+}

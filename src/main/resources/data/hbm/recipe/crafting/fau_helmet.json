@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "hbm:plate_armor_fau"
+    },
+    "W": {
+      "item": "minecraft:red_wool"
+    },
+    "B": {
+      "item": "hbm:schrabidium_helmet"
+    },
+    "F": {
+      "item": "hbm:gas_mask_filter"
+    },
+    "S": {
+      "item": "hbm:pipes_steel"
+    }
+  },
+  "pattern": [
+    "PWP",
+    "PBP",
+    "FSF"
+  ],
+  "result": {
+    "id": "hbm:fau_helmet",
+    "count": 1
+  }
+}

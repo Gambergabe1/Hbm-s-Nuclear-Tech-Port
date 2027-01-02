@@ -1,0 +1,11 @@
+{
+  "parts": [
+    {
+      "bone": "head",
+      "model": "hbm:models/armor/bj.obj",
+      "part": "Head",
+      "texture": "hbm:textures/armor/bj_eyepatch.png",
+      "scale": 1.001
+    }
+  ]
+}

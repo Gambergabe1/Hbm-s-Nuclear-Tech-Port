@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "bone": "left_leg",
+      "model": "hbm:models/armor/rpa.obj",
+      "part": "LeftLeg",
+      "texture": "hbm:textures/armor/rpa_leg.png",
+      "scale": 1.05
+    },
+    {
+      "bone": "right_leg",
+      "model": "hbm:models/armor/rpa.obj",
+      "part": "RightLeg",
+      "texture": "hbm:textures/armor/rpa_leg.png",
+      "scale": 1.05
+    }
+  ]
+}

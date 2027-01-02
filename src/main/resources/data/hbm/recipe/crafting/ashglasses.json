@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "hbm:plate_polymer"
+    },
+    "G": {
+      "item": "hbm:glass_ash"
+    },
+    "P": {
+      "tag": "hbm:ingots/any_plastic"
+    }
+  },
+  "pattern": [
+    "I I",
+    "GPG"
+  ],
+  "result": {
+    "id": "hbm:ashglasses",
+    "count": 1
+  }
+}

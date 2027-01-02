@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "hbm:plate_armor_ajr"
+    },
+    "C": {
+      "item": "hbm:circuit_advanced"
+    },
+    "I": {
+      "tag": "hbm:ingots/any_plastic"
+    },
+    "X": {
+      "item": "hbm:gas_mask_m65"
+    },
+    "B": {
+      "item": "hbm:alloy_helmet"
+    }
+  },
+  "pattern": [
+    "PPC",
+    "PBP",
+    "IXI"
+  ],
+  "result": {
+    "id": "hbm:ajr_helmet",
+    "count": 1
+  }
+}

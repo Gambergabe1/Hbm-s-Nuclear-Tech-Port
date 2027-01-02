@@ -1,0 +1,43 @@
+{
+  "parts": [
+    {
+      "bone": "body",
+      "model": "hbm:models/armor/dnt.obj",
+      "part": "Body",
+      "texture": "hbm:textures/armor/dnt_chest.png"
+    },
+    {
+      "bone": "body",
+      "model": "hbm:models/armor/dnt.obj",
+      "part": "Body",
+      "texture": "hbm:textures/armor/dnt_chest_e.png",
+      "glow": true
+    },
+    {
+      "bone": "left_arm",
+      "model": "hbm:models/armor/dnt.obj",
+      "part": "LeftArm",
+      "texture": "hbm:textures/armor/dnt_arm.png"
+    },
+    {
+      "bone": "left_arm",
+      "model": "hbm:models/armor/dnt.obj",
+      "part": "LeftArm",
+      "texture": "hbm:textures/armor/dnt_arm_e.png",
+      "glow": true
+    },
+    {
+      "bone": "right_arm",
+      "model": "hbm:models/armor/dnt.obj",
+      "part": "RightArm",
+      "texture": "hbm:textures/armor/dnt_arm.png"
+    },
+    {
+      "bone": "right_arm",
+      "model": "hbm:models/armor/dnt.obj",
+      "part": "RightArm",
+      "texture": "hbm:textures/armor/dnt_arm_e.png",
+      "glow": true
+    }
+  ]
+}

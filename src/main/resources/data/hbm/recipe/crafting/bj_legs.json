@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "item": "hbm:plate_armor_lunar"
+    },
+    "M": {
+      "item": "hbm:motor_desh"
+    },
+    "S": {
+      "item": "hbm:starmetal_legs"
+    },
+    "B": {
+      "tag": "c:storage_blocks/starmetal"
+    }
+  },
+  "pattern": [
+    "NBN",
+    "MSM",
+    "N N"
+  ],
+  "result": {
+    "id": "hbm:bj_legs",
+    "count": 1
+  }
+}

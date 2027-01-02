@@ -1,0 +1,9 @@
+{
+  "parts": [
+    {
+      "bone": "body",
+      "model": "hbm:models/armor/mod_tesla.obj",
+      "texture": "hbm:textures/armor/mod_tesla.png"
+    }
+  ]
+}

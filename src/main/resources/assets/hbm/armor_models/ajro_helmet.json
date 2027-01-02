@@ -1,0 +1,19 @@
+{
+  "parts": [
+    {
+      "bone": "head",
+      "model": "hbm:models/armor/ajr.obj",
+      "part": "Head",
+      "texture": "hbm:textures/armor/ajro_helmet.png",
+      "scale": 1.001
+    },
+    {
+      "bone": "head",
+      "model": "hbm:models/armor/ajr.obj",
+      "part": "Head",
+      "texture": "hbm:textures/armor/ajro_helmet_e.png",
+      "scale": 1.001,
+      "glow": true
+    }
+  ]
+}

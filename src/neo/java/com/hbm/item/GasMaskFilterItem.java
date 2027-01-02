@@ -34,6 +34,10 @@ public class GasMaskFilterItem extends Item {
         this.protectedHazards = protectedHazards;
     }
 
+    public boolean protectsFrom(HbmHazardClass hazard) {
+        return protectedHazards.contains(hazard);
+    }
+
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
         super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);

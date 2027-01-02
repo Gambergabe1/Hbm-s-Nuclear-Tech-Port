@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "hbm:plate_paa"
+    },
+    "I": {
+      "item": "hbm:liquidator_legs"
+    }
+  },
+  "pattern": [
+    "EEE",
+    "EIE",
+    "E E"
+  ],
+  "result": {
+    "id": "hbm:hazmat_paa_legs",
+    "count": 1
+  }
+}

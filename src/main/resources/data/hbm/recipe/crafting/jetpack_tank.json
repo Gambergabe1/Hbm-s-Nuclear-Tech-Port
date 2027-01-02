@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "B": {
+      "item": "hbm:bolt_steel"
+    },
+    "K": {
+      "type": "neoforge:components",
+      "items": "hbm:canister_fuel",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:kerosene",
+          "amount": 1000
+        }
+      }
+    }
+  },
+  "pattern": [
+    " S ",
+    "BKB",
+    " S "
+  ],
+  "result": {
+    "id": "hbm:jetpack_tank",
+    "count": 1
+  }
+}

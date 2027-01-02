@@ -1,0 +1,22 @@
+{
+  "parts": [
+    {
+      "bone": "body",
+      "model": "hbm:models/armor/ajr.obj",
+      "part": "Body",
+      "texture": "hbm:textures/armor/ajro_chest.png"
+    },
+    {
+      "bone": "left_arm",
+      "model": "hbm:models/armor/ajr.obj",
+      "part": "LeftArm",
+      "texture": "hbm:textures/armor/ajro_arm.png"
+    },
+    {
+      "bone": "right_arm",
+      "model": "hbm:models/armor/ajr.obj",
+      "part": "RightArm",
+      "texture": "hbm:textures/armor/ajro_arm.png"
+    }
+  ]
+}

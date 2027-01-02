@@ -1,0 +1,11 @@
+{
+  "parts": [
+    {
+      "bone": "head",
+      "model": "hbm:models/armor/t45_helmet.obj",
+      "part": "Head",
+      "texture": "hbm:textures/armor/t45helmet.png",
+      "scale": 1.2
+    }
+  ]
+}

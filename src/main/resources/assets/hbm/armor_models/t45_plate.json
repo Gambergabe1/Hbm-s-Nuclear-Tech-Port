@@ -1,0 +1,25 @@
+{
+  "parts": [
+    {
+      "bone": "body",
+      "model": "hbm:models/armor/t45_chest.obj",
+      "part": "Body",
+      "texture": "hbm:textures/armor/t45chest.png",
+      "scale": 1.13
+    },
+    {
+      "bone": "left_arm",
+      "model": "hbm:models/armor/t45_chest.obj",
+      "part": "LeftArm",
+      "texture": "hbm:textures/armor/t45chest.png",
+      "scale": 1.13
+    },
+    {
+      "bone": "right_arm",
+      "model": "hbm:models/armor/t45_chest.obj",
+      "part": "RightArm",
+      "texture": "hbm:textures/armor/t45chest.png",
+      "scale": 1.13
+    }
+  ]
+}

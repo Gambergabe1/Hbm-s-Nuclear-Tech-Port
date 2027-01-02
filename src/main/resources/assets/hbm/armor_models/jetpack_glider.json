@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "bone": "body",
+      "model": "hbm:models/armor/glider.obj",
+      "part": "Folded",
+      "texture": "hbm:textures/armor/jetpack_anim.png",
+      "when": "grounded"
+    },
+    {
+      "bone": "body",
+      "model": "hbm:models/armor/glider.obj",
+      "part": "Unfolded",
+      "texture": "hbm:textures/armor/jetpack_anim.png",
+      "when": "flying"
+    }
+  ]
+}

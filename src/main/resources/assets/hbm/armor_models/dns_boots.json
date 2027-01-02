@@ -1,0 +1,30 @@
+{
+  "parts": [
+    {
+      "bone": "left_leg",
+      "model": "hbm:models/armor/dnt.obj",
+      "part": "LeftBoot",
+      "texture": "hbm:textures/armor/dnt_leg.png"
+    },
+    {
+      "bone": "left_leg",
+      "model": "hbm:models/armor/dnt.obj",
+      "part": "LeftBoot",
+      "texture": "hbm:textures/armor/dnt_leg_e.png",
+      "glow": true
+    },
+    {
+      "bone": "right_leg",
+      "model": "hbm:models/armor/dnt.obj",
+      "part": "RightBoot",
+      "texture": "hbm:textures/armor/dnt_leg.png"
+    },
+    {
+      "bone": "right_leg",
+      "model": "hbm:models/armor/dnt.obj",
+      "part": "RightBoot",
+      "texture": "hbm:textures/armor/dnt_leg_e.png",
+      "glow": true
+    }
+  ]
+}

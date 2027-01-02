@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "hbm:plate_armor_fau"
+    },
+    "D": {
+      "tag": "c:billets/polonium"
+    },
+    "B": {
+      "item": "hbm:schrabidium_boots"
+    }
+  },
+  "pattern": [
+    "PDP",
+    "PBP"
+  ],
+  "result": {
+    "id": "hbm:fau_boots",
+    "count": 1
+  }
+}

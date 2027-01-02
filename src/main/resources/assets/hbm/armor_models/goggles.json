@@ -1,0 +1,11 @@
+{
+  "parts": [
+    {
+      "bone": "head",
+      "model": "hbm:models/armor/goggles_box.obj",
+      "part": "Head",
+      "texture": "hbm:textures/armor/goggles.png",
+      "scale": 1.01
+    }
+  ]
+}

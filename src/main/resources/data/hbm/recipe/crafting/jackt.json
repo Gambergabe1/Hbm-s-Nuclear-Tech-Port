@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "I": {
+      "tag": "hbm:ingots/any_rubber"
+    }
+  },
+  "pattern": [
+    "S S",
+    "LIL",
+    "LIL"
+  ],
+  "result": {
+    "id": "hbm:jackt",
+    "count": 1
+  }
+}

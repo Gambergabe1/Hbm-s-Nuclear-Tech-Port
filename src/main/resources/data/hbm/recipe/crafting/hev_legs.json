@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "hbm:plate_armor_hev"
+    },
+    "B": {
+      "item": "hbm:cobalt_legs"
+    },
+    "I": {
+      "tag": "hbm:ingots/any_plastic"
+    },
+    "M": {
+      "item": "hbm:motor_desh"
+    }
+  },
+  "pattern": [
+    "MPM",
+    "IBI",
+    "P P"
+  ],
+  "result": {
+    "id": "hbm:hev_legs",
+    "count": 1
+  }
+}

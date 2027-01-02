@@ -1,6 +1,6 @@
 package com.hbm.util;
 
-import com.hbm.HbmNuclearTech;
+import com.hbm.armor.HbmHazardClass;
 import com.hbm.attachment.HbmAttachmentAccess;
 import com.hbm.attachment.HbmLivingData;
 import com.hbm.config.RadiationConfig;
@@ -16,20 +16,15 @@ import com.hbm.registry.HbmTags;
 import com.google.common.collect.Iterables;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.TagKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
@@ -44,8 +39,6 @@ public final class HazardHandler {
     /** Enough to notice, even if it does not hurt yet. */
     private static final float RADIATION_POISONING = 100.0F;
 
-    private static final TagKey<Item> SHIELDS_EYES =
-        TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "shields_eyes"));
     private static final float MIN_MUTATION_RADS = 100.0F;
 
     private HazardHandler() {
@@ -162,7 +155,7 @@ public final class HazardHandler {
         if (heat > 0.0F && !living.isInWaterRainOrBubble()) {
             living.igniteForSeconds(heat);
         }
-        if (blinding && !living.getItemBySlot(EquipmentSlot.HEAD).is(SHIELDS_EYES)) {
+        if (blinding && !HbmEffectUtil.isProtectedFrom(living, HbmHazardClass.LIGHT)) {
             living.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 50, 0));
         }
     }

@@ -16,6 +16,10 @@
     "hbm:schrabidium_helmet",
     "hbm:schrabidium_plate",
     "hbm:schrabidium_legs",
-    "hbm:schrabidium_boots"
+    "hbm:schrabidium_boots",
+    "hbm:t45_helmet",
+    "hbm:t45_plate",
+    "hbm:t45_legs",
+    "hbm:t45_boots"
   ]
 }

@@ -31,6 +31,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 
 public final class HbmGuiLayers {
     private static final ResourceLocation STATUS_LAYER = ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "status_hud");
+    private static final ResourceLocation SUIT_LAYER = ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "suit_hud");
     private static final ResourceLocation LOOK_LAYER = ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "look_overlay");
     private static final ResourceLocation NOTIFICATION_LAYER = ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "hud_notifications");
     private static final ResourceLocation AMMUNITION_LAYER = ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "ammunition");
@@ -46,6 +47,7 @@ public final class HbmGuiLayers {
     public static void register(RegisterGuiLayersEvent event) {
         event.registerAbove(VanillaGuiLayers.HOTBAR, STATUS_LAYER, HbmGuiLayers::renderStatusLayer);
         event.registerAbove(VanillaGuiLayers.HOTBAR, AMMUNITION_LAYER, GunClient::renderAmmunition);
+        event.registerAbove(VanillaGuiLayers.PLAYER_HEALTH, SUIT_LAYER, com.hbm.client.armor.ArmorVision::renderHud);
         event.registerAbove(VanillaGuiLayers.CROSSHAIR, LOOK_LAYER, HbmGuiLayers::renderLookOverlay);
         event.registerAbove(VanillaGuiLayers.OVERLAY_MESSAGE, NOTIFICATION_LAYER, HbmGuiLayers::renderNotificationLayer);
     }

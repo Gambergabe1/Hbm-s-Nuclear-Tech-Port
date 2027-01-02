@@ -1,0 +1,32 @@
+{
+  "parts": [
+    {
+      "bone": "body",
+      "model": "hbm:models/armor/fau.obj",
+      "part": "Body",
+      "texture": "hbm:textures/armor/fau_chest.png",
+      "scale": 1.1
+    },
+    {
+      "bone": "body",
+      "model": "hbm:models/armor/fau.obj",
+      "part": "Cassette",
+      "texture": "hbm:textures/armor/fau_cassette.png",
+      "scale": 1.1
+    },
+    {
+      "bone": "left_arm",
+      "model": "hbm:models/armor/fau.obj",
+      "part": "LeftArm",
+      "texture": "hbm:textures/armor/fau_arm.png",
+      "scale": 1.1
+    },
+    {
+      "bone": "right_arm",
+      "model": "hbm:models/armor/fau.obj",
+      "part": "RightArm",
+      "texture": "hbm:textures/armor/fau_arm.png",
+      "scale": 1.1
+    }
+  ]
+}

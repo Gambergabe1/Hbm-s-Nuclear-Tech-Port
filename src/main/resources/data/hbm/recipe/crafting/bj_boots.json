@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "item": "hbm:plate_armor_lunar"
+    },
+    "S": {
+      "item": "hbm:starmetal_boots"
+    },
+    "B": {
+      "tag": "c:storage_blocks/starmetal"
+    }
+  },
+  "pattern": [
+    "N N",
+    "BSB"
+  ],
+  "result": {
+    "id": "hbm:bj_boots",
+    "count": 1
+  }
+}

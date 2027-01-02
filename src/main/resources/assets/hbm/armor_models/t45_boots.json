@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "bone": "left_leg",
+      "model": "hbm:models/armor/t45_boots.obj",
+      "part": "LeftLeg",
+      "texture": "hbm:textures/armor/t45boots.png",
+      "scale": 1.13
+    },
+    {
+      "bone": "right_leg",
+      "model": "hbm:models/armor/t45_boots.obj",
+      "part": "RightLeg",
+      "texture": "hbm:textures/armor/t45boots.png",
+      "scale": 1.13
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:rod_australium",
+      "count": 1
+    },
+    {
+      "tag": "c:ingots/steel",
+      "count": 1
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 6
+    },
+    {
+      "tag": "c:plates/copper",
+      "count": 2
+    },
+    {
+      "item": "hbm:wire_copper",
+      "count": 6
+    }
+  ],
+  "result": {
+    "id": "hbm:australium_iii",
+    "count": 1
+  },
+  "duration": 150
+}

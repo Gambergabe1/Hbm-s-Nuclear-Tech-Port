@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "hbm:cmb_legs"
+    },
+    "K": {
+      "item": "hbm:plate_kevlar"
+    },
+    "P": {
+      "item": "hbm:plate_armor_lunar"
+    },
+    "M": {
+      "item": "hbm:motor_desh"
+    },
+    "X": {
+      "item": "hbm:circuit_capacitor_tantalium"
+    }
+  },
+  "pattern": [
+    "MXM",
+    "KLK",
+    "P P"
+  ],
+  "result": {
+    "id": "hbm:rpa_legs",
+    "count": 1
+  }
+}

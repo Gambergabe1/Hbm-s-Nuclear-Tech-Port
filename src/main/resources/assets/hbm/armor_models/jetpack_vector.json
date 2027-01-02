@@ -1,0 +1,10 @@
+{
+  "parts": [
+    {
+      "bone": "body",
+      "model": "hbm:models/armor/jetpack.obj",
+      "part": "Body",
+      "texture": "hbm:textures/armor/jetpackgreen.png"
+    }
+  ]
+}

@@ -5,12 +5,17 @@ import java.util.function.Consumer;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.hbm.armor.ArmorModSlot;
 import com.hbm.armor.HbmArmorUtil;
 import com.hbm.armor.RadiationResistanceProvider;
+import com.hbm.client.armor.ArmorModels;
 import com.hbm.util.LegacyTooltipUtil;
+import com.mojang.blaze3d.systems.RenderSystem;
 
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.Model;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -19,6 +24,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
@@ -81,6 +87,27 @@ public class ModularArmorItem extends ArmorItem implements RadiationResistancePr
         return innerModel ? innerTexture : outerTexture;
     }
 
+    /** Of an overlay that ends in a 0, there are as many as six for how worn the helmet is. */
+    @Nullable
+    private ResourceLocation getHelmetOverlay(ItemStack stack) {
+        if (helmetOverlayTexture == null || !helmetOverlayTexture.getPath().endsWith("_0.png") || !stack.isDamaged()) {
+            return helmetOverlayTexture;
+        }
+        int wear = stack.getDamageValue() * 6 / stack.getMaxDamage();
+        return helmetOverlayTexture.withPath(path -> path.replace("_0.png", "_" + Math.min(wear, 5) + ".png"));
+    }
+
+    @Override
+    public boolean canElytraFly(ItemStack stack, LivingEntity wearer) {
+        ItemStack installed = HbmArmorUtil.getInstalledArmorMod(stack, ArmorModSlot.CHEST_ONLY);
+        return installed.getItem() instanceof JetpackItem && installed.canElytraFly(wearer);
+    }
+
+    @Override
+    public boolean elytraFlightTick(ItemStack stack, LivingEntity wearer, int flightTicks) {
+        return true;
+    }
+
     @Override
     public float getRadiationResistance(ItemStack stack) {
         return radiationResistance;
@@ -88,15 +115,22 @@ public class ModularArmorItem extends ArmorItem implements RadiationResistancePr
 
     @Override
     public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-        if (helmetOverlayTexture == null) {
-            return;
-        }
-
         consumer.accept(new IClientItemExtensions() {
             @Override
+            public Model getGenericArmorModel(LivingEntity wearer, ItemStack stack, EquipmentSlot slot, HumanoidModel<?> original) {
+                return ArmorModels.get(stack) != null || stack.getItem() instanceof WingsItem ? ArmorModels.NOTHING
+                    : IClientItemExtensions.super.getGenericArmorModel(wearer, stack, slot, original);
+            }
+
+            @Override
             public void renderHelmetOverlay(ItemStack stack, Player player, GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
+                if (helmetOverlayTexture == null) {
+                    return;
+                }
+                RenderSystem.disableDepthTest();
+                RenderSystem.enableBlend();
                 guiGraphics.blit(
-                    helmetOverlayTexture,
+                    getHelmetOverlay(stack),
                     0,
                     0,
                     0.0F,
@@ -106,6 +140,7 @@ public class ModularArmorItem extends ArmorItem implements RadiationResistancePr
                     guiGraphics.guiWidth(),
                     guiGraphics.guiHeight()
                 );
+                RenderSystem.enableDepthTest();
             }
         });
     }

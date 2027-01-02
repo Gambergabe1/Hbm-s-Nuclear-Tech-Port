@@ -1,0 +1,28 @@
+{
+  "values": [
+    "hbm:hazmat_legs",
+    "hbm:hazmat_legs_red",
+    "hbm:hazmat_legs_grey",
+    "hbm:hazmat_paa_legs",
+    "hbm:paa_legs",
+    "hbm:asbestos_legs",
+    "hbm:steel_legs",
+    "hbm:titanium_legs",
+    "hbm:alloy_legs",
+    "hbm:cobalt_legs",
+    "hbm:security_legs",
+    "hbm:starmetal_legs",
+    "hbm:cmb_legs",
+    "hbm:schrabidium_legs",
+    "hbm:t45_legs",
+    "hbm:ajr_legs",
+    "hbm:ajro_legs",
+    "hbm:hev_legs",
+    "hbm:bj_legs",
+    "hbm:rpa_legs",
+    "hbm:fau_legs",
+    "hbm:dns_legs",
+    "hbm:liquidator_legs",
+    "hbm:euphemium_legs"
+  ]
+}

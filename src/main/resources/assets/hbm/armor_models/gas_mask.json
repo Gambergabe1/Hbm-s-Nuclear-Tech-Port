@@ -1,0 +1,11 @@
+{
+  "parts": [
+    {
+      "bone": "head",
+      "model": "hbm:models/armor/gas_mask.obj",
+      "part": "Head",
+      "texture": "hbm:textures/armor/gasmask.png",
+      "scale": 1.15
+    }
+  ]
+}

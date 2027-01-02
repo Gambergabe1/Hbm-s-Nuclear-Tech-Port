@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "hbm:plate_armor_titanium"
+    },
+    "B": {
+      "item": "hbm:titanium_boots"
+    }
+  },
+  "pattern": [
+    "P P",
+    "PBP"
+  ],
+  "result": {
+    "id": "hbm:t45_boots",
+    "count": 1
+  }
+}

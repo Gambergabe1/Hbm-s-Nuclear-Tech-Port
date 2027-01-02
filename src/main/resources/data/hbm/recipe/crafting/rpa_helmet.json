@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "hbm:cmb_helmet"
+    },
+    "K": {
+      "item": "hbm:plate_kevlar"
+    },
+    "P": {
+      "item": "hbm:plate_armor_lunar"
+    },
+    "F": {
+      "item": "hbm:gas_mask_m65"
+    },
+    "X": {
+      "item": "hbm:circuit_controller_advanced"
+    }
+  },
+  "pattern": [
+    "PXP",
+    "PLP",
+    "KFK"
+  ],
+  "result": {
+    "id": "hbm:rpa_helmet",
+    "count": 1
+  }
+}

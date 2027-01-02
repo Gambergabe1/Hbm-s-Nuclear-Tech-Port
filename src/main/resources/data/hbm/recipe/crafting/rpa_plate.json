@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "hbm:cmb_plate"
+    },
+    "K": {
+      "item": "hbm:plate_kevlar"
+    },
+    "P": {
+      "item": "hbm:plate_armor_lunar"
+    },
+    "M": {
+      "item": "hbm:motor_desh"
+    },
+    "X": {
+      "item": "hbm:circuit_bismoid"
+    }
+  },
+  "pattern": [
+    "MXM",
+    "KLK",
+    "PPP"
+  ],
+  "result": {
+    "id": "hbm:rpa_plate",
+    "count": 1
+  }
+}

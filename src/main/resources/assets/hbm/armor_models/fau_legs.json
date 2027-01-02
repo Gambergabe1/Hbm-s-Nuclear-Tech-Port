@@ -1,0 +1,18 @@
+{
+  "parts": [
+    {
+      "bone": "left_leg",
+      "model": "hbm:models/armor/fau.obj",
+      "part": "LeftLeg",
+      "texture": "hbm:textures/armor/fau_leg.png",
+      "scale": 1.1
+    },
+    {
+      "bone": "right_leg",
+      "model": "hbm:models/armor/fau.obj",
+      "part": "RightLeg",
+      "texture": "hbm:textures/armor/fau_leg.png",
+      "scale": 1.1
+    }
+  ]
+}

@@ -135,11 +135,21 @@ public final class HbmEffectUtil {
     }
 
     /** Whether a filter keeps it out, which wears the filter down. */
+    /** Protection that does not wear out. */
+    private static boolean shields(ItemStack item, HbmHazardClass hazard) {
+        List<HbmHazardClass> hazards = item.getItemHolder().getData(com.hbm.registry.HbmDataMaps.HAZARD_PROTECTION);
+        return hazards != null && hazards.contains(hazard);
+    }
+
     public static boolean isProtectedFrom(LivingEntity livingEntity, HbmHazardClass hazard) {
         ItemStack helmet = livingEntity.getItemBySlot(EquipmentSlot.HEAD);
         if (!helmet.isEmpty()) {
+            if (shields(helmet, hazard) || shields(HbmArmorUtil.getInstalledArmorMod(helmet, com.hbm.armor.ArmorModSlot.HELMET_ONLY), hazard)
+                || shields(HbmArmorUtil.getInstalledArmorMod(helmet, com.hbm.armor.ArmorModSlot.EXTRA), hazard)) {
+                return true;
+            }
             ItemStack filter = HbmArmorUtil.getGasMaskFilterRecursively(helmet);
-            if (!filter.isEmpty() && filter.getItem() instanceof com.hbm.item.GasMaskFilterItem) {
+            if (!filter.isEmpty() && filter.getItem() instanceof com.hbm.item.GasMaskFilterItem filterItem) {
                 List<HbmHazardClass> blacklist = java.util.Collections.emptyList();
                 if (helmet.getItem() instanceof com.hbm.armor.FilteredMaskItem mask) {
                     blacklist = mask.getHazardBlacklist(helmet);
@@ -150,7 +160,7 @@ public final class HbmEffectUtil {
                     }
                 }
 
-                if (!blacklist.contains(hazard)) {
+                if (filterItem.protectsFrom(hazard) && !blacklist.contains(hazard)) {
                     if (livingEntity.getRandom().nextInt(20) == 0) {
                         HbmArmorUtil.damageGasMaskFilter(livingEntity, 1);
                     }

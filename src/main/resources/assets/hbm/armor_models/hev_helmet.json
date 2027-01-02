@@ -1,0 +1,11 @@
+{
+  "parts": [
+    {
+      "bone": "head",
+      "model": "hbm:models/armor/hev.obj",
+      "part": "Head",
+      "texture": "hbm:textures/armor/hev_helmet.png",
+      "scale": 1.15
+    }
+  ]
+}

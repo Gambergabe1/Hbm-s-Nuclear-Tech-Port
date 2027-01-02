@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "hbm:ingots/any_rubber"
+    },
+    "C": {
+      "item": "hbm:cladding_lead"
+    },
+    "B": {
+      "item": "hbm:hazmat_plate_grey"
+    },
+    "T": {
+      "type": "neoforge:components",
+      "items": "hbm:gas_empty",
+      "components": {},
+      "strict": true
+    }
+  },
+  "pattern": [
+    "ICI",
+    "TBT",
+    "ICI"
+  ],
+  "result": {
+    "id": "hbm:liquidator_plate",
+    "count": 1
+  }
+}

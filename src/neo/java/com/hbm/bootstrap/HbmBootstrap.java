@@ -1,5 +1,9 @@
 package com.hbm.bootstrap;
 
+import com.hbm.armor.Flight;
+import com.hbm.client.armor.ArmorSetTooltip;
+import com.hbm.client.armor.ArmorVision;
+import com.hbm.event.HbmArmorSetEvents;
 import com.hbm.HbmNuclearTech;
 import com.hbm.client.HbmClientEvents;
 import com.hbm.client.GunClient;
@@ -45,6 +49,11 @@ public final class HbmBootstrap {
         NeoForge.EVENT_BUS.addListener(HbmNetworkEvents::onPlayerRespawn);
         NeoForge.EVENT_BUS.addListener(HbmNetworkEvents::onStartTracking);
         NeoForge.EVENT_BUS.addListener(HbmArmorEvents::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(HbmArmorSetEvents::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(HbmArmorSetEvents::onDamage);
+        NeoForge.EVENT_BUS.addListener(HbmArmorSetEvents::onJump);
+        NeoForge.EVENT_BUS.addListener(HbmArmorSetEvents::onFall);
+        NeoForge.EVENT_BUS.addListener(Flight::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(HbmArmorEvents::onLivingIncomingDamage);
         NeoForge.EVENT_BUS.addListener(HbmArmorEvents::onLivingDeath);
         NeoForge.EVENT_BUS.addListener(HbmArmorEvents::onItemEaten);
@@ -67,6 +76,7 @@ public final class HbmBootstrap {
             modEventBus.addListener(HbmClientEvents::registerGuiLayers);
             modEventBus.addListener(HbmClientEvents::registerParticles);
             modEventBus.addListener(HbmClientEvents::registerKeyMappings);
+            modEventBus.addListener(HbmClientEvents::addArmorLayers);
             modEventBus.addListener(HbmClientEvents::registerMenuScreens);
             modEventBus.addListener(HbmClientEvents::registerClientExtensions);
             modEventBus.addListener(HbmClientEvents::registerBlockColors);
@@ -85,6 +95,10 @@ public final class HbmBootstrap {
             NeoForge.EVENT_BUS.addListener(GunClient::onRenderLayer);
             NeoForge.EVENT_BUS.addListener(GunClient::addTooltip);
             NeoForge.EVENT_BUS.addListener(ToolAbilities::addTooltip);
+            NeoForge.EVENT_BUS.addListener(ArmorSetTooltip::addTooltip);
+            NeoForge.EVENT_BUS.addListener(ArmorVision::onRenderLiving);
+            NeoForge.EVENT_BUS.addListener(ArmorVision::onRenderLevel);
+            NeoForge.EVENT_BUS.addListener(ArmorVision::onRenderLayer);
             NeoForge.EVENT_BUS.addListener(MissileTooltip::addTooltip);
             NeoForge.EVENT_BUS.addListener(FusionShield::addTooltip);
             NeoForge.EVENT_BUS.addListener(SafeCore::addTooltip);

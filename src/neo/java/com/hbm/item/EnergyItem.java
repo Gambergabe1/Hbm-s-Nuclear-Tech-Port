@@ -13,6 +13,11 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 public interface EnergyItem {
     int getCapacity();
 
+    /** Including whatever is built into it. */
+    default int getCapacity(ItemStack stack) {
+        return getCapacity();
+    }
+
     int getChargeRate();
 
     default int getDischargeRate() {
@@ -20,11 +25,11 @@ public interface EnergyItem {
     }
 
     default int getStoredEnergy(ItemStack stack) {
-        return stack.isEmpty() ? 0 : Mth.clamp(stack.getOrDefault(HbmDataComponents.ENERGY, getCapacity()), 0, getCapacity());
+        return stack.isEmpty() ? 0 : Mth.clamp(stack.getOrDefault(HbmDataComponents.ENERGY, getCapacity(stack)), 0, getCapacity(stack));
     }
 
     default void setStoredEnergy(ItemStack stack, int energy) {
-        if (energy >= getCapacity()) {
+        if (energy >= getCapacity(stack)) {
             stack.remove(HbmDataComponents.ENERGY);
         } else {
             stack.set(HbmDataComponents.ENERGY, Math.max(0, energy));
@@ -40,18 +45,18 @@ public interface EnergyItem {
 
     default Component chargeTooltip(ItemStack stack) {
         int energy = getStoredEnergy(stack);
-        float charge = (float) energy / getCapacity();
+        float charge = (float) energy / getCapacity(stack);
         ChatFormatting color = charge > 0.75F ? ChatFormatting.GREEN : charge > 0.25F ? ChatFormatting.YELLOW : ChatFormatting.RED;
         return Component.translatable("desc.hbm.charge",
             Component.literal(ShortNumber.format(energy)).withStyle(color),
-            Component.literal(ShortNumber.format(getCapacity())).withStyle(ChatFormatting.DARK_GREEN));
+            Component.literal(ShortNumber.format(getCapacity(stack))).withStyle(ChatFormatting.DARK_GREEN));
     }
 
     record Storage(EnergyItem item, ItemStack stack) implements IEnergyStorage {
         @Override
         public int receiveEnergy(int maxReceive, boolean simulate) {
             int stored = getEnergyStored();
-            int received = Mth.clamp(Math.min(maxReceive, item.getCapacity() - stored), 0, item.getChargeRate());
+            int received = Mth.clamp(Math.min(maxReceive, item.getCapacity(stack) - stored), 0, item.getChargeRate());
             if (!simulate && received > 0) {
                 item.setStoredEnergy(stack, stored + received);
             }
@@ -75,7 +80,7 @@ public interface EnergyItem {
 
         @Override
         public int getMaxEnergyStored() {
-            return item.getCapacity();
+            return item.getCapacity(stack);
         }
 
         @Override
