@@ -1,0 +1,13 @@
+{
+  "type": "hbm:pressing",
+  "ingredient": {
+    "item": "minecraft:sugar_cane"
+  },
+  "stamp": {
+    "tag": "hbm:stamps/flat"
+  },
+  "result": {
+    "id": "minecraft:paper",
+    "count": 2
+  }
+}

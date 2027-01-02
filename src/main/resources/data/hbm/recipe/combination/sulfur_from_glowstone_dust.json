@@ -1,0 +1,14 @@
+{
+  "type": "hbm:combination",
+  "ingredient": {
+    "item": "minecraft:glowstone_dust"
+  },
+  "result": {
+    "id": "hbm:sulfur",
+    "count": 1
+  },
+  "byproduct": {
+    "id": "hbm:chlorine",
+    "amount": 100
+  }
+}

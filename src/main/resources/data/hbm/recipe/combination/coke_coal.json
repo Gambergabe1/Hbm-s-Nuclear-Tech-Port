@@ -1,0 +1,19 @@
+{
+  "type": "hbm:combination",
+  "ingredient": [
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "tag": "c:dusts/coal"
+    }
+  ],
+  "result": {
+    "id": "hbm:coke_coal",
+    "count": 1
+  },
+  "byproduct": {
+    "id": "hbm:coalcreosote",
+    "amount": 100
+  }
+}

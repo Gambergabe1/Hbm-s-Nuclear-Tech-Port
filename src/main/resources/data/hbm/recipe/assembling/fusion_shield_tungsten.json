@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/tungsten",
+      "count": 32
+    },
+    {
+      "tag": "c:plates/tung_car",
+      "count": 64
+    },
+    {
+      "tag": "c:plates/tung_car",
+      "count": 32
+    }
+  ],
+  "result": {
+    "id": "hbm:fusion_shield_tungsten",
+    "count": 1
+  },
+  "duration": 600
+}

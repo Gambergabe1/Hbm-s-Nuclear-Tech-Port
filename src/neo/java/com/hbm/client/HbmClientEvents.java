@@ -1,8 +1,13 @@
 package com.hbm.client;
 
+import com.hbm.client.renderer.blockentity.FusionReactorRenderer;
+import com.hbm.client.renderer.blockentity.PlasmaHeaterRenderer;
+import com.hbm.client.renderer.blockentity.StructureCoreRenderer;
 import com.hbm.client.renderer.projectile.BombletRenderer;
 import com.hbm.client.renderer.projectile.MissileRenderer;
 import com.hbm.client.renderer.blockentity.LaunchPadRenderer;
+import com.hbm.client.screen.CombinationOvenScreen;
+import com.hbm.client.screen.FusionReactorScreen;
 import com.hbm.client.screen.LaunchPadScreen;
 import com.hbm.HbmNuclearTech;
 import com.hbm.client.model.CyberCrabModel;
@@ -11,6 +16,7 @@ import com.hbm.client.renderer.blockentity.TurretRenderer;
 import com.hbm.client.renderer.item.GunRenderer;
 import com.hbm.client.renderer.item.LaunchPadItemRenderer;
 import com.hbm.client.renderer.item.TurretItemRenderer;
+import com.hbm.client.screen.PlasmaHeaterScreen;
 import com.hbm.client.screen.TurretScreen;
 import com.hbm.client.overlay.HbmGuiLayers;
 import com.hbm.client.particle.CoolingTowerParticle;
@@ -191,6 +197,10 @@ public final class HbmClientEvents {
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_MIXER.get(), context -> new FluidVesselRenderer<>("mixer", true, 1.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_SOLIDIFIER.get(), context -> new FluidVesselRenderer<>("solidifier", false, 1.25F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_LIQUEFACTOR.get(), context -> new FluidVesselRenderer<>("liquefactor", false, 1.0F));
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.FURNACE_COMBINATION.get(), context -> new StaticMachineRenderer<>("machines/combination_oven", "combination_oven", 0.0F));
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.STRUCTURE_CORE.get(), StructureCoreRenderer::new);
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.ITER.get(), FusionReactorRenderer::new);
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.PLASMA_HEATER.get(), PlasmaHeaterRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_COKER.get(), context -> new StaticMachineRenderer<>("machines/coker", "coker", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_HYDROTREATER.get(), context -> new StaticMachineRenderer<>("machines/hydrotreater", "hydrotreater", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_CATALYTIC_REFORMER.get(), context -> new StaticMachineRenderer<>("machines/catalytic_reformer", "catalytic_reformer", 90.0F));
@@ -272,6 +282,9 @@ public final class HbmClientEvents {
         event.register(HbmMenuTypes.MACHINE_SOLIDIFIER.get(), LiquidConverterScreen::new);
         event.register(HbmMenuTypes.MACHINE_LIQUEFACTOR.get(), LiquidConverterScreen::new);
         event.register(HbmMenuTypes.MACHINE_COKER.get(), CokerScreen::new);
+        event.register(HbmMenuTypes.FURNACE_COMBINATION.get(), CombinationOvenScreen::new);
+        event.register(HbmMenuTypes.ITER.get(), FusionReactorScreen::new);
+        event.register(HbmMenuTypes.PLASMA_HEATER.get(), PlasmaHeaterScreen::new);
         event.register(HbmMenuTypes.MACHINE_HYDROTREATER.get(), RefineryScreen::new);
         event.register(HbmMenuTypes.MACHINE_CATALYTIC_REFORMER.get(), RefineryScreen::new);
         event.register(HbmMenuTypes.MACHINE_VACUUM_DISTILL.get(), RefineryScreen::new);

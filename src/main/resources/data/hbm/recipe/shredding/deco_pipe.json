@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:deco_pipe"
+  },
+  "result": {
+    "id": "hbm:powder_steel",
+    "count": 3
+  }
+}

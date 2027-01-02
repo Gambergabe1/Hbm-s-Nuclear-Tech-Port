@@ -1,14 +1,16 @@
 {
-	"forge_marker": 1,
-	"defaults": {
-		"textures": {},
-		"custom": { "flip-v": true },
-		"model": "hbm:pipe_green.obj"
-	},
-	"variants": {
-		"axis=x": [{ "x": 90, "y": 90 }],
-		"axis=y": [{ }],
-		"axis=z": [{ "x": 90 }],
-		"inventory": [{ "transform": "forge:default-block" }]
-	}
+  "variants": {
+    "axis=x": {
+      "model": "hbm:block/deco_pipe_green",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "hbm:block/deco_pipe_green"
+    },
+    "axis=z": {
+      "model": "hbm:block/deco_pipe_green",
+      "x": 90
+    }
+  }
 }

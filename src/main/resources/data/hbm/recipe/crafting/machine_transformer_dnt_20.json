@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:ingots/starmetal"
+    },
+    "D": {
+      "tag": "c:ingots/desh"
+    },
+    "M": {
+      "item": "hbm:fusion_conductor"
+    },
+    "C": {
+      "item": "hbm:circuit_chip_quantum"
+    }
+  },
+  "pattern": [
+    "SDS",
+    "MCM",
+    "MCM"
+  ],
+  "result": {
+    "id": "hbm:machine_transformer_dnt_20",
+    "count": 1
+  }
+}

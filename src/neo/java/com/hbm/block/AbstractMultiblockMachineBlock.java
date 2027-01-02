@@ -182,6 +182,13 @@ public abstract class AbstractMultiblockMachineBlock extends AbstractMachineBloc
         placeOtherParts(level, pos, state);
     }
 
+    /** Puts a whole machine into the world, whatever is there. */
+    public final void build(Level level, BlockPos origin, Direction facing) {
+        BlockState state = withPart(defaultBlockState().setValue(FACING, facing), Vec3i.ZERO);
+        level.setBlock(origin, state, UPDATE_ALL);
+        placeOtherParts(level, origin, state);
+    }
+
     /** Adds the rest of a machine that has one block in the world already. */
     public final void placeOtherParts(Level level, BlockPos placed, BlockState state) {
         BlockPos origin = originOf(state, placed);

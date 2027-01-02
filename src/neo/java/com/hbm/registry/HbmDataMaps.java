@@ -1,5 +1,7 @@
 package com.hbm.registry;
 
+import com.hbm.fusion.FusionPlasma;
+import com.hbm.fusion.FusionShield;
 import com.hbm.gun.Ammunition;
 import com.hbm.gun.Gun;
 import com.hbm.turret.Turret;
@@ -197,6 +199,13 @@ public final class HbmDataMaps {
     public static final DataMapType<Item, Ammunition.Impact> VOLATILE_ITEMS = DataMapType.builder(
         ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "volatile_items"), Registries.ITEM, Ammunition.Impact.CODEC).build();
 
+    /** What fluids do in a fusion reactor. */
+    public static final DataMapType<Fluid, FusionPlasma> FUSION_PLASMAS = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "fusion_plasmas"), Registries.FLUID, FusionPlasma.CODEC).synced(FusionPlasma.CODEC, true).build();
+    /** Items that line a fusion reactor. */
+    public static final DataMapType<Item, FusionShield> FUSION_SHIELDS = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "fusion_shields"), Registries.ITEM, FusionShield.CODEC).synced(FusionShield.CODEC, true).build();
+
     public static void register(RegisterDataMapTypesEvent event) {
         event.register(BLAST_FURNACE_FUELS);
         event.register(FLARE_FUELS);
@@ -212,6 +221,8 @@ public final class HbmDataMaps {
         event.register(GRENADES);
         event.register(MISSILES);
         event.register(TURRETS);
+        event.register(FUSION_PLASMAS);
+        event.register(FUSION_SHIELDS);
     }
 
     public static int flareFuel(FluidStack fluid) {

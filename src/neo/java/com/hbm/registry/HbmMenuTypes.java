@@ -1,6 +1,9 @@
 package com.hbm.registry;
 
+import com.hbm.menu.CombinationOvenMenu;
+import com.hbm.menu.FusionReactorMenu;
 import com.hbm.menu.LaunchPadMenu;
+import com.hbm.menu.PlasmaHeaterMenu;
 import com.hbm.menu.TurretMenu;
 import com.hbm.HbmNuclearTech;
 import com.hbm.menu.AnvilMenu;
@@ -152,6 +155,12 @@ public final class HbmMenuTypes {
         MENU_TYPES.register("machine_hydrotreater", () -> new MenuType<>((id, inventory) -> new RefineryMenu(RefineryMenu.Kind.HYDROTREATER, id, inventory), FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<CokerMenu>> MACHINE_COKER =
         MENU_TYPES.register("machine_coker", () -> new MenuType<>(CokerMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<CombinationOvenMenu>> FURNACE_COMBINATION =
+        MENU_TYPES.register("furnace_combination", () -> new MenuType<>(CombinationOvenMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<FusionReactorMenu>> ITER =
+        MENU_TYPES.register("iter", () -> new MenuType<>(FusionReactorMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<PlasmaHeaterMenu>> PLASMA_HEATER =
+        MENU_TYPES.register("plasma_heater", () -> new MenuType<>(PlasmaHeaterMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<LiquidConverterMenu>> MACHINE_LIQUEFACTOR =
         MENU_TYPES.register("machine_liquefactor", () -> new MenuType<>((id, inventory) -> new LiquidConverterMenu(LiquidConverterMenu.Kind.LIQUEFACTOR, id, inventory), FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<LiquidConverterMenu>> MACHINE_SOLIDIFIER =

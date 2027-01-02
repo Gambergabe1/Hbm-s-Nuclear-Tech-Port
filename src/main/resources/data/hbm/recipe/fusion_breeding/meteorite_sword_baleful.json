@@ -1,0 +1,11 @@
+{
+  "type": "hbm:fusion_breeding",
+  "ingredient": {
+    "item": "hbm:meteorite_sword_fused"
+  },
+  "result": {
+    "id": "hbm:meteorite_sword_baleful",
+    "count": 1
+  },
+  "heat": 4
+}

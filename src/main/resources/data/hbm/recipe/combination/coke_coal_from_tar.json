@@ -1,0 +1,15 @@
+{
+  "type": "hbm:combination",
+  "ingredient": [
+    {
+      "item": "hbm:oil_tar_coal"
+    },
+    {
+      "item": "hbm:oil_tar_wood"
+    }
+  ],
+  "result": {
+    "id": "hbm:coke_coal",
+    "count": 1
+  }
+}

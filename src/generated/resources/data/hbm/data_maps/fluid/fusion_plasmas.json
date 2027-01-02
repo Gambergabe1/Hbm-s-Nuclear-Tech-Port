@@ -1,0 +1,64 @@
+{
+  "values": {
+    "hbm:plasma_dt": {
+      "steam": 225,
+      "breeding_level": 2,
+      "byproduct": {
+        "id": "hbm:pellet_charged",
+        "count": 1
+      },
+      "byproduct_time": 600,
+      "color": 16728002
+    },
+    "hbm:plasma_hd": {
+      "steam": 150,
+      "breeding_level": 1,
+      "byproduct": {
+        "id": "hbm:pellet_charged",
+        "count": 1
+      },
+      "byproduct_time": 1200,
+      "color": 15417343
+    },
+    "hbm:plasma_ht": {
+      "steam": 188,
+      "breeding_level": 1,
+      "byproduct": {
+        "id": "hbm:pellet_charged",
+        "count": 1
+      },
+      "byproduct_time": 900,
+      "color": 10436607
+    },
+    "hbm:plasma_xm": {
+      "steam": 450,
+      "breeding_level": 3,
+      "byproduct": {
+        "id": "hbm:powder_chlorophyte",
+        "count": 1
+      },
+      "byproduct_time": 1200,
+      "color": 4194303
+    },
+    "hbm:plasma_put": {
+      "steam": 600,
+      "breeding_level": 4,
+      "byproduct": {
+        "id": "hbm:powder_xe135",
+        "count": 1
+      },
+      "byproduct_time": 1000,
+      "color": 4168191
+    },
+    "hbm:plasma_bf": {
+      "steam": 1200,
+      "breeding_level": 5,
+      "byproduct": {
+        "id": "hbm:powder_balefire",
+        "count": 1
+      },
+      "byproduct_time": 150,
+      "color": 12123967
+    }
+  }
+}

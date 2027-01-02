@@ -1,0 +1,19 @@
+{
+  "type": "hbm:combination",
+  "ingredient": [
+    {
+      "tag": "c:gems/lignite"
+    },
+    {
+      "tag": "c:dusts/lignite"
+    }
+  ],
+  "result": {
+    "id": "hbm:coke_lignite",
+    "count": 1
+  },
+  "byproduct": {
+    "id": "hbm:coalcreosote",
+    "amount": 50
+  }
+}

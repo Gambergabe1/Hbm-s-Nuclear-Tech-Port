@@ -1,0 +1,14 @@
+{
+  "type": "hbm:combination",
+  "ingredient": {
+    "item": "minecraft:sugar_cane"
+  },
+  "result": {
+    "id": "minecraft:sugar",
+    "count": 2
+  },
+  "byproduct": {
+    "id": "hbm:ethanol",
+    "amount": 50
+  }
+}

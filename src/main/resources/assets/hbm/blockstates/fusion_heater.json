@@ -1,6 +1,7 @@
 {
-	"variants": {
-		"activated=true": { "model": "hbm:block/fusion_heater" },
-     	   	"activated=false": { "model": "hbm:block/fusion_heater" }
-	}
+  "variants": {
+    "": {
+      "model": "hbm:block/fusion_heater"
+    }
+  }
 }

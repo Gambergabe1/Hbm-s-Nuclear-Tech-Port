@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/schrabidium"
+    },
+    "G": {
+      "item": "hbm:cordite"
+    },
+    "C": {
+      "item": "hbm:casing_357"
+    },
+    "P": {
+      "item": "hbm:primer_357"
+    },
+    "N": {
+      "tag": "c:nether_stars"
+    }
+  },
+  "pattern": [
+    " I ",
+    "GCN",
+    " P "
+  ],
+  "result": {
+    "id": "hbm:assembly_schrabidium",
+    "count": 6
+  }
+}

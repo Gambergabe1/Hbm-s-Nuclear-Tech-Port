@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "hbm:deco_pipe_quad"
+    },
+    "C": {
+      "tag": "c:dyes/red"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "PCP",
+    "PPP"
+  ],
+  "result": {
+    "id": "hbm:deco_pipe_quad_red",
+    "count": 8
+  }
+}

@@ -1,6 +1,7 @@
 {
-	"variants": {
-		"activated=true": { "model": "hbm:block/fusion_center" },
-     	   	"activated=false": { "model": "hbm:block/fusion_center" }
-	}
+  "variants": {
+    "": {
+      "model": "hbm:block/fusion_center"
+    }
+  }
 }

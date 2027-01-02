@@ -1,6 +1,10 @@
 package com.hbm.registry;
 
+import com.hbm.blockentity.CombinationOvenBlockEntity;
+import com.hbm.blockentity.FusionReactorBlockEntity;
 import com.hbm.blockentity.LaunchPadBlockEntity;
+import com.hbm.blockentity.PlasmaHeaterBlockEntity;
+import com.hbm.blockentity.StructureCoreBlockEntity;
 import com.hbm.blockentity.TurretBlockEntity;
 import com.hbm.HbmNuclearTech;
 import com.hbm.blockentity.ArcWelderBlockEntity;
@@ -290,6 +294,14 @@ public final class HbmBlockEntityTypes {
         BLOCK_ENTITY_TYPES.register("machine_hydrotreater", () -> BlockEntityType.Builder.of(HydrotreaterBlockEntity::new, HbmBlocks.MACHINE_HYDROTREATER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CokerBlockEntity>> MACHINE_COKER =
         BLOCK_ENTITY_TYPES.register("machine_coker", () -> BlockEntityType.Builder.of(CokerBlockEntity::new, HbmBlocks.MACHINE_COKER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CombinationOvenBlockEntity>> FURNACE_COMBINATION =
+        BLOCK_ENTITY_TYPES.register("furnace_combination", () -> BlockEntityType.Builder.of(CombinationOvenBlockEntity::new, HbmBlocks.FURNACE_COMBINATION.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StructureCoreBlockEntity>> STRUCTURE_CORE =
+        BLOCK_ENTITY_TYPES.register("structure_core", () -> BlockEntityType.Builder.of(StructureCoreBlockEntity::new, HbmBlocks.STRUCT_ITER_CORE.get(), HbmBlocks.STRUCT_PLASMA_CORE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FusionReactorBlockEntity>> ITER =
+        BLOCK_ENTITY_TYPES.register("iter", () -> BlockEntityType.Builder.of(FusionReactorBlockEntity::new, HbmBlocks.ITER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PlasmaHeaterBlockEntity>> PLASMA_HEATER =
+        BLOCK_ENTITY_TYPES.register("plasma_heater", () -> BlockEntityType.Builder.of(PlasmaHeaterBlockEntity::new, HbmBlocks.PLASMA_HEATER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LiquefactorBlockEntity>> MACHINE_LIQUEFACTOR =
         BLOCK_ENTITY_TYPES.register("machine_liquefactor", () -> BlockEntityType.Builder.of(LiquefactorBlockEntity::new, HbmBlocks.MACHINE_LIQUEFACTOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolidifierBlockEntity>> MACHINE_SOLIDIFIER =

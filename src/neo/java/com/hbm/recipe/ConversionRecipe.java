@@ -25,6 +25,8 @@ public record ConversionRecipe(Kind kind, Ingredient ingredient, ItemStack resul
         TRANSMUTING("power", 5_000_000),
         /** Breeding reactor, {@code recipe/breeding/*.json}: the heat level that finishes one item in 1,000 ticks. */
         BREEDING("heat", 1),
+        /** Fusion reactor, {@code recipe/fusion_breeding/*.json}: the breeding level that the plasma needs. Ordinary breeding works there too. */
+        FUSION_BREEDING("heat", 1),
         /** Spent fuel pool drum, {@code recipe/waste_cooling/*.json}: average ticks with water on one side. */
         WASTE_COOLING("duration", 72_000);
 
@@ -40,6 +42,7 @@ public record ConversionRecipe(Kind kind, Ingredient ingredient, ItemStack resul
             return switch (this) {
                 case TRANSMUTING -> HbmRecipeSerializers.TRANSMUTING_TYPE.get();
                 case BREEDING -> HbmRecipeSerializers.BREEDING_TYPE.get();
+                case FUSION_BREEDING -> HbmRecipeSerializers.FUSION_BREEDING_TYPE.get();
                 case WASTE_COOLING -> HbmRecipeSerializers.WASTE_COOLING_TYPE.get();
             };
         }
@@ -48,6 +51,7 @@ public record ConversionRecipe(Kind kind, Ingredient ingredient, ItemStack resul
             return switch (this) {
                 case TRANSMUTING -> HbmRecipeSerializers.TRANSMUTING_SERIALIZER.get();
                 case BREEDING -> HbmRecipeSerializers.BREEDING_SERIALIZER.get();
+                case FUSION_BREEDING -> HbmRecipeSerializers.FUSION_BREEDING_SERIALIZER.get();
                 case WASTE_COOLING -> HbmRecipeSerializers.WASTE_COOLING_SERIALIZER.get();
             };
         }

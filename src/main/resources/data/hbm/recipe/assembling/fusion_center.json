@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "hbm:ingots/any_hard_plastic",
+      "count": 4
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 6
+    },
+    {
+      "tag": "c:wires/advanced_alloy",
+      "count": 24
+    }
+  ],
+  "result": {
+    "id": "hbm:fusion_center",
+    "count": 1
+  },
+  "duration": 200
+}

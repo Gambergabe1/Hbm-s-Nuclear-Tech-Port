@@ -1510,6 +1510,10 @@ public final class HbmItems {
     public static final DeferredItem<Item> ARC_ELECTRODE_DESH =
         registerLoreControlItem("arc_electrode_desh", properties -> properties.stacksTo(1));
     public static final DeferredItem<Item> ARC_ELECTRODE_BURNT = registerSimpleControlItem("arc_electrode_burnt", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> FUSION_SHIELD_TUNGSTEN = registerSimpleControlItem("fusion_shield_tungsten", properties -> properties.durability(20 * 60 * 60 * 6).setNoRepair());
+    public static final DeferredItem<Item> FUSION_SHIELD_DESH = registerSimpleControlItem("fusion_shield_desh", properties -> properties.durability(20 * 60 * 60 * 12).setNoRepair());
+    public static final DeferredItem<Item> FUSION_SHIELD_CHLOROPHYTE = registerSimpleControlItem("fusion_shield_chlorophyte", properties -> properties.durability(20 * 60 * 60 * 24).setNoRepair());
+    public static final DeferredItem<Item> FUSION_SHIELD_VAPORWAVE = registerSimpleControlItem("fusion_shield_vaporwave", properties -> properties.durability(20 * 60 * 60 * 24 * 7).setNoRepair());
     public static final DeferredItem<Item> PISTON_SELENIUM = registerSimpleControlItem("piston_selenium", properties -> properties.stacksTo(1));
     public static final DeferredItem<Item> THERMO_ELEMENT = registerSimpleControlItem("thermo_element", properties -> properties.stacksTo(16));
     public static final DeferredItem<Item> CATALYTIC_CONVERTER = registerSimpleControlItem("catalytic_converter", properties -> properties.stacksTo(1));
@@ -1683,6 +1687,16 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> MACHINE_CATALYTIC_REFORMER = ITEMS.registerSimpleBlockItem("machine_catalytic_reformer", HbmBlocks.MACHINE_CATALYTIC_REFORMER);
     public static final DeferredItem<BlockItem> MACHINE_HYDROTREATER = ITEMS.registerSimpleBlockItem("machine_hydrotreater", HbmBlocks.MACHINE_HYDROTREATER);
     public static final DeferredItem<BlockItem> MACHINE_COKER = ITEMS.registerSimpleBlockItem("machine_coker", HbmBlocks.MACHINE_COKER);
+    public static final DeferredItem<BlockItem> FURNACE_COMBINATION = ITEMS.registerSimpleBlockItem("furnace_combination", HbmBlocks.FURNACE_COMBINATION);
+    public static final DeferredItem<BlockItem> STRUCT_ITER_CORE = ITEMS.registerSimpleBlockItem("struct_iter_core", HbmBlocks.STRUCT_ITER_CORE);
+    public static final DeferredItem<BlockItem> STRUCT_PLASMA_CORE = ITEMS.registerSimpleBlockItem("struct_plasma_core", HbmBlocks.STRUCT_PLASMA_CORE);
+    public static final DeferredItem<BlockItem> FUSION_CONDUCTOR = ITEMS.registerSimpleBlockItem("fusion_conductor", HbmBlocks.FUSION_CONDUCTOR);
+    public static final DeferredItem<BlockItem> FUSION_CENTER = ITEMS.registerSimpleBlockItem("fusion_center", HbmBlocks.FUSION_CENTER);
+    public static final DeferredItem<BlockItem> FUSION_MOTOR = ITEMS.registerSimpleBlockItem("fusion_motor", HbmBlocks.FUSION_MOTOR);
+    public static final DeferredItem<BlockItem> FUSION_HEATER = ITEMS.registerSimpleBlockItem("fusion_heater", HbmBlocks.FUSION_HEATER);
+    public static final DeferredItem<BlockItem> ITER = ITEMS.registerSimpleBlockItem("iter", HbmBlocks.ITER);
+    public static final DeferredItem<BlockItem> PLASMA_HEATER = ITEMS.registerSimpleBlockItem("plasma_heater", HbmBlocks.PLASMA_HEATER);
+    public static final List<DeferredItem<BlockItem>> DECO_PIPES = HbmBlocks.DECO_PIPES.stream().map(ITEMS::registerSimpleBlockItem).toList();
     public static final DeferredItem<BlockItem> MACHINE_LIQUEFACTOR = ITEMS.registerSimpleBlockItem("machine_liquefactor", HbmBlocks.MACHINE_LIQUEFACTOR);
     public static final DeferredItem<BlockItem> MACHINE_SOLIDIFIER = ITEMS.registerSimpleBlockItem("machine_solidifier", HbmBlocks.MACHINE_SOLIDIFIER);
     public static final DeferredItem<BlockItem> MACHINE_MIXER = ITEMS.registerSimpleBlockItem("machine_mixer", HbmBlocks.MACHINE_MIXER);

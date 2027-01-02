@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "hbm:circuit_advanced"
+    },
+    "B": {
+      "item": "hbm:machine_desh_battery"
+    },
+    "H": {
+      "item": "hbm:fusion_heater"
+    }
+  },
+  "pattern": [
+    "CBC",
+    "BHB",
+    "CBC"
+  ],
+  "result": {
+    "id": "hbm:struct_plasma_core",
+    "count": 1
+  }
+}

@@ -1,5 +1,10 @@
 package com.hbm.registry;
 
+import com.hbm.block.CombinationOvenBlock;
+import com.hbm.block.FusionReactorBlock;
+import com.hbm.block.FusionReactorCoreBlock;
+import com.hbm.block.PlasmaHeaterBlock;
+import com.hbm.block.PlasmaHeaterCoreBlock;
 import com.hbm.block.VolcanoCoreBlock;
 import com.hbm.block.TaintBlock;
 import com.hbm.block.LaunchPadBlock;
@@ -129,6 +134,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Function;
 import java.util.function.Supplier;
+import java.util.List;
+import java.util.stream.Stream;
 
 public final class HbmBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(HbmNuclearTech.MODID);
@@ -901,6 +908,69 @@ public final class HbmBlocks {
                 .sound(SoundType.METAL)
         )
     );
+    public static final DeferredBlock<CombinationOvenBlock> FURNACE_COMBINATION = BLOCKS.register(
+        "furnace_combination",
+        () -> new CombinationOvenBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<FusionReactorCoreBlock> STRUCT_ITER_CORE = BLOCKS.register(
+        "struct_iter_core",
+        () -> new FusionReactorCoreBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+                .lightLevel(state -> 15)
+        )
+    );
+    public static final DeferredBlock<PlasmaHeaterCoreBlock> STRUCT_PLASMA_CORE = BLOCKS.register(
+        "struct_plasma_core",
+        () -> new PlasmaHeaterCoreBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+                .lightLevel(state -> 15)
+        )
+    );
+    public static final DeferredBlock<Block> FUSION_CONDUCTOR = registerMetalBlock("fusion_conductor", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> FUSION_CENTER = registerMetalBlock("fusion_center", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> FUSION_MOTOR = registerMetalBlock("fusion_motor", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> FUSION_HEATER = registerMetalBlock("fusion_heater", 5.0F, 10.0F);
+    public static final DeferredBlock<FusionReactorBlock> ITER = BLOCKS.register(
+        "iter",
+        () -> new FusionReactorBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 6000.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<PlasmaHeaterBlock> PLASMA_HEATER = BLOCKS.register(
+        "plasma_heater",
+        () -> new PlasmaHeaterBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 6000.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    /** Pipes that only look like something flows in them. */
+    public static final List<DeferredBlock<RotatedPillarBlock>> DECO_PIPES = Stream.of("", "_rim", "_framed", "_quad")
+        .flatMap(shape -> Stream.of("", "_rusted", "_green", "_green_rusted", "_red", "_marked").map(look -> "deco_pipe" + shape + look))
+        .map(name -> BLOCKS.register(name, () -> new RotatedPillarBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(2.0F, 5.0F).sound(SoundType.METAL).noOcclusion()
+        )))
+        .toList();
     public static final DeferredBlock<LiquefactorBlock> MACHINE_LIQUEFACTOR = BLOCKS.register(
         "machine_liquefactor",
         () -> new LiquefactorBlock(

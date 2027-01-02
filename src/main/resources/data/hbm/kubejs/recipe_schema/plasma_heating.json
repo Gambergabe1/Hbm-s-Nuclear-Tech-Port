@@ -1,0 +1,28 @@
+{
+	"keys": [
+		{
+			"name": "result",
+			"role": "output",
+			"type": "fluid_stack"
+		},
+		{
+			"name": "fuels",
+			"role": "input",
+			"type": {
+				"type": "list",
+				"component": "flat_sized_fluid_ingredient",
+				"min": 2,
+				"max": 2
+			}
+		},
+		{
+			"name": "power",
+			"role": "other",
+			"type": "positive_int",
+			"optional": 100000
+		}
+	],
+	"unique": [
+		"result"
+	]
+}

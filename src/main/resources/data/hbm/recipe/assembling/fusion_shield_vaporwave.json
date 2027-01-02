@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/dineutronium",
+      "count": 16
+    },
+    {
+      "item": "hbm:block_euphemium_cluster",
+      "count": 16
+    },
+    {
+      "tag": "c:dusts/schrabidate",
+      "count": 64
+    },
+    {
+      "item": "hbm:powder_spark_mix",
+      "count": 48
+    },
+    {
+      "item": "hbm:powder_daffergon",
+      "count": 48
+    }
+  ],
+  "result": {
+    "id": "hbm:fusion_shield_vaporwave",
+    "count": 1
+  },
+  "duration": 4800
+}

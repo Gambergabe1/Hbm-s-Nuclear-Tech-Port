@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "hbm:hull_small_steel"
+    }
+  },
+  "pattern": [
+    "PPP"
+  ],
+  "result": {
+    "id": "hbm:deco_pipe",
+    "count": 6
+  }
+}

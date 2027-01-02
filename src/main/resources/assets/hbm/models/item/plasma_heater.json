@@ -1,6 +1,6 @@
 {
-	"parent": "item/generated",
-	"textures": {
-		"layer0": "hbm:blocks/plasma_heater"
-	}
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "hbm:items/plasma_heater"
+  }
 }

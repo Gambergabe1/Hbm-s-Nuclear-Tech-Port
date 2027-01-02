@@ -1,0 +1,14 @@
+{
+  "type": "hbm:combination",
+  "ingredient": {
+    "tag": "minecraft:logs"
+  },
+  "result": {
+    "id": "minecraft:charcoal",
+    "count": 1
+  },
+  "byproduct": {
+    "id": "hbm:woodoil",
+    "amount": 250
+  }
+}

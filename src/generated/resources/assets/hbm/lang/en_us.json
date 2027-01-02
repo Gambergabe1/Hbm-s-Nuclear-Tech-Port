@@ -9236,5 +9236,8 @@
     "entity.hbm.missile":  "Missile",
     "entity.hbm.bomblet":  "Bomblet",
     "entity.hbm.volcanic_bomb":  "Volcanic Bomb",
-    "entity.hbm.heat_wave":  "Heat Wave"
+    "entity.hbm.heat_wave":  "Heat Wave",
+    "desc.hbm.fusion_shield.durability":  "Durability: %s",
+    "desc.hbm.fusion_shield.heat":  "Maximum Plasma Heat: %s",
+    "gui.hbm.fusion.magnets":  "Magnets are %s"
 }

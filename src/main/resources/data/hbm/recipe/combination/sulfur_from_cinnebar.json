@@ -1,0 +1,14 @@
+{
+  "type": "hbm:combination",
+  "ingredient": {
+    "item": "hbm:cinnebar"
+  },
+  "result": {
+    "id": "hbm:sulfur",
+    "count": 1
+  },
+  "byproduct": {
+    "id": "hbm:mercury",
+    "amount": 100
+  }
+}

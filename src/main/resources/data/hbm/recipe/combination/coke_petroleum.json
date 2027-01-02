@@ -1,0 +1,15 @@
+{
+  "type": "hbm:combination",
+  "ingredient": [
+    {
+      "item": "hbm:oil_tar_crude"
+    },
+    {
+      "item": "hbm:oil_tar_crack"
+    }
+  ],
+  "result": {
+    "id": "hbm:coke_petroleum",
+    "count": 1
+  }
+}

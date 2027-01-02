@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/neodymium",
+      "count": 1
+    },
+    {
+      "item": "hbm:deco_pipe",
+      "count": 1
+    },
+    {
+      "item": "hbm:coil_advanced_alloy",
+      "count": 10
+    }
+  ],
+  "result": {
+    "id": "hbm:fusion_conductor",
+    "count": 3
+  },
+  "duration": 150
+}

@@ -1,5 +1,6 @@
 package com.hbm.menu;
 
+import com.hbm.block.AbstractMultiblockMachineBlock;
 import com.hbm.blockentity.AbstractPoweredMachineBlockEntity;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -10,6 +11,7 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 
@@ -18,6 +20,9 @@ import java.util.function.Supplier;
 
 /** Reads the values that {@link AbstractPoweredMachineBlockEntity} sends. */
 public abstract class AbstractPoweredMachineMenu extends AbstractMachineMenu {
+    /** What is added to the player's own reach, as vanilla does for containers. */
+    private static final double REACH = 4.0D;
+
     private final List<Supplier<? extends Block>> blocks;
 
     @SafeVarargs
@@ -35,8 +40,13 @@ public abstract class AbstractPoweredMachineMenu extends AbstractMachineMenu {
         this.blocks = List.of(blocks);
     }
 
+    /** Large machines stay open as long as the player is near any part of them. */
     @Override
     public final boolean stillValid(Player player) {
+        if (container instanceof BlockEntity machine && machine.getBlockState().getBlock() instanceof AbstractMultiblockMachineBlock block) {
+            return !machine.isRemoved() && blocks.stream().anyMatch(valid -> valid.get() == block)
+                && player.canInteractWithEntity(block.boundsInWorld(machine.getBlockState(), machine.getBlockPos()), REACH);
+        }
         return blocks.stream().anyMatch(block -> isMachineStillValid(player, block.get()));
     }
 

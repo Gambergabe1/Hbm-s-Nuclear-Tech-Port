@@ -9,6 +9,7 @@ import com.hbm.recipe.BoilingRecipe;
 import com.hbm.recipe.CastingRecipe;
 import com.hbm.recipe.CentrifugeRecipe;
 import com.hbm.recipe.ChemistryRecipe;
+import com.hbm.recipe.CombinationRecipe;
 import com.hbm.recipe.ConversionRecipe;
 import com.hbm.recipe.CrucibleAlloyingRecipe;
 import com.hbm.recipe.CrucibleSmeltingRecipe;
@@ -22,6 +23,7 @@ import com.hbm.recipe.IsotopeSeparatingRecipe;
 import com.hbm.recipe.LiquefyingRecipe;
 import com.hbm.recipe.MixingRecipe;
 import com.hbm.recipe.OutgassingRecipe;
+import com.hbm.recipe.PlasmaHeatingRecipe;
 import com.hbm.recipe.PressRecipe;
 import com.hbm.recipe.RBMKPelletRecipe;
 import com.hbm.recipe.ShredderRecipe;
@@ -241,6 +243,27 @@ public final class HbmRecipeSerializers {
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, MixingRecipe.Serializer> MIXING_SERIALIZER =
         RECIPE_SERIALIZERS.register("mixing", MixingRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<CombinationRecipe>> COMBINATION_TYPE =
+        RECIPE_TYPES.register("combination", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "combination")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, CombinationRecipe.Serializer> COMBINATION_SERIALIZER =
+        RECIPE_SERIALIZERS.register("combination", CombinationRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<PlasmaHeatingRecipe>> PLASMA_HEATING_TYPE =
+        RECIPE_TYPES.register("plasma_heating", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "plasma_heating")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, PlasmaHeatingRecipe.Serializer> PLASMA_HEATING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("plasma_heating", PlasmaHeatingRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<ConversionRecipe>> FUSION_BREEDING_TYPE =
+        RECIPE_TYPES.register("fusion_breeding", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "fusion_breeding")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, ConversionRecipe.Serializer> FUSION_BREEDING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("fusion_breeding", () -> new ConversionRecipe.Serializer(ConversionRecipe.Kind.FUSION_BREEDING));
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<CyclotronRecipe>> CYCLOTRON_TYPE =
         RECIPE_TYPES.register("cyclotron", () -> net.minecraft.world.item.crafting.RecipeType.simple(

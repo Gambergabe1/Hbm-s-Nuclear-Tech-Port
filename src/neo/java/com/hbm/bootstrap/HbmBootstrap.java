@@ -7,6 +7,7 @@ import com.hbm.client.MissileTooltip;
 import com.hbm.client.sound.EntityLoopSound;
 import com.hbm.client.renderer.item.GunRenderer;
 import com.hbm.client.HbmClientInput;
+import com.hbm.fusion.FusionShield;
 import com.hbm.gun.GunHandler;
 import com.hbm.entity.HbmEntityEvents;
 import com.hbm.event.HbmArmorEvents;
@@ -73,6 +74,7 @@ public final class HbmBootstrap {
             NeoForge.EVENT_BUS.addListener(GunClient::onRenderLayer);
             NeoForge.EVENT_BUS.addListener(GunClient::addTooltip);
             NeoForge.EVENT_BUS.addListener(MissileTooltip::addTooltip);
+            NeoForge.EVENT_BUS.addListener(FusionShield::addTooltip);
             NeoForge.EVENT_BUS.addListener(HbmClientEvents::onClientLogout);
             NeoForge.EVENT_BUS.addListener(HbmClientEvents::onRecipesUpdated);
             NeoForge.EVENT_BUS.addListener(com.hbm.util.HazardHandler::addTooltip);

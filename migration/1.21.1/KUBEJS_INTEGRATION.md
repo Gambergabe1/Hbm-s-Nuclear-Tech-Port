@@ -7,7 +7,7 @@ KubeJS is optional. HBM has no compile-time dependency on it and runs without it
 Checked on a dedicated server with KubeJS 2101.7.2-build.382:
 
 - KubeJS loads alongside HBM.
-- Scripts can add recipes to all 36 HBM recipe types, and the recipes are present
+- Scripts can add recipes to all 39 HBM recipe types, and the recipes are present
   in the recipe manager afterwards:
 
   ```js
@@ -403,6 +403,34 @@ ServerEvents.generateData('after_mods', event => {
   `hbm:missiles` and needs no target.
 - The item component `hbm:missile_target` (`{x: 0, z: 0}`) marks the target. Any
   item that has it works in the launch pad, not just designators.
+
+## Fusion reactor and combination oven
+
+```js
+ServerEvents.recipes(event => {
+  // heat does the work; the item, the fluid or both come out
+  event.recipes.hbm.combination('minecraft:dirt').result('minecraft:mud').byproduct('50x minecraft:water')
+  event.recipes.hbm.combination('minecraft:gravel', 'minecraft:flint')
+  event.recipes.hbm.combination('minecraft:ice').byproduct('1000x minecraft:water')
+  // plasma heater: exactly two fuels; the last number is the HE for one run, and up to 50 runs fit in a tick
+  event.recipes.hbm.plasma_heating('4x hbm:plasma_dt', ['2x hbm:deuterium', '1x minecraft:lava'], 5000)
+  // fusion reactor: the last number is the breeding level the plasma needs
+  event.recipes.hbm.fusion_breeding('minecraft:diamond', 'minecraft:coal_block', 2)
+})
+
+ServerEvents.generateData('after_mods', event => {
+  // any item that can wear out can line the reactor; it loses one point of durability a tick
+  event.json('hbm:data_maps/item/fusion_shields', { values: {
+    'minecraft:elytra': { max_temperature: 40000, texture: 'hbm:textures/models/iter/torus_desh.png' }
+  } })
+})
+```
+
+- `hbm:fusion_plasmas` is a **fluid** data map with what a plasma does in the
+  reactor: `steam`, `breeding_level`, `byproduct` with `byproduct_time` (the
+  average number of ticks for one) and the `color` of the glow. Its temperature
+  is that of the fluid. A plasma at or above the `max_temperature` of the shield,
+  in °C, makes the reactor burst.
 
 ## Radiation, bombs and kits
 

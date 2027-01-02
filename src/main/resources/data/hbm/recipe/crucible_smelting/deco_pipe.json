@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:deco_pipe"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 216
+    }
+  ]
+}

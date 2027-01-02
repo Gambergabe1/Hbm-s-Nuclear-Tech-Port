@@ -17,20 +17,35 @@ This replaces the 2026-11-03 section, which was written without a compiler.
   its GUIs. Armor, mobs, larger cable and pipe networks and most other GUIs have **not**
   been exercised in game.
 
-**Coverage:** 1,957 / 2,322 legacy item declarations (84.3%) and 619 / 990
-block declarations (62.5%) have a registered counterpart. **Registered does not
+**Coverage:** 1,961 / 2,322 legacy item declarations (84.5%) and 652 / 990
+block declarations (65.9%) have a registered counterpart. **Registered does not
 mean working:** many bulk-ported items are inert, and large systems (custom
 missiles, satellites, many machines, worldgen structures) are still missing.
 
-**Survival progression:** 1,989 of 2,790 mod items can now be obtained in
+**Survival progression:** 2,097 of 2,827 mod items can now be obtained in
 survival, up from 205 at the start of this session, according to a script that
-follows ores, drops and recipes. It is a static check, not a playthrough. 412
+follows ores, drops and recipes. It is a static check, not a playthrough. 299
 items have a recipe but are still out of reach. Silicon, microchips, the gas
 centrifuge and enriched uranium can now be made. What holds back most of the
-rest is balefire, combine steel and the fusion reactor's products.
+rest is balefire, combine steel and the products of the dark fusion core and
+the hadron collider.
 The first schrabidium comes from a nuclear bomb, as in the original: fallout
 turns some of the uranium ore it reaches into schrabidium ore. In a scripted run
 Little Boy made 40 scorched and 1 schrabidium ore out of 86 that survived it.
+- **Fusion reactor:** the reactor and the plasma heater are built around their
+  cores out of 372 and 135 blocks; a core shows what is still missing. In scripted
+  runs the heater turned deuterium and tritium into plasma, and the reactor made
+  steam from water, wore its shield and irradiated a meteorite sword.
+  - With plasma inside and no power for the magnets, no shield or plasma that is
+    too hot for it, it bursts back into its blocks, with an explosion, fire and
+    radiation. The core now drops: left in place, it put an undamaged reactor
+    back together at once.
+  - Byproducts, which are random, were not seen in a run. The Watz, ICF and FWatz
+    reactors and the dark fusion core are still missing.
+- **Combination oven:** chars coal, wood, glowstone and others over a heater and
+  catches the fluid that comes out. It is the first source of chlorine, and with
+  that of PVC, polycarbonate and the launch pad. Checked with glowstone.
+- **Decorative pipes:** all 24, in all three directions.
 - **Missiles:** the launch pad, the three designators and 26 standard missiles
   work, with 3D models, smoke, debris, menu and tooltips. They fly through
   unloaded chunks, can be shot down, and are fired by redstone or a detonator.

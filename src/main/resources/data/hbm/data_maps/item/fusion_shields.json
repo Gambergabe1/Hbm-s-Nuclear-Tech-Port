@@ -1,0 +1,20 @@
+{
+  "values": {
+    "hbm:fusion_shield_tungsten": {
+      "max_temperature": 35000,
+      "texture": "hbm:textures/models/iter/torus_tungsten.png"
+    },
+    "hbm:fusion_shield_desh": {
+      "max_temperature": 60000,
+      "texture": "hbm:textures/models/iter/torus_desh.png"
+    },
+    "hbm:fusion_shield_chlorophyte": {
+      "max_temperature": 90000,
+      "texture": "hbm:textures/models/iter/torus_chlorophyte.png"
+    },
+    "hbm:fusion_shield_vaporwave": {
+      "max_temperature": 1916169,
+      "texture": "hbm:textures/models/iter/torus_vaporwave.png"
+    }
+  }
+}

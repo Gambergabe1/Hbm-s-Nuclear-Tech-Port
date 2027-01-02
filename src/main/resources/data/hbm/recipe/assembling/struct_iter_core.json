@@ -1,0 +1,34 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "hbm:welded_plates/any_resistant_alloy",
+      "count": 6
+    },
+    {
+      "tag": "c:welded_plates/tungsten",
+      "count": 6
+    },
+    {
+      "tag": "c:plates/tung_car",
+      "count": 12
+    },
+    {
+      "item": "hbm:coil_advanced_alloy",
+      "count": 12
+    },
+    {
+      "tag": "hbm:ingots/any_plastic",
+      "count": 8
+    },
+    {
+      "item": "hbm:circuit_controller_advanced",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:struct_iter_core",
+    "count": 1
+  },
+  "duration": 600
+}
