@@ -1,0 +1,8 @@
+{
+  "sound_event": "hbm:music.recordsectorsweep",
+  "description": {
+    "translate": "item.record.ss.desc"
+  },
+  "length_in_seconds": 166.5,
+  "comparator_output": 13
+}

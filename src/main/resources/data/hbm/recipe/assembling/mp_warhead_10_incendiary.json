@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:seg_10",
+      "count": 1
+    },
+    {
+      "tag": "c:plates/titanium",
+      "count": 4
+    },
+    {
+      "tag": "c:dusts/red_phosphorus",
+      "count": 3
+    },
+    {
+      "tag": "hbm:ingots/any_highexplosive",
+      "count": 2
+    },
+    {
+      "item": "hbm:circuit_basic",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:mp_warhead_10_incendiary",
+    "count": 1
+  },
+  "duration": 100
+}

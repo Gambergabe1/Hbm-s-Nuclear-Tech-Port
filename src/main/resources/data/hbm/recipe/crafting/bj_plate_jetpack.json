@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "item": "hbm:plate_armor_lunar"
+    },
+    "F": {
+      "item": "hbm:fins_quad_titanium"
+    },
+    "T": {
+      "type": "neoforge:components",
+      "items": "hbm:fluid_tank_full",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:xenon",
+          "amount": 1000
+        }
+      }
+    },
+    "P": {
+      "item": "hbm:bj_plate"
+    },
+    "I": {
+      "item": "hbm:mp_thruster_10_xenon"
+    },
+    "C": {
+      "tag": "c:crystals/red_phosphorus"
+    }
+  },
+  "pattern": [
+    "NFN",
+    "TPT",
+    "ICI"
+  ],
+  "result": {
+    "id": "hbm:bj_plate_jetpack",
+    "count": 1
+  }
+}

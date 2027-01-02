@@ -29,9 +29,30 @@ public final class ObjModel {
     }
 
     private final float[] vertices;
+    @Nullable
+    private Bounds bounds;
 
     private ObjModel(float[] vertices) {
         this.vertices = vertices;
+    }
+
+    /** @param width the larger one of both horizontal directions */
+    public record Bounds(float minY, float maxY, float width) {
+    }
+
+    public Bounds bounds() {
+        if (bounds == null) {
+            float[] min = new float[3];
+            float[] max = new float[3];
+            for (int i = 0; i < vertices.length; i += STRIDE) {
+                for (int axis = 0; axis < 3; axis++) {
+                    min[axis] = i == 0 ? vertices[axis] : Math.min(min[axis], vertices[i + axis]);
+                    max[axis] = i == 0 ? vertices[axis] : Math.max(max[axis], vertices[i + axis]);
+                }
+            }
+            bounds = new Bounds(min[1], max[1], Math.max(max[0] - min[0], max[2] - min[2]));
+        }
+        return bounds;
     }
 
     /** Loads {@code assets/hbm/models/<name>.obj} on first use. */

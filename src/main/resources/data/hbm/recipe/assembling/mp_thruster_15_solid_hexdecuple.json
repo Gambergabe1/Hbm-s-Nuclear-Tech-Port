@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:seg_15",
+      "count": 1
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 6
+    },
+    {
+      "tag": "c:ingots/dura_steel",
+      "count": 12
+    },
+    {
+      "item": "hbm:coil_tungsten",
+      "count": 6
+    }
+  ],
+  "result": {
+    "id": "hbm:mp_thruster_15_solid_hexdecuple",
+    "count": 1
+  },
+  "duration": 500
+}

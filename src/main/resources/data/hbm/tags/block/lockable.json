@@ -1,0 +1,9 @@
+{
+  "values": [
+    "hbm:crate_iron",
+    "hbm:crate_steel",
+    "hbm:crate_tungsten",
+    "hbm:crate_desh",
+    "hbm:safe"
+  ]
+}

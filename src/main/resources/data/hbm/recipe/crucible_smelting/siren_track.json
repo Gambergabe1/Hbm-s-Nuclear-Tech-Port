@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:siren_track"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 72
+    }
+  ]
+}

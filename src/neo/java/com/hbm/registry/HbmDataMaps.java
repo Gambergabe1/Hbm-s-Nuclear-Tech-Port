@@ -16,6 +16,7 @@ import com.hbm.armor.ArmorSet;
 import com.hbm.armor.HbmHazardClass;
 import com.hbm.gun.Grenade;
 import com.hbm.missile.Missile;
+import com.hbm.missile.MissilePart;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -230,6 +231,12 @@ public final class HbmDataMaps {
     /** Items that launch pads can fire. */
     public static final DataMapType<Item, Missile> MISSILES = DataMapType.builder(
         ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "missiles"), Registries.ITEM, Missile.CODEC).synced(Missile.CODEC, true).build();
+    /** Items that custom missiles are made of. */
+    public static final DataMapType<Item, MissilePart> MISSILE_PARTS = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "missile_parts"), Registries.ITEM, MissilePart.CODEC).synced(MissilePart.CODEC, true).build();
+    /** What ores there are in meteorites, and how common they are. */
+    public static final DataMapType<Block, Integer> METEORITE_ORES = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "meteorite_ores"), Registries.BLOCK, ExtraCodecs.POSITIVE_INT).build();
     /** What items do when they are dropped. */
     public static final DataMapType<Item, VolatileItem> VOLATILE_ITEMS = DataMapType.builder(
         ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "volatile_items"), Registries.ITEM, VolatileItem.CODEC).build();
@@ -285,6 +292,8 @@ public final class HbmDataMaps {
         event.register(VOLATILE_ITEMS);
         event.register(GRENADES);
         event.register(MISSILES);
+        event.register(MISSILE_PARTS);
+        event.register(METEORITE_ORES);
         event.register(TURRETS);
         event.register(FUSION_PLASMAS);
         event.register(FUSION_SHIELDS);

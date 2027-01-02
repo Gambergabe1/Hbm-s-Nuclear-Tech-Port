@@ -1,5 +1,6 @@
 package com.hbm.bootstrap;
 
+import com.hbm.airstrike.Airstrike;
 import com.hbm.armor.Flight;
 import com.hbm.client.armor.ArmorSetTooltip;
 import com.hbm.client.armor.ArmorVision;
@@ -19,12 +20,15 @@ import com.hbm.entity.HbmEntityEvents;
 import com.hbm.event.HbmArmorEvents;
 import com.hbm.event.HbmCapabilityEvents;
 import com.hbm.foundry.FoundryMaterial;
+import com.hbm.lock.BlockLock;
 import com.hbm.network.HbmNetwork;
 import com.hbm.network.HbmNetworkEvents;
 import com.hbm.registry.HbmCreativeTabs;
 import com.hbm.registry.HbmDataMaps;
 import com.hbm.safe.SafeCore;
+import com.hbm.siren.SirenTrack;
 import com.hbm.tool.ToolAbilities;
+import com.hbm.world.MeteorShower;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -44,7 +48,9 @@ public final class HbmBootstrap {
         modEventBus.addListener(HbmNetwork::register);
         modEventBus.addListener(HbmDataMaps::register);
         modEventBus.addListener(FoundryMaterial::register);
-        modEventBus.addListener(HbmCreativeTabs::addScraps);
+        modEventBus.addListener(SirenTrack::register);
+        modEventBus.addListener(Airstrike::register);
+        modEventBus.addListener(HbmCreativeTabs::addVariants);
         NeoForge.EVENT_BUS.addListener(HbmNetworkEvents::onPlayerLoggedIn);
         NeoForge.EVENT_BUS.addListener(HbmNetworkEvents::onPlayerRespawn);
         NeoForge.EVENT_BUS.addListener(HbmNetworkEvents::onStartTracking);
@@ -63,6 +69,8 @@ public final class HbmBootstrap {
         NeoForge.EVENT_BUS.addListener(com.hbm.radiation.Instability::onEntityTick);
         NeoForge.EVENT_BUS.addListener(com.hbm.event.HbmAdvancementEvents::onDeath);
         NeoForge.EVENT_BUS.addListener(com.hbm.item.GrenadeItem::onRightClickItem);
+        NeoForge.EVENT_BUS.addListener(BlockLock::onUseBlock);
+        NeoForge.EVENT_BUS.addListener(MeteorShower::onLevelTick);
         NeoForge.EVENT_BUS.addListener(ToolAbilities::onUse);
         NeoForge.EVENT_BUS.addListener(ToolAbilities::onBreakSpeed);
         NeoForge.EVENT_BUS.addListener(ToolAbilities::onBlockBroken);

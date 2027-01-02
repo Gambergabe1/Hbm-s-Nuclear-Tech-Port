@@ -22,7 +22,7 @@ public final class LaunchPadMenu extends AbstractPoweredMachineMenu {
     public LaunchPadMenu(int containerId, Inventory playerInventory, Container container, ContainerData data) {
         super(HbmMenuTypes.LAUNCH_PAD.get(), containerId, playerInventory, container, LaunchPadBlockEntity.SLOT_COUNT, data, 0, HbmBlocks.LAUNCH_PAD);
         addSlot(new FilteredSlot(container, LaunchPadBlockEntity.SLOT_BATTERY, 134, 17, HbmEnergyHelper::canDischargeIntoMachine));
-        addSlot(new FilteredSlot(container, LaunchPadBlockEntity.SLOT_MISSILE, 26, 17, stack -> Missile.of(stack) != null));
+        addSlot(new FilteredSlot(container, LaunchPadBlockEntity.SLOT_MISSILE, 26, 17, Missile::isStandard));
         addSlot(new FilteredSlot(container, LaunchPadBlockEntity.SLOT_TARGET, 80, 17, LaunchPadBlockEntity::isDesignator));
         addPlayerInventorySlots(8, 84);
         addDataSlots(data);

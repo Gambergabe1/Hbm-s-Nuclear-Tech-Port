@@ -43,10 +43,15 @@ public class FallingStructureEntity extends Entity {
         noPhysics = true;
     }
 
+    /** @param target what it lands on */
     public static void drop(ServerLevel level, FallingStructure kind, Vec3 target) {
+        release(level, kind, target.add(0.0D, HEIGHT, 0.0D));
+    }
+
+    public static void release(ServerLevel level, FallingStructure kind, Vec3 from) {
         FallingStructureEntity structure = new FallingStructureEntity(HbmEntityTypes.FALLING_STRUCTURE.get(), level);
         structure.entityData.set(KIND, kind.ordinal());
-        structure.setPos(target.add(0.0D, HEIGHT, 0.0D));
+        structure.setPos(from);
         level.addFreshEntity(structure);
         level.playSound(null, structure.blockPosition(), kind == FallingStructure.BOXCAR ? HbmSoundEvents.ALARM_TRAINHORN : HbmSoundEvents.WEAPON_BOAT,
             SoundSource.HOSTILE, kind == FallingStructure.BUILDING ? 0.0F : VOLUME, 1.0F);

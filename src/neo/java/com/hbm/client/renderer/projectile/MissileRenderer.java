@@ -1,5 +1,7 @@
 package com.hbm.client.renderer.projectile;
 
+import java.util.List;
+
 import com.hbm.client.model.ObjModel;
 import com.hbm.entity.projectile.MissileEntity;
 import com.hbm.missile.Missile;
@@ -22,11 +24,14 @@ public final class MissileRenderer extends EntityRenderer<MissileEntity> {
         super(context);
     }
 
-    public static void renderModel(Missile.Model model, PoseStack poseStack, MultiBufferSource buffers, int light) {
-        poseStack.pushPose();
-        poseStack.scale(model.scale(), model.scale(), model.scale());
-        ObjModel.get(model.model()).render(poseStack.last(), buffers.getBuffer(RenderType.entityCutoutNoCull(model.texture())), light);
-        poseStack.popPose();
+    public static void renderModels(List<Missile.Model> models, PoseStack poseStack, MultiBufferSource buffers, int light) {
+        for (Missile.Model model : models) {
+            poseStack.pushPose();
+            poseStack.translate(0.0F, model.y(), 0.0F);
+            poseStack.scale(model.scale(), model.scale(), model.scale());
+            ObjModel.get(model.model()).render(poseStack.last(), buffers.getBuffer(RenderType.entityCutoutNoCull(model.texture())), light);
+            poseStack.popPose();
+        }
     }
 
     /** Models stand upright; this makes them point to where the entity goes. */
@@ -48,7 +53,7 @@ public final class MissileRenderer extends EntityRenderer<MissileEntity> {
         }
         poseStack.pushPose();
         turn(poseStack, entity, partialTick);
-        renderModel(missile.model(), poseStack, buffers, light);
+        renderModels(missile.models(), poseStack, buffers, light);
         poseStack.popPose();
     }
 

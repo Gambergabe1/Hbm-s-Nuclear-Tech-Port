@@ -1,0 +1,38 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:seg_15",
+      "count": 1
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 32
+    },
+    {
+      "tag": "c:plates/titanium",
+      "count": 16
+    },
+    {
+      "item": "hbm:det_nuke",
+      "count": 2
+    },
+    {
+      "item": "hbm:mike_deut",
+      "count": 1
+    },
+    {
+      "item": "hbm:mike_core",
+      "count": 1
+    },
+    {
+      "item": "hbm:circuit_controller_advanced",
+      "count": 8
+    }
+  ],
+  "result": {
+    "id": "hbm:mp_warhead_15_thermo",
+    "count": 1
+  },
+  "duration": 600
+}

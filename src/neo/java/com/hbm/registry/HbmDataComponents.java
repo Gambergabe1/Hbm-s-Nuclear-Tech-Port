@@ -1,14 +1,18 @@
 package com.hbm.registry;
 
+import com.hbm.airstrike.Airstrike;
+import com.hbm.missile.MissileAssembly;
 import com.hbm.missile.MissileTarget;
 import com.hbm.HbmNuclearTech;
 import com.hbm.foundry.Metal;
 import com.hbm.rbmk.RBMKFuelState;
 import com.hbm.gun.LoadedMagazine;
+import com.hbm.siren.SirenTrack;
 import com.mojang.serialization.Codec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
@@ -50,6 +54,7 @@ public final class HbmDataComponents {
     /** Food that kills whoever eats it. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> POISONED = register("poisoned", builder -> builder.persistent(Unit.CODEC).networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
     /** Where a missile is supposed to go. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<MissileAssembly>> MISSILE_ASSEMBLY = register("missile_assembly", builder -> builder.persistent(MissileAssembly.CODEC).networkSynchronized(MissileAssembly.STREAM_CODEC));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<MissileTarget>> MISSILE_TARGET = register("missile_target", builder -> builder.persistent(MissileTarget.CODEC).networkSynchronized(MissileTarget.STREAM_CODEC));
     /** What a fluid container holds. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<SimpleFluidContent>> FLUID = register("fluid", builder -> builder.persistent(SimpleFluidContent.CODEC).networkSynchronized(SimpleFluidContent.STREAM_CODEC));
@@ -90,6 +95,15 @@ public final class HbmDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<GlobalPos>> COMPASS_TARGET = register("compass_target", builder -> builder.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
     /** MK Unicorn is on it. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> CONTAMINATED = register("contaminated", builder -> builder.persistent(Unit.CODEC));
+
+    /** The pin configuration of a key or padlock. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> KEY_PINS = register("key_pins", builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    /** How likely a bobby pin opens a padlock. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Float>> PICK_CHANCE = register("pick_chance", builder -> builder.persistent(Codec.floatRange(0.0F, 1.0F)).networkSynchronized(ByteBufCodecs.FLOAT));
+    /** What is on a cassette. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Holder<SirenTrack>>> SIREN_TRACK = register("siren_track", builder -> builder.persistent(SirenTrack.CODEC).networkSynchronized(SirenTrack.STREAM_CODEC));
+    /** What an airstrike designator calls. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Holder<Airstrike>>> AIRSTRIKE = register("airstrike", builder -> builder.persistent(Airstrike.CODEC).networkSynchronized(Airstrike.STREAM_CODEC));
 
     private static <T> DeferredHolder<DataComponentType<?>, DataComponentType<T>> register(String name, UnaryOperator<DataComponentType.Builder<T>> builder) {
         return COMPONENTS.register(name, () -> builder.apply(DataComponentType.builder()).build());

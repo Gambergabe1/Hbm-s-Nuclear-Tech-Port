@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:seg_15",
+      "count": 2
+    },
+    {
+      "item": "hbm:steel_scaffold",
+      "count": 12
+    },
+    {
+      "tag": "c:plates/titanium",
+      "count": 48
+    },
+    {
+      "tag": "c:plates/saturnite",
+      "count": 12
+    }
+  ],
+  "result": {
+    "id": "hbm:mp_fuselage_15_balefire",
+    "count": 1
+  },
+  "duration": 500
+}

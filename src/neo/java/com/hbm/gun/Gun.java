@@ -74,7 +74,7 @@ public record Gun(Mode primary, Optional<Mode> secondary, Crosshair crosshair) {
             Magazine.CODEC.optionalFieldOf("magazine").forGetter(Mode::magazine),
             ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("charge_time", 0).forGetter(Mode::chargeTime),
             ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("spin_up", 0).forGetter(Mode::spinUp),
-            Ammunition.NON_NEGATIVE.optionalFieldOf("ammo_use", 1.0F).forGetter(Mode::ammoUse),
+            GunCodecs.NON_NEGATIVE.optionalFieldOf("ammo_use", 1.0F).forGetter(Mode::ammoUse),
             Codec.floatRange(0.0F, 4.0F).optionalFieldOf("recoil", 0.0F).forGetter(Mode::recoil),
             Codec.BOOL.optionalFieldOf("backfires", false).forGetter(Mode::backfires),
             Modifiers.CODEC.optionalFieldOf("modifiers", Modifiers.NONE).forGetter(Mode::modifiers),
@@ -113,7 +113,7 @@ public record Gun(Mode primary, Optional<Mode> secondary, Crosshair crosshair) {
         private static final Codec<Overcharge> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ExtraCodecs.POSITIVE_INT.optionalFieldOf("interval", 10).forGetter(Overcharge::interval),
             ExtraCodecs.POSITIVE_INT.fieldOf("max").forGetter(Overcharge::max),
-            Ammunition.NON_NEGATIVE.fieldOf("damage").forGetter(Overcharge::damage),
+            GunCodecs.NON_NEGATIVE.fieldOf("damage").forGetter(Overcharge::damage),
             ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("limit", 0).forGetter(Overcharge::limit),
             ExtraCodecs.POSITIVE_FLOAT.optionalFieldOf("explosion", 5.0F).forGetter(Overcharge::explosion)
         ).apply(instance, Overcharge::new));

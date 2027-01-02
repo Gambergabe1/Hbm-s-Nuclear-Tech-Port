@@ -1,0 +1,9 @@
+{
+  "name": {
+    "translate": "siren_track.hbm.nostromo_siren"
+  },
+  "sound": "hbm:alarm.nostromosiren",
+  "type": "loop",
+  "color": "#5DD800",
+  "range": 100
+}

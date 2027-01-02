@@ -1,0 +1,159 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 5,
+        "max": 8
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_beef"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_tuna"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_mystery"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_pashtet"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_cheese"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_jizz"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_milk"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_ass"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_pizza"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_tomato"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_tube"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_asbestos"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_bhole"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_hotdogs"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_leftovers"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_yogurt"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_stew"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_chinese"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_oil"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_fist"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_spam"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_fried"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_napalm"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_diesel"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_kerosene"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_recursion"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:canned_bark"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:can_smart"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:can_creature"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:can_redbomb"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:can_mrsugar"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:can_overcharge"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:can_luna"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:can_breen"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:can_bepis"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:pudding"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "hbm:blocks/crate_can"
+}

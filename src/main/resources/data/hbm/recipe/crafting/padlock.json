@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "B": {
+      "item": "hbm:bolt_steel"
+    }
+  },
+  "pattern": [
+    " P ",
+    "PBP",
+    "PPP"
+  ],
+  "result": {
+    "id": "hbm:padlock",
+    "count": 1
+  }
+}

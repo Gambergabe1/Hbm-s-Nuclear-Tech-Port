@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:padlock"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 504
+    }
+  ]
+}

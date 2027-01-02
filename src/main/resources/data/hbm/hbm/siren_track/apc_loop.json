@@ -1,0 +1,9 @@
+{
+  "name": {
+    "translate": "siren_track.hbm.apc_loop"
+  },
+  "sound": "hbm:alarm.apcloop",
+  "type": "loop",
+  "color": "#3666A0",
+  "range": 50
+}

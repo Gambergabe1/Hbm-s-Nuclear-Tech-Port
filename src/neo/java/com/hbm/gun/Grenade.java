@@ -107,7 +107,7 @@ public record Grenade(
             Direction.CODEC.optionalFieldOf("direction", Direction.ANY).forGetter(Fragments::direction),
             Codec.floatRange(0.0F, 20.0F).optionalFieldOf("speed", 1.0F).forGetter(Fragments::speed),
             Codec.floatRange(0.0F, 10.0F).optionalFieldOf("spread", 0.0F).forGetter(Fragments::spread),
-            Ammunition.NON_NEGATIVE.optionalFieldOf("damage", 2.0F).forGetter(Fragments::damage)
+            GunCodecs.NON_NEGATIVE.optionalFieldOf("damage", 2.0F).forGetter(Fragments::damage)
         ).apply(instance, Fragments::new));
     }
 

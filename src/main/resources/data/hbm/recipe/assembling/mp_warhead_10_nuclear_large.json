@@ -1,0 +1,34 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:seg_10",
+      "count": 1
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 8
+    },
+    {
+      "tag": "c:plates/aluminium",
+      "count": 4
+    },
+    {
+      "tag": "c:ingots/plutonium239",
+      "count": 2
+    },
+    {
+      "item": "hbm:det_charge",
+      "count": 4
+    },
+    {
+      "item": "hbm:circuit_controller_advanced",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "hbm:mp_warhead_10_nuclear_large",
+    "count": 1
+  },
+  "duration": 300
+}

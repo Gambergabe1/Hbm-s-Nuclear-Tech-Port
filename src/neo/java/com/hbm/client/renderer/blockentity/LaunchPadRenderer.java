@@ -37,7 +37,7 @@ public final class LaunchPadRenderer implements BlockEntityRenderer<LaunchPadBlo
         Missile missile = Missile.of(pad.shownMissile());
         if (missile != null) {
             poseStack.translate(0.0D, 1.0D, 0.0D);
-            MissileRenderer.renderModel(missile.model(), poseStack, buffers, light);
+            MissileRenderer.renderModels(missile.models(), poseStack, buffers, light);
         }
         poseStack.popPose();
     }

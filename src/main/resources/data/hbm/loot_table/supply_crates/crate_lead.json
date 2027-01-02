@@ -1,0 +1,179 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 3,
+        "max": 5
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hbm:ingot_uranium",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:ingot_u238",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:ingot_plutonium",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:ingot_pu240",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:ingot_neptunium",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:ingot_uranium_fuel",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:ingot_plutonium_fuel",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:ingot_mox_fuel",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:nugget_uranium",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:nugget_u238",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:nugget_plutonium",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:nugget_pu240",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:nugget_neptunium",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:nugget_uranium_fuel",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:nugget_plutonium_fuel",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:nugget_mox_fuel",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:cell",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "hbm:fluid": {
+                  "id": "hbm:deuterium",
+                  "amount": 1000
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:cell",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "hbm:fluid": {
+                  "id": "hbm:tritium",
+                  "amount": 1000
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:cell",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "hbm:fluid": {
+                  "id": "hbm:uf6",
+                  "amount": 1000
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:cell",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "hbm:fluid": {
+                  "id": "hbm:puf6",
+                  "amount": 1000
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:pellet_rtg",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:pellet_rtg_weak",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:tritium_deuterium_cake",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:powder_yellowcake",
+          "weight": 10
+        }
+      ]
+    }
+  ],
+  "random_sequence": "hbm:supply_crates/crate_lead"
+}

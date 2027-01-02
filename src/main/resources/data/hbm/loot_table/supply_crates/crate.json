@@ -1,0 +1,109 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 3,
+        "max": 5
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hbm:syringe_metal_stimpak",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:syringe_antidote",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:clip_revolver_iron",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:clip_revolver",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:clip_revolver_gold",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:clip_revolver_lead",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:clip_revolver_cursed",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:clip_rpg",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:clip_fatman"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:clip_mp40",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:clip_uzi",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:clip_uboinik",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:clip_lever_action",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:clip_bolt_action",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:grenade_generic",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:grenade_strong",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:grenade_mk2",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:grenade_flare",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:ammo_container",
+          "weight": 2
+        }
+      ]
+    }
+  ],
+  "random_sequence": "hbm:supply_crates/crate"
+}

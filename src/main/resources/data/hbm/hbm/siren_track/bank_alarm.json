@@ -1,0 +1,9 @@
+{
+  "name": {
+    "translate": "siren_track.hbm.bank_alarm"
+  },
+  "sound": "hbm:alarm.bankalarm",
+  "type": "loop",
+  "color": "#3684E2",
+  "range": 100
+}

@@ -588,6 +588,20 @@
     "hbm:fwatz_core",
     "hbm:fwatz_hatch",
     "hbm:fwatz_cooler",
-    "hbm:fwatz_conductor"
+    "hbm:fwatz_conductor",
+    "hbm:door_metal",
+    "hbm:door_office",
+    "hbm:door_bunker",
+    "hbm:machine_keyforge",
+    "hbm:machine_siren",
+    "hbm:crate_lead",
+    "hbm:crate_metal",
+    "hbm:crate_red",
+    "hbm:crate_jungle",
+    "hbm:crate_ammo",
+    "hbm:crashed_bomb_balefire",
+    "hbm:crashed_bomb_conventional",
+    "hbm:crashed_bomb_nuke",
+    "hbm:crashed_bomb_salted"
   ]
 }

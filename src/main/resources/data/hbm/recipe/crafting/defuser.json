@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "hbm:ingots/any_plastic"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    " PS",
+    "P P",
+    " P "
+  ],
+  "result": {
+    "id": "hbm:defuser",
+    "count": 1
+  }
+}

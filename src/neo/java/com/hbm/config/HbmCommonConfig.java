@@ -18,6 +18,11 @@ public final class HbmCommonConfig {
     private static final ModConfigSpec.DoubleValue TAINTED_CREEPER_RADIATION_RADIUS;
     private static final ModConfigSpec.DoubleValue TAINTED_CREEPER_RADIATION_PER_PULSE;
 
+    private static final ModConfigSpec.BooleanValue METEOR_STRIKES;
+    private static final ModConfigSpec.IntValue METEOR_INTERVAL;
+    private static final ModConfigSpec.IntValue METEOR_SHOWER_INTERVAL;
+    private static final ModConfigSpec.IntValue METEOR_SHOWER_DURATION;
+
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
 
@@ -41,10 +46,32 @@ public final class HbmCommonConfig {
         builder.pop();
 
         builder.pop();
+        builder.comment("Meteors that come down near players in the overworld.").push("meteors");
+        METEOR_STRIKES = builder.comment("Whether there are any, other than those somebody asks for.").define("strikes", true);
+        METEOR_INTERVAL = builder.comment("How many ticks there are between meteors, on average.").defineInRange("interval", 20 * 60 * 180, 1, Integer.MAX_VALUE / 100);
+        METEOR_SHOWER_INTERVAL = builder.comment("The same during a meteor shower.").defineInRange("shower_interval", 20 * 60 * 5, 1, Integer.MAX_VALUE);
+        METEOR_SHOWER_DURATION = builder.comment("How many ticks a meteor shower lasts at most; with 0 there are none.").defineInRange("shower_duration", 6000, 0, Integer.MAX_VALUE);
+        builder.pop();
         SPEC = builder.build();
     }
 
     private HbmCommonConfig() {
+    }
+
+    public static boolean meteorStrikes() {
+        return METEOR_STRIKES.get();
+    }
+
+    public static int meteorInterval() {
+        return METEOR_INTERVAL.get();
+    }
+
+    public static int meteorShowerInterval() {
+        return METEOR_SHOWER_INTERVAL.get();
+    }
+
+    public static int meteorShowerDuration() {
+        return METEOR_SHOWER_DURATION.get();
     }
 
     public static int nuclearCreeperFuseTicks() {

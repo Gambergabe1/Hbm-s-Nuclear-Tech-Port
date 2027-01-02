@@ -60,7 +60,7 @@ public record Beam(
     int duration
 ) {
     static final Codec<Beam> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-        Ammunition.NON_NEGATIVE.fieldOf("damage").forGetter(Beam::damage),
+        GunCodecs.NON_NEGATIVE.fieldOf("damage").forGetter(Beam::damage),
         ResourceKey.codec(Registries.DAMAGE_TYPE).optionalFieldOf("damage_type", HbmDamageTypes.BULLET).forGetter(Beam::damageType),
         Codec.doubleRange(1.0D, 256.0D).optionalFieldOf("range", 100.0D).forGetter(Beam::range),
         Codec.intRange(0, 16).optionalFieldOf("bounces", 0).forGetter(Beam::bounces),

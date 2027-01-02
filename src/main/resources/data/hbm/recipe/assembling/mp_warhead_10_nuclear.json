@@ -1,0 +1,34 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:seg_10",
+      "count": 1
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 6
+    },
+    {
+      "tag": "c:ingots/plutonium239",
+      "count": 1
+    },
+    {
+      "tag": "c:plates/tung_car",
+      "count": 2
+    },
+    {
+      "tag": "hbm:ingots/any_highexplosive",
+      "count": 4
+    },
+    {
+      "item": "hbm:circuit_controller",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:mp_warhead_10_nuclear",
+    "count": 1
+  },
+  "duration": 200
+}

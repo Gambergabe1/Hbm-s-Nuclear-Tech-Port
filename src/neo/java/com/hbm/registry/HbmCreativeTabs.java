@@ -1,9 +1,13 @@
 package com.hbm.registry;
 
 import com.hbm.HbmNuclearTech;
+import com.hbm.airstrike.Airstrike;
 import com.hbm.foundry.FoundryMaterial;
 import com.hbm.foundry.FoundryUnits;
+import com.hbm.item.BombCallerItem;
 import com.hbm.item.ScrapsItem;
+import com.hbm.item.SirenTrackItem;
+import com.hbm.siren.SirenTrack;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -694,11 +698,15 @@ public final class HbmCreativeTabs {
         });
     }
 
-    /** Scraps of every material that there is in the world. */
-    public static void addScraps(BuildCreativeModeTabContentsEvent event) {
+    /** Items that come in as many variants as data packs add: scraps, cassettes and airstrike designators. */
+    public static void addVariants(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == PARTS.getKey()) {
             event.getParameters().holders().lookupOrThrow(FoundryMaterial.REGISTRY).listElements()
                 .forEach(material -> event.accept(ScrapsItem.create(material, FoundryUnits.INGOT)));
+        } else if (event.getTabKey() == TEMPLATE.getKey()) {
+            event.getParameters().holders().lookupOrThrow(SirenTrack.REGISTRY).listElements().forEach(track -> event.accept(SirenTrackItem.create(track)));
+        } else if (event.getTabKey() == CONSUMABLE.getKey()) {
+            event.getParameters().holders().lookupOrThrow(Airstrike.REGISTRY).listElements().forEach(airstrike -> event.accept(BombCallerItem.create(airstrike)));
         }
     }
 

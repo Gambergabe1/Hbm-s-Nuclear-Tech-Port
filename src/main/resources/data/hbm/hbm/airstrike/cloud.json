@@ -1,0 +1,34 @@
+{
+  "name": {
+    "translate": "type.cloud",
+    "color": "aqua"
+  },
+  "glint": true,
+  "start": 75,
+  "stop": 125,
+  "interval": 2,
+  "gas": {
+    "radius": 8,
+    "duration": 600,
+    "color": "#F0A0C8",
+    "effects": [
+      {
+        "id": "minecraft:wither",
+        "duration": 100,
+        "amplifier": 4
+      }
+    ]
+  },
+  "gas_on_ground": true,
+  "sound": "minecraft:block.fire.extinguish",
+  "planes": [
+    {
+      "model": "hbm:models/b29.obj",
+      "texture": "hbm:textures/models/planes/b29_1.png",
+      "scale": 9.6774,
+      "yaw": 90,
+      "sound": "hbm:entity.bomberloop",
+      "weight": 1
+    }
+  ]
+}

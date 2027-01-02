@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "hbm:ingots/any_rubber"
+    },
+    "T": {
+      "item": "hbm:mp_fuselage_10_long_kerosene"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "CTC",
+    "CCC"
+  ],
+  "result": {
+    "id": "hbm:mp_fuselage_10_long_kerosene_insulation",
+    "count": 1
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hbm:crate",
+          "weight": 650
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:crate_weapon",
+          "weight": 250
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:crate_metal",
+          "weight": 50
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:crate_lead",
+          "weight": 49
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:crate_red"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "hbm:supply_drop"
+}

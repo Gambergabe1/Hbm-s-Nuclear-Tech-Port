@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:plates/aluminium"
+    },
+    "P": {
+      "tag": "c:ingots/steel"
+    },
+    "S": {
+      "item": "hbm:steel_scaffold"
+    }
+  },
+  "pattern": [
+    "ASA",
+    "PSP"
+  ],
+  "result": {
+    "id": "hbm:mp_stability_10_space",
+    "count": 1
+  }
+}

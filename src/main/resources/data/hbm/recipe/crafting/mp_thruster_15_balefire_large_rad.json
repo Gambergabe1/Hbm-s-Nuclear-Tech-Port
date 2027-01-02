@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:welded_plates/copper"
+    },
+    "T": {
+      "item": "hbm:mp_thruster_15_balefire_large"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "CTC",
+    "CCC"
+  ],
+  "result": {
+    "id": "hbm:mp_thruster_15_balefire_large_rad",
+    "count": 1
+  }
+}

@@ -1,10 +1,23 @@
 package com.hbm.registry;
 
+import com.hbm.api.block.Toolable;
+import com.hbm.item.BombCallerItem;
+import com.hbm.item.CrateCallerItem;
+import com.hbm.item.CustomMissileItem;
 import com.hbm.item.JetpackItem;
 import com.hbm.item.JetpackTankItem;
+import com.hbm.item.KeyItem;
+import com.hbm.item.KeyKitItem;
 import com.hbm.item.LifeExtenderItem;
+import com.hbm.item.MagneticExtractorItem;
+import com.hbm.item.MeshBlockItem;
+import com.hbm.item.MeteorRemoteItem;
+import com.hbm.item.MissilePartItem;
+import com.hbm.item.PadlockItem;
 import com.hbm.item.PoweredArmorItem;
 import com.hbm.item.SelfChargingBatteryItem;
+import com.hbm.item.SirenTrackItem;
+import com.hbm.item.ToolingItem;
 import com.hbm.item.WingsItem;
 import com.hbm.item.AnalyzerItem;
 import com.hbm.item.BalefireAndSteelItem;
@@ -123,6 +136,9 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.DiggerItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.DoubleHighBlockItem;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PickaxeItem;
@@ -2769,6 +2785,140 @@ public final class HbmItems {
     public static final DeferredItem<Item> GUN_FLAMER = registerGunItem("gun_flamer", 1000);
     public static final DeferredItem<Item> GUN_EMP = registerGunItem("gun_emp", 1500);
 
+    // --- Parts of custom missiles; what they do is in the missile_parts data map ---
+    public static final DeferredItem<Item> MISSILE_CUSTOM = ITEMS.registerItem("missile_custom", properties -> new CustomMissileItem(properties.stacksTo(1)));
+
+    static {
+        for (String part : new String[] {
+            "mp_thruster_10_kerosene",
+            "mp_thruster_10_solid",
+            "mp_thruster_10_xenon",
+            "mp_thruster_15_kerosene",
+            "mp_thruster_15_kerosene_dual",
+            "mp_thruster_15_kerosene_triple",
+            "mp_thruster_15_solid",
+            "mp_thruster_15_solid_hexdecuple",
+            "mp_thruster_15_hydrogen",
+            "mp_thruster_15_hydrogen_dual",
+            "mp_thruster_15_balefire_short",
+            "mp_thruster_15_balefire",
+            "mp_thruster_15_balefire_large",
+            "mp_thruster_15_balefire_large_rad",
+            "mp_thruster_20_kerosene",
+            "mp_thruster_20_kerosene_dual",
+            "mp_thruster_20_kerosene_triple",
+            "mp_thruster_20_solid",
+            "mp_thruster_20_solid_multi",
+            "mp_thruster_20_solid_multier",
+            "mp_stability_10_flat",
+            "mp_stability_10_cruise",
+            "mp_stability_10_space",
+            "mp_stability_15_flat",
+            "mp_stability_15_thin",
+            "mp_stability_15_soyuz",
+            "mp_fuselage_10_kerosene",
+            "mp_fuselage_10_kerosene_camo",
+            "mp_fuselage_10_kerosene_desert",
+            "mp_fuselage_10_kerosene_sky",
+            "mp_fuselage_10_kerosene_flames",
+            "mp_fuselage_10_kerosene_insulation",
+            "mp_fuselage_10_kerosene_sleek",
+            "mp_fuselage_10_kerosene_metal",
+            "mp_fuselage_10_kerosene_taint",
+            "mp_fuselage_10_solid",
+            "mp_fuselage_10_solid_flames",
+            "mp_fuselage_10_solid_insulation",
+            "mp_fuselage_10_solid_sleek",
+            "mp_fuselage_10_solid_soviet_glory",
+            "mp_fuselage_10_solid_cathedral",
+            "mp_fuselage_10_solid_moonlit",
+            "mp_fuselage_10_solid_battery",
+            "mp_fuselage_10_solid_duracell",
+            "mp_fuselage_10_xenon",
+            "mp_fuselage_10_xenon_bhole",
+            "mp_fuselage_10_long_kerosene",
+            "mp_fuselage_10_long_kerosene_camo",
+            "mp_fuselage_10_long_kerosene_desert",
+            "mp_fuselage_10_long_kerosene_sky",
+            "mp_fuselage_10_long_kerosene_flames",
+            "mp_fuselage_10_long_kerosene_insulation",
+            "mp_fuselage_10_long_kerosene_sleek",
+            "mp_fuselage_10_long_kerosene_metal",
+            "mp_fuselage_10_long_kerosene_dash",
+            "mp_fuselage_10_long_kerosene_taint",
+            "mp_fuselage_10_long_kerosene_vap",
+            "mp_fuselage_10_long_solid",
+            "mp_fuselage_10_long_solid_flames",
+            "mp_fuselage_10_long_solid_insulation",
+            "mp_fuselage_10_long_solid_sleek",
+            "mp_fuselage_10_long_solid_soviet_glory",
+            "mp_fuselage_10_long_solid_bullet",
+            "mp_fuselage_10_long_solid_silvermoonlight",
+            "mp_fuselage_10_15_kerosene",
+            "mp_fuselage_10_15_solid",
+            "mp_fuselage_10_15_hydrogen",
+            "mp_fuselage_10_15_balefire",
+            "mp_fuselage_15_kerosene",
+            "mp_fuselage_15_kerosene_camo",
+            "mp_fuselage_15_kerosene_desert",
+            "mp_fuselage_15_kerosene_sky",
+            "mp_fuselage_15_kerosene_insulation",
+            "mp_fuselage_15_kerosene_metal",
+            "mp_fuselage_15_kerosene_decorated",
+            "mp_fuselage_15_kerosene_steampunk",
+            "mp_fuselage_15_kerosene_polite",
+            "mp_fuselage_15_kerosene_blackjack",
+            "mp_fuselage_15_kerosene_lambda",
+            "mp_fuselage_15_kerosene_minuteman",
+            "mp_fuselage_15_kerosene_pip",
+            "mp_fuselage_15_kerosene_taint",
+            "mp_fuselage_15_kerosene_yuck",
+            "mp_fuselage_15_solid",
+            "mp_fuselage_15_solid_insulation",
+            "mp_fuselage_15_solid_desh",
+            "mp_fuselage_15_solid_soviet_glory",
+            "mp_fuselage_15_solid_soviet_stank",
+            "mp_fuselage_15_solid_faust",
+            "mp_fuselage_15_solid_silvermoonlight",
+            "mp_fuselage_15_solid_snowy",
+            "mp_fuselage_15_solid_panorama",
+            "mp_fuselage_15_solid_roses",
+            "mp_fuselage_15_hydrogen",
+            "mp_fuselage_15_hydrogen_cathedral",
+            "mp_fuselage_15_balefire",
+            "mp_fuselage_15_20_kerosene",
+            "mp_fuselage_15_20_kerosene_magnusson",
+            "mp_fuselage_15_20_solid",
+            "mp_warhead_10_he",
+            "mp_warhead_10_incendiary",
+            "mp_warhead_10_buster",
+            "mp_warhead_10_nuclear",
+            "mp_warhead_10_nuclear_large",
+            "mp_warhead_10_taint",
+            "mp_warhead_10_cloud",
+            "mp_warhead_15_he",
+            "mp_warhead_15_incendiary",
+            "mp_warhead_15_nuclear",
+            "mp_warhead_15_nuclear_shark",
+            "mp_warhead_15_thermo",
+            "mp_warhead_15_boxcar",
+            "mp_warhead_15_n2",
+            "mp_warhead_15_balefire",
+            "mp_warhead_15_volcano",
+            "mp_c_1",
+            "mp_c_2",
+            "mp_c_3",
+            "mp_c_4",
+            "mp_c_5",
+        }) {
+            MISSILE_TAB_DYNAMIC_ITEMS.add(ITEMS.registerItem(part, properties -> new MissilePartItem(properties.stacksTo(1))));
+        }
+    }
+
+    public static final DeferredItem<Item> LOOT_10 = registerKit("loot_10", MISSILE_TAB_DYNAMIC_ITEMS);
+    public static final DeferredItem<Item> LOOT_15 = registerKit("loot_15", MISSILE_TAB_DYNAMIC_ITEMS);
+    public static final DeferredItem<Item> LOOT_MISC = registerKit("loot_misc", MISSILE_TAB_DYNAMIC_ITEMS);
+
     // --- Bulk-ported standard missile items (ItemMissileStandard) ---
     public static final DeferredItem<Item> MISSILE_GENERIC = registerSimpleMissileItem("missile_generic");
     public static final DeferredItem<Item> MISSILE_STRONG = registerSimpleMissileItem("missile_strong");
@@ -2880,6 +3030,48 @@ public final class HbmItems {
         return registerConsumable(name, properties -> new EffectFoodItem(
             propertiesFactory.apply(properties).food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).alwaysEdible().build()), effect));
     }
+
+
+    // --- Locks ---
+    public static final DeferredItem<Item> KEY = registerConsumable("key", properties -> new KeyItem(properties.stacksTo(1), false));
+    public static final DeferredItem<Item> KEY_FAKE = registerConsumable("key_fake", properties -> new KeyItem(properties.stacksTo(1), true));
+    public static final DeferredItem<Item> KEY_KIT = registerConsumable("key_kit", properties -> new KeyKitItem(properties.stacksTo(1)));
+    public static final DeferredItem<Item> PADLOCK_RUSTY = registerConsumable("padlock_rusty", properties -> new PadlockItem(properties.stacksTo(1).component(HbmDataComponents.PICK_CHANCE.get(), 1.0F)));
+    public static final DeferredItem<Item> PADLOCK = registerConsumable("padlock", properties -> new PadlockItem(properties.stacksTo(1).component(HbmDataComponents.PICK_CHANCE.get(), 0.1F)));
+    public static final DeferredItem<Item> PADLOCK_REINFORCED = registerConsumable("padlock_reinforced", properties -> new PadlockItem(properties.stacksTo(1).component(HbmDataComponents.PICK_CHANCE.get(), 0.02F)));
+    public static final DeferredItem<Item> PADLOCK_UNBREAKABLE = registerConsumable("padlock_unbreakable", properties -> new PadlockItem(properties.stacksTo(1).component(HbmDataComponents.PICK_CHANCE.get(), 0.0F)));
+    public static final DeferredItem<Item> SIREN_TRACK = ITEMS.registerItem("siren_track", properties -> new SirenTrackItem(properties.stacksTo(1)));
+    public static final DeferredItem<Item> RECORD_LC = registerConsumable("record_lc", properties -> new Item(properties.stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "lc")))));
+    public static final DeferredItem<Item> RECORD_SS = registerConsumable("record_ss", properties -> new Item(properties.stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "ss")))));
+    public static final DeferredItem<Item> RECORD_VC = registerConsumable("record_vc", properties -> new Item(properties.stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "vc")))));
+    public static final DeferredItem<Item> RECORD_GLASS = registerConsumable("record_glass", properties -> new Item(properties.stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "glass")))));
+
+    // --- Things that come from above ---
+    public static final DeferredItem<Item> BOMB_CALLER = ITEMS.registerItem("bomb_caller", properties -> new BombCallerItem(properties.stacksTo(1)));
+    public static final DeferredItem<Item> CRATE_CALLER = registerConsumable("crate_caller", properties -> new CrateCallerItem(properties.durability(4)));
+    public static final DeferredItem<Item> METEOR_REMOTE = registerConsumable("meteor_remote", properties -> new MeteorRemoteItem(properties.durability(2)));
+    public static final DeferredItem<Item> BISMUTH_TOOL = registerConsumable("bismuth_tool", properties -> new MagneticExtractorItem(properties.stacksTo(1)));
+    public static final DeferredItem<Item> CONTAINMENT_BOX = ITEMS.registerSimpleItem("containment_box", new Item.Properties().stacksTo(1));
+    public static final DeferredItem<Item> DEFUSER = registerNukeItem("defuser", () -> new ToolingItem(new Item.Properties().durability(100), Toolable.Tool.DEFUSER));
+    public static final DeferredItem<Item> DEFUSER_DESH = registerNukeItem("defuser_desh", () -> new ToolingItem(new Item.Properties().stacksTo(1), Toolable.Tool.DEFUSER));
+
+    public static final DeferredItem<BlockItem> CRATE = ITEMS.registerSimpleBlockItem("crate", HbmBlocks.CRATE);
+    public static final DeferredItem<BlockItem> CRATE_WEAPON = ITEMS.registerSimpleBlockItem("crate_weapon", HbmBlocks.CRATE_WEAPON);
+    public static final DeferredItem<BlockItem> CRATE_LEAD = ITEMS.registerSimpleBlockItem("crate_lead", HbmBlocks.CRATE_LEAD);
+    public static final DeferredItem<BlockItem> CRATE_METAL = ITEMS.registerSimpleBlockItem("crate_metal", HbmBlocks.CRATE_METAL);
+    public static final DeferredItem<BlockItem> CRATE_RED = ITEMS.registerSimpleBlockItem("crate_red", HbmBlocks.CRATE_RED);
+    public static final DeferredItem<BlockItem> CRATE_CAN = ITEMS.registerSimpleBlockItem("crate_can", HbmBlocks.CRATE_CAN);
+    public static final DeferredItem<BlockItem> CRATE_JUNGLE = ITEMS.registerSimpleBlockItem("crate_jungle", HbmBlocks.CRATE_JUNGLE);
+    public static final DeferredItem<BlockItem> CRATE_AMMO = ITEMS.registerSimpleBlockItem("crate_ammo", HbmBlocks.CRATE_AMMO);
+    public static final DeferredItem<BlockItem> MACHINE_KEYFORGE = ITEMS.registerSimpleBlockItem("machine_keyforge", HbmBlocks.MACHINE_KEYFORGE);
+    public static final DeferredItem<BlockItem> MACHINE_SIREN = ITEMS.registerSimpleBlockItem("machine_siren", HbmBlocks.MACHINE_SIREN);
+    public static final DeferredItem<Item> CRASHED_BOMB_BALEFIRE = registerNukeItem("crashed_bomb_balefire", () -> new MeshBlockItem(HbmBlocks.CRASHED_BOMB_BALEFIRE.get(), new Item.Properties()));
+    public static final DeferredItem<Item> CRASHED_BOMB_CONVENTIONAL = registerNukeItem("crashed_bomb_conventional", () -> new MeshBlockItem(HbmBlocks.CRASHED_BOMB_CONVENTIONAL.get(), new Item.Properties()));
+    public static final DeferredItem<Item> CRASHED_BOMB_NUKE = registerNukeItem("crashed_bomb_nuke", () -> new MeshBlockItem(HbmBlocks.CRASHED_BOMB_NUKE.get(), new Item.Properties()));
+    public static final DeferredItem<Item> CRASHED_BOMB_SALTED = registerNukeItem("crashed_bomb_salted", () -> new MeshBlockItem(HbmBlocks.CRASHED_BOMB_SALTED.get(), new Item.Properties()));
+    public static final DeferredItem<Item> DOOR_METAL = registerConsumable("door_metal", properties -> new DoubleHighBlockItem(HbmBlocks.DOOR_METAL.get(), properties));
+    public static final DeferredItem<Item> DOOR_OFFICE = registerConsumable("door_office", properties -> new DoubleHighBlockItem(HbmBlocks.DOOR_OFFICE.get(), properties));
+    public static final DeferredItem<Item> DOOR_BUNKER = registerConsumable("door_bunker", properties -> new DoubleHighBlockItem(HbmBlocks.DOOR_BUNKER.get(), properties));
 
     public static final DeferredItem<Item> CANTEEN_13 = registerConsumable("canteen_13", properties -> new CanteenItem(properties.durability(60), 5.0F, List.of()));
     public static final DeferredItem<Item> CANTEEN_VODKA = registerConsumable("canteen_vodka", properties -> new CanteenItem(properties.durability(180), 0.0F, List.of(

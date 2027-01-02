@@ -1,0 +1,20 @@
+{
+  "name": {
+    "translate": "type.pip",
+    "color": "aqua"
+  },
+  "glint": true,
+  "stop": 150,
+  "interval": 10,
+  "structure": "boxcar",
+  "planes": [
+    {
+      "model": "hbm:models/b29.obj",
+      "texture": "hbm:textures/models/planes/b29_1.png",
+      "scale": 9.6774,
+      "yaw": 90,
+      "sound": "hbm:entity.bomberloop",
+      "weight": 1
+    }
+  ]
+}

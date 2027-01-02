@@ -1,6 +1,7 @@
 package com.hbm.network.payload;
 
 import com.hbm.HbmNuclearTech;
+import com.hbm.item.SirenTrackItem;
 import com.hbm.item.machine.AssemblyTemplateItem;
 import com.hbm.item.machine.ChemistryTemplateItem;
 import com.hbm.item.machine.CrucibleTemplateItem;
@@ -9,13 +10,17 @@ import com.hbm.machine.PressRecipeRegistry;
 import com.hbm.recipe.AssemblerRecipe;
 import com.hbm.recipe.ChemistryRecipe;
 import com.hbm.recipe.CrucibleAlloyingRecipe;
+import com.hbm.registry.HbmItems;
+import com.hbm.siren.SirenTrack;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -24,6 +29,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 import java.util.function.Predicate;
@@ -33,11 +39,16 @@ import java.util.function.Predicate;
  *
  * @param id the assembler, chemistry or crucible recipe, or the stamp item if {@code stamp} is set
  */
-public record TemplatePayload(ResourceLocation id, boolean stamp) implements CustomPacketPayload {
+public record TemplatePayload(ResourceLocation id, Kind kind) implements CustomPacketPayload {
+    public enum Kind {
+        STAMP, RECIPE, SIREN_TRACK
+    }
+
+    private static final TagKey<Item> IRON_PLATES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "plates/iron"));
     public static final Type<TemplatePayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "template"));
     public static final StreamCodec<RegistryFriendlyByteBuf, TemplatePayload> STREAM_CODEC = StreamCodec.composite(
         ResourceLocation.STREAM_CODEC, TemplatePayload::id,
-        ByteBufCodecs.BOOL, TemplatePayload::stamp,
+        NeoForgeStreamCodecs.enumCodec(Kind.class), TemplatePayload::kind,
         TemplatePayload::new
     );
 
@@ -52,8 +63,12 @@ public record TemplatePayload(ResourceLocation id, boolean stamp) implements Cus
             if (!(player.getMainHandItem().getItem() instanceof TemplateFolderItem) && !(player.getOffhandItem().getItem() instanceof TemplateFolderItem)) {
                 return;
             }
-            if (payload.stamp) {
+            if (payload.kind == Kind.STAMP) {
                 giveStamp(player, BuiltInRegistries.ITEM.get(payload.id));
+                return;
+            }
+            if (payload.kind == Kind.SIREN_TRACK) {
+                player.registryAccess().registryOrThrow(SirenTrack.REGISTRY).getHolder(payload.id).ifPresent(track -> giveTrack(player, track));
                 return;
             }
             Recipe<?> recipe = player.level().getRecipeManager().byKey(payload.id).<Recipe<?>>map(RecipeHolder::value).orElse(null);
@@ -71,6 +86,19 @@ public record TemplatePayload(ResourceLocation id, boolean stamp) implements Cus
         Item blank = PressRecipeRegistry.getBlankStamp(stamp);
         if (blank != Items.AIR && (player.hasInfiniteMaterials() || take(player.getInventory(), stack -> stack.is(blank)))) {
             give(player, new ItemStack(stamp));
+        }
+    }
+
+    private static void giveTrack(Player player, Holder<SirenTrack> track) {
+        Inventory inventory = player.getInventory();
+        Predicate<ItemStack> polymer = stack -> stack.is(HbmItems.PLATE_POLYMER);
+        Predicate<ItemStack> iron = stack -> stack.is(IRON_PLATES);
+        if (player.hasInfiniteMaterials()) {
+            give(player, SirenTrackItem.create(track));
+        } else if (inventory.contains(polymer) && inventory.contains(iron)) {
+            take(inventory, polymer);
+            take(inventory, iron);
+            give(player, SirenTrackItem.create(track));
         }
     }
 

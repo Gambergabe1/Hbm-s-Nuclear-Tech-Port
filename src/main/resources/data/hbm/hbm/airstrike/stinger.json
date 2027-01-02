@@ -1,0 +1,21 @@
+{
+  "name": {
+    "translate": "type.stinger",
+    "color": "aqua"
+  },
+  "glint": true,
+  "stop": 150,
+  "interval": 10,
+  "ammo": "hbm:gun_stinger_ammo",
+  "sound": "hbm:weapon.missiletakeoff",
+  "planes": [
+    {
+      "model": "hbm:models/dornier.obj",
+      "texture": "hbm:textures/models/planes/dornier_4.png",
+      "scale": 5,
+      "yaw": 180,
+      "sound": "hbm:entity.bombersmallloop",
+      "weight": 1
+    }
+  ]
+}

@@ -262,7 +262,7 @@ public final class BulletImpact {
         }
     }
 
-    private static void release(ServerLevel level, @Nullable Entity owner, Ammunition.GasCloud gas, Vec3 pos) {
+    public static void release(ServerLevel level, @Nullable Entity owner, Ammunition.GasCloud gas, Vec3 pos) {
         AreaEffectCloud cloud = new AreaEffectCloud(level, pos.x, pos.y, pos.z);
         if (owner instanceof LivingEntity living) {
             cloud.setOwner(living);
@@ -306,7 +306,7 @@ public final class BulletImpact {
         }
     }
 
-    private static void fire(ServerLevel level, @Nullable Entity owner, Item ammo, Vec3 from, Vec3 direction, float speed, float spread) {
+    public static void fire(ServerLevel level, @Nullable Entity owner, Item ammo, Vec3 from, Vec3 direction, float speed, float spread) {
         BulletEntity bullet = new BulletEntity(level, owner, ammo, Items.AIR, false);
         bullet.launch(from, direction, speed, spread);
         level.addFreshEntity(bullet);

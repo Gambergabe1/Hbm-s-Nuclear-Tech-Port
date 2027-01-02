@@ -1,0 +1,92 @@
+{
+  "name": {
+    "translate": "type.carpet",
+    "color": "yellow"
+  },
+  "interval": 2,
+  "bomblet": {
+    "warhead": {
+      "impact": {
+        "explosion": {
+          "radius": 5
+        }
+      }
+    }
+  },
+  "scatter": 0.15,
+  "sound": "hbm:entity.bombwhistle",
+  "planes": [
+    {
+      "model": "hbm:models/dornier.obj",
+      "texture": "hbm:textures/models/planes/dornier_1.png",
+      "scale": 5,
+      "yaw": 180,
+      "sound": "hbm:entity.bombersmallloop",
+      "weight": 198
+    },
+    {
+      "model": "hbm:models/dornier.obj",
+      "texture": "hbm:textures/models/planes/dornier_2.png",
+      "scale": 5,
+      "yaw": 180,
+      "sound": "hbm:entity.bombersmallloop",
+      "weight": 198
+    },
+    {
+      "model": "hbm:models/b29.obj",
+      "texture": "hbm:textures/models/planes/b29_0.png",
+      "scale": 9.6774,
+      "yaw": 90,
+      "sound": "hbm:entity.bomberloop",
+      "weight": 99
+    },
+    {
+      "model": "hbm:models/b29.obj",
+      "texture": "hbm:textures/models/planes/b29_1.png",
+      "scale": 9.6774,
+      "yaw": 90,
+      "sound": "hbm:entity.bomberloop",
+      "weight": 99
+    },
+    {
+      "model": "hbm:models/b29.obj",
+      "texture": "hbm:textures/models/planes/b29_2.png",
+      "scale": 9.6774,
+      "yaw": 90,
+      "sound": "hbm:entity.bomberloop",
+      "weight": 99
+    },
+    {
+      "model": "hbm:models/dornier.obj",
+      "texture": "hbm:textures/models/planes/dornier_0.png",
+      "scale": 5,
+      "yaw": 180,
+      "sound": "hbm:entity.bombersmallloop",
+      "weight": 2
+    },
+    {
+      "model": "hbm:models/dornier.obj",
+      "texture": "hbm:textures/models/planes/dornier_3.png",
+      "scale": 5,
+      "yaw": 180,
+      "sound": "hbm:entity.bombersmallloop",
+      "weight": 2
+    },
+    {
+      "model": "hbm:models/dornier.obj",
+      "texture": "hbm:textures/models/planes/dornier_4.png",
+      "scale": 5,
+      "yaw": 180,
+      "sound": "hbm:entity.bombersmallloop",
+      "weight": 2
+    },
+    {
+      "model": "hbm:models/b29.obj",
+      "texture": "hbm:textures/models/planes/b29_3.png",
+      "scale": 9.6774,
+      "yaw": 90,
+      "sound": "hbm:entity.bomberloop",
+      "weight": 2
+    }
+  ]
+}

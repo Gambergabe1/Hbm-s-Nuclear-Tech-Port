@@ -1,0 +1,9 @@
+{
+  "name": {
+    "translate": "siren_track.hbm.klaxon_b"
+  },
+  "sound": "hbm:alarm.foklaxonb",
+  "type": "loop",
+  "color": "#76818E",
+  "range": 50
+}

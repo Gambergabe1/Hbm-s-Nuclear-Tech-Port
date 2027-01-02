@@ -1,0 +1,9 @@
+{
+  "name": {
+    "translate": "siren_track.hbm.eas_alarm"
+  },
+  "sound": "hbm:alarm.easalarm",
+  "type": "loop",
+  "color": "#B3A8C1",
+  "range": 50
+}

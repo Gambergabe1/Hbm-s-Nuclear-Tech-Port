@@ -1,0 +1,55 @@
+{
+  "name": {
+    "translate": "type.atomic",
+    "color": "dark_red",
+    "bold": true
+  },
+  "glint": true,
+  "start": 60,
+  "stop": 70,
+  "interval": 65,
+  "bomblet": {
+    "warhead": {
+      "blast": {
+        "radius": 52,
+        "fallout": true,
+        "mushroom_cloud": true
+      }
+    }
+  },
+  "sound": "hbm:entity.bombwhistle",
+  "planes": [
+    {
+      "model": "hbm:models/b29.obj",
+      "texture": "hbm:textures/models/planes/b29_0.png",
+      "scale": 9.6774,
+      "yaw": 90,
+      "sound": "hbm:entity.bomberloop",
+      "weight": 33
+    },
+    {
+      "model": "hbm:models/b29.obj",
+      "texture": "hbm:textures/models/planes/b29_1.png",
+      "scale": 9.6774,
+      "yaw": 90,
+      "sound": "hbm:entity.bomberloop",
+      "weight": 33
+    },
+    {
+      "model": "hbm:models/b29.obj",
+      "texture": "hbm:textures/models/planes/b29_2.png",
+      "scale": 9.6774,
+      "yaw": 90,
+      "sound": "hbm:entity.bomberloop",
+      "weight": 33
+    },
+    {
+      "model": "hbm:models/b29.obj",
+      "texture": "hbm:textures/models/planes/b29_3.png",
+      "scale": 9.6774,
+      "yaw": 90,
+      "sound": "hbm:entity.bomberloop",
+      "weight": 1
+    }
+  ]
+}

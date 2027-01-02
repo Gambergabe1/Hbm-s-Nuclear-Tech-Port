@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:padlock"
+  },
+  "result": {
+    "id": "hbm:powder_steel",
+    "count": 7
+  }
+}

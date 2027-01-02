@@ -38,9 +38,6 @@ import java.util.Optional;
  * @param wear        how much a shot damages the gun
  */
 public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int wear, Flight flight, Look look, Hit hit, Impact impact) {
-    static final Codec<Float> NON_NEGATIVE = Codec.floatRange(0.0F, Float.MAX_VALUE);
-    private static final Codec<Float> CHANCE = Codec.floatRange(0.0F, 1.0F);
-
     public static final Codec<Ammunition> CODEC = RecordCodecBuilder.create(instance -> instance.group(
         Damage.CODEC.optionalFieldOf("damage", Damage.NONE).forGetter(Ammunition::damage),
         ExtraCodecs.POSITIVE_INT.optionalFieldOf("rounds", 1).forGetter(Ammunition::rounds),
@@ -55,10 +52,10 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
     public record Damage(float min, float max) {
         static final Damage NONE = new Damage(0.0F, 0.0F);
         private static final Codec<Damage> RANGE = RecordCodecBuilder.create(instance -> instance.group(
-            NON_NEGATIVE.fieldOf("min").forGetter(Damage::min),
-            NON_NEGATIVE.fieldOf("max").forGetter(Damage::max)
+            GunCodecs.NON_NEGATIVE.fieldOf("min").forGetter(Damage::min),
+            GunCodecs.NON_NEGATIVE.fieldOf("max").forGetter(Damage::max)
         ).apply(instance, Damage::new));
-        static final Codec<Damage> CODEC = Codec.either(NON_NEGATIVE, RANGE).xmap(
+        static final Codec<Damage> CODEC = Codec.either(GunCodecs.NON_NEGATIVE, RANGE).xmap(
             either -> either.map(amount -> new Damage(amount, amount), range -> range),
             damage -> damage.min == damage.max ? Either.left(damage.min) : Either.right(damage)
         );
@@ -100,9 +97,9 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
     ) {
         static final MapCodec<Flight> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             ExtraCodecs.POSITIVE_FLOAT.optionalFieldOf("velocity", 5.0F).forGetter(Flight::velocity),
-            NON_NEGATIVE.optionalFieldOf("spread", 0.005F).forGetter(Flight::spread),
+            GunCodecs.NON_NEGATIVE.optionalFieldOf("spread", 0.005F).forGetter(Flight::spread),
             Codec.DOUBLE.optionalFieldOf("gravity", 0.0D).forGetter(Flight::gravity),
-            CHANCE.optionalFieldOf("drag", 0.0F).forGetter(Flight::drag),
+            GunCodecs.CHANCE.optionalFieldOf("drag", 0.0F).forGetter(Flight::drag),
             ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("lifetime", 100).forGetter(Flight::lifetime),
             Codec.BOOL.optionalFieldOf("pierces", false).forGetter(Flight::pierces),
             Codec.BOOL.optionalFieldOf("breaks_glass", false).forGetter(Flight::breaksGlass),
@@ -126,9 +123,9 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
     public record Ricochet(float angle, float chance, float steepChance, float speed, boolean cuts, Optional<Holder<SoundEvent>> sound) {
         static final Codec<Ricochet> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.floatRange(0.0F, 90.0F).optionalFieldOf("angle", 5.0F).forGetter(Ricochet::angle),
-            CHANCE.optionalFieldOf("chance", 0.95F).forGetter(Ricochet::chance),
-            CHANCE.optionalFieldOf("steep_chance", 0.02F).forGetter(Ricochet::steepChance),
-            CHANCE.optionalFieldOf("speed", 0.8F).forGetter(Ricochet::speed),
+            GunCodecs.CHANCE.optionalFieldOf("chance", 0.95F).forGetter(Ricochet::chance),
+            GunCodecs.CHANCE.optionalFieldOf("steep_chance", 0.02F).forGetter(Ricochet::steepChance),
+            GunCodecs.CHANCE.optionalFieldOf("speed", 0.8F).forGetter(Ricochet::speed),
             Codec.BOOL.optionalFieldOf("cuts", false).forGetter(Ricochet::cuts),
             BuiltInRegistries.SOUND_EVENT.holderByNameCodec().optionalFieldOf("sound").forGetter(Ricochet::sound)
         ).apply(instance, Ricochet::new));
@@ -160,7 +157,7 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
             ExtraCodecs.POSITIVE_INT.fieldOf("after").forGetter(Split::after),
             ExtraCodecs.nonEmptyList(Payload.CODEC.listOf()).fieldOf("into").forGetter(Split::into),
             ExtraCodecs.POSITIVE_FLOAT.optionalFieldOf("speed", 0.25F).forGetter(Split::speed),
-            NON_NEGATIVE.optionalFieldOf("spread", 0.1F).forGetter(Split::spread),
+            GunCodecs.NON_NEGATIVE.optionalFieldOf("spread", 0.1F).forGetter(Split::spread),
             Codec.BOOL.optionalFieldOf("falls", false).forGetter(Split::falls)
         ).apply(instance, Split::new));
     }
@@ -194,7 +191,7 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
             BuiltInRegistries.MOB_EFFECT.holderByNameCodec().fieldOf("id").forGetter(Effect::id),
             ExtraCodecs.POSITIVE_INT.optionalFieldOf("duration", 200).forGetter(Effect::duration),
             ExtraCodecs.UNSIGNED_BYTE.optionalFieldOf("amplifier", 0).forGetter(Effect::amplifier),
-            CHANCE.optionalFieldOf("chance", 1.0F).forGetter(Effect::chance)
+            GunCodecs.CHANCE.optionalFieldOf("chance", 1.0F).forGetter(Effect::chance)
         ).apply(instance, Effect::new));
 
         public void applyTo(LivingEntity target) {
@@ -221,10 +218,10 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
         static final Codec<Hit> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("fire", 0).forGetter(Hit::fire),
             Effect.CODEC.listOf().optionalFieldOf("effects", List.of()).forGetter(Hit::effects),
-            NON_NEGATIVE.optionalFieldOf("true_damage", 0.0F).forGetter(Hit::trueDamage),
-            NON_NEGATIVE.optionalFieldOf("radiation", 0.0F).forGetter(Hit::radiation),
+            GunCodecs.NON_NEGATIVE.optionalFieldOf("true_damage", 0.0F).forGetter(Hit::trueDamage),
+            GunCodecs.NON_NEGATIVE.optionalFieldOf("radiation", 0.0F).forGetter(Hit::radiation),
             ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("armor_damage", 0).forGetter(Hit::armorDamage),
-            CHANCE.optionalFieldOf("kill_chance", 0.0F).forGetter(Hit::killChance),
+            GunCodecs.CHANCE.optionalFieldOf("kill_chance", 0.0F).forGetter(Hit::killChance),
             Codec.BOOL.optionalFieldOf("cures", false).forGetter(Hit::cures),
             Codec.BOOL.optionalFieldOf("empties_inventory", false).forGetter(Hit::emptiesInventory),
             FallingStructure.CODEC.optionalFieldOf("drops").forGetter(Hit::drops)
@@ -279,7 +276,7 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
             Barrage.CODEC.optionalFieldOf("barrage").forGetter(Impact::barrage),
             BlackHole.CODEC.optionalFieldOf("black_hole").forGetter(Impact::blackHole),
             Codec.intRange(0, 32).optionalFieldOf("freezes", 0).forGetter(Impact::freezes),
-            NON_NEGATIVE.optionalFieldOf("jolt", 0.0F).forGetter(Impact::jolt),
+            GunCodecs.NON_NEGATIVE.optionalFieldOf("jolt", 0.0F).forGetter(Impact::jolt),
             Spray.CODEC.optionalFieldOf("particles").forGetter(Impact::particles),
             Codec.BOOL.optionalFieldOf("lightning", false).forGetter(Impact::lightning),
             Placement.CODEC.listOf().optionalFieldOf("places", List.of()).forGetter(Impact::places)
@@ -355,7 +352,7 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
             BLOCK.fieldOf("block").forGetter(Placement::block),
             Codec.intRange(0, 32).fieldOf("radius").forGetter(Placement::radius),
             Codec.BOOL.optionalFieldOf("on_ground", false).forGetter(Placement::onGround),
-            CHANCE.optionalFieldOf("chance", 1.0F).forGetter(Placement::chance)
+            GunCodecs.CHANCE.optionalFieldOf("chance", 1.0F).forGetter(Placement::chance)
         ).apply(instance, Placement::new));
     }
 
@@ -370,7 +367,7 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
 
     /** Stays for a while and affects whoever is in it. */
     public record GasCloud(float radius, int duration, List<Effect> effects, TextColor color) {
-        static final Codec<GasCloud> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+        public static final Codec<GasCloud> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.floatRange(0.0F, 32.0F).fieldOf("radius").forGetter(GasCloud::radius),
             ExtraCodecs.POSITIVE_INT.fieldOf("duration").forGetter(GasCloud::duration),
             Effect.CODEC.listOf().optionalFieldOf("effects", List.of()).forGetter(GasCloud::effects),
@@ -386,7 +383,7 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
             Codec.doubleRange(1.0D, 128.0D).optionalFieldOf("height", 30.0D).forGetter(Barrage::height),
             Codec.doubleRange(0.0D, 64.0D).optionalFieldOf("radius", 0.0D).forGetter(Barrage::radius),
             ExtraCodecs.POSITIVE_FLOAT.optionalFieldOf("speed", 1.0F).forGetter(Barrage::speed),
-            NON_NEGATIVE.optionalFieldOf("spread", 0.0F).forGetter(Barrage::spread)
+            GunCodecs.NON_NEGATIVE.optionalFieldOf("spread", 0.0F).forGetter(Barrage::spread)
         ).apply(instance, Barrage::new));
     }
 
@@ -422,9 +419,9 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
         static final Modifiers NONE = new Modifiers(
             1.0F, 1.0F, 1.0F, 0, false, Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty());
         static final Codec<Modifiers> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            NON_NEGATIVE.optionalFieldOf("damage", 1.0F).forGetter(Modifiers::damage),
+            GunCodecs.NON_NEGATIVE.optionalFieldOf("damage", 1.0F).forGetter(Modifiers::damage),
             ExtraCodecs.POSITIVE_FLOAT.optionalFieldOf("velocity", 1.0F).forGetter(Modifiers::velocity),
-            NON_NEGATIVE.optionalFieldOf("spread", 1.0F).forGetter(Modifiers::spread),
+            GunCodecs.NON_NEGATIVE.optionalFieldOf("spread", 1.0F).forGetter(Modifiers::spread),
             ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("fire", 0).forGetter(Modifiers::fire),
             Codec.BOOL.optionalFieldOf("guided", false).forGetter(Modifiers::guided),
             IntProvider.codec(1, 256).optionalFieldOf("projectiles").forGetter(Modifiers::projectiles),

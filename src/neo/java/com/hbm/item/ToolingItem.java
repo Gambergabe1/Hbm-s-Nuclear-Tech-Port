@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.hbm.api.block.Toolable;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -20,6 +21,15 @@ public class ToolingItem extends Item {
     public ToolingItem(Properties properties, Toolable.Tool tool) {
         super(properties);
         this.tool = tool;
+    }
+
+    public Toolable.Tool tool() {
+        return tool;
+    }
+
+    /** @return how likely a bomb goes off when it is taken apart; tools that last forever are the better ones */
+    public static float defusingRisk(ItemStack stack) {
+        return stack.isDamageableItem() ? 0.01F : 0.001F;
     }
 
     @Override
@@ -40,6 +50,9 @@ public class ToolingItem extends Item {
         if (tool == Toolable.Tool.SCREWDRIVER) {
             tooltip.add(Component.translatable("desc.screwdriver1"));
             tooltip.add(Component.translatable("desc.screwdriver2"));
+        } else if (tool == Toolable.Tool.DEFUSER) {
+            tooltip.add(Component.translatable("desc.defuser").withStyle(ChatFormatting.YELLOW));
+            tooltip.add(Component.translatable("desc.defuserChance", defusingRisk(stack) * 100.0F).withStyle(ChatFormatting.RED));
         }
     }
 }

@@ -7,12 +7,17 @@ import com.hbm.block.ColliderPlugBlock;
 import com.hbm.block.CombinationOvenBlock;
 import com.hbm.block.DarkFusionComponentBlock;
 import com.hbm.block.DarkFusionCoreBlock;
+import com.hbm.block.DudBlock;
 import com.hbm.block.FusionReactorBlock;
 import com.hbm.block.FusionReactorCoreBlock;
+import com.hbm.block.KeyForgeBlock;
 import com.hbm.block.PlasmaHeaterBlock;
 import com.hbm.block.PlasmaHeaterCoreBlock;
 import com.hbm.block.SafeCoreBlock;
 import com.hbm.block.SafeHatchBlock;
+import com.hbm.block.SirenBlock;
+import com.hbm.block.SmashableCrateBlock;
+import com.hbm.block.SupplyCrateBlock;
 import com.hbm.block.TungstenCrateBlock;
 import com.hbm.block.VolcanoCoreBlock;
 import com.hbm.block.TaintBlock;
@@ -132,6 +137,9 @@ import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -1084,6 +1092,90 @@ public final class HbmBlocks {
         )
     );
     public static final DeferredBlock<Block> NTM_DIRT = BLOCKS.registerSimpleBlock("ntm_dirt", BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.DIRT));
+    public static final DeferredBlock<SupplyCrateBlock> CRATE = BLOCKS.register(
+        "crate",
+        () -> new SupplyCrateBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(5.0F, 10.0F).sound(SoundType.WOOD).noLootTable())
+    );
+    public static final DeferredBlock<SupplyCrateBlock> CRATE_WEAPON = BLOCKS.register(
+        "crate_weapon",
+        () -> new SupplyCrateBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(5.0F, 10.0F).sound(SoundType.WOOD).noLootTable())
+    );
+    public static final DeferredBlock<SupplyCrateBlock> CRATE_LEAD = BLOCKS.register(
+        "crate_lead",
+        () -> new SupplyCrateBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0F, 10.0F).sound(SoundType.METAL).noLootTable())
+    );
+    public static final DeferredBlock<SupplyCrateBlock> CRATE_METAL = BLOCKS.register(
+        "crate_metal",
+        () -> new SupplyCrateBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0F, 10.0F).sound(SoundType.METAL).noLootTable())
+    );
+    public static final DeferredBlock<SupplyCrateBlock> CRATE_RED = BLOCKS.register(
+        "crate_red",
+        () -> new SupplyCrateBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0F, 10.0F).sound(SoundType.METAL).noLootTable())
+    );
+    public static final DeferredBlock<SmashableCrateBlock> CRATE_CAN = BLOCKS.register(
+        "crate_can",
+        () -> new SmashableCrateBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.0F, 2.5F).sound(SoundType.WOOD).noOcclusion())
+    );
+    public static final DeferredBlock<Block> CRATE_JUNGLE = BLOCKS.register(
+        "crate_jungle",
+        () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(1.0F, 2.5F).sound(SoundType.STONE))
+    );
+    public static final DeferredBlock<Block> CRATE_AMMO = BLOCKS.register(
+        "crate_ammo",
+        () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.0F, 2.5F).sound(SoundType.METAL))
+    );
+    public static final DeferredBlock<DudBlock> CRASHED_BOMB_BALEFIRE = BLOCKS.register(
+        "crashed_bomb_balefire",
+        () -> new DudBlock(DudBlock.Type.BALEFIRE, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(55.0F, 100.0F).sound(SoundType.METAL).noOcclusion().noLootTable())
+    );
+    public static final DeferredBlock<DudBlock> CRASHED_BOMB_CONVENTIONAL = BLOCKS.register(
+        "crashed_bomb_conventional",
+        () -> new DudBlock(DudBlock.Type.CONVENTIONAL, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(55.0F, 100.0F).sound(SoundType.METAL).noOcclusion().noLootTable())
+    );
+    public static final DeferredBlock<DudBlock> CRASHED_BOMB_NUKE = BLOCKS.register(
+        "crashed_bomb_nuke",
+        () -> new DudBlock(DudBlock.Type.NUKE, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(55.0F, 100.0F).sound(SoundType.METAL).noOcclusion().noLootTable())
+    );
+    public static final DeferredBlock<DudBlock> CRASHED_BOMB_SALTED = BLOCKS.register(
+        "crashed_bomb_salted",
+        () -> new DudBlock(DudBlock.Type.SALTED, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(55.0F, 100.0F).sound(SoundType.METAL).noOcclusion().noLootTable())
+    );
+    public static final DeferredBlock<DoorBlock> DOOR_METAL = registerDoor("door_metal", 5.0F, 5.0F);
+    public static final DeferredBlock<DoorBlock> DOOR_OFFICE = registerDoor("door_office", 10.0F, 10.0F);
+    public static final DeferredBlock<DoorBlock> DOOR_BUNKER = registerDoor("door_bunker", 10.0F, 100.0F);
+    public static final DeferredBlock<KeyForgeBlock> MACHINE_KEYFORGE = BLOCKS.register(
+        "machine_keyforge",
+        () -> new KeyForgeBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<SirenBlock> MACHINE_SIREN = BLOCKS.register(
+        "machine_siren",
+        () -> new SirenBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+
+    /** Made of metal, yet they open by hand. */
+    private static DeferredBlock<DoorBlock> registerDoor(String name, float hardness, float resistance) {
+        return BLOCKS.register(name, () -> new DoorBlock(
+            new BlockSetType(
+                HbmNuclearTech.MODID + ":" + name, true, true, false, BlockSetType.PressurePlateSensitivity.EVERYTHING, SoundType.METAL,
+                HbmSoundEvents.BLOCK_CLOSE_DOOR, HbmSoundEvents.BLOCK_OPEN_DOOR, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN,
+                SoundEvents.METAL_PRESSURE_PLATE_CLICK_OFF, SoundEvents.METAL_PRESSURE_PLATE_CLICK_ON, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON),
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(hardness, resistance).sound(SoundType.METAL)
+                .noOcclusion().pushReaction(PushReaction.DESTROY)
+        ));
+    }
+
     public static final DeferredBlock<LiquefactorBlock> MACHINE_LIQUEFACTOR = BLOCKS.register(
         "machine_liquefactor",
         () -> new LiquefactorBlock(

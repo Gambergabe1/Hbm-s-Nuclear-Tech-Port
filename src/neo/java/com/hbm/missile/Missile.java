@@ -2,7 +2,9 @@ package com.hbm.missile;
 
 import com.hbm.registry.HbmDataMaps;
 
+import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.minecraft.core.Holder;
@@ -29,6 +31,8 @@ import java.util.Optional;
  * @param split        what it breaks up into on its way
  * @param interceptor  makes it chase other missiles instead of flying to a place
  * @param debris       what is left of it if it gets shot down
+ * @param burnTime     after how many ticks it runs out of fuel and falls; never if absent
+ * @param models       what it looks like, piece by piece
  */
 public record Missile(
     Optional<Component> label,
@@ -38,7 +42,8 @@ public record Missile(
     Optional<Split> split,
     Optional<Interceptor> interceptor,
     List<Debris> debris,
-    Model model
+    Optional<Integer> burnTime,
+    List<Model> models
 ) {
     public static final Codec<Missile> CODEC = RecordCodecBuilder.create(instance -> instance.group(
         ComponentSerialization.CODEC.optionalFieldOf("label").forGetter(Missile::label),
@@ -48,13 +53,20 @@ public record Missile(
         Split.CODEC.optionalFieldOf("split").forGetter(Missile::split),
         Interceptor.CODEC.optionalFieldOf("interceptor").forGetter(Missile::interceptor),
         Debris.CODEC.listOf().optionalFieldOf("debris", List.of()).forGetter(Missile::debris),
-        Model.CODEC.fieldOf("model").forGetter(Missile::model)
+        ExtraCodecs.POSITIVE_INT.optionalFieldOf("burn_time").forGetter(Missile::burnTime),
+        Model.LIST_CODEC.fieldOf("model").forGetter(Missile::models)
     ).apply(instance, Missile::new));
 
     /** Null if the item is not a missile. */
     @Nullable
     public static Missile of(ItemStack stack) {
-        return stack.getItemHolder().getData(HbmDataMaps.MISSILES);
+        MissileAssembly assembly = MissileAssembly.of(stack);
+        return assembly != null ? assembly.toMissile() : stack.getItemHolder().getData(HbmDataMaps.MISSILES);
+    }
+
+    /** Whether a launch pad can fire it; missiles that were put together from parts need tanks as well. */
+    public static boolean isStandard(ItemStack stack) {
+        return of(stack) != null && MissileAssembly.of(stack) == null;
     }
 
     /** Whether somebody has to tell it where to go. */
@@ -67,7 +79,7 @@ public record Missile(
      * @param spread how far the bomblets stray
      */
     public record Split(int count, Bomblet into, boolean early, float spread) {
-        private static final Codec<Split> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+        public static final Codec<Split> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.intRange(1, 200).fieldOf("count").forGetter(Split::count),
             Bomblet.CODEC.fieldOf("into").forGetter(Split::into),
             Codec.BOOL.optionalFieldOf("early", false).forGetter(Split::early),
@@ -109,11 +121,19 @@ public record Missile(
         ).apply(instance, Debris::new));
     }
 
-    public record Model(ResourceLocation model, ResourceLocation texture, float scale) {
-        private static final Codec<Model> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+    /** @param y how far up it is, in blocks */
+    public record Model(ResourceLocation model, ResourceLocation texture, float scale, float y) {
+        public static final MapCodec<Model> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             ResourceLocation.CODEC.fieldOf("model").forGetter(Model::model),
             ResourceLocation.CODEC.fieldOf("texture").forGetter(Model::texture),
-            ExtraCodecs.POSITIVE_FLOAT.optionalFieldOf("scale", 1.0F).forGetter(Model::scale)
+            ExtraCodecs.POSITIVE_FLOAT.optionalFieldOf("scale", 1.0F).forGetter(Model::scale),
+            Codec.FLOAT.optionalFieldOf("y", 0.0F).forGetter(Model::y)
         ).apply(instance, Model::new));
+        private static final Codec<List<Model>> LIST_CODEC = Codec.either(MAP_CODEC.codec(), MAP_CODEC.codec().listOf(1, 64))
+            .xmap(either -> either.map(List::of, models -> models), models -> models.size() == 1 ? Either.left(models.getFirst()) : Either.right(models));
+
+        Model at(float height) {
+            return new Model(model, texture, scale, y + height);
+        }
     }
 }

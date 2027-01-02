@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": {
+      "tag": "c:nuggets/tantalium"
+    },
+    "B": {
+      "tag": "hbm:nuggets/any_bismoid"
+    },
+    "S": {
+      "tag": "c:ingots/tc_alloy"
+    },
+    "R": {
+      "item": "hbm:reacher"
+    },
+    "C": {
+      "item": "hbm:circuit_chip"
+    }
+  },
+  "pattern": [
+    "TBT",
+    "SRS",
+    "SCS"
+  ],
+  "result": {
+    "id": "hbm:bismuth_tool",
+    "count": 1
+  }
+}

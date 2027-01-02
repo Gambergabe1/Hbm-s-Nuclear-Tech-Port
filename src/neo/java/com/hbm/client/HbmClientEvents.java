@@ -5,11 +5,15 @@ import com.hbm.client.armor.ArmorModels;
 import com.hbm.client.particle.CollisionParticle;
 import com.hbm.client.renderer.blockentity.DarkFusionComponentRenderer;
 import com.hbm.client.renderer.blockentity.DarkFusionCoreRenderer;
+import com.hbm.client.renderer.blockentity.DudRenderer;
 import com.hbm.client.renderer.blockentity.FusionReactorRenderer;
 import com.hbm.client.renderer.blockentity.PlasmaHeaterRenderer;
 import com.hbm.client.renderer.blockentity.SafeCoreRenderer;
 import com.hbm.client.renderer.blockentity.StructureCoreRenderer;
+import com.hbm.client.renderer.item.MissileItemRenderer;
+import com.hbm.client.renderer.projectile.BomberRenderer;
 import com.hbm.client.renderer.projectile.BombletRenderer;
+import com.hbm.client.renderer.projectile.MeteorRenderer;
 import com.hbm.client.renderer.projectile.MissileRenderer;
 import com.hbm.client.renderer.blockentity.LaunchPadRenderer;
 import com.hbm.client.screen.BoxcarsBookScreen;
@@ -17,6 +21,7 @@ import com.hbm.client.screen.ColliderScreen;
 import com.hbm.client.screen.CombinationOvenScreen;
 import com.hbm.client.screen.CrateTungstenScreen;
 import com.hbm.client.screen.FusionReactorScreen;
+import com.hbm.client.screen.KeyForgeScreen;
 import com.hbm.client.screen.LaunchPadScreen;
 import com.hbm.HbmNuclearTech;
 import com.hbm.client.model.CyberCrabModel;
@@ -27,6 +32,7 @@ import com.hbm.client.renderer.item.LaunchPadItemRenderer;
 import com.hbm.client.renderer.item.TurretItemRenderer;
 import com.hbm.client.screen.PlasmaHeaterScreen;
 import com.hbm.client.screen.SafeReactorScreen;
+import com.hbm.client.screen.SirenScreen;
 import com.hbm.client.screen.TurretScreen;
 import com.hbm.client.overlay.HbmGuiLayers;
 import com.hbm.client.particle.CoolingTowerParticle;
@@ -126,6 +132,7 @@ import com.hbm.client.state.HbmClientState;
 import com.hbm.foundry.Metal;
 import com.hbm.item.HotItem;
 import com.hbm.item.ScrapsItem;
+import com.hbm.item.SirenTrackItem;
 import com.hbm.item.rbmk.RBMKPelletItem;
 import com.hbm.menu.OilDrillMenu;
 import com.hbm.recipe.FoundryRecipes;
@@ -188,6 +195,8 @@ public final class HbmClientEvents {
         event.registerEntityRenderer(HbmEntityTypes.ENTITY_GRENADE_GENERIC.get(), GrenadeRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.MISSILE.get(), MissileRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.BOMBLET.get(), BombletRenderer::new);
+        event.registerEntityRenderer(HbmEntityTypes.BOMBER.get(), BomberRenderer::new);
+        event.registerEntityRenderer(HbmEntityTypes.METEOR.get(), MeteorRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.VOLCANIC_BOMB.get(), context -> new ThrownItemRenderer<>(context, 1.0F, true));
         event.registerEntityRenderer(HbmEntityTypes.HEAT_WAVE.get(), NoopRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.ENTITY_AA_SHELL.get(), context -> new ThrownItemRenderer<>(context, 1.0F, false));
@@ -228,6 +237,7 @@ public final class HbmClientEvents {
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.DFC_RECEIVER.get(), DarkFusionComponentRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.DFC_STABILIZER.get(), DarkFusionComponentRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.FWATZ_CORE.get(), SafeCoreRenderer::new);
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.DUD.get(), DudRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_COKER.get(), context -> new StaticMachineRenderer<>("machines/coker", "coker", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_HYDROTREATER.get(), context -> new StaticMachineRenderer<>("machines/hydrotreater", "hydrotreater", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_CATALYTIC_REFORMER.get(), context -> new StaticMachineRenderer<>("machines/catalytic_reformer", "catalytic_reformer", 90.0F));
@@ -322,6 +332,8 @@ public final class HbmClientEvents {
         event.register(HbmMenuTypes.MACHINE_SOLIDIFIER.get(), LiquidConverterScreen::new);
         event.register(HbmMenuTypes.MACHINE_LIQUEFACTOR.get(), LiquidConverterScreen::new);
         event.register(HbmMenuTypes.MACHINE_COKER.get(), CokerScreen::new);
+        event.register(HbmMenuTypes.MACHINE_KEYFORGE.get(), KeyForgeScreen::new);
+        event.register(HbmMenuTypes.MACHINE_SIREN.get(), SirenScreen::new);
         event.register(HbmMenuTypes.BOOK_OF_BOXCARS.get(), BoxcarsBookScreen::new);
         event.register(HbmMenuTypes.FWATZ.get(), SafeReactorScreen::new);
         event.register(HbmMenuTypes.HADRON.get(), ColliderScreen::new);
@@ -404,6 +416,7 @@ public final class HbmClientEvents {
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
         HbmFluids.registerClientExtensions(event);
         TurretItemRenderer.registerClientExtensions(event);
+        MissileItemRenderer.registerClientExtensions(event);
         LaunchPadItemRenderer.registerClientExtensions(event);
     }
 
@@ -422,6 +435,7 @@ public final class HbmClientEvents {
             HbmItems.INGOT_STEEL_DUSTED, HbmItems.INGOT_CHAINSTEEL, HbmItems.INGOT_METEORITE, HbmItems.INGOT_METEORITE_FORGED, HbmItems.BLADE_METEORITE
         );
         event.register(ScrapsItem::color, HbmItems.SCRAPS);
+        event.register(SirenTrackItem::color, HbmItems.SIREN_TRACK);
         event.register(FluidColors::containerColor, HbmItems.CANISTER_GENERIC, HbmItems.GAS_CANISTER);
     }
 

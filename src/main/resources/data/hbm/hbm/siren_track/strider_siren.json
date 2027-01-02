@@ -1,0 +1,9 @@
+{
+  "name": {
+    "translate": "siren_track.hbm.strider_siren"
+  },
+  "sound": "hbm:alarm.stridersiren",
+  "type": "loop",
+  "color": "#ABAB9A",
+  "range": 500
+}

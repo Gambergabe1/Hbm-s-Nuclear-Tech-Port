@@ -1,0 +1,9 @@
+{
+  "name": {
+    "translate": "siren_track.hbm.razortrain"
+  },
+  "sound": "hbm:alarm.razortrainhorn",
+  "type": "sound",
+  "color": "#7750ED",
+  "range": 250
+}

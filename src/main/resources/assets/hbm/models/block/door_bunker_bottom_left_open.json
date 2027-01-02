@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/door_bottom_left_open",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bottom": "hbm:blocks/door_bunker_lower",
+    "top": "hbm:blocks/door_bunker_upper"
+  }
+}

@@ -46,6 +46,8 @@ public class NuclearExplosionEntity extends AbstractExplosionEntity {
     private boolean fallout;
     private boolean flood;
     private boolean falloutStarted;
+    /** How far the fallout goes if that does not depend on the radius, otherwise 0. */
+    private int falloutRadius;
     private CompoundTag savedCrater;
     private ExplosionNukeRayBatched crater;
     private List<ChunkPos> missingChunks;
@@ -59,11 +61,21 @@ public class NuclearExplosionEntity extends AbstractExplosionEntity {
         detonate(level, pos, radius, fallout, true);
     }
 
+    /** @param falloutRadius in blocks, 0 if there is none */
+    public static void detonate(ServerLevel level, Vec3 pos, int radius, int falloutRadius) {
+        detonate(level, pos, radius, falloutRadius > 0, falloutRadius, true);
+    }
+
     public static void detonate(ServerLevel level, Vec3 pos, int radius, boolean fallout, boolean mushroomCloud) {
+        detonate(level, pos, radius, fallout, 0, mushroomCloud);
+    }
+
+    private static void detonate(ServerLevel level, Vec3 pos, int radius, boolean fallout, int falloutRadius, boolean mushroomCloud) {
         NuclearExplosionEntity explosion = new NuclearExplosionEntity(HbmEntityTypes.NUCLEAR_EXPLOSION.get(), level);
         explosion.setPos(pos);
         explosion.radius = Math.max(1, radius);
         explosion.fallout = fallout && BombConfig.falloutEnabled();
+        explosion.falloutRadius = falloutRadius;
         explosion.flood = BombConfig.floodCraters() && isWet(level, BlockPos.containing(pos));
         level.addFreshEntity(explosion);
         if (mushroomCloud) {
@@ -181,7 +193,7 @@ public class NuclearExplosionEntity extends AbstractExplosionEntity {
     }
 
     private void startFallout(ServerLevel level) {
-        int surfaceRadius = Math.round(radius * SURFACE_FALLOUT_RANGE * BombConfig.falloutRange());
+        int surfaceRadius = Math.round((falloutRadius > 0 ? falloutRadius : radius * SURFACE_FALLOUT_RANGE) * BombConfig.falloutRange());
         FalloutEntity surface = FalloutEntity.create(level, position(), surfaceRadius, radius + COLLAPSE_MARGIN, fallout && !crater.isContained, flood);
         int depth = Math.round(radius * BombConfig.falloutRange());
         if (fallout && depth > 0) {
@@ -196,6 +208,7 @@ public class NuclearExplosionEntity extends AbstractExplosionEntity {
         tickCount = tag.getInt("age");
         radius = tag.getInt("radius");
         fallout = tag.getBoolean("fallout");
+        falloutRadius = tag.getInt("falloutRadius");
         flood = tag.getBoolean("flood");
         falloutStarted = tag.getBoolean("falloutStarted");
         savedCrater = tag.contains("crater") ? tag.getCompound("crater") : null;
@@ -206,6 +219,7 @@ public class NuclearExplosionEntity extends AbstractExplosionEntity {
         tag.putInt("age", tickCount);
         tag.putInt("radius", radius);
         tag.putBoolean("fallout", fallout);
+        tag.putInt("falloutRadius", falloutRadius);
         tag.putBoolean("flood", flood);
         tag.putBoolean("falloutStarted", falloutStarted);
         if (crater != null && !falloutStarted) {

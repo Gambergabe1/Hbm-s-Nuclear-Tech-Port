@@ -1,0 +1,70 @@
+{
+  "type": "minecraft:gift",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_thruster_15_solid_hexdecuple",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_thruster_15_balefire_large_rad",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_stability_10_space",
+          "weight": 100
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_stability_15_soyuz",
+          "weight": 100
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_warhead_10_taint",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_warhead_10_cloud",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_warhead_15_nuclear_shark",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_warhead_15_thermo",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_warhead_15_boxcar",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_warhead_15_n2",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_warhead_15_balefire",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_warhead_15_volcano",
+          "weight": 2
+        }
+      ]
+    }
+  ]
+}

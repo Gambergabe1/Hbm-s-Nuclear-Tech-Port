@@ -24,9 +24,14 @@ public final class EntityLoopSound extends AbstractTickableSoundInstance {
         follow();
     }
 
+    /** Goes on until the entity is gone. */
+    public static void play(Entity entity, SoundEvent sound) {
+        Minecraft.getInstance().getSoundManager().play(new EntityLoopSound(entity, sound));
+    }
+
     public static void onEntityJoin(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide() && event.getEntity() instanceof MissileEntity missile) {
-            Minecraft.getInstance().getSoundManager().play(new EntityLoopSound(missile, HbmSoundEvents.ENTITY_ROCKET_ENGINE));
+            play(missile, HbmSoundEvents.ENTITY_ROCKET_ENGINE);
         }
     }
 

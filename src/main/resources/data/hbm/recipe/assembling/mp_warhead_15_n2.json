@@ -1,0 +1,38 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:seg_15",
+      "count": 1
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 8
+    },
+    {
+      "tag": "c:plates/titanium",
+      "count": 20
+    },
+    {
+      "item": "hbm:det_charge",
+      "count": 24
+    },
+    {
+      "item": "minecraft:redstone_block",
+      "count": 12
+    },
+    {
+      "tag": "c:dusts/magnetized_tungsten",
+      "count": 6
+    },
+    {
+      "item": "hbm:circuit_controller",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:mp_warhead_15_n2",
+    "count": 1
+  },
+  "duration": 400
+}

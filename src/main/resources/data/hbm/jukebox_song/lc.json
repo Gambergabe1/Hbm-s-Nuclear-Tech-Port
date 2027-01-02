@@ -1,0 +1,8 @@
+{
+  "sound_event": "hbm:music.recordlambdacore",
+  "description": {
+    "translate": "item.record.lc.desc"
+  },
+  "length_in_seconds": 104.5,
+  "comparator_output": 13
+}

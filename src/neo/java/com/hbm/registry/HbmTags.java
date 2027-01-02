@@ -11,6 +11,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.material.Fluid;
 
 public final class HbmTags {
     /** Armor that keeps out what a dark fusion core radiates, if all four pieces are worn. */
@@ -21,7 +22,6 @@ public final class HbmTags {
     /** Armor that keeps digamma radiation out, if all four pieces are worn. */
     public static final TagKey<Item> DIGAMMA_PROTECTION = modItem("digamma_protection");
 
-    /** What may surround the coils of a particle accelerator. */
     /** Only some tools and explosions get through these. */
     public static final TagKey<Block> DEPTH_ROCK = modBlock("depth_rock");
     /** Blocks that there is too much of to mine all that are connected. */
@@ -35,6 +35,7 @@ public final class HbmTags {
     /** What a chainsaw gets out of creatures. */
     public static final TagKey<Item> CHAINSAW_DROPS = modItem("chainsaw_drops");
 
+    /** What may surround the coils of a particle accelerator. */
     public static final TagKey<Block> COLLIDER_PLATING = modBlock("collider_plating");
     /** What its analysis chamber is made of. */
     public static final TagKey<Block> COLLIDER_ANALYSIS = modBlock("collider_analysis");
@@ -80,6 +81,10 @@ public final class HbmTags {
 
     public static TagKey<EntityType<?>> modEntityType(String path) {
         return TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, path));
+    }
+
+    public static TagKey<Fluid> modFluid(String path) {
+        return TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, path));
     }
 
     public static TagKey<Item> modItem(String path) {

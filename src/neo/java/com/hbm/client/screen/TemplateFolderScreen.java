@@ -1,6 +1,7 @@
 package com.hbm.client.screen;
 
 import com.hbm.HbmNuclearTech;
+import com.hbm.item.SirenTrackItem;
 import com.hbm.item.machine.ChemistryTemplateItem;
 import com.hbm.item.machine.CrucibleTemplateItem;
 import com.hbm.machine.PressRecipeRegistry;
@@ -9,6 +10,7 @@ import com.hbm.recipe.AssemblerRecipe;
 import com.hbm.recipe.ChemistryRecipe;
 import com.hbm.recipe.CrucibleAlloyingRecipe;
 import com.hbm.registry.HbmRecipeSerializers;
+import com.hbm.siren.SirenTrack;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -70,12 +72,12 @@ public final class TemplateFolderScreen extends Screen {
         top = (height - HEIGHT) / 2;
         entries.clear();
         for (Item stamp : PressRecipeRegistry.getShapedStamps()) {
-            entries.add(new Entry(new ItemStack(stamp), new TemplatePayload(BuiltInRegistries.ITEM.getKey(stamp), true)));
+            entries.add(new Entry(new ItemStack(stamp), new TemplatePayload(BuiltInRegistries.ITEM.getKey(stamp), TemplatePayload.Kind.STAMP)));
         }
         List<RecipeHolder<AssemblerRecipe>> recipes = new ArrayList<>(minecraft.level.getRecipeManager().getAllRecipesFor(HbmRecipeSerializers.ASSEMBLING_TYPE.get()));
         recipes.sort(Comparator.comparingInt((RecipeHolder<AssemblerRecipe> holder) -> BuiltInRegistries.ITEM.getId(holder.value().result().getItem()))
             .thenComparing(RecipeHolder::id));
-        recipes.forEach(holder -> entries.add(new Entry(holder.value().result(), new TemplatePayload(holder.id(), false))));
+        recipes.forEach(holder -> entries.add(new Entry(holder.value().result(), new TemplatePayload(holder.id(), TemplatePayload.Kind.RECIPE))));
         minecraft.level.getRecipeManager().getAllRecipesFor(HbmRecipeSerializers.CHEMISTRY_TYPE.get()).stream()
             .sorted(Comparator.comparing(RecipeHolder::id))
             .map(this::chemistryEntry)
@@ -84,6 +86,8 @@ public final class TemplateFolderScreen extends Screen {
             .sorted(Comparator.comparing(RecipeHolder::id))
             .map(TemplateFolderScreen::crucibleEntry)
             .forEach(entries::add);
+        minecraft.level.registryAccess().registryOrThrow(SirenTrack.REGISTRY).holders()
+            .forEach(track -> entries.add(new Entry(SirenTrackItem.create(track), new TemplatePayload(track.key().location(), TemplatePayload.Kind.SIREN_TRACK))));
 
         String previous = search == null ? "" : search.getValue();
         search = new EditBox(font, left + 61, top + 213, 48, 12, Component.translatable("itemGroup.search"));
@@ -116,13 +120,13 @@ public final class TemplateFolderScreen extends Screen {
             ChemistryTemplateItem.getProcessName(holder.id(), product),
             icon,
             minecraft.getResourceManager().getResource(texture).isPresent() ? texture : null,
-            new TemplatePayload(holder.id(), false)
+            new TemplatePayload(holder.id(), TemplatePayload.Kind.RECIPE)
         );
     }
 
     private static Entry crucibleEntry(RecipeHolder<CrucibleAlloyingRecipe> holder) {
         String product = holder.value().results().getFirst().material().value().name().getString();
-        return new Entry(CrucibleTemplateItem.getProcessName(holder.id(), product), holder.value().iconStack(), null, new TemplatePayload(holder.id(), false));
+        return new Entry(CrucibleTemplateItem.getProcessName(holder.id(), product), holder.value().iconStack(), null, new TemplatePayload(holder.id(), TemplatePayload.Kind.RECIPE));
     }
 
     private void filter() {

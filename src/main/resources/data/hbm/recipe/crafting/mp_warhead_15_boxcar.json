@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:ingots/starmetal"
+    },
+    "N": {
+      "item": "hbm:det_nuke"
+    },
+    "C": {
+      "item": "hbm:circuit_advanced"
+    },
+    "B": {
+      "item": "hbm:boxcar"
+    },
+    "F": {
+      "item": "hbm:tritium_deuterium_cake"
+    }
+  },
+  "pattern": [
+    "SNS",
+    "CBC",
+    "SFS"
+  ],
+  "result": {
+    "id": "hbm:mp_warhead_15_boxcar",
+    "count": 1
+  }
+}

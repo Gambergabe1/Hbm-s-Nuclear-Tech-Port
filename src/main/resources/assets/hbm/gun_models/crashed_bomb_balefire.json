@@ -1,0 +1,9 @@
+{
+  "scale": 0.2,
+  "parts": [
+    {
+      "model": "hbm:models/bombs/dud_balefire.obj",
+      "texture": "hbm:textures/models/bombs/dud_balefire.png"
+    }
+  ]
+}

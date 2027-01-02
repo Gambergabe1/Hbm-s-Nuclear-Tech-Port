@@ -6,6 +6,9 @@
     "hbm:waste_log",
     "hbm:frozen_log",
     "hbm:mush_block",
-    "hbm:mush_block_stem"
+    "hbm:mush_block_stem",
+    "hbm:crate",
+    "hbm:crate_weapon",
+    "hbm:crate_can"
   ]
 }

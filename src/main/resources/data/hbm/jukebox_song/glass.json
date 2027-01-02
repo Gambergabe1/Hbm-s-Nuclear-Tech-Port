@@ -1,0 +1,8 @@
+{
+  "sound_event": "hbm:music.transmission",
+  "description": {
+    "translate": "item.record.glass.desc"
+  },
+  "length_in_seconds": 62.2,
+  "comparator_output": 13
+}

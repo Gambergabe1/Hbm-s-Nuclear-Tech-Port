@@ -1,0 +1,9 @@
+{
+  "name": {
+    "translate": "siren_track.hbm.blast_door"
+  },
+  "sound": "hbm:alarm.blastdooralarm",
+  "type": "loop",
+  "color": "#B20000",
+  "range": 50
+}

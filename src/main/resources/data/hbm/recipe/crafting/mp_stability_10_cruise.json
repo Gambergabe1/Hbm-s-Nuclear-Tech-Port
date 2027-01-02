@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:plates/titanium"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "S": {
+      "item": "hbm:steel_scaffold"
+    }
+  },
+  "pattern": [
+    "ASA",
+    " S ",
+    "PSP"
+  ],
+  "result": {
+    "id": "hbm:mp_stability_10_cruise",
+    "count": 1
+  }
+}

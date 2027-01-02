@@ -1,0 +1,175 @@
+{
+  "type": "minecraft:gift",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_kerosene_camo",
+          "weight": 100
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_kerosene_desert",
+          "weight": 100
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_kerosene_sky",
+          "weight": 100
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_kerosene_flames",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_kerosene_insulation",
+          "weight": 100
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_kerosene_sleek",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_kerosene_metal",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_kerosene_taint",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_solid_flames",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_solid_insulation",
+          "weight": 100
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_solid_sleek",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_solid_soviet_glory",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_solid_cathedral",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_solid_moonlit",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_solid_battery",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_solid_duracell",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_xenon_bhole",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_long_kerosene_camo",
+          "weight": 100
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_long_kerosene_desert",
+          "weight": 100
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_long_kerosene_sky",
+          "weight": 100
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_long_kerosene_flames",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_long_kerosene_insulation",
+          "weight": 100
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_long_kerosene_sleek",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_long_kerosene_metal",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_long_kerosene_dash",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_long_kerosene_taint",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_long_kerosene_vap",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_long_solid_flames",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_long_solid_insulation",
+          "weight": 100
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_long_solid_sleek",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_long_solid_soviet_glory",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_long_solid_bullet",
+          "weight": 100
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_10_long_solid_silvermoonlight",
+          "weight": 20
+        }
+      ]
+    }
+  ]
+}

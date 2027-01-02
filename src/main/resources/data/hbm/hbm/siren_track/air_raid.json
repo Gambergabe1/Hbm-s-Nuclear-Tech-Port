@@ -1,0 +1,9 @@
+{
+  "name": {
+    "translate": "siren_track.hbm.air_raid"
+  },
+  "sound": "hbm:alarm.airraid",
+  "type": "loop",
+  "color": "#DF3795",
+  "range": 500
+}

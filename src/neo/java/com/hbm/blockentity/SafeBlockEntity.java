@@ -8,7 +8,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.state.BlockState;
 
-public final class SafeBlockEntity extends LockableStorageBlockEntity {
+public final class SafeBlockEntity extends AbstractStorageBlockEntity {
     public static final int SLOT_COUNT = 15;
 
     public SafeBlockEntity(BlockPos pos, BlockState blockState) {

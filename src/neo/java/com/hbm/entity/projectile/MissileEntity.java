@@ -141,7 +141,11 @@ public class MissileEntity extends Entity {
         if (missile.interceptor().isPresent()) {
             chase(level, missile.interceptor().get());
         } else {
-            steer(missile);
+            if (missile.burnTime().isPresent() && age > missile.burnTime().get()) {
+                fall();
+            } else {
+                steer(missile);
+            }
         }
         if (isRemoved()) {
             return;
@@ -185,6 +189,11 @@ public class MissileEntity extends Entity {
         // It tilts towards its target for the first half of its way and brakes for the other.
         motion = (climb > 0.0D ? motion.add(turn) : motion.subtract(turn)).with(Direction.Axis.Y, climb);
         speed = Math.min(MAX_SPEED, speed + SPEED_PER_TICK * missile.acceleration());
+    }
+
+    /** Nothing is left that could push it. */
+    private void fall() {
+        motion = new Vec3(motion.x * 0.99D, motion.y > -1.5D ? motion.y - 0.05D : motion.y, motion.z * 0.99D);
     }
 
     private void chase(ServerLevel level, Missile.Interceptor interceptor) {

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/saturnite"
+    },
+    "D": {
+      "tag": "c:gems/diamond"
+    },
+    "B": {
+      "item": "hbm:bolt_durasteel"
+    }
+  },
+  "pattern": [
+    " P ",
+    "PBP",
+    "PDP"
+  ],
+  "result": {
+    "id": "hbm:padlock_unbreakable",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:door_bunker"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 288
+    },
+    {
+      "material": "hbm:lead",
+      "amount": 144
+    }
+  ]
+}

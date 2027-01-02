@@ -1,0 +1,110 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 3,
+        "max": 5
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hbm:machine_press",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:machine_difurnace_off",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:machine_reactor",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:machine_diesel",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:machine_selenium",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:machine_rtg_grey",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:machine_battery",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:machine_lithium_battery",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:machine_electric_furnace_off",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:machine_assembler",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:machine_fluidtank",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:centrifuge_element",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:motor",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:coil_tungsten",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:photo_panel",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:coil_copper",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:tank_steel",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:blade_titanium",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:piston_selenium",
+          "weight": 6
+        }
+      ]
+    }
+  ],
+  "random_sequence": "hbm:supply_crates/crate_metal"
+}

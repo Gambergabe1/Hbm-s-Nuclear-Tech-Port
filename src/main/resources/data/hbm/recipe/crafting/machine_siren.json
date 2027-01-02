@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "I": {
+      "tag": "hbm:ingots/any_rubber"
+    },
+    "C": {
+      "item": "hbm:circuit_vacuum_tube"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    }
+  },
+  "pattern": [
+    "SIS",
+    "ICI",
+    "SRS"
+  ],
+  "result": {
+    "id": "hbm:machine_siren",
+    "count": 1
+  }
+}

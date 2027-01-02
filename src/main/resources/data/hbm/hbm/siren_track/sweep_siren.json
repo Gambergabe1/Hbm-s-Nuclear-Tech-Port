@@ -1,0 +1,9 @@
+{
+  "name": {
+    "translate": "siren_track.hbm.sweep_siren"
+  },
+  "sound": "hbm:alarm.sweepsiren",
+  "type": "loop",
+  "color": "#EDEA5A",
+  "range": 500
+}

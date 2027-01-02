@@ -1,0 +1,1781 @@
+{
+  "values": {
+    "hbm:mp_thruster_10_kerosene": {
+      "type": "thruster",
+      "size": "small",
+      "fuel": "kerosene",
+      "consumption": 1,
+      "lift": 1.5,
+      "health": 10,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_t_10_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/thrusters/mp_t_10_kerosene.png",
+        "height": 1
+      }
+    },
+    "hbm:mp_thruster_10_solid": {
+      "type": "thruster",
+      "size": "small",
+      "fuel": "solid",
+      "consumption": 1,
+      "lift": 1.5,
+      "health": 15,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_t_10_solid.obj",
+        "texture": "hbm:textures/models/missile_parts/thrusters/mp_t_10_solid.png",
+        "height": 0.5
+      }
+    },
+    "hbm:mp_thruster_10_xenon": {
+      "type": "thruster",
+      "size": "small",
+      "fuel": "xenon",
+      "consumption": 1,
+      "lift": 1.5,
+      "health": 5,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_t_10_xenon.obj",
+        "texture": "hbm:textures/models/missile_parts/thrusters/mp_t_10_xenon.png",
+        "height": 0.5
+      }
+    },
+    "hbm:mp_thruster_15_kerosene": {
+      "type": "thruster",
+      "size": "medium",
+      "fuel": "kerosene",
+      "consumption": 1,
+      "lift": 7.5,
+      "health": 15,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_t_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/thrusters/mp_t_15_kerosene.png",
+        "height": 1.5
+      }
+    },
+    "hbm:mp_thruster_15_kerosene_dual": {
+      "type": "thruster",
+      "size": "medium",
+      "fuel": "kerosene",
+      "consumption": 1,
+      "lift": 6.5,
+      "health": 15,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_t_15_kerosene_dual.obj",
+        "texture": "hbm:textures/models/missile_parts/thrusters/mp_t_15_kerosene_dual.png",
+        "height": 1
+      }
+    },
+    "hbm:mp_thruster_15_kerosene_triple": {
+      "type": "thruster",
+      "size": "medium",
+      "fuel": "kerosene",
+      "consumption": 1,
+      "lift": 5,
+      "health": 15,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_t_15_kerosene_triple.obj",
+        "texture": "hbm:textures/models/missile_parts/thrusters/mp_t_15_kerosene_dual.png",
+        "height": 1
+      }
+    },
+    "hbm:mp_thruster_15_solid": {
+      "type": "thruster",
+      "size": "medium",
+      "fuel": "solid",
+      "consumption": 1,
+      "lift": 5,
+      "health": 20,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_t_15_solid.obj",
+        "texture": "hbm:textures/models/missile_parts/thrusters/mp_t_15_solid.png",
+        "height": 0.5
+      }
+    },
+    "hbm:mp_thruster_15_solid_hexdecuple": {
+      "type": "thruster",
+      "size": "medium",
+      "fuel": "solid",
+      "consumption": 1,
+      "lift": 7,
+      "health": 25,
+      "rarity": "uncommon",
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_t_15_solid_hexdecuple.obj",
+        "texture": "hbm:textures/models/missile_parts/thrusters/mp_t_15_solid_hexdecuple.png",
+        "height": 0.5
+      }
+    },
+    "hbm:mp_thruster_15_hydrogen": {
+      "type": "thruster",
+      "size": "medium",
+      "fuel": "hydrogen",
+      "consumption": 1,
+      "lift": 7.5,
+      "health": 20,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_t_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/thrusters/mp_t_15_hydrogen.png",
+        "height": 1.5
+      }
+    },
+    "hbm:mp_thruster_15_hydrogen_dual": {
+      "type": "thruster",
+      "size": "medium",
+      "fuel": "hydrogen",
+      "consumption": 1,
+      "lift": 5,
+      "health": 15,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_t_15_kerosene_dual.obj",
+        "texture": "hbm:textures/models/missile_parts/thrusters/mp_t_15_hydrogen_dual.png",
+        "height": 1
+      }
+    },
+    "hbm:mp_thruster_15_balefire_short": {
+      "type": "thruster",
+      "size": "medium",
+      "fuel": "balefire",
+      "consumption": 1,
+      "lift": 5,
+      "health": 25,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_t_15_balefire_short.obj",
+        "texture": "hbm:textures/models/missile_parts/thrusters/mp_t_15_balefire_short.png",
+        "height": 2
+      }
+    },
+    "hbm:mp_thruster_15_balefire": {
+      "type": "thruster",
+      "size": "medium",
+      "fuel": "balefire",
+      "consumption": 1,
+      "lift": 6.5,
+      "health": 25,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_t_15_balefire.obj",
+        "texture": "hbm:textures/models/missile_parts/thrusters/mp_t_15_balefire.png",
+        "height": 3
+      }
+    },
+    "hbm:mp_thruster_15_balefire_large": {
+      "type": "thruster",
+      "size": "medium",
+      "fuel": "balefire",
+      "consumption": 1,
+      "lift": 7,
+      "health": 35,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_t_15_balefire_large.obj",
+        "texture": "hbm:textures/models/missile_parts/thrusters/mp_t_15_balefire_large.png",
+        "height": 3
+      }
+    },
+    "hbm:mp_thruster_15_balefire_large_rad": {
+      "type": "thruster",
+      "size": "medium",
+      "fuel": "balefire",
+      "consumption": 1,
+      "lift": 7.5,
+      "health": 35,
+      "rarity": "uncommon",
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_t_15_balefire_large.obj",
+        "texture": "hbm:textures/models/missile_parts/thrusters/mp_t_15_balefire_large_rad.png",
+        "height": 3
+      }
+    },
+    "hbm:mp_thruster_20_kerosene": {
+      "type": "thruster",
+      "size": "large",
+      "fuel": "kerosene",
+      "consumption": 1,
+      "lift": 100,
+      "health": 30,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_t_20_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/thrusters/mp_t_20_kerosene.png",
+        "height": 3
+      }
+    },
+    "hbm:mp_thruster_20_kerosene_dual": {
+      "type": "thruster",
+      "size": "large",
+      "fuel": "kerosene",
+      "consumption": 1,
+      "lift": 100,
+      "health": 30,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_t_20_kerosene_dual.obj",
+        "texture": "hbm:textures/models/missile_parts/thrusters/mp_t_20_kerosene_dual.png",
+        "height": 2
+      }
+    },
+    "hbm:mp_thruster_20_kerosene_triple": {
+      "type": "thruster",
+      "size": "large",
+      "fuel": "kerosene",
+      "consumption": 1,
+      "lift": 100,
+      "health": 30,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_t_20_kerosene_triple.obj",
+        "texture": "hbm:textures/models/missile_parts/thrusters/mp_t_20_kerosene_dual.png",
+        "height": 2
+      }
+    },
+    "hbm:mp_thruster_20_solid": {
+      "type": "thruster",
+      "size": "large",
+      "fuel": "solid",
+      "consumption": 1,
+      "lift": 100,
+      "health": 35,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_t_20_solid.obj",
+        "texture": "hbm:textures/models/missile_parts/thrusters/mp_t_20_solid.png",
+        "height": 1
+      }
+    },
+    "hbm:mp_thruster_20_solid_multi": {
+      "type": "thruster",
+      "size": "large",
+      "fuel": "solid",
+      "consumption": 1,
+      "lift": 100,
+      "health": 35,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_t_20_solid_multi.obj",
+        "texture": "hbm:textures/models/missile_parts/thrusters/mp_t_20_solid_multi.png",
+        "height": 0.5
+      }
+    },
+    "hbm:mp_thruster_20_solid_multier": {
+      "type": "thruster",
+      "size": "large",
+      "fuel": "solid",
+      "consumption": 1,
+      "lift": 100,
+      "health": 35,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_t_20_solid_multi.obj",
+        "texture": "hbm:textures/models/missile_parts/thrusters/mp_t_20_solid_multier.png",
+        "height": 0.5
+      }
+    },
+    "hbm:mp_stability_10_flat": {
+      "type": "fins",
+      "size": "small",
+      "inaccuracy": 0.5,
+      "health": 10,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_s_10_flat.obj",
+        "texture": "hbm:textures/models/missile_parts/stability/mp_s_10_flat.png"
+      }
+    },
+    "hbm:mp_stability_10_cruise": {
+      "type": "fins",
+      "size": "small",
+      "inaccuracy": 0.25,
+      "health": 5,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_s_10_cruise.obj",
+        "texture": "hbm:textures/models/missile_parts/stability/mp_s_10_cruise.png"
+      }
+    },
+    "hbm:mp_stability_10_space": {
+      "type": "fins",
+      "size": "small",
+      "inaccuracy": 0.35,
+      "health": 5,
+      "rarity": "common",
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_s_10_space.obj",
+        "texture": "hbm:textures/models/missile_parts/stability/mp_s_10_space.png"
+      }
+    },
+    "hbm:mp_stability_15_flat": {
+      "type": "fins",
+      "size": "medium",
+      "inaccuracy": 0.5,
+      "health": 10,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_s_15_flat.obj",
+        "texture": "hbm:textures/models/missile_parts/stability/mp_s_15_flat.png"
+      }
+    },
+    "hbm:mp_stability_15_thin": {
+      "type": "fins",
+      "size": "medium",
+      "inaccuracy": 0.35,
+      "health": 5,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_s_15_thin.obj",
+        "texture": "hbm:textures/models/missile_parts/stability/mp_s_15_thin.png"
+      }
+    },
+    "hbm:mp_stability_15_soyuz": {
+      "type": "fins",
+      "size": "medium",
+      "inaccuracy": 0.25,
+      "health": 15,
+      "rarity": "common",
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_s_15_soyuz.obj",
+        "texture": "hbm:textures/models/missile_parts/stability/mp_s_15_soyuz.png"
+      }
+    },
+    "hbm:mp_fuselage_10_kerosene": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "kerosene",
+      "capacity": 2500,
+      "health": 20,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_kerosene.png",
+        "height": 4
+      }
+    },
+    "hbm:mp_fuselage_10_kerosene_camo": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "kerosene",
+      "capacity": 2500,
+      "health": 20,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_kerosene_camo.png",
+        "height": 4
+      },
+      "rarity": "common"
+    },
+    "hbm:mp_fuselage_10_kerosene_desert": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "kerosene",
+      "capacity": 2500,
+      "health": 20,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_kerosene_desert.png",
+        "height": 4
+      },
+      "rarity": "common"
+    },
+    "hbm:mp_fuselage_10_kerosene_sky": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "kerosene",
+      "capacity": 2500,
+      "health": 20,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_kerosene_sky.png",
+        "height": 4
+      },
+      "rarity": "common"
+    },
+    "hbm:mp_fuselage_10_kerosene_flames": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "kerosene",
+      "capacity": 2500,
+      "health": 20,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_kerosene_flames.png",
+        "height": 4
+      },
+      "rarity": "uncommon"
+    },
+    "hbm:mp_fuselage_10_kerosene_insulation": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "kerosene",
+      "capacity": 2500,
+      "health": 25,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_kerosene_insulation.png",
+        "height": 4
+      },
+      "rarity": "common"
+    },
+    "hbm:mp_fuselage_10_kerosene_sleek": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "kerosene",
+      "capacity": 2500,
+      "health": 35,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_kerosene_sleek.png",
+        "height": 4
+      },
+      "rarity": "rare"
+    },
+    "hbm:mp_fuselage_10_kerosene_metal": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "kerosene",
+      "capacity": 2500,
+      "health": 30,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_kerosene_metal.png",
+        "height": 4
+      },
+      "rarity": "uncommon"
+    },
+    "hbm:mp_fuselage_10_kerosene_taint": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "kerosene",
+      "capacity": 2500,
+      "health": 20,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/contest/mp_f_10_kerosene_taint.png",
+        "height": 4
+      },
+      "rarity": "uncommon"
+    },
+    "hbm:mp_fuselage_10_solid": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "solid",
+      "capacity": 2500,
+      "health": 25,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_solid.png",
+        "height": 4
+      }
+    },
+    "hbm:mp_fuselage_10_solid_flames": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "solid",
+      "capacity": 2500,
+      "health": 25,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_solid_flames.png",
+        "height": 4
+      },
+      "rarity": "uncommon"
+    },
+    "hbm:mp_fuselage_10_solid_insulation": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "solid",
+      "capacity": 2500,
+      "health": 30,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_solid_insulation.png",
+        "height": 4
+      },
+      "rarity": "common"
+    },
+    "hbm:mp_fuselage_10_solid_sleek": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "solid",
+      "capacity": 2500,
+      "health": 35,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_solid_sleek.png",
+        "height": 4
+      },
+      "rarity": "rare"
+    },
+    "hbm:mp_fuselage_10_solid_soviet_glory": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "solid",
+      "capacity": 2500,
+      "health": 35,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_solid_soviet_glory.png",
+        "height": 4
+      },
+      "rarity": "epic"
+    },
+    "hbm:mp_fuselage_10_solid_cathedral": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "solid",
+      "capacity": 2500,
+      "health": 25,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/contest/mp_f_10_solid_cathedral.png",
+        "height": 4
+      },
+      "rarity": "rare"
+    },
+    "hbm:mp_fuselage_10_solid_moonlit": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "solid",
+      "capacity": 2500,
+      "health": 25,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/contest/mp_f_10_solid_moonlit.png",
+        "height": 4
+      },
+      "rarity": "uncommon"
+    },
+    "hbm:mp_fuselage_10_solid_battery": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "solid",
+      "capacity": 2500,
+      "health": 30,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/contest/mp_f_10_solid_battery.png",
+        "height": 4
+      },
+      "rarity": "uncommon"
+    },
+    "hbm:mp_fuselage_10_solid_duracell": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "solid",
+      "capacity": 2500,
+      "health": 30,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_solid_duracell.png",
+        "height": 4
+      },
+      "rarity": "rare"
+    },
+    "hbm:mp_fuselage_10_xenon": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "xenon",
+      "capacity": 5000,
+      "health": 20,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_xenon.png",
+        "height": 4
+      }
+    },
+    "hbm:mp_fuselage_10_xenon_bhole": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "xenon",
+      "capacity": 5000,
+      "health": 20,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/contest/mp_f_10_xenon_bhole.png",
+        "height": 4
+      },
+      "rarity": "rare"
+    },
+    "hbm:mp_fuselage_10_long_kerosene": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "kerosene",
+      "capacity": 5000,
+      "health": 30,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_long_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_long_kerosene.png",
+        "height": 7
+      }
+    },
+    "hbm:mp_fuselage_10_long_kerosene_camo": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "kerosene",
+      "capacity": 5000,
+      "health": 30,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_long_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_long_kerosene_camo.png",
+        "height": 7
+      },
+      "rarity": "common"
+    },
+    "hbm:mp_fuselage_10_long_kerosene_desert": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "kerosene",
+      "capacity": 5000,
+      "health": 30,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_long_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_long_kerosene_desert.png",
+        "height": 7
+      },
+      "rarity": "common"
+    },
+    "hbm:mp_fuselage_10_long_kerosene_sky": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "kerosene",
+      "capacity": 5000,
+      "health": 30,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_long_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_long_kerosene_sky.png",
+        "height": 7
+      },
+      "rarity": "common"
+    },
+    "hbm:mp_fuselage_10_long_kerosene_flames": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "kerosene",
+      "capacity": 5000,
+      "health": 30,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_long_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_long_kerosene_flames.png",
+        "height": 7
+      },
+      "rarity": "uncommon"
+    },
+    "hbm:mp_fuselage_10_long_kerosene_insulation": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "kerosene",
+      "capacity": 5000,
+      "health": 35,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_long_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_long_kerosene_insulation.png",
+        "height": 7
+      },
+      "rarity": "common"
+    },
+    "hbm:mp_fuselage_10_long_kerosene_sleek": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "kerosene",
+      "capacity": 5000,
+      "health": 40,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_long_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_long_kerosene_sleek.png",
+        "height": 7
+      },
+      "rarity": "rare"
+    },
+    "hbm:mp_fuselage_10_long_kerosene_metal": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "kerosene",
+      "capacity": 5000,
+      "health": 35,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_long_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_long_kerosene_metal.png",
+        "height": 7
+      },
+      "rarity": "uncommon"
+    },
+    "hbm:mp_fuselage_10_long_kerosene_dash": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "kerosene",
+      "capacity": 5000,
+      "health": 30,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_long_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/contest/mp_f_10_long_kerosene_dash.png",
+        "height": 7
+      },
+      "rarity": "epic"
+    },
+    "hbm:mp_fuselage_10_long_kerosene_taint": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "kerosene",
+      "capacity": 5000,
+      "health": 30,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_long_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/contest/mp_f_10_long_kerosene_taint.png",
+        "height": 7
+      },
+      "rarity": "uncommon"
+    },
+    "hbm:mp_fuselage_10_long_kerosene_vap": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "kerosene",
+      "capacity": 5000,
+      "health": 30,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_long_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/contest/mp_f_10_long_kerosene_vap.png",
+        "height": 7
+      },
+      "rarity": "epic"
+    },
+    "hbm:mp_fuselage_10_long_solid": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "solid",
+      "capacity": 5000,
+      "health": 35,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_long_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_long_solid.png",
+        "height": 7
+      }
+    },
+    "hbm:mp_fuselage_10_long_solid_flames": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "solid",
+      "capacity": 5000,
+      "health": 35,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_long_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_long_solid_flames.png",
+        "height": 7
+      },
+      "rarity": "uncommon"
+    },
+    "hbm:mp_fuselage_10_long_solid_insulation": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "solid",
+      "capacity": 5000,
+      "health": 40,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_long_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_long_solid_insulation.png",
+        "height": 7
+      },
+      "rarity": "common"
+    },
+    "hbm:mp_fuselage_10_long_solid_sleek": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "solid",
+      "capacity": 5000,
+      "health": 45,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_long_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_long_solid_sleek.png",
+        "height": 7
+      },
+      "rarity": "rare"
+    },
+    "hbm:mp_fuselage_10_long_solid_soviet_glory": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "solid",
+      "capacity": 5000,
+      "health": 45,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_long_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_long_solid_soviet_glory.png",
+        "height": 7
+      },
+      "rarity": "epic"
+    },
+    "hbm:mp_fuselage_10_long_solid_bullet": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "solid",
+      "capacity": 5000,
+      "health": 35,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_long_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/contest/mp_f_10_long_solid_bullet.png",
+        "height": 7
+      },
+      "rarity": "common"
+    },
+    "hbm:mp_fuselage_10_long_solid_silvermoonlight": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "small",
+      "fuel": "solid",
+      "capacity": 5000,
+      "health": 35,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_long_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/contest/mp_f_10_long_solid_silvermoonlight.png",
+        "height": 7
+      },
+      "rarity": "uncommon"
+    },
+    "hbm:mp_fuselage_10_15_kerosene": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "medium",
+      "fuel": "kerosene",
+      "capacity": 10000,
+      "health": 40,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_15_kerosene.png",
+        "height": 9
+      }
+    },
+    "hbm:mp_fuselage_10_15_solid": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "medium",
+      "fuel": "solid",
+      "capacity": 10000,
+      "health": 40,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_15_solid.png",
+        "height": 9
+      }
+    },
+    "hbm:mp_fuselage_10_15_hydrogen": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "medium",
+      "fuel": "hydrogen",
+      "capacity": 10000,
+      "health": 40,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_15_hydrogen.png",
+        "height": 9
+      }
+    },
+    "hbm:mp_fuselage_10_15_balefire": {
+      "type": "fuselage",
+      "top": "small",
+      "bottom": "medium",
+      "fuel": "balefire",
+      "capacity": 10000,
+      "health": 40,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_10_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_10_15_balefire.png",
+        "height": 9
+      }
+    },
+    "hbm:mp_fuselage_15_kerosene": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "kerosene",
+      "capacity": 15000,
+      "health": 50,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_15_kerosene.png",
+        "height": 10
+      }
+    },
+    "hbm:mp_fuselage_15_kerosene_camo": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "kerosene",
+      "capacity": 15000,
+      "health": 50,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_15_kerosene_camo.png",
+        "height": 10
+      },
+      "rarity": "common"
+    },
+    "hbm:mp_fuselage_15_kerosene_desert": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "kerosene",
+      "capacity": 15000,
+      "health": 50,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_15_kerosene_desert.png",
+        "height": 10
+      },
+      "rarity": "common"
+    },
+    "hbm:mp_fuselage_15_kerosene_sky": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "kerosene",
+      "capacity": 15000,
+      "health": 50,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_15_kerosene_sky.png",
+        "height": 10
+      },
+      "rarity": "common"
+    },
+    "hbm:mp_fuselage_15_kerosene_insulation": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "kerosene",
+      "capacity": 15000,
+      "health": 55,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_15_kerosene_insulation.png",
+        "height": 10
+      },
+      "rarity": "common"
+    },
+    "hbm:mp_fuselage_15_kerosene_metal": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "kerosene",
+      "capacity": 15000,
+      "health": 60,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_15_kerosene_metal.png",
+        "height": 10
+      },
+      "rarity": "uncommon"
+    },
+    "hbm:mp_fuselage_15_kerosene_decorated": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "kerosene",
+      "capacity": 15000,
+      "health": 60,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_15_kerosene_decorated.png",
+        "height": 10
+      },
+      "rarity": "uncommon"
+    },
+    "hbm:mp_fuselage_15_kerosene_steampunk": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "kerosene",
+      "capacity": 15000,
+      "health": 60,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_15_kerosene_steampunk.png",
+        "height": 10
+      },
+      "rarity": "rare"
+    },
+    "hbm:mp_fuselage_15_kerosene_polite": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "kerosene",
+      "capacity": 15000,
+      "health": 60,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_15_kerosene_polite.png",
+        "height": 10
+      },
+      "rarity": "legendary"
+    },
+    "hbm:mp_fuselage_15_kerosene_blackjack": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "kerosene",
+      "capacity": 15000,
+      "health": 100,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/base/mp_f_15_kerosene_blackjack.png",
+        "height": 10
+      },
+      "rarity": "legendary"
+    },
+    "hbm:mp_fuselage_15_kerosene_lambda": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "kerosene",
+      "capacity": 15000,
+      "health": 75,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/contest/mp_f_15_kerosene_lambda.png",
+        "height": 10
+      },
+      "rarity": "rare"
+    },
+    "hbm:mp_fuselage_15_kerosene_minuteman": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "kerosene",
+      "capacity": 15000,
+      "health": 50,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/contest/mp_f_15_kerosene_minuteman.png",
+        "height": 10
+      },
+      "rarity": "uncommon"
+    },
+    "hbm:mp_fuselage_15_kerosene_pip": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "kerosene",
+      "capacity": 15000,
+      "health": 50,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/contest/mp_f_15_kerosene_pip.png",
+        "height": 10
+      },
+      "rarity": "epic"
+    },
+    "hbm:mp_fuselage_15_kerosene_taint": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "kerosene",
+      "capacity": 15000,
+      "health": 50,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/contest/mp_f_15_kerosene_taint.png",
+        "height": 10
+      },
+      "rarity": "uncommon"
+    },
+    "hbm:mp_fuselage_15_kerosene_yuck": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "kerosene",
+      "capacity": 15000,
+      "health": 60,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_15_kerosene_yuck.png",
+        "height": 10
+      },
+      "rarity": "epic"
+    },
+    "hbm:mp_fuselage_15_solid": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "solid",
+      "capacity": 15000,
+      "health": 60,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_15_solid.png",
+        "height": 10
+      }
+    },
+    "hbm:mp_fuselage_15_solid_insulation": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "solid",
+      "capacity": 15000,
+      "health": 65,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_15_solid_insulation.png",
+        "height": 10
+      },
+      "rarity": "common"
+    },
+    "hbm:mp_fuselage_15_solid_desh": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "solid",
+      "capacity": 15000,
+      "health": 80,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_15_solid_desh.png",
+        "height": 10
+      },
+      "rarity": "rare"
+    },
+    "hbm:mp_fuselage_15_solid_soviet_glory": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "solid",
+      "capacity": 15000,
+      "health": 70,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_15_solid_soviet_glory.png",
+        "height": 10
+      },
+      "rarity": "rare"
+    },
+    "hbm:mp_fuselage_15_solid_soviet_stank": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "solid",
+      "capacity": 15000,
+      "health": 15,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_15_solid_soviet_stank.png",
+        "height": 10
+      },
+      "rarity": "epic"
+    },
+    "hbm:mp_fuselage_15_solid_faust": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "solid",
+      "capacity": 15000,
+      "health": 250,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/contest/mp_f_15_solid_faust.png",
+        "height": 10
+      },
+      "rarity": "legendary"
+    },
+    "hbm:mp_fuselage_15_solid_silvermoonlight": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "solid",
+      "capacity": 15000,
+      "health": 60,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/contest/mp_f_15_solid_silvermoonlight.png",
+        "height": 10
+      },
+      "rarity": "uncommon"
+    },
+    "hbm:mp_fuselage_15_solid_snowy": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "solid",
+      "capacity": 15000,
+      "health": 60,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/contest/mp_f_15_solid_snowy.png",
+        "height": 10
+      },
+      "rarity": "uncommon"
+    },
+    "hbm:mp_fuselage_15_solid_panorama": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "solid",
+      "capacity": 15000,
+      "health": 60,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_15_solid_panorama.png",
+        "height": 10
+      },
+      "rarity": "rare"
+    },
+    "hbm:mp_fuselage_15_solid_roses": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "solid",
+      "capacity": 15000,
+      "health": 60,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_15_solid_roses.png",
+        "height": 10
+      },
+      "rarity": "uncommon"
+    },
+    "hbm:mp_fuselage_15_hydrogen": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "hydrogen",
+      "capacity": 15000,
+      "health": 50,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_hydrogen.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_15_hydrogen.png",
+        "height": 10
+      }
+    },
+    "hbm:mp_fuselage_15_hydrogen_cathedral": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "hydrogen",
+      "capacity": 15000,
+      "health": 50,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_hydrogen.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/contest/mp_f_15_hydrogen_cathedral.png",
+        "height": 10
+      },
+      "rarity": "uncommon"
+    },
+    "hbm:mp_fuselage_15_balefire": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "medium",
+      "fuel": "balefire",
+      "capacity": 15000,
+      "health": 75,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_hydrogen.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_15_balefire.png",
+        "height": 10
+      }
+    },
+    "hbm:mp_fuselage_15_20_kerosene": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "large",
+      "fuel": "kerosene",
+      "capacity": 20000,
+      "health": 70,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_20_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_15_20_kerosene.png",
+        "height": 16
+      }
+    },
+    "hbm:mp_fuselage_15_20_kerosene_magnusson": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "large",
+      "fuel": "kerosene",
+      "capacity": 20000,
+      "health": 70,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_20_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_15_20_kerosene_magnusson.png",
+        "height": 16
+      },
+      "rarity": "rare"
+    },
+    "hbm:mp_fuselage_15_20_solid": {
+      "type": "fuselage",
+      "top": "medium",
+      "bottom": "large",
+      "fuel": "solid",
+      "capacity": 20000,
+      "health": 70,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_f_15_20_kerosene.obj",
+        "texture": "hbm:textures/models/missile_parts/fuselages/mp_f_15_20_solid.png",
+        "height": 16
+      }
+    },
+    "hbm:mp_warhead_10_he": {
+      "type": "warhead",
+      "size": "small",
+      "label": {
+        "translate": "warhead.he",
+        "color": "yellow"
+      },
+      "strength": 15,
+      "weight": 1.5,
+      "effect": {
+        "blast": {
+          "radius": 15
+        }
+      },
+      "health": 5,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_w_10_he.obj",
+        "texture": "hbm:textures/models/missile_parts/warheads/mp_w_10_he.png",
+        "height": 2
+      }
+    },
+    "hbm:mp_warhead_10_incendiary": {
+      "type": "warhead",
+      "size": "small",
+      "label": {
+        "translate": "warhead.inc",
+        "color": "gold"
+      },
+      "strength": 15,
+      "weight": 1.5,
+      "effect": {
+        "blast": {
+          "radius": 15,
+          "fire": true
+        },
+        "ignites": 15
+      },
+      "health": 5,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_w_10_incendiary.obj",
+        "texture": "hbm:textures/models/missile_parts/warheads/mp_w_10_incendiary.png",
+        "height": 2.5
+      }
+    },
+    "hbm:mp_warhead_10_buster": {
+      "type": "warhead",
+      "size": "small",
+      "label": {
+        "translate": "warhead.buster",
+        "color": "white"
+      },
+      "strength": 15,
+      "weight": 1.5,
+      "effect": {
+        "blast": {
+          "radius": 15,
+          "depth": 15
+        }
+      },
+      "health": 5,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_w_10_buster.obj",
+        "texture": "hbm:textures/models/missile_parts/warheads/mp_w_10_buster.png",
+        "height": 0.5
+      }
+    },
+    "hbm:mp_warhead_10_nuclear": {
+      "type": "warhead",
+      "size": "small",
+      "label": {
+        "translate": "warhead.nuclear",
+        "color": "dark_green"
+      },
+      "strength": 35,
+      "weight": 1.5,
+      "effect": {
+        "blast": {
+          "radius": 35,
+          "fallout": true,
+          "mushroom_cloud": true
+        }
+      },
+      "health": 10,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_w_10_nuclear.obj",
+        "texture": "hbm:textures/models/missile_parts/warheads/mp_w_10_nuclear.png",
+        "height": 2
+      }
+    },
+    "hbm:mp_warhead_10_nuclear_large": {
+      "type": "warhead",
+      "size": "small",
+      "label": {
+        "translate": "warhead.nuclear",
+        "color": "dark_green"
+      },
+      "strength": 75,
+      "weight": 2.5,
+      "effect": {
+        "blast": {
+          "radius": 75,
+          "fallout": true,
+          "mushroom_cloud": true
+        }
+      },
+      "health": 15,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_w_10_nuclear_large.obj",
+        "texture": "hbm:textures/models/missile_parts/warheads/mp_w_10_nuclear_large.png",
+        "height": 2.5
+      }
+    },
+    "hbm:mp_warhead_10_taint": {
+      "type": "warhead",
+      "size": "small",
+      "label": {
+        "translate": "warhead.taint",
+        "color": "dark_purple"
+      },
+      "strength": 15,
+      "weight": 1.5,
+      "effect": {
+        "impact": {
+          "places": [
+            {
+              "block": {
+                "Name": "hbm:taint",
+                "Properties": {
+                  "taintage": "5"
+                }
+              },
+              "radius": 7,
+              "chance": 0.5
+            }
+          ]
+        }
+      },
+      "health": 20,
+      "rarity": "uncommon",
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_w_10_taint.obj",
+        "texture": "hbm:textures/models/missile_parts/warheads/mp_w_10_taint.png",
+        "height": 2.25
+      }
+    },
+    "hbm:mp_warhead_10_cloud": {
+      "type": "warhead",
+      "size": "small",
+      "label": {
+        "translate": "warhead.cloud",
+        "color": "light_purple"
+      },
+      "strength": 15,
+      "weight": 1.5,
+      "effect": {
+        "impact": {
+          "gas": {
+            "radius": 25,
+            "duration": 1200,
+            "color": "#C8E646",
+            "effects": [
+              {
+                "id": "minecraft:blindness",
+                "duration": 100
+              },
+              {
+                "id": "minecraft:poison",
+                "duration": 400,
+                "amplifier": 2
+              },
+              {
+                "id": "minecraft:wither",
+                "duration": 20,
+                "amplifier": 1
+              },
+              {
+                "id": "minecraft:slowness",
+                "duration": 600,
+                "amplifier": 1
+              },
+              {
+                "id": "minecraft:mining_fatigue",
+                "duration": 600,
+                "amplifier": 2
+              }
+            ]
+          }
+        }
+      },
+      "health": 20,
+      "rarity": "rare",
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_w_10_taint.obj",
+        "texture": "hbm:textures/models/missile_parts/warheads/mp_w_10_cloud.png",
+        "height": 2.25
+      }
+    },
+    "hbm:mp_warhead_15_he": {
+      "type": "warhead",
+      "size": "medium",
+      "label": {
+        "translate": "warhead.he",
+        "color": "yellow"
+      },
+      "strength": 50,
+      "weight": 2.5,
+      "effect": {
+        "blast": {
+          "radius": 50
+        }
+      },
+      "health": 10,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_w_15_he.obj",
+        "texture": "hbm:textures/models/missile_parts/warheads/mp_w_15_he.png",
+        "height": 2
+      }
+    },
+    "hbm:mp_warhead_15_incendiary": {
+      "type": "warhead",
+      "size": "medium",
+      "label": {
+        "translate": "warhead.inc",
+        "color": "gold"
+      },
+      "strength": 35,
+      "weight": 2.5,
+      "effect": {
+        "blast": {
+          "radius": 35,
+          "fire": true
+        },
+        "ignites": 35
+      },
+      "health": 10,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_w_15_incendiary.obj",
+        "texture": "hbm:textures/models/missile_parts/warheads/mp_w_15_incendiary.png",
+        "height": 2
+      }
+    },
+    "hbm:mp_warhead_15_nuclear": {
+      "type": "warhead",
+      "size": "medium",
+      "label": {
+        "translate": "warhead.nuclear",
+        "color": "dark_green"
+      },
+      "strength": 125,
+      "weight": 5,
+      "effect": {
+        "blast": {
+          "radius": 125,
+          "fallout": true,
+          "mushroom_cloud": true
+        }
+      },
+      "health": 15,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_w_15_nuclear.obj",
+        "texture": "hbm:textures/models/missile_parts/warheads/mp_w_15_nuclear.png",
+        "height": 3.5
+      }
+    },
+    "hbm:mp_warhead_15_nuclear_shark": {
+      "type": "warhead",
+      "size": "medium",
+      "label": {
+        "translate": "warhead.nuclear",
+        "color": "dark_green"
+      },
+      "strength": 125,
+      "weight": 5,
+      "effect": {
+        "blast": {
+          "radius": 125,
+          "fallout": true,
+          "mushroom_cloud": true
+        }
+      },
+      "health": 15,
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_w_15_nuclear.obj",
+        "texture": "hbm:textures/models/missile_parts/warheads/mp_w_15_nuclear_shark.png",
+        "height": 3.5
+      },
+      "rarity": "uncommon"
+    },
+    "hbm:mp_warhead_15_thermo": {
+      "type": "warhead",
+      "size": "medium",
+      "label": {
+        "translate": "warhead.tx",
+        "color": "dark_purple"
+      },
+      "strength": 250,
+      "weight": 6.5,
+      "effect": {
+        "blast": {
+          "radius": 250,
+          "fallout": true,
+          "mushroom_cloud": true
+        }
+      },
+      "health": 25,
+      "rarity": "rare",
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_w_15_nuclear.obj",
+        "texture": "hbm:textures/models/missile_parts/warheads/mp_w_15_thermo.png",
+        "height": 3.5
+      }
+    },
+    "hbm:mp_warhead_15_boxcar": {
+      "type": "warhead",
+      "size": "medium",
+      "label": {
+        "translate": "warhead.tx",
+        "color": "dark_purple"
+      },
+      "strength": 500,
+      "weight": 7.5,
+      "effect": {
+        "blast": {
+          "radius": 500,
+          "fallout": true,
+          "mushroom_cloud": true
+        }
+      },
+      "health": 35,
+      "rarity": "legendary",
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_w_15_boxcar.obj",
+        "texture": "hbm:textures/models/misc/boxcar.png",
+        "height": 2.25
+      }
+    },
+    "hbm:mp_warhead_15_n2": {
+      "type": "warhead",
+      "size": "medium",
+      "label": {
+        "translate": "warhead.n2",
+        "color": "red"
+      },
+      "strength": 100,
+      "weight": 5,
+      "effect": {
+        "blast": {
+          "radius": 100,
+          "mushroom_cloud": true
+        }
+      },
+      "health": 20,
+      "rarity": "rare",
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_w_15_n2.obj",
+        "texture": "hbm:textures/models/missile_parts/warheads/mp_w_15_n2.png",
+        "height": 3
+      }
+    },
+    "hbm:mp_warhead_15_balefire": {
+      "type": "warhead",
+      "size": "medium",
+      "label": {
+        "translate": "warhead.balefire",
+        "color": "green"
+      },
+      "strength": 100,
+      "weight": 7.5,
+      "effect": {
+        "impact": {
+          "explosion": {
+            "radius": 100,
+            "balefire": true
+          },
+          "mushroom_cloud": true
+        }
+      },
+      "health": 15,
+      "rarity": "legendary",
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_w_15_balefire.obj",
+        "texture": "hbm:textures/models/missile_parts/warheads/mp_w_15_balefire.png",
+        "height": 2.75
+      }
+    },
+    "hbm:mp_warhead_15_volcano": {
+      "type": "warhead",
+      "size": "medium",
+      "label": {
+        "translate": "warhead.volcano",
+        "color": "dark_red"
+      },
+      "strength": 10,
+      "weight": 6.5,
+      "effect": {
+        "impact": {
+          "explosion": {
+            "radius": 10
+          }
+        },
+        "builds": [
+          {
+            "block": {
+              "Name": "hbm:fluid_volcanic_lava_fluid"
+            },
+            "reach": 1
+          },
+          {
+            "block": {
+              "Name": "hbm:volcano_core",
+              "Properties": {
+                "growing": "false",
+                "extinguishing": "false"
+              }
+            }
+          }
+        ]
+      },
+      "health": 25,
+      "rarity": "legendary",
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_w_15_nuclear.obj",
+        "texture": "hbm:textures/models/missile_parts/warheads/mp_w_15_volcano.png",
+        "height": 3.5
+      }
+    },
+    "hbm:mp_c_1": {
+      "type": "chip",
+      "inaccuracy": 0.1
+    },
+    "hbm:mp_c_2": {
+      "type": "chip",
+      "inaccuracy": 0.05
+    },
+    "hbm:mp_c_3": {
+      "type": "chip",
+      "inaccuracy": 0.01
+    },
+    "hbm:mp_c_4": {
+      "type": "chip",
+      "inaccuracy": 0.005
+    },
+    "hbm:mp_c_5": {
+      "type": "chip",
+      "inaccuracy": 0
+    }
+  }
+}

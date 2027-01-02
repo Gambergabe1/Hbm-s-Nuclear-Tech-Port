@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:seg_10",
+      "count": 1
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 12
+    },
+    {
+      "item": "hbm:det_cord",
+      "count": 2
+    },
+    {
+      "item": "hbm:grenade_pink_cloud",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:mp_warhead_10_cloud",
+    "count": 1
+  },
+  "duration": 100
+}

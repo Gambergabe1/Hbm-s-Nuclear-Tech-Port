@@ -1,0 +1,135 @@
+{
+  "type": "minecraft:gift",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_15_kerosene_camo",
+          "weight": 100
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_15_kerosene_desert",
+          "weight": 100
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_15_kerosene_sky",
+          "weight": 100
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_15_kerosene_insulation",
+          "weight": 100
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_15_kerosene_metal",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_15_kerosene_decorated",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_15_kerosene_steampunk",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_15_kerosene_polite",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_15_kerosene_blackjack",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_15_kerosene_lambda",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_15_kerosene_minuteman",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_15_kerosene_pip",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_15_kerosene_taint",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_15_kerosene_yuck",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_15_solid_insulation",
+          "weight": 100
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_15_solid_desh",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_15_solid_soviet_glory",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_15_solid_soviet_stank",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_15_solid_faust",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_15_solid_silvermoonlight",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_15_solid_snowy",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_15_solid_panorama",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_15_solid_roses",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_15_hydrogen_cathedral",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:mp_fuselage_15_20_kerosene_magnusson",
+          "weight": 10
+        }
+      ]
+    }
+  ]
+}

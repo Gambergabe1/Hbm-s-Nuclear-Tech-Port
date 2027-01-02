@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:seg_15",
+      "count": 1
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 16
+    },
+    {
+      "item": "hbm:det_charge",
+      "count": 2
+    },
+    {
+      "tag": "c:dusts/red_phosphorus",
+      "count": 8
+    },
+    {
+      "item": "hbm:circuit_basic",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "hbm:mp_warhead_15_incendiary",
+    "count": 1
+  },
+  "duration": 200
+}

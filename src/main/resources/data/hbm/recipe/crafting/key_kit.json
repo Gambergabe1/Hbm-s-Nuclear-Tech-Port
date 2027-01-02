@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/gold"
+    },
+    "K": {
+      "item": "hbm:key"
+    },
+    "D": {
+      "tag": "c:dusts/diamond"
+    },
+    "T": {
+      "item": "hbm:screwdriver"
+    }
+  },
+  "pattern": [
+    "PKP",
+    "DTD",
+    "PKP"
+  ],
+  "result": {
+    "id": "hbm:key_kit",
+    "count": 1
+  }
+}

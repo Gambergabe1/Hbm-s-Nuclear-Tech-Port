@@ -1,0 +1,9 @@
+{
+  "name": {
+    "translate": "siren_track.hbm.siren"
+  },
+  "sound": "hbm:alarm.regularsiren",
+  "type": "loop",
+  "color": "#660000",
+  "range": 100
+}

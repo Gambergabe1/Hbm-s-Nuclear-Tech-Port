@@ -1,9 +1,12 @@
 package com.hbm.registry;
 
 import com.hbm.blockentity.CombinationOvenBlockEntity;
+import com.hbm.blockentity.DudBlockEntity;
 import com.hbm.blockentity.FusionReactorBlockEntity;
+import com.hbm.blockentity.KeyForgeBlockEntity;
 import com.hbm.blockentity.LaunchPadBlockEntity;
 import com.hbm.blockentity.PlasmaHeaterBlockEntity;
+import com.hbm.blockentity.SirenBlockEntity;
 import com.hbm.blockentity.StructureCoreBlockEntity;
 import com.hbm.blockentity.TungstenCrateBlockEntity;
 import com.hbm.blockentity.TurretBlockEntity;
@@ -329,6 +332,15 @@ public final class HbmBlockEntityTypes {
         BLOCK_ENTITY_TYPES.register("hadron_power", () -> BlockEntityType.Builder.of(ColliderPlugBlockEntity::new, HbmBlocks.HADRON_POWER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SafeCoreBlockEntity>> FWATZ_CORE =
         BLOCK_ENTITY_TYPES.register("fwatz_core", () -> BlockEntityType.Builder.of(SafeCoreBlockEntity::new, HbmBlocks.FWATZ_CORE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<KeyForgeBlockEntity>> MACHINE_KEYFORGE =
+        BLOCK_ENTITY_TYPES.register("machine_keyforge", () -> BlockEntityType.Builder.of(KeyForgeBlockEntity::new, HbmBlocks.MACHINE_KEYFORGE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SirenBlockEntity>> MACHINE_SIREN =
+        BLOCK_ENTITY_TYPES.register("machine_siren", () -> BlockEntityType.Builder.of(SirenBlockEntity::new, HbmBlocks.MACHINE_SIREN.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DudBlockEntity>> DUD =
+        BLOCK_ENTITY_TYPES.register("dud", () -> BlockEntityType.Builder.of(
+            DudBlockEntity::new,
+            HbmBlocks.CRASHED_BOMB_BALEFIRE.get(), HbmBlocks.CRASHED_BOMB_CONVENTIONAL.get(), HbmBlocks.CRASHED_BOMB_NUKE.get(), HbmBlocks.CRASHED_BOMB_SALTED.get()
+        ).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LiquefactorBlockEntity>> MACHINE_LIQUEFACTOR =
         BLOCK_ENTITY_TYPES.register("machine_liquefactor", () -> BlockEntityType.Builder.of(LiquefactorBlockEntity::new, HbmBlocks.MACHINE_LIQUEFACTOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolidifierBlockEntity>> MACHINE_SOLIDIFIER =

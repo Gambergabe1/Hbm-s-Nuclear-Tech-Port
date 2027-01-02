@@ -11,7 +11,8 @@ import org.jetbrains.annotations.Nullable;
 public interface Toolable {
     enum Tool {
         SCREWDRIVER,
-        HAND_DRILL
+        HAND_DRILL,
+        DEFUSER
     }
 
     /** @return whether the tool did something; called on both the client and the server */

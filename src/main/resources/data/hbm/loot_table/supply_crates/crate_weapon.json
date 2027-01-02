@@ -1,0 +1,196 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_revolver_iron",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_revolver",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_revolver_gold",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_revolver_lead",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_revolver_cursed",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_calamity",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_rpg",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_karl",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_panzerschreck",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_hk69",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_stinger",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_mp40",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_uzi",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_uzi_silencer",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_uboinik",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_lever_action",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_bolt_action",
+          "weight": 7
+        }
+      ]
+    },
+    {
+      "rolls": 24,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_revolver_iron",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_revolver",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_revolver_gold",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_revolver_lead",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_revolver_cursed",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_calamity",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_rpg",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_karl",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_panzerschreck",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_hk69",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_stinger",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_mp40",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_uzi",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_uzi_silencer",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_uboinik",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_lever_action",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gun_bolt_action",
+          "weight": 7
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.01
+        }
+      ]
+    }
+  ],
+  "random_sequence": "hbm:supply_crates/crate_weapon"
+}

@@ -1,0 +1,9 @@
+{
+  "scale": 0.2,
+  "parts": [
+    {
+      "model": "hbm:models/bombs/dud_conventional.obj",
+      "texture": "hbm:textures/models/bombs/dud_conventional.png"
+    }
+  ]
+}

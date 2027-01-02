@@ -1,0 +1,9 @@
+{
+  "name": {
+    "translate": "siren_track.hbm.apc_pass"
+  },
+  "sound": "hbm:alarm.apcpass",
+  "type": "pass",
+  "color": "#3437D3",
+  "range": 50
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "hbm:circuit_chip_quantum"
+    },
+    "M": {
+      "tag": "c:nether_stars"
+    },
+    "K": {
+      "item": "hbm:key"
+    },
+    "D": {
+      "tag": "c:dusts/desh"
+    },
+    "S": {
+      "tag": "c:plates/saturnite"
+    }
+  },
+  "pattern": [
+    "DSC",
+    "SMS",
+    "KSD"
+  ],
+  "result": {
+    "id": "hbm:key_red",
+    "count": 1
+  }
+}

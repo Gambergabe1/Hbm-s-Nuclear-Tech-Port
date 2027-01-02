@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:seg_10",
+      "count": 2
+    },
+    {
+      "item": "hbm:steel_scaffold",
+      "count": 6
+    },
+    {
+      "tag": "c:plates/titanium",
+      "count": 24
+    },
+    {
+      "tag": "c:plates/aluminium",
+      "count": 6
+    }
+  ],
+  "result": {
+    "id": "hbm:mp_fuselage_10_long_solid",
+    "count": 1
+  },
+  "duration": 200
+}

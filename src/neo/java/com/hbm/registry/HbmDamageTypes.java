@@ -27,6 +27,7 @@ public final class HbmDamageTypes {
     public static final ResourceKey<DamageType> BOXCAR = key("boxcar");
     public static final ResourceKey<DamageType> BUILDING = key("building");
     public static final ResourceKey<DamageType> BOAT = key("boat");
+    public static final ResourceKey<DamageType> METEORITE = key("meteorite");
 
     /** What a dark fusion core does to those who see it, and to those who get too close or into a beam. */
     public static final ResourceKey<DamageType> CORE_RADIATION = key("core_radiation");

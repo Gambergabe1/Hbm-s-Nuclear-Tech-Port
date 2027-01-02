@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:seg_20",
+      "count": 1
+    },
+    {
+      "item": "hbm:pipes_steel",
+      "count": 6
+    },
+    {
+      "tag": "c:ingots/tungsten",
+      "count": 12
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 8
+    },
+    {
+      "tag": "c:ingots/desh",
+      "count": 6
+    }
+  ],
+  "result": {
+    "id": "hbm:mp_thruster_20_kerosene_triple",
+    "count": 1
+  },
+  "duration": 500
+}

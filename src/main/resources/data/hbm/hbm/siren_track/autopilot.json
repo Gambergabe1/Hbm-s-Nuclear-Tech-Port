@@ -1,0 +1,9 @@
+{
+  "name": {
+    "translate": "siren_track.hbm.autopilot"
+  },
+  "sound": "hbm:alarm.autopilot",
+  "type": "loop",
+  "color": "#B5B5B5",
+  "range": 50
+}

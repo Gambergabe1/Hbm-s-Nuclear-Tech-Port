@@ -1,0 +1,42 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:heavy_duty_element",
+      "count": 32
+    },
+    {
+      "item": "hbm:det_nuke",
+      "count": 64
+    },
+    {
+      "item": "hbm:circuit_controller_quantum",
+      "count": 64
+    },
+    {
+      "item": "hbm:coin_ufo",
+      "count": 1
+    },
+    {
+      "item": "hbm:machine_radspice_battery",
+      "count": 2
+    },
+    {
+      "item": "hbm:dfc_core",
+      "count": 1
+    },
+    {
+      "item": "hbm:mp_thruster_15_balefire_large_rad",
+      "count": 1
+    },
+    {
+      "item": "hbm:mp_thruster_15_balefire_large_rad",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:sat_gerald",
+    "count": 1
+  },
+  "duration": 1200
+}

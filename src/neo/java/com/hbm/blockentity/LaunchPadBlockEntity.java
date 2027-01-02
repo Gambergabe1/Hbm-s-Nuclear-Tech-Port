@@ -84,7 +84,7 @@ public final class LaunchPadBlockEntity extends AbstractPoweredMachineBlockEntit
     public boolean canPlaceItem(int slot, ItemStack stack) {
         return switch (slot) {
             case SLOT_BATTERY -> HbmEnergyHelper.canDischargeIntoMachine(stack);
-            case SLOT_MISSILE -> Missile.of(stack) != null;
+            case SLOT_MISSILE -> Missile.isStandard(stack);
             case SLOT_TARGET -> isDesignator(stack);
             default -> false;
         };

@@ -1,0 +1,9 @@
+{
+  "name": {
+    "translate": "siren_track.hbm.hatch"
+  },
+  "sound": "hbm:alarm.hatch",
+  "type": "loop",
+  "color": "#334077",
+  "range": 250
+}

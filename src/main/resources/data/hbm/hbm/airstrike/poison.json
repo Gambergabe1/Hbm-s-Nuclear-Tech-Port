@@ -1,0 +1,119 @@
+{
+  "name": {
+    "translate": "type.poison",
+    "color": "green"
+  },
+  "interval": 4,
+  "bomblet": {
+    "warhead": {
+      "impact": {
+        "gas": {
+          "radius": 8,
+          "duration": 700,
+          "color": "#C8E646",
+          "effects": [
+            {
+              "id": "minecraft:blindness",
+              "duration": 100
+            },
+            {
+              "id": "minecraft:poison",
+              "duration": 400,
+              "amplifier": 2
+            },
+            {
+              "id": "minecraft:wither",
+              "duration": 20,
+              "amplifier": 1
+            },
+            {
+              "id": "minecraft:slowness",
+              "duration": 600,
+              "amplifier": 1
+            },
+            {
+              "id": "minecraft:mining_fatigue",
+              "duration": 600,
+              "amplifier": 2
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sound": "hbm:entity.bombwhistle",
+  "planes": [
+    {
+      "model": "hbm:models/dornier.obj",
+      "texture": "hbm:textures/models/planes/dornier_1.png",
+      "scale": 5,
+      "yaw": 180,
+      "sound": "hbm:entity.bombersmallloop",
+      "weight": 198
+    },
+    {
+      "model": "hbm:models/dornier.obj",
+      "texture": "hbm:textures/models/planes/dornier_2.png",
+      "scale": 5,
+      "yaw": 180,
+      "sound": "hbm:entity.bombersmallloop",
+      "weight": 198
+    },
+    {
+      "model": "hbm:models/b29.obj",
+      "texture": "hbm:textures/models/planes/b29_0.png",
+      "scale": 9.6774,
+      "yaw": 90,
+      "sound": "hbm:entity.bomberloop",
+      "weight": 99
+    },
+    {
+      "model": "hbm:models/b29.obj",
+      "texture": "hbm:textures/models/planes/b29_1.png",
+      "scale": 9.6774,
+      "yaw": 90,
+      "sound": "hbm:entity.bomberloop",
+      "weight": 99
+    },
+    {
+      "model": "hbm:models/b29.obj",
+      "texture": "hbm:textures/models/planes/b29_2.png",
+      "scale": 9.6774,
+      "yaw": 90,
+      "sound": "hbm:entity.bomberloop",
+      "weight": 99
+    },
+    {
+      "model": "hbm:models/dornier.obj",
+      "texture": "hbm:textures/models/planes/dornier_0.png",
+      "scale": 5,
+      "yaw": 180,
+      "sound": "hbm:entity.bombersmallloop",
+      "weight": 2
+    },
+    {
+      "model": "hbm:models/dornier.obj",
+      "texture": "hbm:textures/models/planes/dornier_3.png",
+      "scale": 5,
+      "yaw": 180,
+      "sound": "hbm:entity.bombersmallloop",
+      "weight": 2
+    },
+    {
+      "model": "hbm:models/dornier.obj",
+      "texture": "hbm:textures/models/planes/dornier_4.png",
+      "scale": 5,
+      "yaw": 180,
+      "sound": "hbm:entity.bombersmallloop",
+      "weight": 2
+    },
+    {
+      "model": "hbm:models/b29.obj",
+      "texture": "hbm:textures/models/planes/b29_3.png",
+      "scale": 9.6774,
+      "yaw": 90,
+      "sound": "hbm:entity.bomberloop",
+      "weight": 2
+    }
+  ]
+}

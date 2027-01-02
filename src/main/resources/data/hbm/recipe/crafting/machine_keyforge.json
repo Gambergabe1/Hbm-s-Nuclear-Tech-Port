@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "S": {
+      "tag": "c:ingots/tungsten"
+    },
+    "C": {
+      "item": "hbm:padlock"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "PCP",
+    "WSW",
+    "WSW"
+  ],
+  "result": {
+    "id": "hbm:machine_keyforge",
+    "count": 1
+  }
+}
