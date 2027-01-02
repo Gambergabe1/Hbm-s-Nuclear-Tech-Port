@@ -1643,6 +1643,30 @@
         "height": 3.5
       }
     },
+    "hbm:mp_warhead_15_mirv": {
+      "type": "warhead",
+      "size": "medium",
+      "label": {
+        "translate": "warhead.mirv",
+        "color": "dark_purple"
+      },
+      "strength": 70,
+      "weight": 7,
+      "effect": {
+        "blast": {
+          "radius": 70,
+          "fallout": true,
+          "mushroom_cloud": true
+        }
+      },
+      "health": 20,
+      "rarity": "legendary",
+      "shape": {
+        "model": "hbm:models/missile_parts/mp_w_15_mirv.obj",
+        "texture": "hbm:textures/models/missile_parts/warheads/mp_w_15_mirv.png",
+        "height": 3
+      }
+    },
     "hbm:mp_warhead_15_boxcar": {
       "type": "warhead",
       "size": "medium",

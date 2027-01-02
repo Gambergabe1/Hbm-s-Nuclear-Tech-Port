@@ -1,0 +1,19 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "materials",
+  "result": {
+    "id": "hbm:battery_advanced",
+    "count": 1,
+    "components": {
+      "hbm:energy": 20000
+    }
+  },
+  "price": 75,
+  "requirement": {
+    "advancement": "hbm:bobassembly",
+    "icon": {
+      "id": "hbm:bob_assembly"
+    }
+  },
+  "position": 330
+}

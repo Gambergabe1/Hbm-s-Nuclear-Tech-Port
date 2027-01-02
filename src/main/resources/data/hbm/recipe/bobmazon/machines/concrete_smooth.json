@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "machines",
+  "result": {
+    "id": "hbm:concrete_smooth",
+    "count": 16
+  },
+  "price": 160,
+  "requirement": {
+    "advancement": "hbm:bobchemistry",
+    "icon": {
+      "id": "hbm:bob_chemistry"
+    }
+  },
+  "position": 10
+}

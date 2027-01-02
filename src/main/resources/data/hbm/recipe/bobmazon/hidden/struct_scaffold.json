@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "hidden",
+  "result": {
+    "id": "hbm:struct_scaffold",
+    "count": 11
+  },
+  "price": 35,
+  "requirement": {
+    "advancement": "hbm:bobhidden",
+    "icon": {
+      "id": "hbm:gun_dampfmaschine"
+    }
+  },
+  "position": 350
+}

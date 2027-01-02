@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "weapons",
+  "result": {
+    "id": "hbm:loot_misc",
+    "count": 1
+  },
+  "price": 325,
+  "requirement": {
+    "advancement": "hbm:bobnuclear",
+    "icon": {
+      "id": "hbm:bob_nuclear"
+    }
+  },
+  "position": 30
+}

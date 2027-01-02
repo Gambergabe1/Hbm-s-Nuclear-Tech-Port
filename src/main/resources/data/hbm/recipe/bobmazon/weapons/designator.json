@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "weapons",
+  "result": {
+    "id": "hbm:designator",
+    "count": 1
+  },
+  "price": 175,
+  "requirement": {
+    "advancement": "hbm:bobchemistry",
+    "icon": {
+      "id": "hbm:bob_chemistry"
+    }
+  },
+  "position": 60
+}

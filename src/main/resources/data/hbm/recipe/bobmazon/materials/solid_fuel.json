@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "materials",
+  "result": {
+    "id": "hbm:solid_fuel",
+    "count": 1
+  },
+  "price": 20,
+  "requirement": {
+    "advancement": "hbm:boboil",
+    "icon": {
+      "id": "hbm:bob_oil"
+    }
+  },
+  "position": 190
+}

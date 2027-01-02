@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "weapons",
+  "result": {
+    "id": "hbm:ammo_20gauge_flechette",
+    "count": 6
+  },
+  "price": 110,
+  "requirement": {
+    "advancement": "hbm:boboil",
+    "icon": {
+      "id": "hbm:bob_oil"
+    }
+  },
+  "position": 450
+}

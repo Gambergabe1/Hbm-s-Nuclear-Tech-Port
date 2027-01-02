@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "tools",
+  "result": {
+    "id": "hbm:hazmat_grey_kit",
+    "count": 1
+  },
+  "price": 800,
+  "requirement": {
+    "advancement": "hbm:boboil",
+    "icon": {
+      "id": "hbm:bob_oil"
+    }
+  },
+  "position": 220
+}

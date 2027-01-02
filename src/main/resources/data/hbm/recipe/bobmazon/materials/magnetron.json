@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "materials",
+  "result": {
+    "id": "hbm:magnetron",
+    "count": 1
+  },
+  "price": 50,
+  "requirement": {
+    "advancement": "hbm:bobassembly",
+    "icon": {
+      "id": "hbm:bob_assembly"
+    }
+  },
+  "position": 300
+}

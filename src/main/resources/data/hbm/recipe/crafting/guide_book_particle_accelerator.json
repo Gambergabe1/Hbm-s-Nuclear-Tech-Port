@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "hbm:fuse"
+    }
+  ],
+  "result": {
+    "id": "hbm:book_guide_book",
+    "count": 1,
+    "components": {
+      "hbm:guide_book": "hbm:particle_accelerator"
+    }
+  }
+}

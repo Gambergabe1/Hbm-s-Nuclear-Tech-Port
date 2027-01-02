@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "tools",
+  "result": {
+    "id": "hbm:radaway_strong",
+    "count": 3
+  },
+  "price": 175,
+  "requirement": {
+    "advancement": "hbm:bobassembly",
+    "icon": {
+      "id": "hbm:bob_assembly"
+    }
+  },
+  "position": 140
+}

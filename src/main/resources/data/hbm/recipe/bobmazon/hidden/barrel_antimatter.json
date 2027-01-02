@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "hidden",
+  "result": {
+    "id": "hbm:barrel_antimatter",
+    "count": 4
+  },
+  "price": 15,
+  "requirement": {
+    "advancement": "hbm:bobhidden",
+    "icon": {
+      "id": "hbm:gun_dampfmaschine"
+    }
+  },
+  "position": 260
+}

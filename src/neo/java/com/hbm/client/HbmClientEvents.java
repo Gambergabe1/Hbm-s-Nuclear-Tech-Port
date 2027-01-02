@@ -15,6 +15,7 @@ import com.hbm.client.renderer.blockentity.StructureCoreRenderer;
 import com.hbm.client.renderer.item.MissileItemRenderer;
 import com.hbm.client.renderer.projectile.BomberRenderer;
 import com.hbm.client.renderer.projectile.BombletRenderer;
+import com.hbm.client.renderer.projectile.DeliveryRocketRenderer;
 import com.hbm.client.renderer.projectile.MeteorRenderer;
 import com.hbm.client.renderer.projectile.MissileRenderer;
 import com.hbm.client.renderer.blockentity.LaunchPadRenderer;
@@ -201,6 +202,7 @@ public final class HbmClientEvents {
         event.registerEntityRenderer(HbmEntityTypes.BOMBLET.get(), BombletRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.BOMBER.get(), BomberRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.METEOR.get(), MeteorRenderer::new);
+        event.registerEntityRenderer(HbmEntityTypes.DELIVERY_ROCKET.get(), DeliveryRocketRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.VOLCANIC_BOMB.get(), context -> new ThrownItemRenderer<>(context, 1.0F, true));
         event.registerEntityRenderer(HbmEntityTypes.HEAT_WAVE.get(), NoopRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.ENTITY_AA_SHELL.get(), context -> new ThrownItemRenderer<>(context, 1.0F, false));

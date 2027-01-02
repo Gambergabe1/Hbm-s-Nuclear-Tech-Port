@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "hidden",
+  "result": {
+    "id": "hbm:nuke_starter_kit",
+    "count": 1
+  },
+  "price": 100,
+  "requirement": {
+    "advancement": "hbm:bobhidden",
+    "icon": {
+      "id": "hbm:gun_dampfmaschine"
+    }
+  },
+  "position": 10
+}

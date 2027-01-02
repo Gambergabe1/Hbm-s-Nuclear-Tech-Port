@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "tools",
+  "result": {
+    "id": "hbm:hazmat_kit",
+    "count": 1
+  },
+  "price": 200,
+  "requirement": {
+    "advancement": "hbm:bobassembly",
+    "icon": {
+      "id": "hbm:bob_assembly"
+    }
+  },
+  "position": 200
+}

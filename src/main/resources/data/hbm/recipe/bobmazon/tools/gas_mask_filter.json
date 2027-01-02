@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "tools",
+  "result": {
+    "id": "hbm:gas_mask_filter",
+    "count": 1
+  },
+  "price": 25,
+  "requirement": {
+    "advancement": "hbm:bobassembly",
+    "icon": {
+      "id": "hbm:bob_assembly"
+    }
+  },
+  "position": 170
+}

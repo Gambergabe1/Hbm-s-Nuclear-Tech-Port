@@ -5,6 +5,7 @@ import com.hbm.recipe.AlloyRecipe;
 import com.hbm.recipe.AnvilConstructionRecipe;
 import com.hbm.recipe.AnvilSmithingRecipe;
 import com.hbm.recipe.AssemblerRecipe;
+import com.hbm.recipe.BobmazonOffer;
 import com.hbm.recipe.BoilingRecipe;
 import com.hbm.recipe.BookCraftingRecipe;
 import com.hbm.recipe.CastingRecipe;
@@ -176,6 +177,13 @@ public final class HbmRecipeSerializers {
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, CrucibleAlloyingRecipe.Serializer> CRUCIBLE_ALLOYING_SERIALIZER =
         RECIPE_SERIALIZERS.register("crucible_alloying", CrucibleAlloyingRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<BobmazonOffer>> BOBMAZON_TYPE =
+        RECIPE_TYPES.register("bobmazon", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "bobmazon")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, BobmazonOffer.Serializer> BOBMAZON_SERIALIZER =
+        RECIPE_SERIALIZERS.register("bobmazon", BobmazonOffer.Serializer::new);
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<CastingRecipe>> CASTING_TYPE =
         RECIPE_TYPES.register("casting", () -> net.minecraft.world.item.crafting.RecipeType.simple(

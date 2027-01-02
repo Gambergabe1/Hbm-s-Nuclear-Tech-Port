@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "machines",
+  "result": {
+    "id": "hbm:brick_compound",
+    "count": 8
+  },
+  "price": 240,
+  "requirement": {
+    "advancement": "hbm:bobchemistry",
+    "icon": {
+      "id": "hbm:bob_chemistry"
+    }
+  },
+  "position": 20
+}

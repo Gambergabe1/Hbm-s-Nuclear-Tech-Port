@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "hidden",
+  "result": {
+    "id": "hbm:gun_kit_1",
+    "count": 10
+  },
+  "price": 5,
+  "requirement": {
+    "advancement": "hbm:bobhidden",
+    "icon": {
+      "id": "hbm:gun_dampfmaschine"
+    }
+  },
+  "position": 170
+}

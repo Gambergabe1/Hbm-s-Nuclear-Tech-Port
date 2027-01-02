@@ -1,0 +1,22 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "materials",
+  "result": {
+    "id": "hbm:gas_empty",
+    "count": 1,
+    "components": {
+      "hbm:fluid": {
+        "id": "hbm:gas",
+        "amount": 4000
+      }
+    }
+  },
+  "price": 40,
+  "requirement": {
+    "advancement": "hbm:boboil",
+    "icon": {
+      "id": "hbm:bob_oil"
+    }
+  },
+  "position": 260
+}

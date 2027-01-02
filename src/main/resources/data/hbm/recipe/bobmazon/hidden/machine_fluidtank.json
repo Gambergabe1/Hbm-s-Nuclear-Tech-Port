@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "hidden",
+  "result": {
+    "id": "hbm:machine_fluidtank",
+    "count": 4
+  },
+  "price": 15,
+  "requirement": {
+    "advancement": "hbm:bobhidden",
+    "icon": {
+      "id": "hbm:gun_dampfmaschine"
+    }
+  },
+  "position": 250
+}

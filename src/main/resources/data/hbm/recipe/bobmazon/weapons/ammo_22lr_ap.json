@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "weapons",
+  "result": {
+    "id": "hbm:ammo_22lr_ap",
+    "count": 32
+  },
+  "price": 160,
+  "requirement": {
+    "advancement": "hbm:boboil",
+    "icon": {
+      "id": "hbm:bob_oil"
+    }
+  },
+  "position": 420
+}

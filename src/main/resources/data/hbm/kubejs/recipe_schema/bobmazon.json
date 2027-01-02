@@ -1,0 +1,72 @@
+{
+	"keys": [
+		{
+			"name": "result",
+			"role": "output",
+			"type": "item_stack"
+		},
+		{
+			"name": "catalog",
+			"role": "other",
+			"type": "string"
+		},
+		{
+			"name": "price",
+			"role": "other",
+			"type": "non_negative_int"
+		},
+		{
+			"name": "requirement",
+			"role": "other",
+			"type": {
+				"type": "custom_object",
+				"keys": [
+					{
+						"name": "advancement",
+						"component": "string"
+					},
+					{
+						"name": "icon",
+						"component": "item_stack",
+						"optional": true
+					}
+				]
+			},
+			"default_optional": true
+		},
+		{
+			"name": "review",
+			"role": "other",
+			"type": {
+				"type": "custom_object",
+				"keys": [
+					{
+						"name": "comment",
+						"component": "string"
+					},
+					{
+						"name": "rating",
+						"component": "non_negative_int",
+						"optional": true
+					},
+					{
+						"name": "author",
+						"component": "string",
+						"optional": true
+					}
+				]
+			},
+			"default_optional": true
+		},
+		{
+			"name": "position",
+			"role": "other",
+			"type": "int",
+			"optional": 1000
+		}
+	],
+	"unique": [
+		"catalog",
+		"result"
+	]
+}

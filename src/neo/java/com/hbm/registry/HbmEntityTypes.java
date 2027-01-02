@@ -3,6 +3,7 @@ package com.hbm.registry;
 import com.hbm.entity.effect.HeatWaveEntity;
 import com.hbm.entity.projectile.BomberEntity;
 import com.hbm.entity.projectile.BombletEntity;
+import com.hbm.entity.projectile.DeliveryRocketEntity;
 import com.hbm.entity.projectile.MeteorEntity;
 import com.hbm.entity.projectile.MissileEntity;
 import com.hbm.entity.projectile.VolcanicBombEntity;
@@ -108,6 +109,15 @@ public final class HbmEntityTypes {
             .updateInterval(1)
             .fireImmune()
             .build("meteor")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<DeliveryRocketEntity>> DELIVERY_ROCKET = ENTITY_TYPES.register(
+        "delivery_rocket",
+        () -> EntityType.Builder.<DeliveryRocketEntity>of(DeliveryRocketEntity::new, MobCategory.MISC)
+            .sized(1.0F, 3.0F)
+            .clientTrackingRange(32)
+            .updateInterval(1)
+            .fireImmune()
+            .build("delivery_rocket")
     );
     public static final DeferredHolder<EntityType<?>, EntityType<BombletEntity>> BOMBLET = ENTITY_TYPES.register(
         "bomblet",

@@ -10,6 +10,7 @@ import com.hbm.network.payload.AnvilCraftPayload;
 import com.hbm.network.payload.BarrelModePayload;
 import com.hbm.network.payload.BeamPayload;
 import com.hbm.network.payload.BarrelStatePayload;
+import com.hbm.network.payload.BobmazonOrderPayload;
 import com.hbm.network.payload.HbmHudNotificationPayload;
 import com.hbm.network.payload.MachineSettingPayload;
 import com.hbm.network.payload.KeybindStatePayload;
@@ -56,6 +57,7 @@ public final class HbmNetwork {
         registrar.playToServer(GunTriggerPayload.TYPE, GunTriggerPayload.STREAM_CODEC, GunTriggerPayload::handle);
         registrar.playToServer(TurretNamePayload.TYPE, TurretNamePayload.STREAM_CODEC, TurretNamePayload::handle);
         registrar.playToServer(DesignatorPayload.TYPE, DesignatorPayload.STREAM_CODEC, DesignatorPayload::handle);
+        registrar.playToServer(BobmazonOrderPayload.TYPE, BobmazonOrderPayload.STREAM_CODEC, BobmazonOrderPayload::handle);
         registrar.playToServer(TemplatePayload.TYPE, TemplatePayload.STREAM_CODEC, TemplatePayload::handle);
     }
 

@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "machines",
+  "result": {
+    "id": "hbm:machine_difurnace_off",
+    "count": 1
+  },
+  "price": 130,
+  "requirement": {
+    "advancement": "hbm:bobmetalworks",
+    "icon": {
+      "id": "hbm:bob_metalworks"
+    }
+  },
+  "position": 80
+}

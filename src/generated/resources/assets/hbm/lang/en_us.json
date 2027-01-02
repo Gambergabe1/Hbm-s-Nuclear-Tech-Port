@@ -9502,5 +9502,12 @@
     "entity.hbm.meteor":  "Meteor",
     "item.hbm.containment_box":  "Lead-Lined Box",
     "item.hbm.bismuth_tool.desc":  "Extracts antimatter from balefire bombs, into empty cells$§cThis might go wrong",
-    "tag.item.hbm.missile_solid_fuel":  "Solid Missile Fuel"
+    "tag.item.hbm.missile_solid_fuel":  "Solid Missile Fuel",
+    "gui.hbm.bobmazon.offer":  "%s x%s",
+    "gui.hbm.bobmazon.price":  "%s Caps",
+    "gui.hbm.bobmazon.price.single":  "%s Cap",
+    "gui.hbm.bobmazon.unrated":  "No Ratings",
+    "gui.hbm.bobmazon.author":  "- %s",
+    "gui.hbm.bobmazon.requires":  "Requires %s",
+    "entity.hbm.delivery_rocket":  "Bobmazon Delivery"
 }

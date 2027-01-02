@@ -1,0 +1,79 @@
+{
+  "title": {
+    "translate": "book.error.cover"
+  },
+  "pages": [
+    {
+      "title": {
+        "translate": "book.error.title1"
+      },
+      "text": {
+        "translate": "book.error.page1"
+      }
+    },
+    {
+      "title": {
+        "translate": "book.error.title2"
+      },
+      "text": {
+        "translate": "book.error.page2"
+      }
+    },
+    {
+      "title": {
+        "translate": "book.error.title3"
+      },
+      "text": {
+        "translate": "book.error.page3"
+      }
+    },
+    {
+      "title": {
+        "translate": "book.error.title4"
+      },
+      "text": {
+        "translate": "book.error.page4"
+      }
+    },
+    {
+      "title": {
+        "translate": "book.error.title5"
+      },
+      "text": {
+        "translate": "book.error.page5"
+      }
+    },
+    {
+      "title": {
+        "translate": "book.error.title6"
+      },
+      "text": {
+        "translate": "book.error.page6"
+      }
+    },
+    {
+      "title": {
+        "translate": "book.error.title7"
+      },
+      "text": {
+        "translate": "book.error.page7"
+      }
+    },
+    {
+      "title": {
+        "translate": "book.error.title8"
+      },
+      "text": {
+        "translate": "book.error.page8"
+      }
+    },
+    {
+      "title": {
+        "translate": "book.error.title9"
+      },
+      "text": {
+        "translate": "book.error.page9"
+      }
+    }
+  ]
+}

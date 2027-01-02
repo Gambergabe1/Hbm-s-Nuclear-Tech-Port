@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "materials",
+  "result": {
+    "id": "hbm:ingot_desh",
+    "count": 1
+  },
+  "price": 80,
+  "requirement": {
+    "advancement": "hbm:boboil",
+    "icon": {
+      "id": "hbm:bob_oil"
+    }
+  },
+  "position": 160
+}

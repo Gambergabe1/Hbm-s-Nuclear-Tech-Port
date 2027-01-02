@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "materials",
+  "result": {
+    "id": "hbm:ingot_u238",
+    "count": 1
+  },
+  "price": 75,
+  "requirement": {
+    "advancement": "hbm:bobnuclear",
+    "icon": {
+      "id": "hbm:bob_nuclear"
+    }
+  },
+  "position": 30
+}

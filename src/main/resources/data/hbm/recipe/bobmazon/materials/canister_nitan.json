@@ -1,0 +1,22 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "materials",
+  "result": {
+    "id": "hbm:canister_fuel",
+    "count": 1,
+    "components": {
+      "hbm:fluid": {
+        "id": "hbm:nitan",
+        "amount": 1000
+      }
+    }
+  },
+  "price": 500,
+  "requirement": {
+    "advancement": "hbm:boboil",
+    "icon": {
+      "id": "hbm:bob_oil"
+    }
+  },
+  "position": 250
+}

@@ -1,0 +1,434 @@
+{
+  "title": {
+    "translate": "book.rbmk.cover"
+  },
+  "pages": [
+    {
+      "title": {
+        "translate": "book.rbmk.title1"
+      },
+      "text": {
+        "translate": "book.rbmk.page1"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/rbmk1.png",
+        "y": 90,
+        "width": 80,
+        "height": 60
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title_schematic"
+      },
+      "text": {
+        "translate": "book.rbmk.page_schematic"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/schematic.png",
+        "y": 95,
+        "width": 56,
+        "height": 52
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title3"
+      },
+      "text": {
+        "translate": "book.rbmk.page3"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/rbmk3.png",
+        "y": 95,
+        "width": 88,
+        "height": 52
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title10"
+      },
+      "text": {
+        "translate": "book.rbmk.page10"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/rbmk10.png",
+        "y": 95,
+        "width": 88,
+        "height": 52
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title8"
+      },
+      "text": {
+        "translate": "book.rbmk.page8"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/rbmk8.png",
+        "y": 95,
+        "width": 88,
+        "height": 52
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title9"
+      },
+      "text": {
+        "translate": "book.rbmk.page9"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/rbmk9.png",
+        "y": 95,
+        "width": 88,
+        "height": 52
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title4"
+      },
+      "text": {
+        "translate": "book.rbmk.page4"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/rbmk4.png",
+        "y": 95,
+        "width": 88,
+        "height": 52
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title5"
+      },
+      "text": {
+        "translate": "book.rbmk.page5"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/rbmk5.png",
+        "y": 95,
+        "width": 80,
+        "height": 42
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title6"
+      },
+      "text": {
+        "translate": "book.rbmk.page6"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/rbmk6.png",
+        "y": 90,
+        "width": 100,
+        "height": 60
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title_fluxgraph"
+      },
+      "text": {
+        "translate": "book.rbmk.page_fluxgraph"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/fluxgraph.png",
+        "y": 95,
+        "width": 95,
+        "height": 47
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title_flux"
+      },
+      "text": {
+        "translate": "book.rbmk.page_flux"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/rbmk_flux.png",
+        "y": 95,
+        "width": 88,
+        "height": 52
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title_flux_explain"
+      },
+      "text": {
+        "translate": "book.rbmk.page_flux_explain"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/func_explain.png",
+        "y": 95,
+        "width": 95,
+        "height": 48
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title_func_passive"
+      },
+      "text": {
+        "translate": "book.rbmk.page_func_passive"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/func_passive.png",
+        "y": 85,
+        "width": 95,
+        "height": 48
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title_func_euler"
+      },
+      "text": {
+        "translate": "book.rbmk.page_func_euler"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/func_euler.png",
+        "y": 85,
+        "width": 95,
+        "height": 48
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title_func_sigmoid"
+      },
+      "text": {
+        "translate": "book.rbmk.page_func_sigmoid"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/func_sigmoid.png",
+        "y": 85,
+        "width": 95,
+        "height": 48
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title_func_logarithmic"
+      },
+      "text": {
+        "translate": "book.rbmk.page_func_logarithmic"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/func_logarithmic.png",
+        "y": 85,
+        "width": 95,
+        "height": 48
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title_func_square_root"
+      },
+      "text": {
+        "translate": "book.rbmk.page_func_square_root"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/func_square_root.png",
+        "y": 85,
+        "width": 95,
+        "height": 48
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title_func_neg_quad"
+      },
+      "text": {
+        "translate": "book.rbmk.page_func_neg_quad"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/func_neg_quad.png",
+        "y": 85,
+        "width": 95,
+        "height": 48
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title_func_linear"
+      },
+      "text": {
+        "translate": "book.rbmk.page_func_linear"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/func_linear.png",
+        "y": 85,
+        "width": 95,
+        "height": 48
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title_func_quadratic"
+      },
+      "text": {
+        "translate": "book.rbmk.page_func_quadratic"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/func_quadratic.png",
+        "y": 85,
+        "width": 95,
+        "height": 48
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title2"
+      },
+      "text": {
+        "translate": "book.rbmk.page2"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/rbmk2.png",
+        "y": 95,
+        "width": 52,
+        "height": 52
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title7"
+      },
+      "text": {
+        "translate": "book.rbmk.page7"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/rbmk7.png",
+        "y": 95,
+        "width": 52,
+        "height": 52
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title_tips"
+      },
+      "text": {
+        "translate": "book.rbmk.page_tips"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/steamconnector.png",
+        "y": 90,
+        "width": 18,
+        "height": 60
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title11"
+      },
+      "text": {
+        "translate": "book.rbmk.page11"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/rbmk11.png",
+        "y": 75,
+        "width": 85,
+        "height": 72
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title12"
+      },
+      "text": {
+        "translate": "book.rbmk.page12"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/rbmk12.png",
+        "y": 90,
+        "width": 95,
+        "height": 48
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title13"
+      },
+      "text": {
+        "translate": "book.rbmk.page13"
+      }
+    },
+    {
+      "text": {
+        "translate": "book.rbmk.page14"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/rbmk13.png",
+        "y": 70,
+        "width": 103,
+        "height": 72
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title15"
+      },
+      "text": {
+        "translate": "book.rbmk.page15"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/starter_designs.png",
+        "y": 95,
+        "width": 95,
+        "height": 48
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title_mistakes"
+      },
+      "text": {
+        "translate": "book.rbmk.page_mistakes"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/fluxinteractions.png",
+        "y": 105,
+        "width": 95,
+        "height": 43
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title16"
+      },
+      "text": {
+        "translate": "book.rbmk.page16"
+      },
+      "image": {
+        "texture": "hbm:textures/gui/book/rbmk16.png",
+        "y": 50,
+        "width": 70,
+        "height": 100
+      }
+    },
+    {
+      "title": {
+        "translate": "book.rbmk.title_post_meltdown"
+      },
+      "text": {
+        "translate": "book.rbmk.page_post_meltdown"
+      }
+    },
+    {
+      "image": {
+        "texture": "hbm:textures/gui/book/meltdown.png",
+        "y": 45,
+        "width": 75,
+        "height": 80
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "tools",
+  "result": {
+    "id": "hbm:syringe_antidote",
+    "count": 6
+  },
+  "price": 50,
+  "requirement": {
+    "advancement": "hbm:bobmetalworks",
+    "icon": {
+      "id": "hbm:bob_metalworks"
+    }
+  },
+  "position": 100
+}

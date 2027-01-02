@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "weapons",
+  "result": {
+    "id": "hbm:det_charge",
+    "count": 1
+  },
+  "price": 125,
+  "requirement": {
+    "advancement": "hbm:bobchemistry",
+    "icon": {
+      "id": "hbm:bob_chemistry"
+    }
+  },
+  "position": 170
+}

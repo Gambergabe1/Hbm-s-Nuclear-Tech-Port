@@ -1,0 +1,19 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "materials",
+  "result": {
+    "id": "hbm:battery_lithium",
+    "count": 1,
+    "components": {
+      "hbm:energy": 250000
+    }
+  },
+  "price": 150,
+  "requirement": {
+    "advancement": "hbm:bobchemistry",
+    "icon": {
+      "id": "hbm:bob_chemistry"
+    }
+  },
+  "position": 340
+}

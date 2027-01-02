@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "machines",
+  "result": {
+    "id": "hbm:machine_gascent",
+    "count": 1
+  },
+  "price": 500,
+  "requirement": {
+    "advancement": "hbm:boboil",
+    "icon": {
+      "id": "hbm:bob_oil"
+    }
+  },
+  "position": 90
+}

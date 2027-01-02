@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "G",
+    "B",
+    "C"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:book"
+    },
+    "G": {
+      "item": "hbm:rbmk_lid_glass"
+    },
+    "C": {
+      "item": "hbm:rbmk_lid"
+    }
+  },
+  "result": {
+    "id": "hbm:book_guide_book",
+    "count": 1,
+    "components": {
+      "hbm:guide_book": "hbm:rbmk"
+    }
+  }
+}

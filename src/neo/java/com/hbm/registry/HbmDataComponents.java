@@ -1,6 +1,7 @@
 package com.hbm.registry;
 
 import com.hbm.airstrike.Airstrike;
+import com.hbm.guide.GuideBook;
 import com.hbm.missile.MissileAssembly;
 import com.hbm.missile.MissileTarget;
 import com.hbm.HbmNuclearTech;
@@ -71,6 +72,8 @@ public final class HbmDataComponents {
     /** What is in the magazine of a gun. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<LoadedMagazine>> LOADED_MAGAZINE = register("loaded_magazine", builder -> builder.persistent(LoadedMagazine.CODEC).networkSynchronized(LoadedMagazine.STREAM_CODEC));
 
+    /** What is in a manual. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Holder<GuideBook>>> GUIDE_BOOK = register("guide_book", builder -> builder.persistent(GuideBook.CODEC).networkSynchronized(GuideBook.STREAM_CODEC));
     /** How many shots an energy gun or cell holds. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> GUN_CHARGE = register("gun_charge", builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
     /** When the charge that is being put in is there, in game time. */

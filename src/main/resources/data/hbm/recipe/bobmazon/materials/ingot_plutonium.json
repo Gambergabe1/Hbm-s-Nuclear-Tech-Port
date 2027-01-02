@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "materials",
+  "result": {
+    "id": "hbm:ingot_plutonium",
+    "count": 1
+  },
+  "price": 125,
+  "requirement": {
+    "advancement": "hbm:bobnuclear",
+    "icon": {
+      "id": "hbm:bob_nuclear"
+    }
+  },
+  "position": 50
+}

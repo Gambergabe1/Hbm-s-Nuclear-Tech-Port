@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "tools",
+  "result": {
+    "id": "hbm:key",
+    "count": 1
+  },
+  "price": 10,
+  "requirement": {
+    "advancement": "hbm:bobmetalworks",
+    "icon": {
+      "id": "hbm:bob_metalworks"
+    }
+  },
+  "position": 70
+}

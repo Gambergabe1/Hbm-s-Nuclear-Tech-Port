@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "hidden",
+  "result": {
+    "id": "hbm:crucible",
+    "count": 1
+  },
+  "price": 50,
+  "requirement": {
+    "advancement": "hbm:bobmetalworks",
+    "icon": {
+      "id": "hbm:bob_metalworks"
+    }
+  },
+  "position": 410
+}

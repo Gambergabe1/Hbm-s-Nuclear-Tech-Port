@@ -15,6 +15,7 @@ import com.hbm.client.HbmClientInput;
 import com.hbm.collider.CoilTooltip;
 import com.hbm.darkfusion.DarkFusionTooltip;
 import com.hbm.fusion.FusionShield;
+import com.hbm.guide.GuideBook;
 import com.hbm.gun.GunHandler;
 import com.hbm.entity.HbmEntityEvents;
 import com.hbm.event.HbmArmorEvents;
@@ -49,6 +50,7 @@ public final class HbmBootstrap {
         modEventBus.addListener(HbmDataMaps::register);
         modEventBus.addListener(FoundryMaterial::register);
         modEventBus.addListener(SirenTrack::register);
+        modEventBus.addListener(GuideBook::register);
         modEventBus.addListener(Airstrike::register);
         modEventBus.addListener(HbmCreativeTabs::addVariants);
         NeoForge.EVENT_BUS.addListener(HbmNetworkEvents::onPlayerLoggedIn);
@@ -68,6 +70,7 @@ public final class HbmBootstrap {
         NeoForge.EVENT_BUS.addListener(com.hbm.gun.VolatileItems::onEntityTick);
         NeoForge.EVENT_BUS.addListener(com.hbm.radiation.Instability::onEntityTick);
         NeoForge.EVENT_BUS.addListener(com.hbm.event.HbmAdvancementEvents::onDeath);
+        NeoForge.EVENT_BUS.addListener(com.hbm.event.HiddenCatalogEvents::onUseBlock);
         NeoForge.EVENT_BUS.addListener(com.hbm.item.GrenadeItem::onRightClickItem);
         NeoForge.EVENT_BUS.addListener(BlockLock::onUseBlock);
         NeoForge.EVENT_BUS.addListener(MeteorShower::onLevelTick);

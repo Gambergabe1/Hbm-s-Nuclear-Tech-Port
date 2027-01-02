@@ -1,0 +1,38 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:seg_15",
+      "count": 1
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 24
+    },
+    {
+      "tag": "c:plates/titanium",
+      "count": 16
+    },
+    {
+      "item": "hbm:warhead_mirvlet",
+      "count": 7
+    },
+    {
+      "tag": "hbm:ingots/any_plasticexplosive",
+      "count": 2
+    },
+    {
+      "item": "hbm:hull_small_steel",
+      "count": 1
+    },
+    {
+      "item": "hbm:circuit_controller_advanced",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:mp_warhead_15_mirv",
+    "count": 1
+  },
+  "duration": 600
+}

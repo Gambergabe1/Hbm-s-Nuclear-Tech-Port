@@ -1,9 +1,12 @@
 package com.hbm.registry;
 
 import com.hbm.api.block.Toolable;
+import com.hbm.item.BobmazonCatalogItem;
 import com.hbm.item.BombCallerItem;
 import com.hbm.item.CrateCallerItem;
 import com.hbm.item.CustomMissileItem;
+import com.hbm.item.DebugWandItem;
+import com.hbm.item.GuideBookItem;
 import com.hbm.item.JetpackItem;
 import com.hbm.item.JetpackTankItem;
 import com.hbm.item.KeyItem;
@@ -110,6 +113,7 @@ import com.hbm.item.machine.CrucibleTemplateItem;
 import com.hbm.item.machine.TemplateFolderItem;
 import com.hbm.machine.Wavelength;
 import com.hbm.radiation.Disease;
+import com.hbm.recipe.BobmazonOffer;
 import com.hbm.util.HbmEffectUtil;
 
 import net.minecraft.core.component.DataComponents;
@@ -2901,6 +2905,7 @@ public final class HbmItems {
             "mp_warhead_15_nuclear",
             "mp_warhead_15_nuclear_shark",
             "mp_warhead_15_thermo",
+            "mp_warhead_15_mirv",
             "mp_warhead_15_boxcar",
             "mp_warhead_15_n2",
             "mp_warhead_15_balefire",
@@ -3020,6 +3025,14 @@ public final class HbmItems {
     public static final DeferredItem<Item> ANALYZER = registerConsumable("analyzer", properties -> new AnalyzerItem(properties.stacksTo(1)));
     public static final DeferredItem<Item> MELTDOWN_TOOL = registerConsumable("meltdown_tool", properties -> new MeltdownToolItem(properties.stacksTo(1)));
     public static final DeferredItem<Item> REACHER = registerConsumable("reacher", properties -> new LoreItem(properties.stacksTo(1)));
+    public static final DeferredItem<Item> BOBMAZON_MATERIALS = registerConsumable("bobmazon_materials", properties -> new BobmazonCatalogItem(BobmazonOffer.Catalog.MATERIALS, properties.stacksTo(1)));
+    public static final DeferredItem<Item> BOBMAZON_MACHINES = registerConsumable("bobmazon_machines", properties -> new BobmazonCatalogItem(BobmazonOffer.Catalog.MACHINES, properties.stacksTo(1)));
+    public static final DeferredItem<Item> BOBMAZON_WEAPONS = registerConsumable("bobmazon_weapons", properties -> new BobmazonCatalogItem(BobmazonOffer.Catalog.WEAPONS, properties.stacksTo(1)));
+    public static final DeferredItem<Item> BOBMAZON_TOOLS = registerConsumable("bobmazon_tools", properties -> new BobmazonCatalogItem(BobmazonOffer.Catalog.TOOLS, properties.stacksTo(1)));
+    public static final DeferredItem<Item> BOBMAZON_HIDDEN = registerConsumable("bobmazon_hidden", properties -> new BobmazonCatalogItem(BobmazonOffer.Catalog.HIDDEN, properties.stacksTo(1)));
+    /** In the creative tabs once for each {@link com.hbm.guide.GuideBook}. */
+    public static final DeferredItem<Item> BOOK_GUIDE_BOOK = ITEMS.registerItem("book_guide_book", properties -> new GuideBookItem(properties.stacksTo(1)));
+    public static final DeferredItem<Item> WAND_D = registerConsumable("wand_d", properties -> new DebugWandItem(properties.stacksTo(1)));
     public static final DeferredItem<Item> WAND_K = registerConsumable("wand_k", properties -> new BuildingWandItem(properties.stacksTo(1)));
     public static final DeferredItem<Item> DETONATOR_DEADMAN = registerNukeItem("detonator_deadman", () -> new DeadmanDetonatorItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> DETONATOR_DE = registerNukeItem("detonator_de", () -> new LoreItem(new Item.Properties().stacksTo(1)));

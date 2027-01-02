@@ -4,7 +4,9 @@ import com.hbm.HbmNuclearTech;
 import com.hbm.airstrike.Airstrike;
 import com.hbm.foundry.FoundryMaterial;
 import com.hbm.foundry.FoundryUnits;
+import com.hbm.guide.GuideBook;
 import com.hbm.item.BombCallerItem;
+import com.hbm.item.GuideBookItem;
 import com.hbm.item.ScrapsItem;
 import com.hbm.item.SirenTrackItem;
 import com.hbm.siren.SirenTrack;
@@ -698,7 +700,7 @@ public final class HbmCreativeTabs {
         });
     }
 
-    /** Items that come in as many variants as data packs add: scraps, cassettes and airstrike designators. */
+    /** Items that come in as many variants as data packs add: scraps, cassettes, airstrike designators and manuals. */
     public static void addVariants(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == PARTS.getKey()) {
             event.getParameters().holders().lookupOrThrow(FoundryMaterial.REGISTRY).listElements()
@@ -707,6 +709,7 @@ public final class HbmCreativeTabs {
             event.getParameters().holders().lookupOrThrow(SirenTrack.REGISTRY).listElements().forEach(track -> event.accept(SirenTrackItem.create(track)));
         } else if (event.getTabKey() == CONSUMABLE.getKey()) {
             event.getParameters().holders().lookupOrThrow(Airstrike.REGISTRY).listElements().forEach(airstrike -> event.accept(BombCallerItem.create(airstrike)));
+            event.getParameters().holders().lookupOrThrow(GuideBook.REGISTRY).listElements().forEach(book -> event.accept(GuideBookItem.create(book)));
         }
     }
 
