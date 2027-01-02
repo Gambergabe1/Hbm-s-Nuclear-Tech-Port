@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "hbm:barbed_wire"
+    },
+    "I": {
+      "type": "neoforge:components",
+      "items": "hbm:fluid_tank_full",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:acid",
+          "amount": 1000
+        }
+      }
+    }
+  },
+  "pattern": [
+    "BBB",
+    "BIB",
+    "BBB"
+  ],
+  "result": {
+    "id": "hbm:barbed_wire_acid",
+    "count": 8
+  }
+}

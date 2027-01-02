@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "hbm:railing_normal"
+    }
+  },
+  "pattern": [
+    "SS"
+  ],
+  "result": {
+    "id": "hbm:railing_end_self",
+    "count": 2
+  }
+}

@@ -1,14 +1,7 @@
 {
-  "forge_marker": 1,
-  "defaults": {
-    "textures": {},
-    "model": "hbm:barrel_yellow.obj"
-  },
   "variants": {
-    "inventory": [
-      {
-        "transform": "forge:default-block"
-      }
-    ]
+    "": {
+      "model": "hbm:block/yellow_barrel"
+    }
   }
 }

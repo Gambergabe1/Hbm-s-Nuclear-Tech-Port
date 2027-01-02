@@ -1,8 +1,16 @@
 {
-    "variants": {
-        "axis=y":    { "model": "hbm:block/pink_log" },
-        "axis=z":     { "model": "hbm:block/pink_log", "x": 90 },
-        "axis=x":     { "model": "hbm:block/pink_log", "x": 90, "y": 90 },
-        "axis=none":   { "model": "block/oak_wood" }
+  "variants": {
+    "axis=y": {
+      "model": "hbm:block/pink_log"
+    },
+    "axis=z": {
+      "model": "hbm:block/pink_log",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "hbm:block/pink_log",
+      "x": 90,
+      "y": 90
     }
+  }
 }

@@ -136,6 +136,11 @@
     "hbm:machine_waste_drum",
     "hbm:machine_storage_drum",
     "hbm:machine_silex",
-    "hbm:machine_fel"
+    "hbm:machine_fel",
+    "hbm:cluster_iron",
+    "hbm:cluster_titanium",
+    "hbm:cluster_aluminium",
+    "hbm:cluster_copper",
+    "hbm:block_coltan"
   ]
 }

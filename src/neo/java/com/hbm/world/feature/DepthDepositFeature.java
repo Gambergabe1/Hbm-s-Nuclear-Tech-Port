@@ -39,7 +39,7 @@ public class DepthDepositFeature extends Feature<DepthDepositConfig> {
         int radius = size;
         for (int dx = -radius; dx <= radius; dx++) {
             for (int dy = -radius; dy <= radius; dy++) {
-                for (int dz = -radius; dx * dx + dy * dy + dz * dz <= radius * radius && dz <= radius; dz++) {
+                for (int dz = -radius; dz <= radius; dz++) {
                     BlockPos pos = new BlockPos(x + dx, y + dy, z + dz);
                     double len = Math.sqrt(dx * dx + dy * dy + dz * dz);
                     BlockState stateAtPos = world.getBlockState(pos);

@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:dungeon_chain"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 20
+    }
+  ]
+}

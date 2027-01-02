@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:ladder_red_top"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 9
+    }
+  ]
+}

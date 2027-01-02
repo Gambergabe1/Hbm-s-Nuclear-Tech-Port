@@ -10,6 +10,10 @@
     "hbm:block_polymer",
     "hbm:block_rubber",
     "hbm:block_tantalium",
-    "hbm:block_zirconium"
+    "hbm:block_zirconium",
+    "hbm:block_coltan",
+    "hbm:block_waste",
+    "hbm:block_waste_painted",
+    "hbm:block_waste_vitrified"
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "weapons",
+  "result": {
+    "id": "hbm:emp_bomb",
+    "count": 1
+  },
+  "price": 450,
+  "requirement": {
+    "advancement": "hbm:bobchemistry",
+    "icon": {
+      "id": "hbm:bob_chemistry"
+    }
+  },
+  "position": 140
+}

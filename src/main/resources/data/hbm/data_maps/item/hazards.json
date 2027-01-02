@@ -342,6 +342,15 @@
     "hbm:block_uranium_fuel": {
       "radiation": 5.0
     },
+    "hbm:block_waste": {
+      "radiation": 4500.0
+    },
+    "hbm:block_waste_painted": {
+      "radiation": 4500.0
+    },
+    "hbm:block_waste_vitrified": {
+      "radiation": 1500.0
+    },
     "hbm:block_white_phosphorus": {
       "heat": 5.0
     },
@@ -357,11 +366,17 @@
     "hbm:boy_target": {
       "radiation": 2.0
     },
+    "hbm:brick_asbestos": {
+      "asbestos": 1
+    },
     "hbm:brick_jungle_ooze": {
       "radiation": 10.0
     },
     "hbm:coal_infernal": {
       "heat": 4.0
+    },
+    "hbm:concrete_asbestos": {
+      "asbestos": 1
     },
     "hbm:cotton_candy": {
       "radiation": 0.25
@@ -400,9 +415,15 @@
     "hbm:debris_metal": {
       "radiation": 50.0
     },
+    "hbm:deco_asbestos": {
+      "asbestos": 0.75
+    },
     "hbm:demon_core_closed": {
       "radiation": 10000000.0,
       "blinding": true
+    },
+    "hbm:demon_core_open": {
+      "radiation": 5.0
     },
     "hbm:drillbit_ferro": {
       "radiation": 4.2
@@ -481,6 +502,9 @@
     "hbm:ingot_americium_fuel": {
       "radiation": 4.75
     },
+    "hbm:ingot_asbestos": {
+      "asbestos": 1
+    },
     "hbm:ingot_au198": {
       "radiation": 500.0,
       "heat": 5.0
@@ -491,6 +515,9 @@
     "hbm:ingot_co60": {
       "radiation": 30.0,
       "heat": 1.0
+    },
+    "hbm:ingot_electronium": {
+      "explosion_radius": 30
     },
     "hbm:ingot_ferrouranium": {
       "radiation": 0.175
@@ -616,6 +643,9 @@
     },
     "hbm:ingot_u238": {
       "radiation": 0.25
+    },
+    "hbm:ingot_u238m2": {
+      "explosion_radius": 360
     },
     "hbm:ingot_uranium": {
       "radiation": 0.35
@@ -980,6 +1010,9 @@
     "hbm:ore_meteor_uranium": {
       "radiation": 0.0175
     },
+    "hbm:ore_nether_coal": {
+      "heat": 4.0
+    },
     "hbm:ore_nether_plutonium": {
       "radiation": 0.375
     },
@@ -1008,6 +1041,9 @@
     },
     "hbm:ore_uranium_scorched": {
       "radiation": 0.0175
+    },
+    "hbm:part_carbon": {
+      "coal": 2
     },
     "hbm:part_plutonium": {
       "radiation": 5.625
@@ -1078,6 +1114,15 @@
     "hbm:pellet_rtg_weak": {
       "radiation": 0.375
     },
+    "hbm:pile_rod_plutonium": {
+      "radiation": 11.25
+    },
+    "hbm:pile_rod_source": {
+      "radiation": 33.75
+    },
+    "hbm:pile_rod_uranium": {
+      "radiation": 0.525
+    },
     "hbm:plate_cast_schrabidium": {
       "radiation": 45.0,
       "blinding": true
@@ -1097,6 +1142,9 @@
     },
     "hbm:powder_ac227_tiny": {
       "radiation": 9.0
+    },
+    "hbm:powder_asbestos": {
+      "asbestos": 3
     },
     "hbm:powder_at209": {
       "radiation": 22500.0,
@@ -1128,6 +1176,12 @@
     "hbm:powder_co60_tiny": {
       "radiation": 9.0,
       "heat": 1.0
+    },
+    "hbm:powder_coal": {
+      "coal": 3
+    },
+    "hbm:powder_coltan_ore": {
+      "asbestos": 3
     },
     "hbm:powder_cs137": {
       "radiation": 60.0,
@@ -1826,6 +1880,15 @@
     "hbm:thermo_unit_exo": {
       "heat": 10.0
     },
+    "hbm:tile_lab_broken": {
+      "asbestos": 1
+    },
+    "hbm:tile_lab_broken_slab": {
+      "asbestos": 0.5
+    },
+    "hbm:tile_lab_broken_stairs": {
+      "asbestos": 0.75
+    },
     "hbm:trinitite": {
       "radiation": 0.1
     },
@@ -1847,6 +1910,9 @@
     "hbm:waste_leaves": {
       "radiation": 0.15
     },
+    "hbm:waste_log": {
+      "coal": 2
+    },
     "hbm:waste_mox": {
       "radiation": 17.5
     },
@@ -1856,6 +1922,9 @@
     },
     "hbm:waste_mycelium": {
       "radiation": 7.5
+    },
+    "hbm:waste_planks": {
+      "coal": 1
     },
     "hbm:waste_plutonium": {
       "radiation": 20.0
@@ -1926,62 +1995,8 @@
       "radiation": 1.5,
       "blinding": true
     },
-    "hbm:ingot_u238m2": {
-      "explosion_radius": 360
-    },
-    "hbm:ingot_electronium": {
-      "explosion_radius": 30
-    },
-    "hbm:brick_asbestos": {
-      "asbestos": 1
-    },
-    "hbm:tile_lab_broken": {
-      "asbestos": 1
-    },
-    "hbm:tile_lab_broken_slab": {
-      "asbestos": 0.5
-    },
-    "hbm:tile_lab_broken_stairs": {
-      "asbestos": 0.75
-    },
-    "hbm:concrete_asbestos": {
-      "asbestos": 1
-    },
-    "hbm:deco_asbestos": {
-      "asbestos": 0.75
-    },
-    "hbm:powder_coltan_ore": {
-      "asbestos": 3
-    },
-    "hbm:ingot_asbestos": {
-      "asbestos": 1
-    },
-    "hbm:powder_asbestos": {
-      "asbestos": 3
-    },
-    "hbm:waste_log": {
-      "coal": 2
-    },
-    "hbm:waste_planks": {
-      "coal": 1
-    },
-    "hbm:part_carbon": {
-      "coal": 2
-    },
-    "hbm:powder_coal": {
-      "coal": 3
-    },
-    "hbm:pile_rod_uranium": {
-      "radiation": 0.525
-    },
-    "hbm:pile_rod_plutonium": {
-      "radiation": 11.25
-    },
-    "hbm:pile_rod_source": {
-      "radiation": 33.75
-    },
-    "hbm:demon_core_open": {
-      "radiation": 5.0
+    "hbm:yellow_barrel": {
+      "radiation": 4500.0
     }
   }
 }

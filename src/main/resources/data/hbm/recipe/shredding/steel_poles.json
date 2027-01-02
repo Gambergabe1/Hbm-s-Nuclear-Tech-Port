@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:steel_poles"
+  },
+  "result": {
+    "id": "hbm:powder_steel_tiny",
+    "count": 3
+  }
+}

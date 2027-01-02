@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:yellow_barrel"
+    }
+  ],
+  "result": {
+    "id": "hbm:nuclear_waste",
+    "count": 9
+  }
+}

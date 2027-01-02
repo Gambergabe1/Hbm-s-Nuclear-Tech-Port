@@ -1,6 +1,30 @@
 {
   "sources": [
-    { "type": "minecraft:directory", "source": "blocks", "prefix": "blocks/" },
-    { "type": "minecraft:directory", "source": "items", "prefix": "items/" }
+    {
+      "type": "minecraft:directory",
+      "source": "blocks",
+      "prefix": "blocks/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "items",
+      "prefix": "items/"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "hbm:models/explosion/mine_ap"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "hbm:models/explosion/mine_shrap"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "hbm:models/explosion/mine_fat"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "hbm:models/deco/polesatellitereceiver"
+    }
   ]
 }

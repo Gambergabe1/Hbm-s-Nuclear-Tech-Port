@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:dungeon_chain"
+  },
+  "result": {
+    "id": "hbm:powder_steel_tiny",
+    "count": 2
+  }
+}

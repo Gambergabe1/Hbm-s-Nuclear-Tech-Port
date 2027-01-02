@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:pole_top"
+  },
+  "result": {
+    "id": "hbm:powder_tungsten",
+    "count": 4
+  }
+}

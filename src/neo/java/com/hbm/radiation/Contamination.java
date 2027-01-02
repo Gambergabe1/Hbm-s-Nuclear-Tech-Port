@@ -57,6 +57,19 @@ public final class Contamination {
         }
     }
 
+    /** Contaminates all soil and plants around a place, with a ragged edge. */
+    public static void spoil(ServerLevel level, BlockPos center, int radius) {
+        int edge = radius * radius / 5;
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius))) {
+            if (pos.distSqr(center) <= radius * radius - level.random.nextInt(edge + 1)) {
+                BlockState state = wither(level.getBlockState(pos), level.random);
+                if (state != null) {
+                    level.setBlock(pos, state, UPDATE_FLAGS);
+                }
+            }
+        }
+    }
+
     /** What stone melts into, from 0 for slaked to 6 for corium. */
     public static BlockState sellafite(int severity, RandomSource random) {
         return SELLAFITE.get(severity).get().randomState(random);

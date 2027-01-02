@@ -1,0 +1,11 @@
+{
+  "type": "hbm:outgassing",
+  "ingredient": {
+    "tag": "c:storage_blocks/lithium"
+  },
+  "flux": 10000,
+  "fluid_result": {
+    "id": "hbm:tritium",
+    "amount": 8000
+  }
+}

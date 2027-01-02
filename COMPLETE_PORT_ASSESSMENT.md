@@ -2,9 +2,9 @@
 
 ## Session update (2027-01-02)
 
-**Numbers, counted on a running server and updated since by hand:** 3,224 items, 711 blocks, 105 block
+**Numbers, counted on a running server and updated since by hand:** 3,300 items, 787 blocks, 108 block
 entity types, 79 menus and 43 recipe types of its own are registered, with about
-6,400 recipes. The numbers in the sections below are older.
+6,500 recipes. The numbers in the sections below are older.
 
 **Build and run status:** `./gradlew build` succeeds. The dedicated server starts
 without errors, with and without KubeJS, and no recipe fails to load.
@@ -18,18 +18,37 @@ belongs to something that is missing as a whole:
 - `reactor_sensor`: the small reactor
 - `wand_s`: the structure wand
 
-**Blocks:** 299 legacy names have no block of the same name. Around a third of
+**Blocks:** 223 legacy names have no block of the same name. Around a third of
 these are not needed any more: the filler blocks of old multiblock machines and
 the lit twins of furnaces. The large pieces that are missing are
 the small and large reactors, the AMS, satellites and radar, conveyors and
-cranes, the large doors, land mines and barbed wire, gases and vents, several
+cranes, the large doors, gases, geysers and vents, several
 power generators, the mining laser and the excavator, and some RBMK parts.
 
-**Survival progression:** 2,457 of 3,211 items can be obtained, according to the
-same static check as before. 276 have a recipe but are out of reach, mostly
+**Survival progression:** 2,525 of 3,287 items can be obtained, according to the
+same static check as before. 274 have a recipe but are out of reach, mostly
 because of the runes, the bosses and the last exotic metals.
 
 **New since the last update, tried in game unless noted:**
+- **76 smaller blocks:**
+  - Land mines (anti-personnel, anti-tank, shrapnel, nuclear) that a defuser
+    takes apart, six kinds of barbed wire, and spikes.
+  - Explosive, kerosene, LOX, taint and nuclear waste barrels.
+  - Semtex, mining, balefire, endothermic, exothermic, EMP and levitation
+    charges, and the Flame War in a Box.
+  - Radiation absorbers, decontaminators and the radiation sensor.
+  - Ore clusters, depth ores in the overworld and the Nether, burning coal,
+    smoldering netherrack and porous stone, which all generate in the world
+    (porous stone is so rare that the test did not find any).
+  - Railings, red ladder, chain, chainlink fence, sand bags, asbestos and pink
+    wood stairs and slabs, antenna parts, the tape recorder and the redstone lamp.
+  - Not tried in game: whether ladders feel right to climb, the warning texts of
+    the marked bricks, block of lithium in water, and crafting in survival.
+- **Balefire explosions** dig their own crater with molten rock and green fire
+  under a green mushroom cloud. Until now they were a schrabidium sphere with
+  fire. Duds, warheads, the cyclotron and two meals use them as well; only the
+  explosion itself was tried.
+- **Ladders can be climbed.** The tag for that was missing for every ladder of the mod.
 - **Watz reactor:** stacked segments, pump, pellets, casings bolted with the rivet
   gun, and the meltdown when the mud overflows. Two segments ran with
   schrabidium and plutonium pellets, lead, boron and uranium absorbers until heat and flux settled.
@@ -44,7 +63,7 @@ because of the runes, the bosses and the last exotic metals.
   at noon. That it sets fire to creatures near an idle, hot boiler has not been
   seen.
 - **Infinite fluid barrel:** gives more of whatever a tank already holds.
-- **Bobmazon catalogs** with 166 offers, and the manuals. 14 offers wait for their
+- **Bobmazon catalogs** with 172 offers, and the manuals. 8 offers wait for their
   items.
 
 ## Session update (2027-01-01)

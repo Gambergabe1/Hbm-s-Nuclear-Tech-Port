@@ -1,6 +1,7 @@
 {
-	"parent": "block/cross",
-	"textures": {
-		"cross": "#chain"
-	}
+  "parent": "block/cross",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cross": "hbm:blocks/chain"
+  }
 }

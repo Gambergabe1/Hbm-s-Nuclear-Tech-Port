@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "minecraft:flint"
+    },
+    "B": {
+      "item": "hbm:bolt_steel"
+    },
+    "T": {
+      "tag": "c:ingots/tungsten"
+    }
+  },
+  "pattern": [
+    "FFF",
+    "BBB",
+    "TTT"
+  ],
+  "result": {
+    "id": "hbm:spikes",
+    "count": 4
+  }
+}

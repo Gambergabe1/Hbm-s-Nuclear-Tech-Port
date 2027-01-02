@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "hbm:brick_light"
+    },
+    "A": {
+      "tag": "c:ingots/asbestos"
+    }
+  },
+  "pattern": [
+    " A ",
+    "ABA",
+    " A "
+  ],
+  "result": {
+    "id": "hbm:brick_asbestos",
+    "count": 2
+  }
+}

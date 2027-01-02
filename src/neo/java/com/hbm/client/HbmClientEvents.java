@@ -212,6 +212,7 @@ public final class HbmClientEvents {
         event.registerEntityRenderer(HbmEntityTypes.ENTITY_ROCKET.get(), context -> new ThrownItemRenderer<>(context, 1.0F, false));
         event.registerEntityRenderer(HbmEntityTypes.ENTITY_FALLING_NUKE.get(), context -> new ThrownItemRenderer<>(context, 1.0F, false));
         event.registerEntityRenderer(HbmEntityTypes.NUCLEAR_EXPLOSION.get(), NoopRenderer::new);
+        event.registerEntityRenderer(HbmEntityTypes.BALEFIRE_EXPLOSION.get(), NoopRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.BURIED_FALLOUT.get(), NoopRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.FALLOUT.get(), FalloutRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.BLACK_HOLE.get(), BlackHoleRenderer::new);

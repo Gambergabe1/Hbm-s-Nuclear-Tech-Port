@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:dyes/red"
+    },
+    {
+      "item": "hbm:ladder_steel"
+    }
+  ],
+  "result": {
+    "id": "hbm:ladder_red",
+    "count": 1
+  }
+}

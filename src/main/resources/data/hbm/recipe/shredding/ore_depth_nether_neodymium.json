@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:ore_depth_nether_neodymium"
+  },
+  "result": {
+    "id": "hbm:powder_neodymium",
+    "count": 2
+  }
+}

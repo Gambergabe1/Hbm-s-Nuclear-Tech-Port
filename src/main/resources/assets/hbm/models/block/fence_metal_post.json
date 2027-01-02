@@ -1,6 +1,7 @@
 {
-	"parent": "block/fence_post",
-	"textures": {
-		"texture": "hbm:blocks/fence_metal"
-	}
+  "parent": "block/fence_post",
+  "textures": {
+    "texture": "hbm:blocks/fence_metal"
+  },
+  "render_type": "minecraft:cutout_mipped"
 }

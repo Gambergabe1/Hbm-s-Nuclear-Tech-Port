@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:ore_depth_borax"
+  },
+  "result": {
+    "id": "hbm:powder_borax",
+    "count": 2
+  }
+}

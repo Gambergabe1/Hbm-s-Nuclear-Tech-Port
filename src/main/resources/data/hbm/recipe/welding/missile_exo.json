@@ -1,0 +1,23 @@
+{
+  "type": "hbm:welding",
+  "ingredients": [
+    {
+      "item": "hbm:therm_exo",
+      "count": 1
+    },
+    {
+      "item": "hbm:fuel_tank_medium",
+      "count": 2
+    },
+    {
+      "item": "hbm:thruster_medium",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:missile_exo",
+    "count": 1
+  },
+  "duration": 300,
+  "power": 25000
+}

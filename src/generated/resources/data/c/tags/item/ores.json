@@ -33,6 +33,11 @@
     "#c:ores/uranium",
     "#c:ores/verticium",
     "#c:ores/weidanium",
-    "#c:ores/volcanic"
+    "#c:ores/volcanic",
+    "#c:ores/borax",
+    "#c:ores/infernal_coal",
+    "#c:ores/neodymium",
+    "#c:ores/nitanium",
+    "#c:ores/zirconium"
   ]
 }

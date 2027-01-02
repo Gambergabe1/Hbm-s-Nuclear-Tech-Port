@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:railing_normal"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 270
+    }
+  ]
+}

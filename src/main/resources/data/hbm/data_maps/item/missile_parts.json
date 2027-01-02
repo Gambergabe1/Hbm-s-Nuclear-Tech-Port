@@ -1724,13 +1724,10 @@
       "strength": 100,
       "weight": 7.5,
       "effect": {
-        "impact": {
-          "explosion": {
+        "blast": {
             "radius": 100,
             "balefire": true
-          },
-          "mushroom_cloud": true
-        }
+          }
       },
       "health": 15,
       "rarity": "legendary",

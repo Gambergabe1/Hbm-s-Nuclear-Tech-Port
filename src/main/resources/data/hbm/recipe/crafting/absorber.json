@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/copper"
+    },
+    "C": {
+      "tag": "c:dusts/coal"
+    },
+    "P": {
+      "tag": "c:dusts/lead"
+    }
+  },
+  "pattern": [
+    "ICI",
+    "CPC",
+    "ICI"
+  ],
+  "result": {
+    "id": "hbm:absorber",
+    "count": 1
+  }
+}

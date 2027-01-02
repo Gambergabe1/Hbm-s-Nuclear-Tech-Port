@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:fence_metal"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 24
+    }
+  ]
+}

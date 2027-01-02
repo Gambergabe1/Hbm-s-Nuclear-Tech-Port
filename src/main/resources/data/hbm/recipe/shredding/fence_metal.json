@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:fence_metal"
+  },
+  "result": {
+    "id": "hbm:powder_steel_tiny",
+    "count": 3
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:ore_depth_nether_nitan"
+  },
+  "result": {
+    "id": "hbm:powder_nitan_mix",
+    "count": 2
+  }
+}

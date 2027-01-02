@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:tape_recorder"
+  },
+  "result": {
+    "id": "hbm:powder_steel",
+    "count": 1
+  }
+}

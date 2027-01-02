@@ -1813,6 +1813,82 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> WATZ_CASING_TOOLED = ITEMS.registerSimpleBlockItem("watz_casing_tooled", HbmBlocks.WATZ_CASING_TOOLED);
     public static final DeferredItem<Item> WATZ = ITEMS.register("watz", () -> new MeshBlockItem(HbmBlocks.WATZ.get(), new Item.Properties()));
     public static final DeferredItem<Item> WATZ_PUMP = ITEMS.register("watz_pump", () -> new MeshBlockItem(HbmBlocks.WATZ_PUMP.get(), new Item.Properties()));
+    public static final DeferredItem<BlockItem> CLUSTER_IRON = ITEMS.registerSimpleBlockItem("cluster_iron", HbmBlocks.CLUSTER_IRON);
+    public static final DeferredItem<BlockItem> CLUSTER_TITANIUM = ITEMS.registerSimpleBlockItem("cluster_titanium", HbmBlocks.CLUSTER_TITANIUM);
+    public static final DeferredItem<BlockItem> CLUSTER_ALUMINIUM = ITEMS.registerSimpleBlockItem("cluster_aluminium", HbmBlocks.CLUSTER_ALUMINIUM);
+    public static final DeferredItem<BlockItem> CLUSTER_COPPER = ITEMS.registerSimpleBlockItem("cluster_copper", HbmBlocks.CLUSTER_COPPER);
+    public static final DeferredItem<BlockItem> CLUSTER_DEPTH_IRON = ITEMS.registerSimpleBlockItem("cluster_depth_iron", HbmBlocks.CLUSTER_DEPTH_IRON);
+    public static final DeferredItem<BlockItem> CLUSTER_DEPTH_TITANIUM = ITEMS.registerSimpleBlockItem("cluster_depth_titanium", HbmBlocks.CLUSTER_DEPTH_TITANIUM);
+    public static final DeferredItem<BlockItem> CLUSTER_DEPTH_TUNGSTEN = ITEMS.registerSimpleBlockItem("cluster_depth_tungsten", HbmBlocks.CLUSTER_DEPTH_TUNGSTEN);
+    public static final DeferredItem<BlockItem> ORE_DEPTH_CINNEBAR = ITEMS.registerSimpleBlockItem("ore_depth_cinnebar", HbmBlocks.ORE_DEPTH_CINNEBAR);
+    public static final DeferredItem<BlockItem> ORE_DEPTH_ZIRCONIUM = ITEMS.registerSimpleBlockItem("ore_depth_zirconium", HbmBlocks.ORE_DEPTH_ZIRCONIUM);
+    public static final DeferredItem<BlockItem> ORE_DEPTH_BORAX = ITEMS.registerSimpleBlockItem("ore_depth_borax", HbmBlocks.ORE_DEPTH_BORAX);
+    public static final DeferredItem<BlockItem> ORE_DEPTH_NETHER_NEODYMIUM = ITEMS.registerSimpleBlockItem("ore_depth_nether_neodymium", HbmBlocks.ORE_DEPTH_NETHER_NEODYMIUM);
+    public static final DeferredItem<BlockItem> ORE_DEPTH_NETHER_NITAN = ITEMS.registerSimpleBlockItem("ore_depth_nether_nitan", HbmBlocks.ORE_DEPTH_NETHER_NITAN);
+    public static final DeferredItem<BlockItem> ORE_NETHER_COAL = ITEMS.registerSimpleBlockItem("ore_nether_coal", HbmBlocks.ORE_NETHER_COAL);
+    public static final DeferredItem<BlockItem> ORE_NETHER_SMOLDERING = ITEMS.registerSimpleBlockItem("ore_nether_smoldering", HbmBlocks.ORE_NETHER_SMOLDERING);
+    public static final DeferredItem<BlockItem> STONE_POROUS = ITEMS.registerSimpleBlockItem("stone_porous", HbmBlocks.STONE_POROUS);
+    public static final DeferredItem<BlockItem> BLOCK_LITHIUM = ITEMS.registerSimpleBlockItem("block_lithium", HbmBlocks.BLOCK_LITHIUM);
+    public static final DeferredItem<BlockItem> BLOCK_COLTAN = ITEMS.registerSimpleBlockItem("block_coltan", HbmBlocks.BLOCK_COLTAN);
+    public static final DeferredItem<BlockItem> BLOCK_WASTE = ITEMS.registerSimpleBlockItem("block_waste", HbmBlocks.BLOCK_WASTE);
+    public static final DeferredItem<BlockItem> BLOCK_WASTE_PAINTED = ITEMS.registerSimpleBlockItem("block_waste_painted", HbmBlocks.BLOCK_WASTE_PAINTED);
+    public static final DeferredItem<BlockItem> BLOCK_WASTE_VITRIFIED = ITEMS.registerSimpleBlockItem("block_waste_vitrified", HbmBlocks.BLOCK_WASTE_VITRIFIED);
+    public static final DeferredItem<BlockItem> RED_BARREL = ITEMS.registerSimpleBlockItem("red_barrel", HbmBlocks.RED_BARREL);
+    public static final DeferredItem<BlockItem> PINK_BARREL = ITEMS.registerSimpleBlockItem("pink_barrel", HbmBlocks.PINK_BARREL);
+    public static final DeferredItem<BlockItem> LOX_BARREL = ITEMS.registerSimpleBlockItem("lox_barrel", HbmBlocks.LOX_BARREL);
+    public static final DeferredItem<BlockItem> TAINT_BARREL = ITEMS.registerSimpleBlockItem("taint_barrel", HbmBlocks.TAINT_BARREL);
+    public static final DeferredItem<BlockItem> YELLOW_BARREL = ITEMS.registerSimpleBlockItem("yellow_barrel", HbmBlocks.YELLOW_BARREL);
+    public static final DeferredItem<BlockItem> VITRIFIED_BARREL = ITEMS.registerSimpleBlockItem("vitrified_barrel", HbmBlocks.VITRIFIED_BARREL);
+    public static final DeferredItem<BlockItem> MINE_AP = ITEMS.registerSimpleBlockItem("mine_ap", HbmBlocks.MINE_AP);
+    public static final DeferredItem<BlockItem> MINE_HE = ITEMS.registerSimpleBlockItem("mine_he", HbmBlocks.MINE_HE);
+    public static final DeferredItem<BlockItem> MINE_SHRAP = ITEMS.registerSimpleBlockItem("mine_shrap", HbmBlocks.MINE_SHRAP);
+    public static final DeferredItem<BlockItem> MINE_FAT = ITEMS.registerSimpleBlockItem("mine_fat", HbmBlocks.MINE_FAT);
+    public static final DeferredItem<BlockItem> BARBED_WIRE = ITEMS.registerSimpleBlockItem("barbed_wire", HbmBlocks.BARBED_WIRE);
+    public static final DeferredItem<BlockItem> BARBED_WIRE_FIRE = ITEMS.registerSimpleBlockItem("barbed_wire_fire", HbmBlocks.BARBED_WIRE_FIRE);
+    public static final DeferredItem<BlockItem> BARBED_WIRE_POISON = ITEMS.registerSimpleBlockItem("barbed_wire_poison", HbmBlocks.BARBED_WIRE_POISON);
+    public static final DeferredItem<BlockItem> BARBED_WIRE_ACID = ITEMS.registerSimpleBlockItem("barbed_wire_acid", HbmBlocks.BARBED_WIRE_ACID);
+    public static final DeferredItem<BlockItem> BARBED_WIRE_WITHER = ITEMS.registerSimpleBlockItem("barbed_wire_wither", HbmBlocks.BARBED_WIRE_WITHER);
+    public static final DeferredItem<BlockItem> BARBED_WIRE_ULTRADEATH = ITEMS.registerSimpleBlockItem("barbed_wire_ultradeath", HbmBlocks.BARBED_WIRE_ULTRADEATH);
+    public static final DeferredItem<BlockItem> SPIKES = ITEMS.registerSimpleBlockItem("spikes", HbmBlocks.SPIKES);
+    public static final DeferredItem<BlockItem> ABSORBER = ITEMS.registerSimpleBlockItem("absorber", HbmBlocks.ABSORBER);
+    public static final DeferredItem<BlockItem> ABSORBER_RED = ITEMS.registerSimpleBlockItem("absorber_red", HbmBlocks.ABSORBER_RED);
+    public static final DeferredItem<BlockItem> ABSORBER_GREEN = ITEMS.registerSimpleBlockItem("absorber_green", HbmBlocks.ABSORBER_GREEN);
+    public static final DeferredItem<BlockItem> ABSORBER_PINK = ITEMS.registerSimpleBlockItem("absorber_pink", HbmBlocks.ABSORBER_PINK);
+    public static final DeferredItem<BlockItem> DECON = ITEMS.registerSimpleBlockItem("decon", HbmBlocks.DECON);
+    public static final DeferredItem<BlockItem> DECON_DIGAMMA = ITEMS.registerSimpleBlockItem("decon_digamma", HbmBlocks.DECON_DIGAMMA);
+    public static final DeferredItem<BlockItem> RADSENSOR = ITEMS.registerSimpleBlockItem("radsensor", HbmBlocks.RADSENSOR);
+    public static final DeferredItem<BlockItem> DET_MINER = ITEMS.registerSimpleBlockItem("det_miner", HbmBlocks.DET_MINER);
+    public static final DeferredItem<BlockItem> DET_BALE = ITEMS.registerSimpleBlockItem("det_bale", HbmBlocks.DET_BALE);
+    public static final DeferredItem<BlockItem> BLOCK_SEMTEX = ITEMS.registerSimpleBlockItem("block_semtex", HbmBlocks.BLOCK_SEMTEX);
+    public static final DeferredItem<BlockItem> THERM_ENDO = ITEMS.registerSimpleBlockItem("therm_endo", HbmBlocks.THERM_ENDO);
+    public static final DeferredItem<BlockItem> THERM_EXO = ITEMS.registerSimpleBlockItem("therm_exo", HbmBlocks.THERM_EXO);
+    public static final DeferredItem<BlockItem> EMP_BOMB = ITEMS.registerSimpleBlockItem("emp_bomb", HbmBlocks.EMP_BOMB);
+    public static final DeferredItem<BlockItem> FLOAT_BOMB = ITEMS.registerSimpleBlockItem("float_bomb", HbmBlocks.FLOAT_BOMB);
+    public static final DeferredItem<BlockItem> FLAME_WAR = ITEMS.registerSimpleBlockItem("flame_war", HbmBlocks.FLAME_WAR);
+    public static final DeferredItem<BlockItem> BRICK_ASBESTOS_STAIRS = ITEMS.registerSimpleBlockItem("brick_asbestos_stairs", HbmBlocks.BRICK_ASBESTOS_STAIRS);
+    public static final DeferredItem<BlockItem> BRICK_ASBESTOS_SLAB = ITEMS.registerSimpleBlockItem("brick_asbestos_slab", HbmBlocks.BRICK_ASBESTOS_SLAB);
+    public static final DeferredItem<BlockItem> CONCRETE_ASBESTOS_STAIRS = ITEMS.registerSimpleBlockItem("concrete_asbestos_stairs", HbmBlocks.CONCRETE_ASBESTOS_STAIRS);
+    public static final DeferredItem<BlockItem> CONCRETE_ASBESTOS_SLAB = ITEMS.registerSimpleBlockItem("concrete_asbestos_slab", HbmBlocks.CONCRETE_ASBESTOS_SLAB);
+    public static final DeferredItem<BlockItem> PINK_LOG = ITEMS.registerSimpleBlockItem("pink_log", HbmBlocks.PINK_LOG);
+    public static final DeferredItem<BlockItem> PINK_STAIRS = ITEMS.registerSimpleBlockItem("pink_stairs", HbmBlocks.PINK_STAIRS);
+    public static final DeferredItem<BlockItem> PINK_SLAB = ITEMS.registerSimpleBlockItem("pink_slab", HbmBlocks.PINK_SLAB);
+    public static final DeferredItem<BlockItem> BRICK_CONCRETE_MARKED = ITEMS.registerSimpleBlockItem("brick_concrete_marked", HbmBlocks.BRICK_CONCRETE_MARKED);
+    public static final DeferredItem<BlockItem> BARRICADE = ITEMS.registerSimpleBlockItem("barricade", HbmBlocks.BARRICADE);
+    public static final DeferredItem<BlockItem> FENCE_METAL = ITEMS.registerSimpleBlockItem("fence_metal", HbmBlocks.FENCE_METAL);
+    public static final DeferredItem<BlockItem> DUNGEON_CHAIN = ITEMS.registerSimpleBlockItem("dungeon_chain", HbmBlocks.DUNGEON_CHAIN);
+    public static final DeferredItem<BlockItem> LADDER_RED = ITEMS.registerSimpleBlockItem("ladder_red", HbmBlocks.LADDER_RED);
+    public static final DeferredItem<BlockItem> LADDER_RED_TOP = ITEMS.registerSimpleBlockItem("ladder_red_top", HbmBlocks.LADDER_RED_TOP);
+    public static final DeferredItem<BlockItem> RAILING_NORMAL = ITEMS.registerSimpleBlockItem("railing_normal", HbmBlocks.RAILING_NORMAL);
+    public static final DeferredItem<BlockItem> RAILING_BEND = ITEMS.registerSimpleBlockItem("railing_bend", HbmBlocks.RAILING_BEND);
+    public static final DeferredItem<BlockItem> RAILING_END_FLOOR = ITEMS.registerSimpleBlockItem("railing_end_floor", HbmBlocks.RAILING_END_FLOOR);
+    public static final DeferredItem<BlockItem> RAILING_END_SELF = ITEMS.registerSimpleBlockItem("railing_end_self", HbmBlocks.RAILING_END_SELF);
+    public static final DeferredItem<BlockItem> RAILING_END_FLIPPED_FLOOR = ITEMS.registerSimpleBlockItem("railing_end_flipped_floor", HbmBlocks.RAILING_END_FLIPPED_FLOOR);
+    public static final DeferredItem<BlockItem> RAILING_END_FLIPPED_SELF = ITEMS.registerSimpleBlockItem("railing_end_flipped_self", HbmBlocks.RAILING_END_FLIPPED_SELF);
+    public static final DeferredItem<BlockItem> STEEL_POLES = ITEMS.registerSimpleBlockItem("steel_poles", HbmBlocks.STEEL_POLES);
+    public static final DeferredItem<BlockItem> TAPE_RECORDER = ITEMS.registerSimpleBlockItem("tape_recorder", HbmBlocks.TAPE_RECORDER);
+    public static final DeferredItem<BlockItem> POLE_SATELLITE_RECEIVER = ITEMS.registerSimpleBlockItem("pole_satellite_receiver", HbmBlocks.POLE_SATELLITE_RECEIVER);
+    public static final DeferredItem<BlockItem> POLE_TOP = ITEMS.registerSimpleBlockItem("pole_top", HbmBlocks.POLE_TOP);
+    public static final DeferredItem<BlockItem> REINFORCED_LAMP_OFF = ITEMS.registerSimpleBlockItem("reinforced_lamp_off", HbmBlocks.REINFORCED_LAMP_OFF);
     public static final DeferredItem<BlockItem> MACHINE_LIQUEFACTOR = ITEMS.registerSimpleBlockItem("machine_liquefactor", HbmBlocks.MACHINE_LIQUEFACTOR);
     public static final DeferredItem<BlockItem> MACHINE_SOLIDIFIER = ITEMS.registerSimpleBlockItem("machine_solidifier", HbmBlocks.MACHINE_SOLIDIFIER);
     public static final DeferredItem<BlockItem> MACHINE_MIXER = ITEMS.registerSimpleBlockItem("machine_mixer", HbmBlocks.MACHINE_MIXER);
@@ -3147,13 +3223,13 @@ public final class HbmItems {
     public static final DeferredItem<Item> TEM_FLAKES1 = registerMeal("tem_flakes1", 0, 0.0F, living -> living.heal(2.0F), UnaryOperator.identity());
     public static final DeferredItem<Item> TEM_FLAKES2 = registerMeal("tem_flakes2", 0, 0.0F, living -> living.heal(living.getMaxHealth()), UnaryOperator.identity());
 
-    /** Whoever eats it is fine. */
+    /** Whoever eats it is the only one who can survive that. */
     private static void eatBalefire(LivingEntity living, int minutes, int radaway, int radius) {
         living.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 100, 0));
         living.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, minutes * 60 * 20, 10));
         living.addEffect(new MobEffectInstance(HbmMobEffects.RADAWAY, minutes * 60 * 20, radaway));
         if (living.level() instanceof net.minecraft.server.level.ServerLevel level) {
-            com.hbm.gun.BulletImpact.explodeBalefire(level, living, living.position(), radius);
+            com.hbm.entity.effect.BalefireExplosionEntity.detonate(level, living.position(), radius);
         }
     }
 

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "hbm:ingot_chainsteel"
+    },
+    "C": {
+      "item": "hbm:dungeon_chain"
+    }
+  },
+  "pattern": [
+    "CIC",
+    "C C",
+    "I I"
+  ],
+  "result": {
+    "id": "hbm:shackles",
+    "count": 1
+  }
+}

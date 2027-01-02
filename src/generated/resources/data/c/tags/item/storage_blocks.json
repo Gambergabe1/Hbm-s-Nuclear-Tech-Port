@@ -69,6 +69,8 @@
     "#c:storage_blocks/weidanium",
     "#c:storage_blocks/white_phosphorus",
     "#c:storage_blocks/zirconium",
-    "#c:storage_blocks/quartz"
+    "#c:storage_blocks/quartz",
+    "#c:storage_blocks/coltan",
+    "#c:storage_blocks/lithium"
   ]
 }

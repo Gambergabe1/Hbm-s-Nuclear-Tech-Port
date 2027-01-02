@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "item": "hbm:pink_log"
+    }
+  },
+  "pattern": [
+    "W"
+  ],
+  "result": {
+    "id": "hbm:pink_planks",
+    "count": 4
+  }
+}

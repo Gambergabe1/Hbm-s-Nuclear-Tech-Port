@@ -96,11 +96,11 @@ public final class NuclearBombBlock extends AbstractStorageBlock implements Deto
         }
     }
 
-    static Component trait(String key, ChatFormatting color) {
+    public static Component trait(String key, ChatFormatting color) {
         return Component.literal("[").append(Component.translatable(key)).append("]").withStyle(color);
     }
 
-    static MutableComponent range(int radius) {
+    public static MutableComponent range(int radius) {
         return Component.literal(" ").append(Component.translatable("desc.radius", radius)).withStyle(ChatFormatting.YELLOW);
     }
 }

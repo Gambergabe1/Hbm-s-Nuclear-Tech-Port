@@ -1,6 +1,13 @@
 {
-    "variants": {
-        "half=bottom,variant=default": { "model": "hbm:block/half_slab_pink" },
-        "half=top,variant=default": { "model": "hbm:block/upper_slab_pink" }
+  "variants": {
+    "type=bottom": {
+      "model": "hbm:block/half_slab_pink"
+    },
+    "type=top": {
+      "model": "hbm:block/upper_slab_pink"
+    },
+    "type=double": {
+      "model": "hbm:block/pink_planks"
     }
+  }
 }

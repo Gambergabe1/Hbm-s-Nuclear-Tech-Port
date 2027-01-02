@@ -1,5 +1,10 @@
 {
-	"variants": {
-		"": { "model": "hbm:block/reinforced_lamp_off" }
-	}
+  "variants": {
+    "lit=false": {
+      "model": "hbm:block/reinforced_lamp_off"
+    },
+    "lit=true": {
+      "model": "hbm:block/reinforced_lamp_on"
+    }
+  }
 }

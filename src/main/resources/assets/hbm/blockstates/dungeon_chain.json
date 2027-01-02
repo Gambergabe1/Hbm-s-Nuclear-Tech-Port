@@ -1,25 +1,58 @@
 {
-	"forge_marker": 1,
-	"defaults": {
-		"model": "hbm:block/dungeon_chain",
-		"textures": {
-			"chain": "hbm:blocks/chain"
-		}
-	},
-	"variants": {
-		"wall": {
-			"true": { "model": "hbm:block/dungeon_chain_wall" },
-			"false": { "model": "hbm:block/dungeon_chain" }
-		},
-		"end": {
-			"true": { "textures": { "chain": "hbm:blocks/chain_end" } },
-			"false": { "textures": { "chain": "hbm:blocks/chain" } }
-		},
-		"facing": {
-			"north": { },
-     	   		"south": { "y": 180 },
-      	  		"west":  { "y": 270 },
-      			"east":  { "y": 90 }
-		}
-	}
+  "variants": {
+    "facing=north,wall=false,end=false": {
+      "model": "hbm:block/dungeon_chain"
+    },
+    "facing=north,wall=false,end=true": {
+      "model": "hbm:block/dungeon_chain_end"
+    },
+    "facing=north,wall=true,end=false": {
+      "model": "hbm:block/dungeon_chain_wall"
+    },
+    "facing=north,wall=true,end=true": {
+      "model": "hbm:block/dungeon_chain_wall_end"
+    },
+    "facing=south,wall=false,end=false": {
+      "model": "hbm:block/dungeon_chain"
+    },
+    "facing=south,wall=false,end=true": {
+      "model": "hbm:block/dungeon_chain_end"
+    },
+    "facing=south,wall=true,end=false": {
+      "model": "hbm:block/dungeon_chain_wall",
+      "y": 180
+    },
+    "facing=south,wall=true,end=true": {
+      "model": "hbm:block/dungeon_chain_wall_end",
+      "y": 180
+    },
+    "facing=west,wall=false,end=false": {
+      "model": "hbm:block/dungeon_chain"
+    },
+    "facing=west,wall=false,end=true": {
+      "model": "hbm:block/dungeon_chain_end"
+    },
+    "facing=west,wall=true,end=false": {
+      "model": "hbm:block/dungeon_chain_wall",
+      "y": 270
+    },
+    "facing=west,wall=true,end=true": {
+      "model": "hbm:block/dungeon_chain_wall_end",
+      "y": 270
+    },
+    "facing=east,wall=false,end=false": {
+      "model": "hbm:block/dungeon_chain"
+    },
+    "facing=east,wall=false,end=true": {
+      "model": "hbm:block/dungeon_chain_end"
+    },
+    "facing=east,wall=true,end=false": {
+      "model": "hbm:block/dungeon_chain_wall",
+      "y": 90
+    },
+    "facing=east,wall=true,end=true": {
+      "model": "hbm:block/dungeon_chain_wall_end",
+      "y": 90
+    }
+  }
 }

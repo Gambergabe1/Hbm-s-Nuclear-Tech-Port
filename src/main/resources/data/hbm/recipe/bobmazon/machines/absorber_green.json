@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "machines",
+  "result": {
+    "id": "hbm:absorber_green",
+    "count": 1
+  },
+  "price": 125,
+  "requirement": {
+    "advancement": "hbm:boboil",
+    "icon": {
+      "id": "hbm:bob_oil"
+    }
+  },
+  "position": 210
+}

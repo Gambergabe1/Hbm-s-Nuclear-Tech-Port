@@ -6,8 +6,8 @@ import com.hbm.HbmNuclearTech;
 import com.hbm.api.block.Toolable;
 import com.hbm.blockentity.DudBlockEntity;
 import com.hbm.bomb.Detonatable;
+import com.hbm.entity.effect.BalefireExplosionEntity;
 import com.hbm.entity.effect.NuclearExplosionEntity;
-import com.hbm.gun.BulletImpact;
 import com.hbm.item.ToolingItem;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -112,7 +112,7 @@ public final class DudBlock extends BaseEntityBlock implements Toolable, Detonat
         level.removeBlock(pos, false);
         Vec3 center = Vec3.atCenterOf(pos);
         if (type == Type.BALEFIRE) {
-            BulletImpact.explodeBalefire(level, null, center, type.radius);
+            BalefireExplosionEntity.detonate(level, center, type.radius);
         } else {
             NuclearExplosionEntity.detonate(level, center, type.radius, type.falloutRadius);
         }

@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:pole_top"
+  },
+  "results": [
+    {
+      "material": "hbm:tungsten",
+      "amount": 288
+    },
+    {
+      "material": "hbm:beryllium",
+      "amount": 216
+    },
+    {
+      "material": "hbm:mingrade",
+      "amount": 72
+    }
+  ]
+}

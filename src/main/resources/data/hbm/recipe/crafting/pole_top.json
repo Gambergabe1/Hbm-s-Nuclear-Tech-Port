@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": {
+      "tag": "c:ingots/tungsten"
+    },
+    "B": {
+      "tag": "c:ingots/beryllium"
+    },
+    "R": {
+      "tag": "c:ingots/mingrade"
+    }
+  },
+  "pattern": [
+    "T T",
+    "TRT",
+    "BBB"
+  ],
+  "result": {
+    "id": "hbm:pole_top",
+    "count": 1
+  }
+}

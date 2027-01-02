@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:pole_satellite_receiver"
+  },
+  "results": [
+    {
+      "material": "hbm:steel",
+      "amount": 360
+    },
+    {
+      "material": "hbm:mingrade",
+      "amount": 9
+    }
+  ]
+}

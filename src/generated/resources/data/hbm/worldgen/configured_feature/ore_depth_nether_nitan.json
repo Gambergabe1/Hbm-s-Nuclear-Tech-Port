@@ -1,0 +1,10 @@
+{
+  "type": "hbm:depth_deposit",
+  "config": {
+    "ore_block": "hbm:ore_depth_nether_nitan",
+    "filler_block": "hbm:stone_depth_nether",
+    "gen_target_block": "minecraft:netherrack",
+    "size": 7,
+    "fill": 0.6
+  }
+}

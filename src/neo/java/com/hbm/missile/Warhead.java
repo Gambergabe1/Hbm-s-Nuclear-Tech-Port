@@ -1,5 +1,6 @@
 package com.hbm.missile;
 
+import com.hbm.entity.effect.BalefireExplosionEntity;
 import com.hbm.entity.effect.HeatWaveEntity;
 import com.hbm.entity.effect.NuclearExplosionEntity;
 import com.hbm.explosion.ExplosionLarge;
@@ -51,14 +52,16 @@ public record Warhead(Optional<Blast> blast, int ignites, int burns, Optional<He
      * @param fallout       whether it leaves radiation behind
      * @param fire          whether it sets creatures on fire
      * @param mushroomCloud whether one can see it from afar
+     * @param balefire      whether it is a balefire bomb, which has its own kind of crater, fallout and cloud
      * @param depth         how deep it goes before it is done, in blocks
      */
-    public record Blast(int radius, boolean fallout, boolean fire, boolean mushroomCloud, int depth) {
+    public record Blast(int radius, boolean fallout, boolean fire, boolean mushroomCloud, boolean balefire, int depth) {
         private static final Codec<Blast> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.intRange(1, 1000).fieldOf("radius").forGetter(Blast::radius),
             Codec.BOOL.optionalFieldOf("fallout", false).forGetter(Blast::fallout),
             Codec.BOOL.optionalFieldOf("fire", false).forGetter(Blast::fire),
             Codec.BOOL.optionalFieldOf("mushroom_cloud", false).forGetter(Blast::mushroomCloud),
+            Codec.BOOL.optionalFieldOf("balefire", false).forGetter(Blast::balefire),
             Codec.intRange(0, 100).optionalFieldOf("depth", 0).forGetter(Blast::depth)
         ).apply(instance, Blast::new));
     }
@@ -102,6 +105,10 @@ public record Warhead(Optional<Blast> blast, int ignites, int burns, Optional<He
     }
 
     private static void explode(ServerLevel level, Vec3 pos, Vec3 motion, Blast blast) {
+        if (blast.balefire()) {
+            BalefireExplosionEntity.detonate(level, pos, blast.radius());
+            return;
+        }
         Vec3 direction = motion.lengthSqr() > 1.0E-6D ? motion.normalize() : new Vec3(0.0D, -1.0D, 0.0D);
         for (int depth = 0; depth <= blast.depth(); depth += PENETRATION_STEP) {
             NuclearExplosionEntity.detonate(level, pos.add(direction.scale(depth)), blast.radius(), blast.fallout(), blast.mushroomCloud() && depth == 0);

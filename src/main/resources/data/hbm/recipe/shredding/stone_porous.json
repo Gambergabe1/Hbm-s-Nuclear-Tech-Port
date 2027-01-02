@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:stone_porous"
+  },
+  "result": {
+    "id": "hbm:scrap_oil",
+    "count": 1
+  }
+}

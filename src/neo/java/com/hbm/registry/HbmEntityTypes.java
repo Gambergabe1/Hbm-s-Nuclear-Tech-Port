@@ -10,6 +10,7 @@ import com.hbm.entity.projectile.VolcanicBombEntity;
 import com.hbm.entity.projectile.BulletEntity;
 import com.hbm.entity.projectile.FallingStructureEntity;
 import com.hbm.HbmNuclearTech;
+import com.hbm.entity.effect.BalefireExplosionEntity;
 import com.hbm.entity.effect.BlackHoleEntity;
 import com.hbm.entity.effect.BuriedFalloutEntity;
 import com.hbm.entity.effect.EnergySphereEntity;
@@ -178,6 +179,15 @@ public final class HbmEntityTypes {
             .updateInterval(1000)
             .fireImmune()
             .build("nuclear_explosion")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<BalefireExplosionEntity>> BALEFIRE_EXPLOSION = ENTITY_TYPES.register(
+        "balefire_explosion",
+        () -> EntityType.Builder.<BalefireExplosionEntity>of(BalefireExplosionEntity::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .clientTrackingRange(0)
+            .updateInterval(1000)
+            .fireImmune()
+            .build("balefire_explosion")
     );
     public static final DeferredHolder<EntityType<?>, EntityType<BuriedFalloutEntity>> BURIED_FALLOUT = ENTITY_TYPES.register(
         "buried_fallout",

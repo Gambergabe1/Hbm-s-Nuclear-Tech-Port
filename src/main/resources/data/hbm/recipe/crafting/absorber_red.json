@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/titanium"
+    },
+    "C": {
+      "tag": "c:dusts/coal"
+    },
+    "P": {
+      "item": "hbm:absorber"
+    }
+  },
+  "pattern": [
+    "ICI",
+    "CPC",
+    "ICI"
+  ],
+  "result": {
+    "id": "hbm:absorber_red",
+    "count": 1
+  }
+}

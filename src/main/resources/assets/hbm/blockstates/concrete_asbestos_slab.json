@@ -1,6 +1,13 @@
 {
-    "variants": {
-        "half=bottom,variant=default": { "model": "hbm:block/half_slab_concrete_asbestos" },
-        "half=top,variant=default": { "model": "hbm:block/upper_slab_concrete_asbestos" }
+  "variants": {
+    "type=bottom": {
+      "model": "hbm:block/half_slab_concrete_asbestos"
+    },
+    "type=top": {
+      "model": "hbm:block/upper_slab_concrete_asbestos"
+    },
+    "type=double": {
+      "model": "hbm:block/concrete_asbestos"
     }
+  }
 }

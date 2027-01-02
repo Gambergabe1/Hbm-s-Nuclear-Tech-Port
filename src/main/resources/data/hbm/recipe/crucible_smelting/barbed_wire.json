@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:barbed_wire"
+  },
+  "results": [
+    {
+      "material": "hbm:iron",
+      "amount": 18
+    },
+    {
+      "material": "hbm:steel",
+      "amount": 2
+    }
+  ]
+}

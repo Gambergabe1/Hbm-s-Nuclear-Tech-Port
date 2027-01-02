@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:ingots/beryllium"
+    },
+    "G": {
+      "item": "minecraft:iron_bars"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "A": {
+      "item": "hbm:absorber"
+    }
+  },
+  "pattern": [
+    "BGB",
+    "SAS",
+    "BSB"
+  ],
+  "result": {
+    "id": "hbm:decon",
+    "count": 1
+  }
+}

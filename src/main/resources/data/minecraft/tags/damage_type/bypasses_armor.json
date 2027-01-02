@@ -17,6 +17,8 @@
     "hbm:mku",
     "hbm:lunar",
     "hbm:teleporter",
-    "hbm:mud_poisoning"
+    "hbm:mud_poisoning",
+    "hbm:pink_cloud",
+    "hbm:spikes"
   ]
 }

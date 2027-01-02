@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "tag": "c:cast_plates/titanium"
+    },
+    "A": {
+      "item": "hbm:powder_power"
+    },
+    "B": {
+      "item": "hbm:powder_magic"
+    },
+    "C": {
+      "item": "hbm:egg_balefire"
+    },
+    "P": {
+      "item": "hbm:circuit_controller_advanced"
+    }
+  },
+  "pattern": [
+    "DAP",
+    "DCD",
+    "DBD"
+  ],
+  "result": {
+    "id": "hbm:det_bale",
+    "count": 1
+  }
+}

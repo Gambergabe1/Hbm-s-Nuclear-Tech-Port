@@ -2,13 +2,16 @@ package com.hbm.registry;
 
 import com.hbm.blockentity.CombinationOvenBlockEntity;
 import com.hbm.blockentity.CustomLauncherBlockEntity;
+import com.hbm.blockentity.DecontaminatorBlockEntity;
 import com.hbm.blockentity.DudBlockEntity;
 import com.hbm.blockentity.FusionReactorBlockEntity;
 import com.hbm.blockentity.KeyForgeBlockEntity;
+import com.hbm.blockentity.LandmineBlockEntity;
 import com.hbm.blockentity.LaunchPadBlockEntity;
 import com.hbm.blockentity.MissileAssemblyBlockEntity;
 import com.hbm.blockentity.PlasmaHeaterBlockEntity;
 import com.hbm.blockentity.PylonBlockEntity;
+import com.hbm.blockentity.RadiationSensorBlockEntity;
 import com.hbm.blockentity.SirenBlockEntity;
 import com.hbm.blockentity.SolarBoilerBlockEntity;
 import com.hbm.blockentity.SolarMirrorBlockEntity;
@@ -368,6 +371,12 @@ public final class HbmBlockEntityTypes {
         BLOCK_ENTITY_TYPES.register("watz", () -> BlockEntityType.Builder.of(WatzBlockEntity::new, HbmBlocks.WATZ.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WatzPumpBlockEntity>> WATZ_PUMP =
         BLOCK_ENTITY_TYPES.register("watz_pump", () -> BlockEntityType.Builder.of(WatzPumpBlockEntity::new, HbmBlocks.WATZ_PUMP.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LandmineBlockEntity>> LANDMINE =
+        BLOCK_ENTITY_TYPES.register("landmine", () -> BlockEntityType.Builder.of(LandmineBlockEntity::new, HbmBlocks.MINE_AP.get(), HbmBlocks.MINE_HE.get(), HbmBlocks.MINE_SHRAP.get(), HbmBlocks.MINE_FAT.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DecontaminatorBlockEntity>> DECONTAMINATOR =
+        BLOCK_ENTITY_TYPES.register("decontaminator", () -> BlockEntityType.Builder.of(DecontaminatorBlockEntity::new, HbmBlocks.DECON.get(), HbmBlocks.DECON_DIGAMMA.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RadiationSensorBlockEntity>> RADSENSOR =
+        BLOCK_ENTITY_TYPES.register("radsensor", () -> BlockEntityType.Builder.of(RadiationSensorBlockEntity::new, HbmBlocks.RADSENSOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LiquefactorBlockEntity>> MACHINE_LIQUEFACTOR =
         BLOCK_ENTITY_TYPES.register("machine_liquefactor", () -> BlockEntityType.Builder.of(LiquefactorBlockEntity::new, HbmBlocks.MACHINE_LIQUEFACTOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolidifierBlockEntity>> MACHINE_SOLIDIFIER =

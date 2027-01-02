@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "tag": "c:ingots/actinium"
+    },
+    "T": {
+      "item": "hbm:decon"
+    },
+    "G": {
+      "tag": "c:nuggets/radium226"
+    },
+    "A": {
+      "tag": "c:ingots/tc_alloy"
+    }
+  },
+  "pattern": [
+    "GAG",
+    "WTW",
+    "GAG"
+  ],
+  "result": {
+    "id": "hbm:decontamination_module",
+    "count": 1
+  }
+}

@@ -27,6 +27,7 @@ import java.util.List;
  */
 public class MushroomCloudEntity extends AbstractExplosionEntity {
     private static final EntityDataAccessor<Float> SCALE = SynchedEntityData.defineId(MushroomCloudEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Boolean> BALEFIRE = SynchedEntityData.defineId(MushroomCloudEntity.class, EntityDataSerializers.BOOLEAN);
     private static final int LIFETIME = 900;
     private static final int MAX_CLOUDLETS = 20000;
     private static final int SHOCK_RANGE = 160;
@@ -53,15 +54,26 @@ public class MushroomCloudEntity extends AbstractExplosionEntity {
     }
 
     public static void spawn(ServerLevel level, Vec3 pos, int radius) {
+        spawn(level, pos, radius, false);
+    }
+
+    /** @param balefire whether it glows green */
+    public static void spawn(ServerLevel level, Vec3 pos, int radius, boolean balefire) {
         MushroomCloudEntity cloud = new MushroomCloudEntity(HbmEntityTypes.MUSHROOM_CLOUD.get(), level);
         cloud.setPos(pos);
         cloud.entityData.set(SCALE, Mth.clamp(radius * 0.01F, 0.25F, 5.0F));
+        cloud.entityData.set(BALEFIRE, balefire);
         level.addFreshEntity(cloud);
     }
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(SCALE, 1.0F);
+        builder.define(BALEFIRE, false);
+    }
+
+    public boolean isBalefire() {
+        return entityData.get(BALEFIRE);
     }
 
     public float scale() {
@@ -229,12 +241,14 @@ public class MushroomCloudEntity extends AbstractExplosionEntity {
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
         entityData.set(SCALE, tag.getFloat("scale"));
+        entityData.set(BALEFIRE, tag.getBoolean("balefire"));
         tickCount = tag.getInt("age");
     }
 
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
         tag.putFloat("scale", scale());
+        tag.putBoolean("balefire", isBalefire());
         tag.putInt("age", tickCount);
     }
 

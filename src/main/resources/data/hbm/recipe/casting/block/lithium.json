@@ -1,0 +1,11 @@
+{
+  "type": "hbm:casting",
+  "mold": {
+    "item": "hbm:mold_block"
+  },
+  "material": "hbm:lithium",
+  "result": {
+    "id": "hbm:block_lithium",
+    "count": 1
+  }
+}

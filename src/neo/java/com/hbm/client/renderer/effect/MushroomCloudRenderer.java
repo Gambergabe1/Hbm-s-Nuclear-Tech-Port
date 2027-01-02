@@ -79,9 +79,11 @@ public final class MushroomCloudRenderer extends EntityRenderer<MushroomCloudEnt
                 float glow = cloudlet.glow(partialTick);
                 float brightness = 0.75F * cloudlet.shade();
                 float grey = cloudlet.kind() == Kind.RING ? 0.05F : 0.0F;
-                red = Mth.clamp((0.1F + 2.4F * glow + grey) * brightness, 0.15F, 1.0F);
-                green = Mth.clamp((0.075F + 1.225F * glow + grey) * brightness, 0.15F, 1.0F);
-                blue = Mth.clamp((0.05F + 0.35F * glow + grey) * brightness, 0.15F, 1.0F);
+                Vector3f color = cloud.isBalefire() ? new Vector3f(0.1F + 0.9F * glow, 0.1F + 1.9F * glow, 0.1F + 0.4F * glow)
+                    : new Vector3f(0.1F + 2.4F * glow, 0.075F + 1.225F * glow, 0.05F + 0.35F * glow);
+                red = Mth.clamp((color.x + grey) * brightness, 0.15F, 1.0F);
+                green = Mth.clamp((color.y + grey) * brightness, 0.15F, 1.0F);
+                blue = Mth.clamp((color.z + grey) * brightness, 0.15F, 1.0F);
             }
             Vec3 offset = billboard.pos.subtract(cloud.position());
             quad(buffer, pose, offset, cloudlet.size(), right, up, red, green, blue, cloudlet.opacity());

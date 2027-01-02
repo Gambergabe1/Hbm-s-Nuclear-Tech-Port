@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "hbm:block_waste"
+    },
+    "T": {
+      "item": "hbm:tank_steel"
+    },
+    "L": {
+      "tag": "c:plates/lead"
+    }
+  },
+  "pattern": [
+    " D ",
+    "LTL"
+  ],
+  "result": {
+    "id": "hbm:yellow_barrel",
+    "count": 1
+  }
+}

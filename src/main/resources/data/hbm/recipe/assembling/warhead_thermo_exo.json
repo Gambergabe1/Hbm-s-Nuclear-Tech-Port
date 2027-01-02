@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:therm_exo",
+      "count": 2
+    },
+    {
+      "tag": "c:plates/titanium",
+      "count": 12
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 6
+    }
+  ],
+  "result": {
+    "id": "hbm:warhead_thermo_exo",
+    "count": 1
+  },
+  "duration": 300
+}

@@ -1,21 +1,22 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "minecraft:crafting_shapeless",
   "category": "misc",
-  "key": {
-    "B": {
-      "item": "hbm:brick_light"
+  "ingredients": [
+    {
+      "item": "hbm:brick_asbestos_stairs"
     },
-    "A": {
-      "tag": "c:ingots/asbestos"
+    {
+      "item": "hbm:brick_asbestos_stairs"
+    },
+    {
+      "item": "hbm:brick_asbestos_stairs"
+    },
+    {
+      "item": "hbm:brick_asbestos_stairs"
     }
-  },
-  "pattern": [
-    " A ",
-    "ABA",
-    " A "
   ],
   "result": {
     "id": "hbm:brick_asbestos",
-    "count": 2
+    "count": 3
   }
 }

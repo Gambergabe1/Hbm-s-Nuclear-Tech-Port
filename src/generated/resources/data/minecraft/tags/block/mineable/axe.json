@@ -9,6 +9,9 @@
     "hbm:mush_block_stem",
     "hbm:crate",
     "hbm:crate_weapon",
-    "hbm:crate_can"
+    "hbm:crate_can",
+    "hbm:pink_log",
+    "hbm:pink_stairs",
+    "hbm:pink_slab"
   ]
 }

@@ -6,7 +6,13 @@
     "hbm:ore_nether_tungsten",
     "hbm:ore_nether_sulfur",
     "hbm:ore_nether_fire",
-    "hbm:ore_nether_cobalt"
+    "hbm:ore_nether_cobalt",
+    "hbm:ore_depth_nether_neodymium_floor",
+    "hbm:ore_depth_nether_neodymium_roof",
+    "hbm:ore_depth_nether_nitan_floor",
+    "hbm:ore_depth_nether_nitan_roof",
+    "hbm:ore_nether_coal",
+    "hbm:ore_nether_smoldering"
   ],
   "step": "underground_ores"
 }

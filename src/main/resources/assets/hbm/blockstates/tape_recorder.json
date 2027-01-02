@@ -1,14 +1,19 @@
 {
-	"forge_marker": 1,
-	"defaults": {
-		"textures": {},
-		"model": "hbm:tape_recorder.obj"
-	},
-	"variants": {
-		"facing=north": [{}],
-		"facing=south": [{ "y": 180 }],
-		"facing=west": [{ "y": 270 }],
-		"facing=east": [{ "y": 90 }],
-		"inventory": [{ "transform": "forge:default-block" }]
-	}
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/tape_recorder",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "hbm:block/tape_recorder",
+      "y": 270
+    },
+    "facing=west": {
+      "model": "hbm:block/tape_recorder"
+    },
+    "facing=east": {
+      "model": "hbm:block/tape_recorder",
+      "y": 180
+    }
+  }
 }

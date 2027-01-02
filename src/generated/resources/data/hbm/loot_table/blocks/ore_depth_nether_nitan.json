@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hbm:powder_nitan_mix"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "hbm:blocks/ore_depth_nether_nitan"
+}

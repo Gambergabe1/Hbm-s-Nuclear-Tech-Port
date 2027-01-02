@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "tag": "c:plates/lead"
+    },
+    "S": {
+      "item": "minecraft:sand"
+    },
+    "P": {
+      "tag": "hbm:ingots/any_plastic"
+    },
+    "W": {
+      "item": "hbm:block_waste"
+    }
+  },
+  "pattern": [
+    "LSL",
+    "PWP",
+    "LSL"
+  ],
+  "result": {
+    "id": "hbm:vitrified_barrel",
+    "count": 1
+  }
+}

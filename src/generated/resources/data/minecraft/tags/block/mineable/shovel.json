@@ -33,6 +33,7 @@
     "hbm:waste_snow",
     "hbm:fallout",
     "hbm:frozen_grass",
-    "hbm:ntm_dirt"
+    "hbm:ntm_dirt",
+    "hbm:barricade"
   ]
 }

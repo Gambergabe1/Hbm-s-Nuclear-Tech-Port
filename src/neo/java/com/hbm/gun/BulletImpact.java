@@ -1,6 +1,7 @@
 package com.hbm.gun;
 
 import com.hbm.api.energy.DrainableEnergyStorage;
+import com.hbm.blockentity.EnergyCableBlockEntity;
 import com.hbm.entity.effect.BlackHoleEntity;
 import com.hbm.entity.effect.EnergySphereEntity;
 import com.hbm.entity.effect.MushroomCloudEntity;
@@ -230,12 +231,6 @@ public final class BulletImpact {
         }
     }
 
-    /** A large explosion that leaves balefire everywhere, and does not hurt whoever is the cause. */
-    public static void explodeBalefire(ServerLevel level, @Nullable Entity cause, Vec3 pos, int radius) {
-        EnergySphereEntity.detonate(level, pos, radius, false);
-        spreadBalefire(level, pos, radius);
-    }
-
     private static void spreadBalefire(ServerLevel level, Vec3 pos, float radius) {
         int reach = (int) Math.ceil(radius);
         BlockPos center = BlockPos.containing(pos);
@@ -312,7 +307,8 @@ public final class BulletImpact {
         level.addFreshEntity(bullet);
     }
 
-    private static void drainMachines(ServerLevel level, Vec3 pos, int radius) {
+    /** Takes all energy out of the machines around it, and turns some of them into scrap. */
+    public static void drainMachines(ServerLevel level, Vec3 pos, int radius) {
         BlockPos center = BlockPos.containing(pos);
         List<BlockEntity> machines = new ArrayList<>();
         for (int x = center.getX() - radius >> 4; x <= center.getX() + radius >> 4; x++) {
@@ -324,7 +320,7 @@ public final class BulletImpact {
             }
         }
         for (BlockEntity machine : machines) {
-            if (drain(level, machine) && level.random.nextInt(5) == 0) {
+            if (drain(level, machine) && !(machine instanceof EnergyCableBlockEntity) && level.random.nextInt(5) == 0) {
                 level.setBlockAndUpdate(machine.getBlockPos(), HbmBlocks.BLOCK_ELECTRICAL_SCRAP.get().defaultBlockState());
             }
         }
@@ -334,7 +330,7 @@ public final class BulletImpact {
         boolean powered = false;
         for (Direction side : Direction.values()) {
             IEnergyStorage storage = level.getCapability(Capabilities.EnergyStorage.BLOCK, machine.getBlockPos(), machine.getBlockState(), machine, side);
-            if (storage != null && storage.getEnergyStored() > 0) {
+            if (storage != null) {
                 powered = true;
                 if (storage instanceof DrainableEnergyStorage drainable) {
                     drainable.drain();

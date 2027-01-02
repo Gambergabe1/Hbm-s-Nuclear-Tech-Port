@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:railing_end_floor"
+  },
+  "result": {
+    "id": "hbm:powder_steel",
+    "count": 3
+  }
+}

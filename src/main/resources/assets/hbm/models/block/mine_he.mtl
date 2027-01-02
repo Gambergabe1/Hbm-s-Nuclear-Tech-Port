@@ -1,0 +1,3 @@
+newmtl m
+Kd 1.0 1.0 1.0
+map_Kd hbm:blocks/mine_he_model

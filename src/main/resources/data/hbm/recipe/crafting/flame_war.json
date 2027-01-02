@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "item": "minecraft:oak_planks"
+    },
+    "T": {
+      "item": "minecraft:tnt"
+    },
+    "H": {
+      "item": "hbm:flame_pony"
+    },
+    "C": {
+      "item": "hbm:flame_conspiracy"
+    },
+    "P": {
+      "item": "hbm:flame_politics"
+    },
+    "O": {
+      "item": "hbm:flame_opinion"
+    }
+  },
+  "pattern": [
+    "WHW",
+    "CTP",
+    "WOW"
+  ],
+  "result": {
+    "id": "hbm:flame_war",
+    "count": 1
+  }
+}

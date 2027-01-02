@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:ladder_red"
+    }
+  ],
+  "result": {
+    "id": "hbm:ladder_red_top",
+    "count": 1
+  }
+}

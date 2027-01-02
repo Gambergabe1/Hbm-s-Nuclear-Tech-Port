@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "hbm:circuit_analog"
+    },
+    "D": {
+      "item": "hbm:ducttape"
+    },
+    "N": {
+      "item": "hbm:ammo_nuke"
+    }
+  },
+  "pattern": [
+    "CDN"
+  ],
+  "result": {
+    "id": "hbm:mine_fat",
+    "count": 1
+  }
+}

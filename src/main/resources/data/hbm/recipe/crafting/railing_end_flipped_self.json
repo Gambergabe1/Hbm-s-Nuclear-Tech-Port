@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:railing_end_self"
+    }
+  ],
+  "result": {
+    "id": "hbm:railing_end_flipped_self",
+    "count": 1
+  }
+}

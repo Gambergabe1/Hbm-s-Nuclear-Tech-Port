@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/cerium"
+    },
+    "L": {
+      "tag": "c:plates/lead"
+    },
+    "G": {
+      "item": "hbm:geiger_counter"
+    },
+    "C": {
+      "item": "minecraft:observer"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    "IGI",
+    "LCL",
+    "IRI"
+  ],
+  "result": {
+    "id": "hbm:radsensor",
+    "count": 1
+  }
+}

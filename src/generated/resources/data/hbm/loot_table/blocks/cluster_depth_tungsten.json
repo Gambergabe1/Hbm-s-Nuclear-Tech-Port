@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hbm:crystal_tungsten"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "hbm:blocks/cluster_depth_tungsten"
+}

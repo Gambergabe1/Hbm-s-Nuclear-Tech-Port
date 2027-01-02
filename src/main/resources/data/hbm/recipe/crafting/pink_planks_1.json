@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hbm:pink_slab"
+    },
+    {
+      "item": "hbm:pink_slab"
+    }
+  ],
+  "result": {
+    "id": "hbm:pink_planks",
+    "count": 1
+  }
+}
