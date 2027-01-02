@@ -613,6 +613,12 @@
     "hbm:red_pylon_large",
     "hbm:substation",
     "hbm:machine_solar_boiler",
-    "hbm:solar_mirror"
+    "hbm:solar_mirror",
+    "hbm:struct_watz_core",
+    "hbm:watz_casing",
+    "hbm:watz_casing_tooled",
+    "hbm:watz_pump",
+    "hbm:watz",
+    "hbm:basalt_gem"
   ]
 }

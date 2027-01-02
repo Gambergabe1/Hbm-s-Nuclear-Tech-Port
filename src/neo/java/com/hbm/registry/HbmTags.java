@@ -43,6 +43,8 @@ public final class HbmTags {
     public static final TagKey<Block> COLLIDER_PLATING = modBlock("collider_plating");
     /** What its analysis chamber is made of. */
     public static final TagKey<Block> COLLIDER_ANALYSIS = modBlock("collider_analysis");
+    /** What a Watz reactor can be cooled with, as long as there is a heat boiling recipe for it. */
+    public static final TagKey<Fluid> WATZ_COOLANTS = TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "watz_coolants"));
 
     private static final EquipmentSlot[] ARMOR = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 

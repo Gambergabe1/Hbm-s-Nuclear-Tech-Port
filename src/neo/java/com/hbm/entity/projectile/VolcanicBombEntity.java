@@ -4,6 +4,7 @@ import com.hbm.block.VolcanoCoreBlock;
 import com.hbm.registry.HbmDamageTypes;
 import com.hbm.registry.HbmEntityTypes;
 import com.hbm.registry.HbmFluids;
+import com.hbm.registry.HbmItems;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -13,13 +14,14 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 
-/** A piece of glowing rock from a volcano, which becomes lava where it lands. */
+/** A piece of glowing rock from a volcano, which becomes lava where it lands, or of mud from a Watz reactor. */
 public class VolcanicBombEntity extends ThrowableItemProjectile {
     private static final float DAMAGE = 15.0F;
     /** It has to leave the volcano first. */
@@ -31,7 +33,22 @@ public class VolcanicBombEntity extends ThrowableItemProjectile {
     }
 
     public static void launch(ServerLevel level, Vec3 from, Vec3 motion) {
+        launch(level, from, motion, ItemStack.EMPTY);
+    }
+
+    public static void launchMud(ServerLevel level, Vec3 from, Vec3 motion) {
+        launch(level, from, motion, new ItemStack(HbmItems.INGOT_MUD.get()));
+    }
+
+    private boolean isMud() {
+        return getItem().is(HbmItems.INGOT_MUD.get());
+    }
+
+    private static void launch(ServerLevel level, Vec3 from, Vec3 motion, ItemStack load) {
         VolcanicBombEntity bomb = new VolcanicBombEntity(HbmEntityTypes.VOLCANIC_BOMB.get(), level);
+        if (!load.isEmpty()) {
+            bomb.setItem(load);
+        }
         bomb.setPos(from);
         bomb.setDeltaMovement(motion);
         level.addFreshEntity(bomb);
@@ -66,7 +83,11 @@ public class VolcanicBombEntity extends ThrowableItemProjectile {
         }
         discard();
         BlockPos landing = result.getBlockPos().above();
-        if (getDeltaMovement().y > 0.0D) {
+        if (isMud()) {
+            if (level.getBlockState(landing).canBeReplaced()) {
+                level.setBlockAndUpdate(landing, HbmFluids.MUD_FLUID.block().get().defaultBlockState());
+            }
+        } else if (getDeltaMovement().y > 0.0D) {
             VolcanoCoreBlock.melt(level, result.getBlockPos().getCenter(), CEILING_BLAST);
         } else if (level.getBlockState(landing).canBeReplaced()) {
             level.setBlockAndUpdate(landing, HbmFluids.VOLCANIC_LAVA_FLUID.source().get().defaultFluidState().createLegacyBlock());

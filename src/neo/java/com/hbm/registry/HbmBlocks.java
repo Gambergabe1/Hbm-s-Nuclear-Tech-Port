@@ -115,6 +115,9 @@ import com.hbm.block.TransmutatorBlock;
 import com.hbm.block.TurbineBlock;
 import com.hbm.block.VacuumDistilleryBlock;
 import com.hbm.block.WasteDrumBlock;
+import com.hbm.block.WatzBlock;
+import com.hbm.block.WatzCoreBlock;
+import com.hbm.block.WatzPumpBlock;
 import com.hbm.block.foundry.CrucibleBlock;
 import com.hbm.block.foundry.FoundryChannelBlock;
 import com.hbm.block.foundry.FoundryMoldBlock;
@@ -1298,6 +1301,39 @@ public final class HbmBlocks {
                 .sound(SoundType.METAL)
         )
     );
+    public static final DeferredBlock<WatzCoreBlock> STRUCT_WATZ_CORE = BLOCKS.register(
+        "struct_watz_core",
+        () -> new WatzCoreBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+                .lightLevel(state -> 15)
+        )
+    );
+    public static final DeferredBlock<WatzBlock> WATZ = BLOCKS.register(
+        "watz",
+        () -> new WatzBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<WatzPumpBlock> WATZ_PUMP = BLOCKS.register(
+        "watz_pump",
+        () -> new WatzPumpBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<Block> WATZ_CASING = registerMetalBlock("watz_casing", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> WATZ_CASING_TOOLED = registerMetalBlock("watz_casing_tooled", 5.0F, 10.0F);
     public static final DeferredBlock<LiquefactorBlock> MACHINE_LIQUEFACTOR = BLOCKS.register(
         "machine_liquefactor",
         () -> new LiquefactorBlock(
@@ -1739,6 +1775,7 @@ public final class HbmBlocks {
     public static final DeferredBlock<Block> ORE_NETHER_URANIUM_SCORCHED = registerOreBlock("ore_nether_uranium_scorched", 2);
     public static final DeferredBlock<Block> DECO_ASBESTOS = registerOreBlock("deco_asbestos", 2);
     public static final DeferredBlock<Block> BLOCK_ASBESTOS = registerOreBlock("block_asbestos", 2);
+    public static final DeferredBlock<Block> BASALT_GEM = registerOreBlock("basalt_gem", 2);
     public static final DeferredBlock<Block> BASALT_ASBESTOS = registerOreBlock("basalt_asbestos", 2);
     public static final DeferredBlock<Block> BLOCK_CORIUM_COBBLE = registerOreBlock("block_corium_cobble", 2);
     public static final DeferredBlock<Block> ANCIENT_SCRAP = registerOreBlock("ancient_scrap", 2);

@@ -66,6 +66,7 @@
     "hbm:block_asbestos",
     "hbm:basalt_asbestos",
     "hbm:block_corium_cobble",
-    "hbm:ancient_scrap"
+    "hbm:ancient_scrap",
+    "hbm:basalt_gem"
   ]
 }

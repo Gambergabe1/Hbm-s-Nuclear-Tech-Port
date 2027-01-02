@@ -89,6 +89,8 @@ public final class HbmDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<GlobalPos>> TURRET_LINK = register("turret_link", builder -> builder.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
 
     /** How much the lens of a stabilizer has been through. */
+    /** How much flux a pellet has given off or taken in so far. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Double>> WATZ_FLUX_USED = register("watz_flux_used", builder -> builder.persistent(Codec.DOUBLE).networkSynchronized(ByteBufCodecs.DOUBLE));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> LENS_WEAR = register("lens_wear", builder -> builder.persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG));
 
     /** Which of its abilities a tool uses, counted from 1; 0 is none. */

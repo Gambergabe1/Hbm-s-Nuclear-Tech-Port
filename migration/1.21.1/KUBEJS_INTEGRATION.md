@@ -433,6 +433,42 @@ ServerEvents.generateData('after_mods', event => {
   is that of the fluid. A plasma at or above the `max_temperature` of the shield,
   in °C, makes the reactor burst.
 
+## Watz reactor
+
+Pellets and absorbers are in the item data map `hbm:watz_fuels`, and what the rivet gun bolts together is in the block
+data map `hbm:bolting`. Both can be extended, and the tooltip and the hint in the world follow along. The reactor cools
+itself with everything in the fluid tag `#hbm:watz_coolants` that has a `heat_boiling` recipe.
+
+```js
+// A custom pellet: gives off some flux by itself, and reacts to the flux around it
+ServerEvents.generateData('after_mods', event => {
+  event.json('hbm:data_maps/item/watz_fuels', { values: {
+    'minecraft:nether_star': {
+      yield: 1000000,                 // flux until it is used up, 500,000,000 by default
+      passive_flux: 500,
+      heat_per_flux: 20,              // TU
+      mud_per_flux: 0.001,            // mB
+      reaction: { type: 'linear', factor: 1.2 },
+      heat_divisor: { type: 'square_root', factor: 0.05, offset: 400 },
+      depleted: 'minecraft:coal'
+    },
+    // an absorber has an absorption instead of a reaction
+    'minecraft:lapis_lazuli': { absorption: { type: 'square_root', factor: 20 }, depleted: 'minecraft:gravel' }
+  } })
+  // what the rivet gun does to a block
+  event.json('hbm:data_maps/block/bolting', { values: {
+    'minecraft:iron_block': { into: 'minecraft:smithing_table', bolts: { tag: 'c:ingots/iron', count: 2 } }
+  } })
+})
+
+// another coolant; it also needs a heat_boiling recipe
+ServerEvents.tags('fluid', event => event.add('hbm:watz_coolants', 'minecraft:water'))
+```
+
+A curve is `factor * f(x / divisor + offset) + base`, where `x` is the flux around the pellet, or the heat of the
+reactor for `heat_divisor`, and `f` is one of `linear`, `square_root`, `quadratic`, `logarithmic` and `constant`. Items
+that are not pellets of this mod work too, one per slot, but only the mod's own pellets show their values in the tooltip.
+
 ## Dark fusion core
 
 ```js

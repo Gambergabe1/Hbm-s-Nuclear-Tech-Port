@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "hbm:motor_desh"
+    },
+    "P": {
+      "tag": "hbm:cast_plates/any_resistant_alloy"
+    },
+    "C": {
+      "item": "hbm:circuit_chip_bismoid"
+    },
+    "S": {
+      "item": "hbm:pipes_steel"
+    }
+  },
+  "pattern": [
+    "MPM",
+    "PCP",
+    "PSP"
+  ],
+  "result": {
+    "id": "hbm:watz_pump",
+    "count": 1
+  }
+}

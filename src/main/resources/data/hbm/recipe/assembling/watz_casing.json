@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "hbm:welded_plates/any_resistant_alloy",
+      "count": 1
+    },
+    {
+      "tag": "c:ingots/boron",
+      "count": 3
+    },
+    {
+      "tag": "c:welded_plates/steel",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:watz_casing",
+    "count": 3
+  },
+  "duration": 100
+}

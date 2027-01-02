@@ -1,5 +1,6 @@
 package com.hbm.item;
 
+import com.hbm.registry.HbmDataMaps;
 import com.hbm.registry.HbmSoundEvents;
 import com.hbm.registry.HbmTags;
 
@@ -14,6 +15,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.context.UseOnContext;
+import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.minecraft.world.level.Level;
 
 import java.util.List;
@@ -44,6 +50,42 @@ public class BoltgunItem extends Item implements MeshItem {
             }
             target.hurt(level.damageSources().source(com.hbm.registry.HbmDamageTypes.BOLT, player), DAMAGE);
             server.sendParticles(ParticleTypes.EXPLOSION, target.getX(), target.getY(0.5D), target.getZ(), 1, 0.0D, 0.0D, 0.0D, 0.0D);
+        }
+        return true;
+    }
+
+    /** Bolts blocks together. */
+    @Override
+    public InteractionResult useOn(UseOnContext context) {
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        Player player = context.getPlayer();
+        HbmDataMaps.Bolting bolting = level.getBlockState(pos).getBlockHolder().getData(HbmDataMaps.BOLTING);
+        if (bolting == null || player == null) {
+            return InteractionResult.PASS;
+        }
+        if (!player.hasInfiniteMaterials() && !takeBolts(player.getInventory(), bolting.bolts(), level.isClientSide)) {
+            return InteractionResult.FAIL;
+        }
+        if (!level.isClientSide) {
+            level.setBlockAndUpdate(pos, bolting.into().value().defaultBlockState());
+            level.playSound(null, pos, HbmSoundEvents.ITEM_BOLTGUN, SoundSource.PLAYERS, 1.0F, 1.0F);
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    private static boolean takeBolts(Inventory inventory, SizedIngredient bolts, boolean simulate) {
+        int missing = bolts.count();
+        List<ItemStack> fitting = inventory.items.stream().filter(bolts.ingredient()).toList();
+        if (fitting.stream().mapToInt(ItemStack::getCount).sum() < missing) {
+            return false;
+        }
+        for (ItemStack stack : fitting) {
+            if (!simulate) {
+                int taken = Math.min(missing, stack.getCount());
+                stack.shrink(taken);
+                missing -= taken;
+            }
         }
         return true;
     }

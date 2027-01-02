@@ -80,6 +80,8 @@ import com.hbm.blockentity.TransmutatorBlockEntity;
 import com.hbm.blockentity.TurbineBlockEntity;
 import com.hbm.blockentity.VacuumDistilleryBlockEntity;
 import com.hbm.blockentity.WasteDrumBlockEntity;
+import com.hbm.blockentity.WatzBlockEntity;
+import com.hbm.blockentity.WatzPumpBlockEntity;
 import com.hbm.blockentity.collider.ColliderCoreBlockEntity;
 import com.hbm.blockentity.collider.ColliderPlugBlockEntity;
 import com.hbm.blockentity.darkfusion.DarkFusionCoreBlockEntity;
@@ -316,7 +318,8 @@ public final class HbmBlockEntityTypes {
         BLOCK_ENTITY_TYPES.register("furnace_combination", () -> BlockEntityType.Builder.of(CombinationOvenBlockEntity::new, HbmBlocks.FURNACE_COMBINATION.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StructureCoreBlockEntity>> STRUCTURE_CORE =
         BLOCK_ENTITY_TYPES.register("structure_core", () -> BlockEntityType.Builder.of(
-            StructureCoreBlockEntity::new, HbmBlocks.STRUCT_ITER_CORE.get(), HbmBlocks.STRUCT_PLASMA_CORE.get(), HbmBlocks.STRUCT_LAUNCHER_CORE.get(), HbmBlocks.STRUCT_LAUNCHER_CORE_LARGE.get()
+            StructureCoreBlockEntity::new, HbmBlocks.STRUCT_ITER_CORE.get(), HbmBlocks.STRUCT_PLASMA_CORE.get(), HbmBlocks.STRUCT_LAUNCHER_CORE.get(), HbmBlocks.STRUCT_LAUNCHER_CORE_LARGE.get(),
+            HbmBlocks.STRUCT_WATZ_CORE.get()
         ).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FusionReactorBlockEntity>> ITER =
         BLOCK_ENTITY_TYPES.register("iter", () -> BlockEntityType.Builder.of(FusionReactorBlockEntity::new, HbmBlocks.ITER.get()).build(null));
@@ -361,6 +364,10 @@ public final class HbmBlockEntityTypes {
         BLOCK_ENTITY_TYPES.register("machine_solar_boiler", () -> BlockEntityType.Builder.of(SolarBoilerBlockEntity::new, HbmBlocks.MACHINE_SOLAR_BOILER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolarMirrorBlockEntity>> SOLAR_MIRROR =
         BLOCK_ENTITY_TYPES.register("solar_mirror", () -> BlockEntityType.Builder.of(SolarMirrorBlockEntity::new, HbmBlocks.SOLAR_MIRROR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WatzBlockEntity>> WATZ =
+        BLOCK_ENTITY_TYPES.register("watz", () -> BlockEntityType.Builder.of(WatzBlockEntity::new, HbmBlocks.WATZ.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WatzPumpBlockEntity>> WATZ_PUMP =
+        BLOCK_ENTITY_TYPES.register("watz_pump", () -> BlockEntityType.Builder.of(WatzPumpBlockEntity::new, HbmBlocks.WATZ_PUMP.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LiquefactorBlockEntity>> MACHINE_LIQUEFACTOR =
         BLOCK_ENTITY_TYPES.register("machine_liquefactor", () -> BlockEntityType.Builder.of(LiquefactorBlockEntity::new, HbmBlocks.MACHINE_LIQUEFACTOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolidifierBlockEntity>> MACHINE_SOLIDIFIER =

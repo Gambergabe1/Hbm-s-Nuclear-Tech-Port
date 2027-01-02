@@ -9512,5 +9512,22 @@
     "entity.hbm.delivery_rocket":  "Bobmazon Delivery",
     "hbm.teleporter.no_destination":  "No destination set!",
     "hbm.teleporter.destination":  "Destination: %s / %s / %s",
-    "death.attack.teleporter.player":  "%1$s was teleported into nothingness."
+    "death.attack.teleporter.player":  "%1$s was teleported into nothingness.",
+    "watz.hbm.curve.linear":  "DANGEROUS / LINEAR",
+    "watz.hbm.curve.square_root":  "MEDIUM / SQUARE ROOT",
+    "watz.hbm.curve.quadratic":  "RISKY / QUADRATIC",
+    "watz.hbm.curve.logarithmic":  "MEDIUM / LOGARITHMIC",
+    "watz.hbm.curve.constant":  "SAFE / PASSIVE",
+    "watz.hbm.self_igniting":  "Self-igniting!",
+    "watz.hbm.depletion":  "Depletion: %s%%",
+    "watz.hbm.base_flux":  "Base fission rate: %s",
+    "watz.hbm.reaction":  "Flux function: %s",
+    "watz.hbm.reaction_type":  "Function type: %s",
+    "watz.hbm.heat_divisor":  "Thermal flux divider: %s",
+    "watz.hbm.heat_per_flux":  "Heat output per flux: %s",
+    "watz.hbm.absorption":  "Heat output with flux: %s",
+    "watz.hbm.mud":  "Mud creation: %s per flux",
+    "gui.hbm.watz.lock":  "Lock pellet IO configuration",
+    "gui.hbm.watz.unlock":  "Unlock pellet IO configuration",
+    "gui.hbm.bolting":  "Requires:"
 }

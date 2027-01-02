@@ -1,0 +1,10 @@
+{
+  "scale": 0.45,
+  "parts": [
+    {
+      "model": "hbm:models/machines/watz_pump.obj",
+      "part": "Plane",
+      "texture": "hbm:textures/models/machines/watz_pump.png"
+    }
+  ]
+}

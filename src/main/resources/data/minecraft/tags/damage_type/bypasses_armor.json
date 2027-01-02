@@ -16,6 +16,7 @@
     "hbm:bolt",
     "hbm:mku",
     "hbm:lunar",
-    "hbm:teleporter"
+    "hbm:teleporter",
+    "hbm:mud_poisoning"
   ]
 }

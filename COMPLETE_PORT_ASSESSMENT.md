@@ -2,8 +2,8 @@
 
 ## Session update (2027-01-02)
 
-**Numbers, counted on a running server:** 3,218 items, 705 blocks, 103 block
-entity types, 78 menus and 43 recipe types of its own are registered, with about
+**Numbers, counted on a running server and updated since by hand:** 3,224 items, 711 blocks, 105 block
+entity types, 79 menus and 43 recipe types of its own are registered, with about
 6,400 recipes. The numbers in the sections below are older.
 
 **Build and run status:** `./gradlew build` succeeds. The dedicated server starts
@@ -18,18 +18,24 @@ belongs to something that is missing as a whole:
 - `reactor_sensor`: the small reactor
 - `wand_s`: the structure wand
 
-**Blocks:** 304 legacy names have no block of the same name. Around a third of
+**Blocks:** 299 legacy names have no block of the same name. Around a third of
 these are not needed any more: the filler blocks of old multiblock machines and
-the lit twins of furnaces. The large pieces that are missing are the Watz reactor,
+the lit twins of furnaces. The large pieces that are missing are
 the small and large reactors, the AMS, satellites and radar, conveyors and
 cranes, the large doors, land mines and barbed wire, gases and vents, several
 power generators, the mining laser and the excavator, and some RBMK parts.
 
-**Survival progression:** 2,332 of 3,205 items can be obtained, according to the
-same static check as before. 374 have a recipe but are out of reach, mostly
-because of the Watz reactor.
+**Survival progression:** 2,457 of 3,211 items can be obtained, according to the
+same static check as before. 276 have a recipe but are out of reach, mostly
+because of the runes, the bosses and the last exotic metals.
 
 **New since the last update, tried in game unless noted:**
+- **Watz reactor:** stacked segments, pump, pellets, casings bolted with the rivet
+  gun, and the meltdown when the mud overflows. Two segments ran with
+  schrabidium and plutonium pellets, lead, boron and uranium absorbers until heat and flux settled.
+- **Liquids in the world:** Watz mud, toxic waste, radioactive water, schrabidic
+  acid, corium and volcanic lava now hurt, irradiate and change the blocks around
+  them. Until now they acted like water.
 - **Teleporter and telelinker.** Without a destination it kills.
 - **Power lines:** wooden poles, steel pylons, substations and the cable drum.
   They belong to the same network as cables. Power went through two pylons and

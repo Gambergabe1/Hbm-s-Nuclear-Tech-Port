@@ -24,6 +24,7 @@ import com.hbm.item.SelfChargingBatteryItem;
 import com.hbm.item.SirenTrackItem;
 import com.hbm.item.TelelinkerItem;
 import com.hbm.item.ToolingItem;
+import com.hbm.item.WatzPelletItem;
 import com.hbm.item.WingsItem;
 import com.hbm.item.AnalyzerItem;
 import com.hbm.item.BalefireAndSteelItem;
@@ -1807,6 +1808,11 @@ public final class HbmItems {
     public static final DeferredItem<Item> SUBSTATION = ITEMS.register("substation", () -> new MeshBlockItem(HbmBlocks.SUBSTATION.get(), new Item.Properties()));
     public static final DeferredItem<Item> MACHINE_SOLAR_BOILER = ITEMS.register("machine_solar_boiler", () -> new MeshBlockItem(HbmBlocks.MACHINE_SOLAR_BOILER.get(), new Item.Properties()));
     public static final DeferredItem<Item> SOLAR_MIRROR = ITEMS.register("solar_mirror", () -> new MeshBlockItem(HbmBlocks.SOLAR_MIRROR.get(), new Item.Properties()));
+    public static final DeferredItem<BlockItem> STRUCT_WATZ_CORE = ITEMS.registerSimpleBlockItem("struct_watz_core", HbmBlocks.STRUCT_WATZ_CORE);
+    public static final DeferredItem<BlockItem> WATZ_CASING = ITEMS.registerSimpleBlockItem("watz_casing", HbmBlocks.WATZ_CASING);
+    public static final DeferredItem<BlockItem> WATZ_CASING_TOOLED = ITEMS.registerSimpleBlockItem("watz_casing_tooled", HbmBlocks.WATZ_CASING_TOOLED);
+    public static final DeferredItem<Item> WATZ = ITEMS.register("watz", () -> new MeshBlockItem(HbmBlocks.WATZ.get(), new Item.Properties()));
+    public static final DeferredItem<Item> WATZ_PUMP = ITEMS.register("watz_pump", () -> new MeshBlockItem(HbmBlocks.WATZ_PUMP.get(), new Item.Properties()));
     public static final DeferredItem<BlockItem> MACHINE_LIQUEFACTOR = ITEMS.registerSimpleBlockItem("machine_liquefactor", HbmBlocks.MACHINE_LIQUEFACTOR);
     public static final DeferredItem<BlockItem> MACHINE_SOLIDIFIER = ITEMS.registerSimpleBlockItem("machine_solidifier", HbmBlocks.MACHINE_SOLIDIFIER);
     public static final DeferredItem<BlockItem> MACHINE_MIXER = ITEMS.registerSimpleBlockItem("machine_mixer", HbmBlocks.MACHINE_MIXER);
@@ -3172,7 +3178,7 @@ public final class HbmItems {
 
     static {
         for (String fuel : new String[] {"schrabidium", "hes", "mes", "les", "hen", "meu", "mep", "lead", "boron", "du", "pu241", "amf", "amrg"}) {
-            registerLoreControlItem("watz_pellet_" + fuel, properties -> properties.stacksTo(16));
+            registerControlItem("watz_pellet_" + fuel, WatzPelletItem::new, properties -> properties.stacksTo(16));
             registerLoreControlItem("watz_pellet_depleted_" + fuel, properties -> properties.stacksTo(16));
         }
     }
@@ -3724,6 +3730,7 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> ORE_NETHER_URANIUM_SCORCHED = ITEMS.registerSimpleBlockItem("ore_nether_uranium_scorched", HbmBlocks.ORE_NETHER_URANIUM_SCORCHED);
     public static final DeferredItem<BlockItem> DECO_ASBESTOS = ITEMS.registerSimpleBlockItem("deco_asbestos", HbmBlocks.DECO_ASBESTOS);
     public static final DeferredItem<BlockItem> BLOCK_ASBESTOS = ITEMS.registerSimpleBlockItem("block_asbestos", HbmBlocks.BLOCK_ASBESTOS);
+    public static final DeferredItem<BlockItem> BASALT_GEM = ITEMS.registerSimpleBlockItem("basalt_gem", HbmBlocks.BASALT_GEM);
     public static final DeferredItem<BlockItem> BASALT_ASBESTOS = ITEMS.registerSimpleBlockItem("basalt_asbestos", HbmBlocks.BASALT_ASBESTOS);
     public static final DeferredItem<BlockItem> BLOCK_CORIUM_COBBLE = ITEMS.registerSimpleBlockItem("block_corium_cobble", HbmBlocks.BLOCK_CORIUM_COBBLE);
     public static final DeferredItem<BlockItem> ANCIENT_SCRAP = ITEMS.registerSimpleBlockItem("ancient_scrap", HbmBlocks.ANCIENT_SCRAP);

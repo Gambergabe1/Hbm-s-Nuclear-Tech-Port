@@ -1,8 +1,20 @@
 package com.hbm.registry;
 
 import com.hbm.HbmNuclearTech;
+import com.hbm.block.fluid.CoriumBlock;
+import com.hbm.block.fluid.RadioactiveWaterBlock;
+import com.hbm.block.fluid.SchrabidicAcidBlock;
+import com.hbm.block.fluid.ToxicWasteBlock;
+import com.hbm.block.fluid.VolcanicLavaBlock;
+import com.hbm.block.fluid.WatzMudBlock;
 import com.hbm.fluid.HbmFluidType;
 
+import com.mojang.blaze3d.shaders.FogShape;
+import com.mojang.blaze3d.systems.RenderSystem;
+
+import net.minecraft.client.Camera;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
@@ -22,6 +34,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3f;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -35,6 +48,8 @@ public final class HbmFluids {
         HbmNuclearTech.MODID
     );
     public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, HbmNuclearTech.MODID);
+    /** How far one can see in a liquid that is not water. */
+    private static final float FOG_DISTANCE = 4.0F;
     private static final Map<String, FluidEntry> ENTRIES = new LinkedHashMap<>();
 
     // Full legacy ModForgeFluids id catalog, with Neo fluid ids/temperatures restored.
@@ -171,11 +186,13 @@ public final class HbmFluids {
             .withViscosity(2000)
             .withTemperature(70 + 273)
             .withBucketId("bucket_toxic")
+            .withLiquid(ToxicWasteBlock::new, 0x232323, 15)
     );
     public static final FluidEntry RADWATER_FLUID = register(
         blockFluid("radwater_fluid", "minecraft:block/water_still", "minecraft:block/water_flow")
             .withDensity(1000)
             .withBucketId("bucket_radwater_fluid")
+            .withLiquid(RadioactiveWaterBlock::new, 0x3F7A97, 15)
     );
     public static final FluidEntry MUD_FLUID = register(
         blockFluid("mud_fluid", "mud_still", "mud_flowing")
@@ -184,6 +201,7 @@ public final class HbmFluids {
             .withLightLevel(5)
             .withTemperature(1773)
             .withBucketId("bucket_mud")
+            .withLiquid(WatzMudBlock::new, 0x98F500, 15)
     );
     public static final FluidEntry SCHRABIDIC = register(
         blockFluid("schrabidic", "schrabidic_acid_still", "schrabidic_acid_flowing")
@@ -191,6 +209,7 @@ public final class HbmFluids {
             .withViscosity(500)
             .withLightLevel(15)
             .withBucketId("bucket_schrabidic")
+            .withLiquid(SchrabidicAcidBlock::new, 0x005151, 15)
     );
     public static final FluidEntry CORIUM_FLUID = register(
         blockFluid("corium_fluid", "corium_still", "corium_flowing")
@@ -198,6 +217,7 @@ public final class HbmFluids {
             .withViscosity(2000)
             .withTemperature(3000 + 273)
             .withBucketId("bucket_corium")
+            .withLiquid(CoriumBlock::new, 0x383838, 30)
     );
     public static final FluidEntry VOLCANIC_LAVA_FLUID = register(
         blockFluid("volcanic_lava_fluid", "volcanic_lava_still", "volcanic_lava_flowing")
@@ -206,6 +226,7 @@ public final class HbmFluids {
             .withTemperature(1300 + 273)
             .withLightLevel(15)
             .withBucketId("bucket_volcanic_lava")
+            .withLiquid(VolcanicLavaBlock::new, 0xC42509, 15)
     );
 
     private HbmFluids() {
@@ -232,6 +253,22 @@ public final class HbmFluids {
                 public int getTintColor() {
                     return entry.fluidType.get().tintColor();
                 }
+
+                @Override
+                public Vector3f modifyFogColor(Camera camera, float partialTick, ClientLevel level, int renderDistance, float darkenWorldAmount, Vector3f fogColor) {
+                    int color = entry.spec.liquid.fogColor();
+                    return color < 0 ? fogColor : new Vector3f((color >> 16 & 0xFF) / 255.0F, (color >> 8 & 0xFF) / 255.0F, (color & 0xFF) / 255.0F);
+                }
+
+                @Override
+                public void modifyFogRender(
+                    Camera camera, FogRenderer.FogMode mode, float renderDistance, float partialTick, float nearDistance, float farDistance, FogShape shape
+                ) {
+                    if (entry.spec.liquid.fogColor() >= 0) {
+                        RenderSystem.setShaderFogStart(0.0F);
+                        RenderSystem.setShaderFogEnd(FOG_DISTANCE);
+                    }
+                }
             }, entry.fluidType.get());
         }
     }
@@ -257,9 +294,9 @@ public final class HbmFluids {
             () -> stillHolder.get().get(),
             () -> flowingHolder.get().get()
         )
-            .tickRate(5)
+            .tickRate(spec.liquid.tickRate())
             .slopeFindDistance(4)
-            .levelDecreasePerBlock(1)
+            .levelDecreasePerBlock(spec.liquid.decrease())
             .explosionResistance(100.0F);
 
         if (spec.hasWorldBlock()) {
@@ -280,7 +317,7 @@ public final class HbmFluids {
         );
 
         if (spec.hasWorldBlock()) {
-            blockHolder.set(HbmFluidBlocks.register("fluid_" + spec.name, () -> (FlowingFluid) stillHolder.get().get()));
+            blockHolder.set(HbmFluidBlocks.register("fluid_" + spec.name, () -> (FlowingFluid) stillHolder.get().get(), spec.liquid.block(), spec.lightLevel));
             entry.block = blockHolder.get();
         }
         if (spec.hasBucket()) {
@@ -319,7 +356,7 @@ public final class HbmFluids {
     }
 
     private static FluidSpec simple(String name) {
-        return new FluidSpec(name, name, name, 300, 1000, 1000, 0, "bucket_" + name, true, true);
+        return new FluidSpec(name, name, name, 300, 1000, 1000, 0, "bucket_" + name, true, true, Liquid.WATERY);
     }
 
     private static FluidSpec gas(String name) {
@@ -327,7 +364,7 @@ public final class HbmFluids {
     }
 
     private static FluidSpec blockFluid(String name, String stillTexture, String flowingTexture) {
-        return new FluidSpec(name, stillTexture, flowingTexture, 300, 1000, 1000, 0, "bucket_" + name, true, true);
+        return new FluidSpec(name, stillTexture, flowingTexture, 300, 1000, 1000, 0, "bucket_" + name, true, true, Liquid.WATERY);
     }
 
     private static ResourceLocation texture(String texturePath) {
@@ -386,6 +423,17 @@ public final class HbmFluids {
         }
     }
 
+    /**
+     * How a fluid behaves in the world.
+     *
+     * @param fogColor what one sees when one is in it, or -1 for nothing special
+     * @param tickRate how slowly it flows
+     * @param decrease how much shallower it gets with each block
+     */
+    private record Liquid(HbmFluidBlocks.Factory block, int fogColor, int tickRate, int decrease) {
+        private static final Liquid WATERY = new Liquid(LiquidBlock::new, -1, 5, 1);
+    }
+
     private record FluidSpec(
         String name,
         String stillTexture,
@@ -396,30 +444,35 @@ public final class HbmFluids {
         int lightLevel,
         String bucketId,
         boolean bucket,
-        boolean worldBlock
+        boolean worldBlock,
+        Liquid liquid
     ) {
+        private FluidSpec withLiquid(HbmFluidBlocks.Factory block, int fogColor, int tickRate) {
+            return new FluidSpec(name, stillTexture, flowingTexture, temperature, density, viscosity, lightLevel, bucketId, bucket, worldBlock, new Liquid(block, fogColor, tickRate, 2));
+        }
+
         private FluidSpec withTemperature(int temperature) {
-            return new FluidSpec(name, stillTexture, flowingTexture, temperature, density, viscosity, lightLevel, bucketId, bucket, worldBlock);
+            return new FluidSpec(name, stillTexture, flowingTexture, temperature, density, viscosity, lightLevel, bucketId, bucket, worldBlock, liquid);
         }
 
         private FluidSpec withDensity(int density) {
-            return new FluidSpec(name, stillTexture, flowingTexture, temperature, density, viscosity, lightLevel, bucketId, bucket, worldBlock);
+            return new FluidSpec(name, stillTexture, flowingTexture, temperature, density, viscosity, lightLevel, bucketId, bucket, worldBlock, liquid);
         }
 
         private FluidSpec withViscosity(int viscosity) {
-            return new FluidSpec(name, stillTexture, flowingTexture, temperature, density, viscosity, lightLevel, bucketId, bucket, worldBlock);
+            return new FluidSpec(name, stillTexture, flowingTexture, temperature, density, viscosity, lightLevel, bucketId, bucket, worldBlock, liquid);
         }
 
         private FluidSpec withLightLevel(int lightLevel) {
-            return new FluidSpec(name, stillTexture, flowingTexture, temperature, density, viscosity, lightLevel, bucketId, bucket, worldBlock);
+            return new FluidSpec(name, stillTexture, flowingTexture, temperature, density, viscosity, lightLevel, bucketId, bucket, worldBlock, liquid);
         }
 
         private FluidSpec withBucketId(String bucketId) {
-            return new FluidSpec(name, stillTexture, flowingTexture, temperature, density, viscosity, lightLevel, bucketId, bucket, worldBlock);
+            return new FluidSpec(name, stillTexture, flowingTexture, temperature, density, viscosity, lightLevel, bucketId, bucket, worldBlock, liquid);
         }
 
         private FluidSpec withoutPlacement() {
-            return new FluidSpec(name, stillTexture, flowingTexture, temperature, density, viscosity, lightLevel, bucketId, false, false);
+            return new FluidSpec(name, stillTexture, flowingTexture, temperature, density, viscosity, lightLevel, bucketId, false, false, liquid);
         }
 
         private boolean hasBucket() {

@@ -121,6 +121,7 @@ import com.hbm.client.screen.StorageDrumScreen;
 import com.hbm.client.screen.TransmutatorScreen;
 import com.hbm.client.screen.TurbineScreen;
 import com.hbm.client.screen.WasteDrumScreen;
+import com.hbm.client.screen.WatzScreen;
 import com.hbm.client.screen.darkfusion.DarkFusionCoreScreen;
 import com.hbm.client.screen.darkfusion.DarkFusionEmitterScreen;
 import com.hbm.client.screen.darkfusion.DarkFusionInjectorScreen;
@@ -251,6 +252,8 @@ public final class HbmClientEvents {
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.PYLON.get(), context -> new PylonRenderer());
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_SOLAR_BOILER.get(), context -> new StaticMachineRenderer<>("machines/solar_boiler", "Base", "solar_boiler", 90.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.SOLAR_MIRROR.get(), context -> new SolarMirrorRenderer());
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.WATZ.get(), context -> new StaticMachineRenderer<>("machines/watz", "watz", 0.0F));
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.WATZ_PUMP.get(), context -> new StaticMachineRenderer<>("machines/watz_pump", "watz_pump", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_COKER.get(), context -> new StaticMachineRenderer<>("machines/coker", "coker", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_HYDROTREATER.get(), context -> new StaticMachineRenderer<>("machines/hydrotreater", "hydrotreater", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_CATALYTIC_REFORMER.get(), context -> new StaticMachineRenderer<>("machines/catalytic_reformer", "catalytic_reformer", 90.0F));
@@ -345,6 +348,7 @@ public final class HbmClientEvents {
         event.register(HbmMenuTypes.MACHINE_SOLIDIFIER.get(), LiquidConverterScreen::new);
         event.register(HbmMenuTypes.MACHINE_LIQUEFACTOR.get(), LiquidConverterScreen::new);
         event.register(HbmMenuTypes.MACHINE_COKER.get(), CokerScreen::new);
+        event.register(HbmMenuTypes.WATZ.get(), WatzScreen::new);
         event.register(HbmMenuTypes.CUSTOM_LAUNCHER.get(), CustomLauncherScreen::new);
         event.register(HbmMenuTypes.MACHINE_MISSILE_ASSEMBLY.get(), MissileAssemblyScreen::new);
         event.register(HbmMenuTypes.MACHINE_KEYFORGE.get(), KeyForgeScreen::new);

@@ -17,10 +17,15 @@ public final class HbmFluidBlocks {
     private HbmFluidBlocks() {
     }
 
-    public static DeferredBlock<LiquidBlock> register(String name, Supplier<? extends FlowingFluid> fluidSupplier) {
-        return BLOCKS.register(name, () -> new LiquidBlock(
+    @FunctionalInterface
+    public interface Factory {
+        LiquidBlock create(FlowingFluid fluid, BlockBehaviour.Properties properties);
+    }
+
+    public static DeferredBlock<LiquidBlock> register(String name, Supplier<? extends FlowingFluid> fluidSupplier, Factory factory, int lightLevel) {
+        return BLOCKS.register(name, () -> factory.create(
             fluidSupplier.get(),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)
+            BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).lightLevel(state -> lightLevel)
         ));
     }
 }

@@ -17,6 +17,7 @@ import com.hbm.armor.HbmHazardClass;
 import com.hbm.gun.Grenade;
 import com.hbm.missile.Missile;
 import com.hbm.missile.MissilePart;
+import com.hbm.watz.WatzFuel;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -32,6 +33,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluid;
+import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
@@ -274,7 +276,25 @@ public final class HbmDataMaps {
     public static final DataMapType<Item, ArmorSet> ARMOR_SETS = DataMapType.builder(
         ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "armor_sets"), Registries.ITEM, ArmorSet.CODEC).synced(ArmorSet.CODEC, true).build();
 
+    /** Items that a Watz reactor runs on or is slowed down with. */
+    public static final DataMapType<Item, WatzFuel> WATZ_FUELS = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "watz_fuels"), Registries.ITEM, WatzFuel.CODEC).synced(WatzFuel.CODEC, true).build();
+
+    /** What a rivet gun turns a block into, and which bolts it takes. */
+    public record Bolting(Holder<Block> into, SizedIngredient bolts) {
+        private static final Codec<Bolting> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            BuiltInRegistries.BLOCK.holderByNameCodec().fieldOf("into").forGetter(Bolting::into),
+            SizedIngredient.FLAT_CODEC.fieldOf("bolts").forGetter(Bolting::bolts)
+        ).apply(instance, Bolting::new));
+    }
+
+    /** {@code data/hbm/data_maps/block/bolting.json}. */
+    public static final DataMapType<Block, Bolting> BOLTING = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "bolting"), Registries.BLOCK, Bolting.CODEC).synced(Bolting.CODEC, true).build();
+
     public static void register(RegisterDataMapTypesEvent event) {
+        event.register(WATZ_FUELS);
+        event.register(BOLTING);
         event.register(TOOL_ABILITIES);
         event.register(HAZARD_PROTECTION);
         event.register(ARMOR_SETS);

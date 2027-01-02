@@ -57,6 +57,7 @@ import com.hbm.menu.StorageDrumMenu;
 import com.hbm.menu.TransmutatorMenu;
 import com.hbm.menu.TurbineMenu;
 import com.hbm.menu.WasteDrumMenu;
+import com.hbm.menu.WatzMenu;
 import com.hbm.menu.darkfusion.DarkFusionCoreMenu;
 import com.hbm.menu.darkfusion.DarkFusionEmitterMenu;
 import com.hbm.menu.darkfusion.DarkFusionInjectorMenu;
@@ -200,6 +201,8 @@ public final class HbmMenuTypes {
         MENU_TYPES.register("custom_launcher", () -> new MenuType<>(CustomLauncherMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<MissileAssemblyMenu>> MACHINE_MISSILE_ASSEMBLY =
         MENU_TYPES.register("machine_missile_assembly", () -> new MenuType<>(MissileAssemblyMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<WatzMenu>> WATZ =
+        MENU_TYPES.register("watz", () -> new MenuType<>(WatzMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<LiquidConverterMenu>> MACHINE_LIQUEFACTOR =
         MENU_TYPES.register("machine_liquefactor", () -> new MenuType<>((id, inventory) -> new LiquidConverterMenu(LiquidConverterMenu.Kind.LIQUEFACTOR, id, inventory), FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<LiquidConverterMenu>> MACHINE_SOLIDIFIER =

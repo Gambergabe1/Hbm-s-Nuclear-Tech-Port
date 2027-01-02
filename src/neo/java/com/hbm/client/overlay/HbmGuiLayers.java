@@ -1,5 +1,6 @@
 package com.hbm.client.overlay;
 
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import java.util.ArrayList;
@@ -11,7 +12,9 @@ import com.hbm.HbmNuclearTech;
 import com.hbm.block.FluidBarrelBlock;
 import com.hbm.client.GunClient;
 import com.hbm.client.state.HbmClientState;
+import com.hbm.item.BoltgunItem;
 import com.hbm.registry.HbmBlocks;
+import com.hbm.registry.HbmDataMaps;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -125,6 +128,14 @@ public final class HbmGuiLayers {
             );
         }
 
+        HbmDataMaps.Bolting bolting = Minecraft.getInstance().player.getMainHandItem().getItem() instanceof BoltgunItem
+            ? state.getBlockHolder().getData(HbmDataMaps.BOLTING) : null;
+        if (bolting != null) {
+            ItemStack[] bolts = bolting.bolts().getItems();
+            String name = bolts.length == 0 ? "?" : bolts[(int) (level.getGameTime() / 20 % bolts.length)].getHoverName().getString();
+            return new PanelData(state.getBlock().getName().getString(), 0xFFFFFF55, List.of(
+                new PanelLine(Component.translatable("gui.hbm.bolting").getString(), 0xFFFFAA00), new PanelLine("- " + name + " x" + bolting.bolts().count(), PANEL_TEXT)));
+        }
         if (state.getBlock() instanceof FluidBarrelBlock barrelBlock) {
             FluidStack fluid = HbmClientState.getBarrelState(pos);
             List<PanelLine> lines = new ArrayList<>();

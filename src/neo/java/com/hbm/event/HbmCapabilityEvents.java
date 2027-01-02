@@ -104,6 +104,7 @@ public final class HbmCapabilityEvents {
         registerLargeMachine(event, HbmBlocks.MACHINE_SOLIDIFIER.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_LIQUEFACTOR.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_COKER.get());
+        registerLargeMachine(event, HbmBlocks.WATZ.get());
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, HbmBlockEntityTypes.MACHINE_TELEPORTER.get(), (teleporter, side) -> teleporter.getEnergyStorage());
         event.registerBlock(Capabilities.EnergyStorage.BLOCK, (level, pos, state, blockEntity, side) ->
             blockEntity instanceof PylonBlockEntity pylon ? pylon.getEnergyCapability(side) : null, HbmBlocks.RED_PYLON.get());

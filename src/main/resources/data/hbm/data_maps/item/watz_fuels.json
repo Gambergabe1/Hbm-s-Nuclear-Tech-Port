@@ -1,0 +1,176 @@
+{
+  "values": {
+    "hbm:watz_pellet_schrabidium": {
+      "passive_flux": 2000,
+      "heat_per_flux": 20,
+      "mud_per_flux": 0.005,
+      "reaction": {
+        "type": "linear",
+        "factor": 1.5
+      },
+      "heat_divisor": {
+        "type": "square_root",
+        "factor": 0.1,
+        "offset": 100.0
+      },
+      "depleted": "hbm:watz_pellet_depleted_schrabidium"
+    },
+    "hbm:watz_pellet_hes": {
+      "passive_flux": 1750,
+      "heat_per_flux": 20,
+      "mud_per_flux": 0.0025,
+      "reaction": {
+        "type": "linear",
+        "factor": 1.25
+      },
+      "heat_divisor": {
+        "type": "square_root",
+        "factor": 0.066667,
+        "offset": 225.0
+      },
+      "depleted": "hbm:watz_pellet_depleted_hes"
+    },
+    "hbm:watz_pellet_mes": {
+      "passive_flux": 1500,
+      "heat_per_flux": 15,
+      "mud_per_flux": 0.00125,
+      "reaction": {
+        "type": "linear",
+        "factor": 1.15
+      },
+      "heat_divisor": {
+        "type": "square_root",
+        "factor": 0.066667,
+        "offset": 225.0
+      },
+      "depleted": "hbm:watz_pellet_depleted_mes"
+    },
+    "hbm:watz_pellet_les": {
+      "passive_flux": 1250,
+      "heat_per_flux": 15,
+      "mud_per_flux": 0.000625,
+      "reaction": {
+        "type": "linear",
+        "factor": 1.0
+      },
+      "heat_divisor": {
+        "type": "square_root",
+        "factor": 0.05,
+        "offset": 400.0
+      },
+      "depleted": "hbm:watz_pellet_depleted_les"
+    },
+    "hbm:watz_pellet_hen": {
+      "heat_per_flux": 10,
+      "mud_per_flux": 0.00025,
+      "reaction": {
+        "type": "square_root",
+        "factor": 100.0
+      },
+      "heat_divisor": {
+        "type": "square_root",
+        "factor": 0.1,
+        "offset": 100.0
+      },
+      "depleted": "hbm:watz_pellet_depleted_hen"
+    },
+    "hbm:watz_pellet_meu": {
+      "heat_per_flux": 10,
+      "mud_per_flux": 0.00025,
+      "reaction": {
+        "type": "square_root",
+        "factor": 75.0
+      },
+      "heat_divisor": {
+        "type": "square_root",
+        "factor": 0.1,
+        "offset": 100.0
+      },
+      "depleted": "hbm:watz_pellet_depleted_meu"
+    },
+    "hbm:watz_pellet_mep": {
+      "heat_per_flux": 15,
+      "mud_per_flux": 0.00025,
+      "reaction": {
+        "type": "square_root",
+        "factor": 150.0
+      },
+      "heat_divisor": {
+        "type": "square_root",
+        "factor": 0.1,
+        "offset": 100.0
+      },
+      "depleted": "hbm:watz_pellet_depleted_mep"
+    },
+    "hbm:watz_pellet_pu241": {
+      "passive_flux": 1950,
+      "heat_per_flux": 25,
+      "mud_per_flux": 0.00125,
+      "reaction": {
+        "type": "linear",
+        "factor": 1.3
+      },
+      "heat_divisor": {
+        "type": "square_root",
+        "factor": 0.147778,
+        "offset": 576.0
+      },
+      "depleted": "hbm:watz_pellet_depleted_pu241"
+    },
+    "hbm:watz_pellet_amf": {
+      "passive_flux": 2333,
+      "heat_per_flux": 44,
+      "mud_per_flux": 0.0015,
+      "reaction": {
+        "type": "linear",
+        "factor": 1.33
+      },
+      "heat_divisor": {
+        "type": "square_root",
+        "factor": 0.185135,
+        "offset": 729.0
+      },
+      "depleted": "hbm:watz_pellet_depleted_amf"
+    },
+    "hbm:watz_pellet_amrg": {
+      "passive_flux": 2888,
+      "heat_per_flux": 48,
+      "mud_per_flux": 0.00175,
+      "reaction": {
+        "type": "linear",
+        "factor": 1.33
+      },
+      "heat_divisor": {
+        "type": "square_root",
+        "factor": 0.169804,
+        "offset": 784.0
+      },
+      "depleted": "hbm:watz_pellet_depleted_amrg"
+    },
+    "hbm:watz_pellet_lead": {
+      "mud_per_flux": 0.00125,
+      "absorption": {
+        "type": "square_root",
+        "factor": 10.0
+      },
+      "depleted": "hbm:watz_pellet_depleted_lead"
+    },
+    "hbm:watz_pellet_boron": {
+      "mud_per_flux": 0.00125,
+      "absorption": {
+        "type": "linear",
+        "factor": 10.0
+      },
+      "depleted": "hbm:watz_pellet_depleted_boron"
+    },
+    "hbm:watz_pellet_du": {
+      "mud_per_flux": 0.00125,
+      "absorption": {
+        "type": "quadratic",
+        "divisor": 100.0,
+        "base": 1.0
+      },
+      "depleted": "hbm:watz_pellet_depleted_du"
+    }
+  }
+}

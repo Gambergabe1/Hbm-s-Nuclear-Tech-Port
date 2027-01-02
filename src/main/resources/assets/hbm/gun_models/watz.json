@@ -1,0 +1,10 @@
+{
+  "scale": 0.14,
+  "parts": [
+    {
+      "model": "hbm:models/machines/watz.obj",
+      "part": "Circle",
+      "texture": "hbm:textures/models/machines/watz.png"
+    }
+  ]
+}
