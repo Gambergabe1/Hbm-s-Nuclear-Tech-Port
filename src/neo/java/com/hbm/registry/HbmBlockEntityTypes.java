@@ -1,12 +1,15 @@
 package com.hbm.registry;
 
 import com.hbm.blockentity.AmbientRadiationGeneratorBlockEntity;
+import com.hbm.blockentity.BalefireBombBlockEntity;
 import com.hbm.blockentity.CombinationOvenBlockEntity;
 import com.hbm.blockentity.CreatureAssemblerBlockEntity;
 import com.hbm.blockentity.CustomLauncherBlockEntity;
 import com.hbm.blockentity.DecontaminatorBlockEntity;
+import com.hbm.blockentity.DemonLampBlockEntity;
 import com.hbm.blockentity.DudBlockEntity;
 import com.hbm.blockentity.FactoryCoreBlockEntity;
+import com.hbm.blockentity.FireworkBatteryBlockEntity;
 import com.hbm.blockentity.FusionReactorBlockEntity;
 import com.hbm.blockentity.GeyserBlockEntity;
 import com.hbm.blockentity.KeyForgeBlockEntity;
@@ -14,6 +17,8 @@ import com.hbm.blockentity.LandmineBlockEntity;
 import com.hbm.blockentity.LargeDoorBlockEntity;
 import com.hbm.blockentity.LaunchPadBlockEntity;
 import com.hbm.blockentity.MissileAssemblyBlockEntity;
+import com.hbm.blockentity.ModularBombBlockEntity;
+import com.hbm.blockentity.MultiPurposeBombBlockEntity;
 import com.hbm.blockentity.PlasmaHeaterBlockEntity;
 import com.hbm.blockentity.PylonBlockEntity;
 import com.hbm.blockentity.RadarBlockEntity;
@@ -26,9 +31,11 @@ import com.hbm.blockentity.SolarBoilerBlockEntity;
 import com.hbm.blockentity.SolarMirrorBlockEntity;
 import com.hbm.blockentity.SoyuzCapsuleBlockEntity;
 import com.hbm.blockentity.SoyuzLauncherBlockEntity;
+import com.hbm.blockentity.SpinnyLightBlockEntity;
 import com.hbm.blockentity.StructureCoreBlockEntity;
 import com.hbm.blockentity.TeleporterBlockEntity;
 import com.hbm.blockentity.TeslaCoilBlockEntity;
+import com.hbm.blockentity.TrapBrickBlockEntity;
 import com.hbm.blockentity.TungstenCrateBlockEntity;
 import com.hbm.blockentity.TurbofanBlockEntity;
 import com.hbm.blockentity.TurretBlockEntity;
@@ -94,6 +101,7 @@ import com.hbm.blockentity.StorageDrumBlockEntity;
 import com.hbm.blockentity.TransformerChargerBlockEntity;
 import com.hbm.blockentity.TransmutatorBlockEntity;
 import com.hbm.blockentity.TurbineBlockEntity;
+import com.hbm.blockentity.TurretChipLinkerBlockEntity;
 import com.hbm.blockentity.VacuumDistilleryBlockEntity;
 import com.hbm.blockentity.WasteDrumBlockEntity;
 import com.hbm.blockentity.WatzBlockEntity;
@@ -466,6 +474,22 @@ public final class HbmBlockEntityTypes {
         BLOCK_ENTITY_TYPES.register("machine_bat9000", () -> BlockEntityType.Builder.of((pos, state) -> new FluidTankBlockEntity(LargeTankKind.BAT9000, pos, state), HbmBlocks.MACHINE_BAT9000.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidTankBlockEntity>> MACHINE_ORBUS =
         BLOCK_ENTITY_TYPES.register("machine_orbus", () -> BlockEntityType.Builder.of((pos, state) -> new FluidTankBlockEntity(LargeTankKind.ORBUS, pos, state), HbmBlocks.MACHINE_ORBUS.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ModularBombBlockEntity>> NUKE_CUSTOM =
+        BLOCK_ENTITY_TYPES.register("nuke_custom", () -> BlockEntityType.Builder.of(ModularBombBlockEntity::new, HbmBlocks.NUKE_CUSTOM.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BalefireBombBlockEntity>> NUKE_FSTBMB =
+        BLOCK_ENTITY_TYPES.register("nuke_fstbmb", () -> BlockEntityType.Builder.of(BalefireBombBlockEntity::new, HbmBlocks.NUKE_FSTBMB.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MultiPurposeBombBlockEntity>> BOMB_MULTI =
+        BLOCK_ENTITY_TYPES.register("bomb_multi", () -> BlockEntityType.Builder.of(MultiPurposeBombBlockEntity::new, HbmBlocks.BOMB_MULTI.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FireworkBatteryBlockEntity>> FIREWORKS =
+        BLOCK_ENTITY_TYPES.register("fireworks", () -> BlockEntityType.Builder.of(FireworkBatteryBlockEntity::new, HbmBlocks.FIREWORKS.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DemonLampBlockEntity>> LAMP_DEMON =
+        BLOCK_ENTITY_TYPES.register("lamp_demon", () -> BlockEntityType.Builder.of(DemonLampBlockEntity::new, HbmBlocks.LAMP_DEMON.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SpinnyLightBlockEntity>> SPINNY_LIGHT =
+        BLOCK_ENTITY_TYPES.register("spinny_light", () -> BlockEntityType.Builder.of(SpinnyLightBlockEntity::new, HbmBlocks.SPINNY_LIGHT.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TurretChipLinkerBlockEntity>> MACHINE_TELELINKER =
+        BLOCK_ENTITY_TYPES.register("machine_telelinker", () -> BlockEntityType.Builder.of(TurretChipLinkerBlockEntity::new, HbmBlocks.MACHINE_TELELINKER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TrapBrickBlockEntity>> BRICK_JUNGLE_TRAP =
+        BLOCK_ENTITY_TYPES.register("brick_jungle_trap", () -> BlockEntityType.Builder.of(TrapBrickBlockEntity::new, HbmBlocks.BRICK_JUNGLE_TRAP.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LiquefactorBlockEntity>> MACHINE_LIQUEFACTOR =
         BLOCK_ENTITY_TYPES.register("machine_liquefactor", () -> BlockEntityType.Builder.of(LiquefactorBlockEntity::new, HbmBlocks.MACHINE_LIQUEFACTOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolidifierBlockEntity>> MACHINE_SOLIDIFIER =

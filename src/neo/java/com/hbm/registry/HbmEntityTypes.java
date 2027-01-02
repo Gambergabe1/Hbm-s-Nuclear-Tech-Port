@@ -21,6 +21,7 @@ import com.hbm.entity.projectile.BombletEntity;
 import com.hbm.entity.projectile.CargoRocketEntity;
 import com.hbm.entity.projectile.CarrierRocketEntity;
 import com.hbm.entity.projectile.DeliveryRocketEntity;
+import com.hbm.entity.projectile.FireworkLetterEntity;
 import com.hbm.entity.projectile.MeteorEntity;
 import com.hbm.entity.projectile.MissileEntity;
 import com.hbm.entity.projectile.RocketBoosterEntity;
@@ -209,6 +210,15 @@ public final class HbmEntityTypes {
             .updateInterval(1)
             .fireImmune()
             .build("delivery_rocket")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<FireworkLetterEntity>> FIREWORK_LETTER = ENTITY_TYPES.register(
+        "firework_letter",
+        () -> EntityType.Builder.<FireworkLetterEntity>of(FireworkLetterEntity::new, MobCategory.MISC)
+            .sized(0.25F, 0.25F)
+            .clientTrackingRange(16)
+            .updateInterval(1)
+            .fireImmune()
+            .build("firework_letter")
     );
     public static final DeferredHolder<EntityType<?>, EntityType<BombletEntity>> BOMBLET = ENTITY_TYPES.register(
         "bomblet",

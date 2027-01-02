@@ -1,6 +1,8 @@
 package com.hbm.registry;
 
 import com.hbm.api.fluid.FluidDanger;
+import com.hbm.bomb.BombFiller;
+import com.hbm.bomb.ModularCharge;
 import com.hbm.darkfusion.DarkFusionCatalyst;
 import com.hbm.darkfusion.DarkFusionCore;
 import com.hbm.darkfusion.DarkFusionFuel;
@@ -145,6 +147,16 @@ public final class HbmDataMaps {
             Codec.BOOL.optionalFieldOf("large", false).forGetter(Mold::large)
         ).apply(instance, Mold::new));
     }
+
+    /** What an item adds to a modular bomb. */
+    public static final DataMapType<Item, ModularCharge> MODULAR_BOMB_ITEMS = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "modular_bomb_items"), Registries.ITEM, ModularCharge.CODEC).synced(ModularCharge.CODEC, true).build();
+    /** What a bucket of a fluid adds to a modular bomb, in whatever container it is. */
+    public static final DataMapType<Fluid, ModularCharge> MODULAR_BOMB_FLUIDS = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "modular_bomb_fluids"), Registries.FLUID, ModularCharge.CODEC).synced(ModularCharge.CODEC, true).build();
+    /** What the two extra items in a multi purpose bomb do. */
+    public static final DataMapType<Item, BombFiller> MULTI_BOMB_FILLERS = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "multi_bomb_fillers"), Registries.ITEM, BombFiller.CODEC).synced(BombFiller.CODEC, true).build();
 
     /** For how much longer than in other furnaces a fuel burns in an iron furnace. */
     public static final DataMapType<Item, Float> IRON_FURNACE_FUELS = DataMapType.builder(
@@ -353,6 +365,9 @@ public final class HbmDataMaps {
         event.register(IRON_FURNACE_FUELS);
         event.register(STEEL_FURNACE_BONUS);
         event.register(FLUID_DANGERS);
+        event.register(MODULAR_BOMB_ITEMS);
+        event.register(MODULAR_BOMB_FLUIDS);
+        event.register(MULTI_BOMB_FILLERS);
         event.register(MOLDS);
         event.register(BREEDER_FUELS);
         event.register(HAZARDS);
@@ -436,6 +451,11 @@ public final class HbmDataMaps {
     public static int steelFurnaceBonus(ItemStack stack) {
         Integer bonus = stack.getItemHolder().getData(STEEL_FURNACE_BONUS);
         return bonus == null ? 0 : bonus;
+    }
+
+    public static BombFiller bombFiller(ItemStack stack) {
+        BombFiller filler = stack.isEmpty() ? null : stack.getItemHolder().getData(MULTI_BOMB_FILLERS);
+        return filler == null ? BombFiller.NOTHING : filler;
     }
 
     public static FluidDanger fluidDanger(FluidStack fluid) {

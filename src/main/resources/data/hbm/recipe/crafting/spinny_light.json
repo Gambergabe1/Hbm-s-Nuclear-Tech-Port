@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "tag": "c:glass_blocks"
+    },
+    "F": {
+      "item": "hbm:fuse"
+    },
+    "S": {
+      "item": "minecraft:smooth_stone_slab"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    }
+  },
+  "pattern": [
+    " G ",
+    "GFG",
+    "SRS"
+  ],
+  "result": {
+    "id": "hbm:spinny_light",
+    "count": 1
+  }
+}

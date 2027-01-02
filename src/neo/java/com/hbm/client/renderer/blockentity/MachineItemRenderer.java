@@ -13,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -23,7 +24,7 @@ public final class MachineItemRenderer extends BlockEntityWithoutLevelRenderer {
     private static final String MICROWAVE = "machines/microwave";
 
     /** The first part is the one that has to fit. */
-    private static final Map<Supplier<? extends Item>, List<MachinePart>> MODELS = Map.of(
+    private static final Map<Supplier<? extends Item>, List<MachinePart>> MODELS = new HashMap<>(Map.of(
         HbmItems.FURNACE_IRON, List.of(
             new MachinePart("machines/furnace_iron", "Main", "furnace_iron"), new MachinePart("machines/furnace_iron", "Off", "furnace_iron")
         ),
@@ -39,7 +40,18 @@ public final class MachineItemRenderer extends BlockEntityWithoutLevelRenderer {
         ),
         HbmItems.MACHINE_RADGEN, List.of(new MachinePart("radgen", "Base", "rad_gen_body"), new MachinePart("radgen", "Rotor", "rad_gen_body")),
         HbmItems.TESLA, List.of(new MachinePart("tesla", "tesla"))
-    );
+    ));
+
+    static {
+        MODELS.put(HbmItems.LAMP_DEMON, List.of(DemonLampRenderer.LAMP));
+        MODELS.put(HbmItems.NUKE_FSTBMB, List.of(
+            new MachinePart(BalefireBombRenderer.MODEL, "Body", BalefireBombRenderer.TEXTURE), new MachinePart(BalefireBombRenderer.MODEL, "Balefire", BalefireBombRenderer.TEXTURE)
+        ));
+        MODELS.put(HbmItems.SPINNY_LIGHT, List.of(
+            new MachinePart(SpinnyLightRenderer.MODEL, "base", SpinnyLightRenderer.SOLID), new MachinePart(SpinnyLightRenderer.MODEL, "light", SpinnyLightRenderer.SOLID),
+            new MachinePart(SpinnyLightRenderer.MODEL, "dome", SpinnyLightRenderer.GLASS)
+        ));
+    }
 
     private final List<MachinePart> parts;
 

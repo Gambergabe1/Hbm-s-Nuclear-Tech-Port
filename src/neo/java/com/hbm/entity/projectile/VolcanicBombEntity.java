@@ -7,14 +7,16 @@ import com.hbm.registry.HbmDamageTypes;
 import com.hbm.registry.HbmEntityTypes;
 import com.hbm.registry.HbmFluids;
 import com.hbm.registry.HbmItems;
-
+import com.hbm.registry.HbmSoundEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -47,6 +49,15 @@ public class VolcanicBombEntity extends ThrowableItemProjectile {
         launch(level, from, motion, new ItemStack(Items.NETHERRACK));
     }
 
+    /** A piece of a ceiling that comes down. */
+    public static void launchRubble(ServerLevel level, Vec3 from, ItemStack block) {
+        launch(level, from, Vec3.ZERO, block);
+    }
+
+    private boolean isRubble() {
+        return getItem().getItem() instanceof BlockItem && !isRock() && !getItem().is(getDefaultItem());
+    }
+
     private boolean isRock() {
         return getItem().is(Items.NETHERRACK);
     }
@@ -73,7 +84,7 @@ public class VolcanicBombEntity extends ThrowableItemProjectile {
     @Override
     public void tick() {
         super.tick();
-        if (level().isClientSide) {
+        if (level().isClientSide && !isRubble()) {
             level().addParticle(ParticleTypes.FLAME, getX(), getY(), getZ(), 0.0D, 0.0D, 0.0D);
         }
     }
@@ -89,6 +100,14 @@ public class VolcanicBombEntity extends ThrowableItemProjectile {
     @Override
     protected void onHitBlock(BlockHitResult result) {
         super.onHitBlock(result);
+        if (isRubble()) {
+            if (level() instanceof ServerLevel level) {
+                level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, getItem()), getX(), getY(), getZ(), 20, 0.3D, 0.1D, 0.3D, 0.1D);
+                level.playSound(null, getX(), getY(), getZ(), HbmSoundEvents.BLOCK_DEBRIS, SoundSource.BLOCKS, 1.5F, 1.0F);
+                discard();
+            }
+            return;
+        }
         if (tickCount <= ARMING_TIME || !(level() instanceof ServerLevel level)) {
             return;
         }

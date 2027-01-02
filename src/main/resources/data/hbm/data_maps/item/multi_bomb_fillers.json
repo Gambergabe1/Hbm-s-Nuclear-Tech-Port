@@ -1,0 +1,22 @@
+{
+  "values": {
+    "minecraft:gunpowder": {
+      "blast": 1.0
+    },
+    "minecraft:tnt": {
+      "blast": 4.0
+    },
+    "hbm:pellet_cluster": {
+      "bomblets": 50
+    },
+    "hbm:powder_fire": {
+      "fire": 7
+    },
+    "hbm:powder_poison": {
+      "waste": 11
+    },
+    "hbm:pellet_gas": {
+      "clouds": 50
+    }
+  }
+}

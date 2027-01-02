@@ -1,0 +1,436 @@
+{
+  "values": {
+    "minecraft:gunpowder": {
+      "payload": "conventional",
+      "amount": 0.8
+    },
+    "minecraft:tnt": {
+      "payload": "conventional",
+      "amount": 4.0
+    },
+    "hbm:det_cord": {
+      "payload": "conventional",
+      "amount": 1.5
+    },
+    "hbm:ingot_semtex": {
+      "payload": "conventional",
+      "amount": 8.0
+    },
+    "hbm:ingot_c4": {
+      "payload": "conventional",
+      "amount": 10.0
+    },
+    "hbm:ball_dynamite": {
+      "payload": "conventional",
+      "amount": 4.0
+    },
+    "hbm:ball_tnt": {
+      "payload": "conventional",
+      "amount": 6.0
+    },
+    "hbm:det_charge": {
+      "payload": "conventional",
+      "amount": 15.0
+    },
+    "hbm:canister_napalm": {
+      "payload": "conventional",
+      "amount": 2.5
+    },
+    "hbm:red_barrel": {
+      "payload": "conventional",
+      "amount": 2.5
+    },
+    "hbm:pink_barrel": {
+      "payload": "conventional",
+      "amount": 4.0
+    },
+    "hbm:custom_tnt": {
+      "payload": "conventional",
+      "amount": 10.0
+    },
+    "minecraft:redstone": {
+      "payload": "conventional",
+      "multiplier": 1.005
+    },
+    "minecraft:redstone_block": {
+      "payload": "conventional",
+      "multiplier": 1.05
+    },
+    "hbm:n2_charge": {
+      "payload": "conventional",
+      "multiplier": 1.25
+    },
+    "hbm:nugget_u235": {
+      "payload": "nuclear",
+      "amount": 1.5
+    },
+    "hbm:billet_u235": {
+      "payload": "nuclear",
+      "amount": 10.0
+    },
+    "hbm:ingot_u235": {
+      "payload": "nuclear",
+      "amount": 15.0
+    },
+    "hbm:nugget_pu239": {
+      "payload": "nuclear",
+      "amount": 2.5
+    },
+    "hbm:billet_pu239": {
+      "payload": "nuclear",
+      "amount": 17.0
+    },
+    "hbm:ingot_pu239": {
+      "payload": "nuclear",
+      "amount": 25.0
+    },
+    "hbm:nugget_neptunium": {
+      "payload": "nuclear",
+      "amount": 3.0
+    },
+    "hbm:billet_neptunium": {
+      "payload": "nuclear",
+      "amount": 20.0
+    },
+    "hbm:ingot_neptunium": {
+      "payload": "nuclear",
+      "amount": 30.0
+    },
+    "hbm:powder_neptunium": {
+      "payload": "nuclear",
+      "amount": 30.0
+    },
+    "hbm:custom_nuke": {
+      "payload": "nuclear",
+      "amount": 30.0
+    },
+    "hbm:neutron_reflector": {
+      "payload": "nuclear",
+      "multiplier": 1.1
+    },
+    "hbm:nugget_uranium": {
+      "payload": "nuclear",
+      "multiplier": 1.005
+    },
+    "hbm:ingot_uranium": {
+      "payload": "nuclear",
+      "multiplier": 1.05
+    },
+    "hbm:powder_uranium": {
+      "payload": "nuclear",
+      "multiplier": 1.05
+    },
+    "hbm:nugget_plutonium": {
+      "payload": "nuclear",
+      "multiplier": 1.15
+    },
+    "hbm:powder_plutonium": {
+      "payload": "nuclear",
+      "multiplier": 1.15
+    },
+    "hbm:ingot_plutonium": {
+      "payload": "nuclear",
+      "multiplier": 1.15
+    },
+    "hbm:nugget_u238": {
+      "payload": "nuclear",
+      "multiplier": 1.01
+    },
+    "hbm:ingot_u238": {
+      "payload": "nuclear",
+      "multiplier": 1.1
+    },
+    "hbm:nugget_pu238": {
+      "payload": "nuclear",
+      "multiplier": 1.015
+    },
+    "hbm:ingot_pu238": {
+      "payload": "nuclear",
+      "multiplier": 1.15
+    },
+    "hbm:powder_lithium_tiny": {
+      "payload": "thermonuclear",
+      "amount": 2.0
+    },
+    "hbm:powder_lithium": {
+      "payload": "thermonuclear",
+      "amount": 20.0
+    },
+    "hbm:lithium": {
+      "payload": "thermonuclear",
+      "amount": 20.0
+    },
+    "hbm:block_lithium": {
+      "payload": "thermonuclear",
+      "amount": 200.0
+    },
+    "hbm:tritium_deuterium_cake": {
+      "payload": "thermonuclear",
+      "amount": 300.0
+    },
+    "hbm:custom_hydro": {
+      "payload": "thermonuclear",
+      "amount": 30.0
+    },
+    "hbm:particle_amat": {
+      "payload": "balefire",
+      "multiplier": 1.05
+    },
+    "hbm:pellet_antimatter": {
+      "payload": "balefire",
+      "multiplier": 1.5
+    },
+    "hbm:egg_balefire_shard": {
+      "payload": "balefire",
+      "amount": 15.0
+    },
+    "hbm:egg_balefire": {
+      "payload": "balefire",
+      "amount": 150.0
+    },
+    "hbm:custom_amat": {
+      "payload": "balefire",
+      "amount": 15.0
+    },
+    "hbm:ingot_tungsten": {
+      "payload": "salted",
+      "amount": 0.1
+    },
+    "hbm:powder_tungsten": {
+      "payload": "salted",
+      "amount": 0.1
+    },
+    "hbm:block_tungsten": {
+      "payload": "salted",
+      "amount": 1.0
+    },
+    "hbm:fragment_cobalt": {
+      "payload": "salted",
+      "amount": 0.1
+    },
+    "hbm:nugget_cobalt": {
+      "payload": "salted",
+      "amount": 0.1
+    },
+    "hbm:ingot_cobalt": {
+      "payload": "salted",
+      "amount": 1.0
+    },
+    "hbm:powder_cobalt_tiny": {
+      "payload": "salted",
+      "amount": 0.1
+    },
+    "hbm:powder_cobalt": {
+      "payload": "salted",
+      "amount": 1.0
+    },
+    "hbm:block_cobalt": {
+      "payload": "salted",
+      "amount": 10.0
+    },
+    "hbm:nugget_co60": {
+      "payload": "salted",
+      "amount": 0.4
+    },
+    "hbm:ingot_co60": {
+      "payload": "salted",
+      "amount": 4.0
+    },
+    "hbm:powder_co60_tiny": {
+      "payload": "salted",
+      "amount": 0.4
+    },
+    "hbm:powder_co60": {
+      "payload": "salted",
+      "amount": 4.0
+    },
+    "hbm:billet_co60": {
+      "payload": "salted",
+      "amount": 3.0
+    },
+    "hbm:nugget_strontium": {
+      "payload": "salted",
+      "amount": 0.2
+    },
+    "hbm:ingot_strontium": {
+      "payload": "salted",
+      "amount": 2.0
+    },
+    "hbm:powder_strontium": {
+      "payload": "salted",
+      "amount": 2.0
+    },
+    "hbm:nugget_sr90": {
+      "payload": "salted",
+      "amount": 0.6
+    },
+    "hbm:ingot_sr90": {
+      "payload": "salted",
+      "amount": 6.0
+    },
+    "hbm:powder_sr90_tiny": {
+      "payload": "salted",
+      "amount": 0.6
+    },
+    "hbm:powder_sr90": {
+      "payload": "salted",
+      "amount": 6.0
+    },
+    "hbm:billet_sr90": {
+      "payload": "salted",
+      "amount": 4.0
+    },
+    "hbm:ingot_iodine": {
+      "payload": "salted",
+      "amount": 12.0
+    },
+    "hbm:powder_iodine_tiny": {
+      "payload": "salted",
+      "amount": 1.2
+    },
+    "hbm:powder_iodine": {
+      "payload": "salted",
+      "amount": 12.0
+    },
+    "hbm:ingot_i131": {
+      "payload": "salted",
+      "amount": 24.0
+    },
+    "hbm:powder_i131_tiny": {
+      "payload": "salted",
+      "amount": 2.4
+    },
+    "hbm:powder_i131": {
+      "payload": "salted",
+      "amount": 24.0
+    },
+    "hbm:custom_dirty": {
+      "payload": "salted",
+      "amount": 10.0
+    },
+    "hbm:ingot_pu240": {
+      "payload": "salted",
+      "multiplier": 1.05
+    },
+    "hbm:nugget_pu240": {
+      "payload": "salted",
+      "multiplier": 1.005
+    },
+    "hbm:billet_pu240": {
+      "payload": "salted",
+      "multiplier": 1.03
+    },
+    "hbm:block_pu240": {
+      "payload": "salted",
+      "multiplier": 1.5
+    },
+    "hbm:billet_nuclear_waste": {
+      "payload": "salted",
+      "multiplier": 1.02
+    },
+    "hbm:nuclear_waste": {
+      "payload": "salted",
+      "multiplier": 1.025
+    },
+    "hbm:nuclear_waste_tiny": {
+      "payload": "salted",
+      "multiplier": 1.0025
+    },
+    "hbm:block_waste": {
+      "payload": "salted",
+      "multiplier": 1.25
+    },
+    "hbm:block_waste_painted": {
+      "payload": "salted",
+      "multiplier": 1.25
+    },
+    "hbm:yellow_barrel": {
+      "payload": "salted",
+      "multiplier": 1.2
+    },
+    "hbm:ingot_schrabidium": {
+      "payload": "schrabidium",
+      "amount": 5.0
+    },
+    "hbm:block_schrabidium": {
+      "payload": "schrabidium",
+      "amount": 50.0
+    },
+    "hbm:billet_schrabidium": {
+      "payload": "schrabidium",
+      "amount": 3.0
+    },
+    "hbm:nugget_schrabidium": {
+      "payload": "schrabidium",
+      "amount": 0.5
+    },
+    "hbm:powder_schrabidium": {
+      "payload": "schrabidium",
+      "amount": 5.0
+    },
+    "hbm:custom_schrab": {
+      "payload": "schrabidium",
+      "amount": 15.0
+    },
+    "hbm:solinium_core": {
+      "payload": "solinium",
+      "amount": 20.0
+    },
+    "hbm:nugget_solinium": {
+      "payload": "solinium",
+      "amount": 0.5
+    },
+    "hbm:ingot_solinium": {
+      "payload": "solinium",
+      "amount": 5.0
+    },
+    "hbm:billet_solinium": {
+      "payload": "solinium",
+      "amount": 3.0
+    },
+    "hbm:block_solinium": {
+      "payload": "solinium",
+      "amount": 50.0
+    },
+    "hbm:nugget_unobtainium": {
+      "payload": "solinium",
+      "multiplier": 1.01
+    },
+    "hbm:ingot_unobtainium": {
+      "payload": "solinium",
+      "multiplier": 1.1
+    },
+    "hbm:powder_unobtainium": {
+      "payload": "solinium",
+      "multiplier": 1.1
+    },
+    "hbm:block_unobtainium": {
+      "payload": "solinium",
+      "multiplier": 1.5
+    },
+    "hbm:custom_sol": {
+      "payload": "solinium",
+      "amount": 15.0
+    },
+    "hbm:nugget_euphemium": {
+      "payload": "euphemium",
+      "amount": 0.1
+    },
+    "hbm:ingot_euphemium": {
+      "payload": "euphemium",
+      "amount": 1.0
+    },
+    "hbm:custom_euph": {
+      "payload": "euphemium",
+      "amount": 2.0
+    },
+    "hbm:powder_euphemium": {
+      "payload": "euphemium",
+      "amount": 1.0
+    },
+    "hbm:block_euphemium": {
+      "payload": "euphemium",
+      "amount": 10.0
+    }
+  }
+}

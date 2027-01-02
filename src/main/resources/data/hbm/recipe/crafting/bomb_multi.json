@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "hbm:wire_aluminum"
+    },
+    "C": {
+      "item": "hbm:circuit_basic"
+    },
+    "H": {
+      "item": "hbm:hull_small_aluminium"
+    },
+    "F": {
+      "item": "hbm:fins_quad_titanium"
+    },
+    "D": {
+      "item": "minecraft:bone_meal"
+    }
+  },
+  "pattern": [
+    "AAD",
+    "CHF",
+    "AAD"
+  ],
+  "result": {
+    "id": "hbm:bomb_multi",
+    "count": 1
+  }
+}

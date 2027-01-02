@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hbm:brick_jungle_trap",
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "hbm:brick_jungle_trap",
+              "properties": [
+                "trap"
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "hbm:blocks/brick_jungle_trap"
+}

@@ -118,6 +118,24 @@ public final class HbmEffectUtil {
         }
     }
 
+    /**
+     * Irradiates every creature in range, no matter what it wears; only blocks in between help.
+     *
+     * @param rads radiation at a distance of one block
+     */
+    public static void irradiateUnprotected(ServerLevel level, Vec3 center, double range, float rads) {
+        for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, new AABB(center, center).inflate(range), HbmEffectUtil::isExposed)) {
+            if (isRadiationImmune(target)) {
+                continue;
+            }
+            Vec3 path = target.getEyePosition().subtract(center);
+            float dose = (float) (rads / (resistanceBetween(level, center, path.normalize(), path.length()) * Math.max(path.lengthSqr(), 0.1D)));
+            HbmLivingData data = HbmAttachmentAccess.living(target);
+            data.recordExposure(dose);
+            data.increaseRads(dose);
+        }
+    }
+
     private static boolean isExposed(Entity entity) {
         return !(entity instanceof AbstractExplosionEntity) && entity.isAlive() && !isInvulnerable(entity);
     }

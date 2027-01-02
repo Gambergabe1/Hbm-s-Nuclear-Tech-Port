@@ -1,0 +1,95 @@
+{
+  "parent": "hbm:block/brick_jungle_glyph0",
+  "overrides": [
+    {
+      "predicate": {
+        "hbm:glyph": 0.0625
+      },
+      "model": "hbm:block/brick_jungle_glyph1"
+    },
+    {
+      "predicate": {
+        "hbm:glyph": 0.125
+      },
+      "model": "hbm:block/brick_jungle_glyph2"
+    },
+    {
+      "predicate": {
+        "hbm:glyph": 0.1875
+      },
+      "model": "hbm:block/brick_jungle_glyph3"
+    },
+    {
+      "predicate": {
+        "hbm:glyph": 0.25
+      },
+      "model": "hbm:block/brick_jungle_glyph4"
+    },
+    {
+      "predicate": {
+        "hbm:glyph": 0.3125
+      },
+      "model": "hbm:block/brick_jungle_glyph5"
+    },
+    {
+      "predicate": {
+        "hbm:glyph": 0.375
+      },
+      "model": "hbm:block/brick_jungle_glyph6"
+    },
+    {
+      "predicate": {
+        "hbm:glyph": 0.4375
+      },
+      "model": "hbm:block/brick_jungle_glyph7"
+    },
+    {
+      "predicate": {
+        "hbm:glyph": 0.5
+      },
+      "model": "hbm:block/brick_jungle_glyph8"
+    },
+    {
+      "predicate": {
+        "hbm:glyph": 0.5625
+      },
+      "model": "hbm:block/brick_jungle_glyph9"
+    },
+    {
+      "predicate": {
+        "hbm:glyph": 0.625
+      },
+      "model": "hbm:block/brick_jungle_glyph10"
+    },
+    {
+      "predicate": {
+        "hbm:glyph": 0.6875
+      },
+      "model": "hbm:block/brick_jungle_glyph11"
+    },
+    {
+      "predicate": {
+        "hbm:glyph": 0.75
+      },
+      "model": "hbm:block/brick_jungle_glyph12"
+    },
+    {
+      "predicate": {
+        "hbm:glyph": 0.8125
+      },
+      "model": "hbm:block/brick_jungle_glyph13"
+    },
+    {
+      "predicate": {
+        "hbm:glyph": 0.875
+      },
+      "model": "hbm:block/brick_jungle_glyph14"
+    },
+    {
+      "predicate": {
+        "hbm:glyph": 0.9375
+      },
+      "model": "hbm:block/brick_jungle_glyph15"
+    }
+  ]
+}

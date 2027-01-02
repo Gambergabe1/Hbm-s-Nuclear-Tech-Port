@@ -2023,6 +2023,15 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> MACHINE_TURBOFAN = ITEMS.registerSimpleBlockItem("machine_turbofan", HbmBlocks.MACHINE_TURBOFAN);
     public static final DeferredItem<BlockItem> MACHINE_RADGEN = ITEMS.registerSimpleBlockItem("machine_radgen", HbmBlocks.MACHINE_RADGEN);
     public static final DeferredItem<BlockItem> TESLA = ITEMS.registerSimpleBlockItem("tesla", HbmBlocks.TESLA);
+    public static final DeferredItem<BlockItem> NUKE_CUSTOM = ITEMS.registerSimpleBlockItem("nuke_custom", HbmBlocks.NUKE_CUSTOM);
+    public static final DeferredItem<BlockItem> NUKE_FSTBMB = ITEMS.registerSimpleBlockItem("nuke_fstbmb", HbmBlocks.NUKE_FSTBMB);
+    public static final DeferredItem<BlockItem> BOMB_MULTI = ITEMS.registerSimpleBlockItem("bomb_multi", HbmBlocks.BOMB_MULTI);
+    public static final DeferredItem<BlockItem> FIREWORKS = ITEMS.registerSimpleBlockItem("fireworks", HbmBlocks.FIREWORKS);
+    public static final DeferredItem<BlockItem> LAMP_DEMON = ITEMS.registerSimpleBlockItem("lamp_demon", HbmBlocks.LAMP_DEMON);
+    public static final DeferredItem<BlockItem> SPINNY_LIGHT = ITEMS.registerSimpleBlockItem("spinny_light", HbmBlocks.SPINNY_LIGHT);
+    public static final DeferredItem<BlockItem> MACHINE_TELELINKER = ITEMS.registerSimpleBlockItem("machine_telelinker", HbmBlocks.MACHINE_TELELINKER);
+    public static final DeferredItem<BlockItem> BRICK_JUNGLE_GLYPH = ITEMS.registerSimpleBlockItem("brick_jungle_glyph", HbmBlocks.BRICK_JUNGLE_GLYPH);
+    public static final DeferredItem<BlockItem> BRICK_JUNGLE_TRAP = ITEMS.registerSimpleBlockItem("brick_jungle_trap", HbmBlocks.BRICK_JUNGLE_TRAP);
     public static final DeferredItem<BlockItem> MACHINE_LIQUEFACTOR = ITEMS.registerSimpleBlockItem("machine_liquefactor", HbmBlocks.MACHINE_LIQUEFACTOR);
     public static final DeferredItem<BlockItem> MACHINE_SOLIDIFIER = ITEMS.registerSimpleBlockItem("machine_solidifier", HbmBlocks.MACHINE_SOLIDIFIER);
     public static final DeferredItem<BlockItem> MACHINE_MIXER = ITEMS.registerSimpleBlockItem("machine_mixer", HbmBlocks.MACHINE_MIXER);

@@ -2,9 +2,9 @@
 
 ## Session update (2027-01-02)
 
-**Numbers, counted on a running server:** 3,397 items, 859 blocks, 131 block
-entity types, 98 menus, 46 entity types and 43 recipe types of its own are
-registered, with 6,661 recipes. The numbers in the sections below are older.
+**Numbers, counted on a running server:** 3,406 items, 868 blocks, 139 block
+entity types, 102 menus, 47 entity types and 43 recipe types of its own are
+registered, with 6,668 recipes. The numbers in the sections below are older.
 
 **Build and run status:** `./gradlew build` succeeds. The dedicated server starts
 without errors, with and without KubeJS, and no recipe fails to load.
@@ -13,16 +13,28 @@ without errors, with and without KubeJS, and no recipe fails to load.
 them still wait for a source or for the machine they belong to. Machines that are
 missing below also count as missing items, as their blocks do not exist yet.
 
-**Blocks:** 152 legacy names have no block of the same name. Around a third of
+**Blocks:** 143 legacy names have no block of the same name. Around a third of
 these are not needed any more: the filler blocks of old multiblock machines and
 the lit twins of furnaces. The large pieces that are missing are
 the AMS, conveyors and cranes, the industrial generator, the mining laser and the excavator, and some RBMK parts.
 
-**Survival progression:** 2,628 of 3,385 items can be obtained, according to the
-same static check as before, which now also counts what creatures drop. 258 have a
+**Survival progression:** 2,634 of 3,394 items can be obtained, according to the
+same static check as before, which now also counts what creatures drop. 259 have a
 recipe but are out of reach, mostly because of the runes and the last exotic metals.
 
 **New since the last update, tried in game unless noted:**
+- **Remaining bombs, lamps and jungle bricks:** the custom nuke, the balefire bomb
+  with its timer, the multi purpose bomb, the firework battery, the demon lamp, the
+  spinny light, the turret telemetry linker, and the glyph and trap bricks.
+  - The custom nuke was set off with a conventional and with a nuclear charge, and it
+    fell through a hole with the falling part in it. The thermonuclear, salted,
+    schrabidium, solinium and last stages of it have not been set off.
+  - All fifteen traps were sprung once. The dungeon they belong to is still missing,
+    so they only come from the creative menu, like the glyphs.
+  - New data maps, which packs and KubeJS can extend: `modular_bomb_items`,
+    `modular_bomb_fluids` (what goes into a custom nuke and what it does) and
+    `multi_bomb_fillers`. Tags: `balefire_bomb_batteries` and `drops_modular_bomb`.
+  - Not tried: the sounds, and crafting these blocks in survival.
 - **Furnaces, generators and tanks:** the iron, steel, nuclear and arc furnaces, the
   microwave, the turbofan, the radiation-powered engine, the Tesla coil, the Big-Ass
   Tank 9000 and the magnetic tank Orbus.

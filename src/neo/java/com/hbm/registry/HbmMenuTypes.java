@@ -2,6 +2,7 @@ package com.hbm.registry;
 
 import com.hbm.machine.LargeTankKind;
 import com.hbm.menu.ArcFurnaceMenu;
+import com.hbm.menu.BalefireBombMenu;
 import com.hbm.menu.BoxcarsBookMenu;
 import com.hbm.menu.ColliderMenu;
 import com.hbm.menu.CombinationOvenMenu;
@@ -15,6 +16,8 @@ import com.hbm.menu.LargeReactorMenu;
 import com.hbm.menu.LaunchPadMenu;
 import com.hbm.menu.MicrowaveMenu;
 import com.hbm.menu.MissileAssemblyMenu;
+import com.hbm.menu.ModularBombMenu;
+import com.hbm.menu.MultiPurposeBombMenu;
 import com.hbm.menu.NuclearFurnaceMenu;
 import com.hbm.menu.PlasmaHeaterMenu;
 import com.hbm.menu.RadarMenu;
@@ -29,6 +32,7 @@ import com.hbm.menu.SoyuzCapsuleMenu;
 import com.hbm.menu.SoyuzLauncherMenu;
 import com.hbm.menu.SteelFurnaceMenu;
 import com.hbm.menu.TurbofanMenu;
+import com.hbm.menu.TurretChipLinkerMenu;
 import com.hbm.menu.TurretMenu;
 import com.hbm.HbmNuclearTech;
 import com.hbm.menu.AnvilMenu;
@@ -258,6 +262,14 @@ public final class HbmMenuTypes {
         MENU_TYPES.register("machine_bat9000", () -> new MenuType<>((containerId, inventory) -> new FluidTankMenu(LargeTankKind.BAT9000, containerId, inventory), FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<FluidTankMenu>> MACHINE_ORBUS =
         MENU_TYPES.register("machine_orbus", () -> new MenuType<>((containerId, inventory) -> new FluidTankMenu(LargeTankKind.ORBUS, containerId, inventory), FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<ModularBombMenu>> NUKE_CUSTOM =
+        MENU_TYPES.register("nuke_custom", () -> new MenuType<>(ModularBombMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<BalefireBombMenu>> NUKE_FSTBMB =
+        MENU_TYPES.register("nuke_fstbmb", () -> new MenuType<>(BalefireBombMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<MultiPurposeBombMenu>> BOMB_MULTI =
+        MENU_TYPES.register("bomb_multi", () -> new MenuType<>(MultiPurposeBombMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<TurretChipLinkerMenu>> MACHINE_TELELINKER =
+        MENU_TYPES.register("machine_telelinker", () -> new MenuType<>(TurretChipLinkerMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<LiquidConverterMenu>> MACHINE_LIQUEFACTOR =
         MENU_TYPES.register("machine_liquefactor", () -> new MenuType<>((id, inventory) -> new LiquidConverterMenu(LiquidConverterMenu.Kind.LIQUEFACTOR, id, inventory), FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<LiquidConverterMenu>> MACHINE_SOLIDIFIER =

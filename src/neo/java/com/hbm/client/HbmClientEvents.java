@@ -1,5 +1,6 @@
 package com.hbm.client;
 
+import com.hbm.block.GlyphBrickBlock;
 import com.hbm.client.armor.ArmorMeshLayer;
 import com.hbm.client.armor.ArmorModels;
 import com.hbm.client.model.ModelAnimation;
@@ -13,10 +14,12 @@ import com.hbm.client.renderer.MaskManRenderer;
 import com.hbm.client.renderer.RadiationBeastRenderer;
 import com.hbm.client.renderer.TeslaCrabRenderer;
 import com.hbm.client.renderer.ThermonuclearCatRenderer;
+import com.hbm.client.renderer.blockentity.BalefireBombRenderer;
 import com.hbm.client.renderer.blockentity.BigTankRenderer;
 import com.hbm.client.renderer.blockentity.CustomLauncherRenderer;
 import com.hbm.client.renderer.blockentity.DarkFusionComponentRenderer;
 import com.hbm.client.renderer.blockentity.DarkFusionCoreRenderer;
+import com.hbm.client.renderer.blockentity.DemonLampRenderer;
 import com.hbm.client.renderer.blockentity.DudRenderer;
 import com.hbm.client.renderer.blockentity.FusionReactorRenderer;
 import com.hbm.client.renderer.blockentity.IronFurnaceRenderer;
@@ -25,6 +28,8 @@ import com.hbm.client.renderer.blockentity.MachineItemRenderer;
 import com.hbm.client.renderer.blockentity.MagneticTankRenderer;
 import com.hbm.client.renderer.blockentity.MicrowaveRenderer;
 import com.hbm.client.renderer.blockentity.MissileAssemblyRenderer;
+import com.hbm.client.renderer.blockentity.ModularBombRenderer;
+import com.hbm.client.renderer.blockentity.MultiPurposeBombRenderer;
 import com.hbm.client.renderer.blockentity.PlasmaHeaterRenderer;
 import com.hbm.client.renderer.blockentity.PylonRenderer;
 import com.hbm.client.renderer.blockentity.RadarRenderer;
@@ -35,6 +40,7 @@ import com.hbm.client.renderer.blockentity.SmallReactorRenderer;
 import com.hbm.client.renderer.blockentity.SolarMirrorRenderer;
 import com.hbm.client.renderer.blockentity.SoyuzCapsuleBlockRenderer;
 import com.hbm.client.renderer.blockentity.SoyuzLauncherRenderer;
+import com.hbm.client.renderer.blockentity.SpinnyLightRenderer;
 import com.hbm.client.renderer.blockentity.StructureCoreRenderer;
 import com.hbm.client.renderer.blockentity.TeslaCoilRenderer;
 import com.hbm.client.renderer.blockentity.TurbofanRenderer;
@@ -51,6 +57,8 @@ import com.hbm.client.renderer.projectile.CargoRocketRenderer;
 import com.hbm.client.renderer.projectile.CarrierRocketRenderer;
 import com.hbm.client.renderer.projectile.ChopperMineRenderer;
 import com.hbm.client.renderer.projectile.DeliveryRocketRenderer;
+import com.hbm.client.renderer.projectile.FallingNukeRenderer;
+import com.hbm.client.renderer.projectile.FireworkLetterRenderer;
 import com.hbm.client.renderer.projectile.MeteorRenderer;
 import com.hbm.client.renderer.projectile.MissileRenderer;
 import com.hbm.client.renderer.blockentity.LaunchPadRenderer;
@@ -58,6 +66,7 @@ import com.hbm.client.renderer.projectile.RocketBoosterRenderer;
 import com.hbm.client.renderer.projectile.SoyuzCapsuleRenderer;
 import com.hbm.client.renderer.projectile.SoyuzRenderer;
 import com.hbm.client.screen.ArcFurnaceScreen;
+import com.hbm.client.screen.BalefireBombScreen;
 import com.hbm.client.screen.BoxcarsBookScreen;
 import com.hbm.client.screen.ColliderScreen;
 import com.hbm.client.screen.CombinationOvenScreen;
@@ -78,6 +87,8 @@ import com.hbm.client.renderer.item.LaunchPadItemRenderer;
 import com.hbm.client.renderer.item.TurretItemRenderer;
 import com.hbm.client.screen.MicrowaveScreen;
 import com.hbm.client.screen.MissileAssemblyScreen;
+import com.hbm.client.screen.ModularBombScreen;
+import com.hbm.client.screen.MultiPurposeBombScreen;
 import com.hbm.client.screen.NuclearFurnaceScreen;
 import com.hbm.client.screen.PlasmaHeaterScreen;
 import com.hbm.client.screen.RadarScreen;
@@ -92,6 +103,7 @@ import com.hbm.client.screen.SoyuzCapsuleScreen;
 import com.hbm.client.screen.SoyuzLauncherScreen;
 import com.hbm.client.screen.SteelFurnaceScreen;
 import com.hbm.client.screen.TurbofanScreen;
+import com.hbm.client.screen.TurretChipLinkerScreen;
 import com.hbm.client.screen.TurretScreen;
 import com.hbm.client.overlay.HbmGuiLayers;
 import com.hbm.client.particle.CoolingTowerParticle;
@@ -273,7 +285,8 @@ public final class HbmClientEvents {
         event.registerEntityRenderer(HbmEntityTypes.HEAT_WAVE.get(), NoopRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.ENTITY_AA_SHELL.get(), context -> new ThrownItemRenderer<>(context, 1.0F, false));
         event.registerEntityRenderer(HbmEntityTypes.ENTITY_ROCKET.get(), context -> new ThrownItemRenderer<>(context, 1.0F, false));
-        event.registerEntityRenderer(HbmEntityTypes.ENTITY_FALLING_NUKE.get(), context -> new ThrownItemRenderer<>(context, 1.0F, false));
+        event.registerEntityRenderer(HbmEntityTypes.ENTITY_FALLING_NUKE.get(), FallingNukeRenderer::new);
+        event.registerEntityRenderer(HbmEntityTypes.FIREWORK_LETTER.get(), FireworkLetterRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.NUCLEAR_EXPLOSION.get(), NoopRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.BALEFIRE_EXPLOSION.get(), NoopRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.BURIED_FALLOUT.get(), NoopRenderer::new);
@@ -344,6 +357,11 @@ public final class HbmClientEvents {
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_TURBOFAN.get(), context -> new TurbofanRenderer());
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_RADGEN.get(), context -> new RadiationEngineRenderer());
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.TESLA.get(), context -> new TeslaCoilRenderer());
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.NUKE_CUSTOM.get(), context -> new ModularBombRenderer());
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.NUKE_FSTBMB.get(), context -> new BalefireBombRenderer(context));
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.BOMB_MULTI.get(), context -> new MultiPurposeBombRenderer());
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.LAMP_DEMON.get(), context -> new DemonLampRenderer());
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.SPINNY_LIGHT.get(), context -> new SpinnyLightRenderer());
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_COKER.get(), context -> new StaticMachineRenderer<>("machines/coker", "coker", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_HYDROTREATER.get(), context -> new StaticMachineRenderer<>("machines/hydrotreater", "hydrotreater", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_CATALYTIC_REFORMER.get(), context -> new StaticMachineRenderer<>("machines/catalytic_reformer", "catalytic_reformer", 90.0F));
@@ -460,6 +478,10 @@ public final class HbmClientEvents {
         event.register(HbmMenuTypes.MACHINE_RADGEN.get(), RadiationEngineScreen::new);
         event.register(HbmMenuTypes.MACHINE_BAT9000.get(), FluidTankScreen::new);
         event.register(HbmMenuTypes.MACHINE_ORBUS.get(), FluidTankScreen::new);
+        event.register(HbmMenuTypes.NUKE_CUSTOM.get(), ModularBombScreen::new);
+        event.register(HbmMenuTypes.NUKE_FSTBMB.get(), BalefireBombScreen::new);
+        event.register(HbmMenuTypes.BOMB_MULTI.get(), MultiPurposeBombScreen::new);
+        event.register(HbmMenuTypes.MACHINE_TELELINKER.get(), TurretChipLinkerScreen::new);
         event.register(HbmMenuTypes.MACHINE_COKER.get(), CokerScreen::new);
         event.register(HbmMenuTypes.WATZ.get(), WatzScreen::new);
         event.register(HbmMenuTypes.CUSTOM_LAUNCHER.get(), CustomLauncherScreen::new);
@@ -538,6 +560,8 @@ public final class HbmClientEvents {
             (stack, level, entity, seed) -> RBMKPelletItem.grade(stack) / (float) RBMKPelletItem.GRADES
         )));
         event.enqueueWork(() -> {
+            ItemProperties.register(HbmItems.BRICK_JUNGLE_GLYPH.get(), ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "glyph"),
+                (stack, level, entity, seed) -> GlyphBrickBlock.glyph(stack) / (float) GlyphBrickBlock.GLYPHS);
             ItemProperties.register(HbmItems.COLTASS.get(), ResourceLocation.withDefaultNamespace("angle"),
                 new CompassItemPropertyFunction((level, stack, entity) -> stack.get(HbmDataComponents.COMPASS_TARGET)));
             for (ItemLike item : new ItemLike[] {HbmItems.POLAROID, HbmItems.GLITCH}) {

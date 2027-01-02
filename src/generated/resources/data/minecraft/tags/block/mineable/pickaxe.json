@@ -754,6 +754,15 @@
     "hbm:machine_orbus",
     "hbm:machine_turbofan",
     "hbm:machine_radgen",
-    "hbm:tesla"
+    "hbm:tesla",
+    "hbm:nuke_custom",
+    "hbm:nuke_fstbmb",
+    "hbm:bomb_multi",
+    "hbm:fireworks",
+    "hbm:lamp_demon",
+    "hbm:spinny_light",
+    "hbm:machine_telelinker",
+    "hbm:brick_jungle_glyph",
+    "hbm:brick_jungle_trap"
   ]
 }

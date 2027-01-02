@@ -1,6 +1,7 @@
 package com.hbm.menu;
 
 import com.hbm.bomb.NuclearBomb;
+import com.hbm.menu.slot.PartSlot;
 import com.hbm.registry.HbmMenuTypes;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -9,7 +10,6 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.SimpleContainerData;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 public final class NuclearBombMenu extends AbstractMachineMenu {
@@ -27,7 +27,8 @@ public final class NuclearBombMenu extends AbstractMachineMenu {
         super(HbmMenuTypes.NUCLEAR_BOMB.get(), containerId, inventory, container, bomb.parts().size(), new SimpleContainerData(0), 0);
         this.bomb = bomb;
         for (int i = 0; i < bomb.parts().size(); i++) {
-            addSlot(new PartSlot(container, i, bomb.parts().get(i)));
+            NuclearBomb.Part part = bomb.parts().get(i);
+            addSlot(new PartSlot(container, i, part.x(), part.y(), part::accepts));
         }
         switch (bomb) {
             case GADGET, FAT_MAN, PROTOTYPE -> addPlayerInventorySlots(8, 84);
@@ -54,24 +55,5 @@ public final class NuclearBombMenu extends AbstractMachineMenu {
     @Override
     protected boolean moveFromPlayerInventory(ItemStack stack, int index) {
         return moveToRange(stack, 0, bomb.parts().size()) || moveWithinPlayerInventory(stack, index);
-    }
-
-    private static final class PartSlot extends Slot {
-        private final NuclearBomb.Part part;
-
-        private PartSlot(Container container, int slot, NuclearBomb.Part part) {
-            super(container, slot, part.x(), part.y());
-            this.part = part;
-        }
-
-        @Override
-        public boolean mayPlace(ItemStack stack) {
-            return part.accepts(stack);
-        }
-
-        @Override
-        public int getMaxStackSize() {
-            return 1;
-        }
     }
 }

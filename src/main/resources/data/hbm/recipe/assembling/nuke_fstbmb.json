@@ -1,0 +1,38 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:sphere_steel",
+      "count": 1
+    },
+    {
+      "item": "hbm:hull_big_titanium",
+      "count": 6
+    },
+    {
+      "item": "hbm:fins_big_steel",
+      "count": 1
+    },
+    {
+      "item": "hbm:powder_magic",
+      "count": 8
+    },
+    {
+      "item": "hbm:wire_gold",
+      "count": 12
+    },
+    {
+      "item": "hbm:circuit_controller_advanced",
+      "count": 8
+    },
+    {
+      "tag": "c:dyes/gray",
+      "count": 6
+    }
+  ],
+  "result": {
+    "id": "hbm:nuke_fstbmb",
+    "count": 1
+  },
+  "duration": 600
+}

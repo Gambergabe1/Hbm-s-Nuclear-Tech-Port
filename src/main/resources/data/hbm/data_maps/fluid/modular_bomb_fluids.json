@@ -1,0 +1,32 @@
+{
+  "values": {
+    "hbm:diesel": {
+      "payload": "conventional",
+      "amount": 0.5
+    },
+    "hbm:kerosene": {
+      "payload": "conventional",
+      "amount": 0.8
+    },
+    "hbm:deuterium": {
+      "payload": "thermonuclear",
+      "amount": 20.0
+    },
+    "hbm:tritium": {
+      "payload": "thermonuclear",
+      "amount": 30.0
+    },
+    "hbm:amat": {
+      "payload": "balefire",
+      "multiplier": 1.05
+    },
+    "hbm:sas3": {
+      "payload": "schrabidium",
+      "amount": 7.5
+    },
+    "hbm:aschrab": {
+      "payload": "schrabidium",
+      "amount": 15.0
+    }
+  }
+}

@@ -14,6 +14,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluid;
 
 public final class HbmTags {
+    /** What the clock of a balefire bomb runs on; they have to be full. */
+    public static final TagKey<Item> BALEFIRE_BOMB_BATTERIES = modItem("balefire_bomb_batteries");
+    /** A modular bomb with one of these falls to the ground before it goes off. */
+    public static final TagKey<Item> DROPS_MODULAR_BOMB = modItem("drops_modular_bomb");
     /** What an arc furnace takes as electrodes; those with durability wear out. */
     public static final TagKey<Item> ARC_ELECTRODES = modItem("arc_electrodes");
     /** Armor that keeps out what a dark fusion core radiates, if all four pieces are worn. */

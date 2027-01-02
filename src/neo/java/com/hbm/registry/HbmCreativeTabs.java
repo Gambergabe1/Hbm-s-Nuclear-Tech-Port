@@ -2,6 +2,8 @@ package com.hbm.registry;
 
 import com.hbm.HbmNuclearTech;
 import com.hbm.airstrike.Airstrike;
+import com.hbm.block.GlyphBrickBlock;
+import com.hbm.block.TrapBrickBlock;
 import com.hbm.foundry.FoundryMaterial;
 import com.hbm.foundry.FoundryUnits;
 import com.hbm.guide.GuideBook;
@@ -683,6 +685,10 @@ public final class HbmCreativeTabs {
         HbmBlocks.NUKE_PROTOTYPE,
         HbmBlocks.NUKE_SOLINIUM,
         HbmBlocks.NUKE_N2,
+        HbmBlocks.NUKE_FSTBMB,
+        HbmBlocks.NUKE_CUSTOM,
+        HbmBlocks.BOMB_MULTI,
+        HbmBlocks.FIREWORKS,
         HbmBlocks.DET_CORD,
         HbmBlocks.DET_CHARGE,
         HbmBlocks.DET_N2,
@@ -800,7 +806,17 @@ public final class HbmCreativeTabs {
         HbmItems.ITEMS.getEntries().forEach(holder -> {
             Item item = holder.get();
             if (item instanceof BlockItem && !listed.contains(item) && holder.getId().getPath().startsWith("ore_") == ores) {
-                output.accept(item);
+                if (item == HbmItems.BRICK_JUNGLE_GLYPH.get()) {
+                    for (int glyph = 0; glyph < GlyphBrickBlock.GLYPHS; glyph++) {
+                        output.accept(HbmBlocks.BRICK_JUNGLE_GLYPH.get().stack(glyph));
+                    }
+                } else if (item == HbmItems.BRICK_JUNGLE_TRAP.get()) {
+                    for (TrapBrickBlock.Trap trap : TrapBrickBlock.Trap.values()) {
+                        output.accept(HbmBlocks.BRICK_JUNGLE_TRAP.get().stack(trap));
+                    }
+                } else {
+                    output.accept(item);
+                }
             }
         });
     }

@@ -123,7 +123,7 @@ public record Warhead(Optional<Blast> blast, int ignites, int burns, Optional<He
         }
     }
 
-    private static void spreadFire(ServerLevel level, BlockPos center, int radius, boolean everywhere) {
+    public static void spreadFire(ServerLevel level, BlockPos center, int radius, boolean everywhere) {
         for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius))) {
             BlockPos below = pos.below();
             if (pos.distSqr(center) < radius * radius && level.isEmptyBlock(pos) && (everywhere

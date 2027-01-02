@@ -1,5 +1,8 @@
 package com.hbm.config;
 
+import com.hbm.bomb.Payload;
+import java.util.EnumMap;
+import java.util.Map;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** How large nuclear explosions are and how much time a server may spend on them. */
@@ -16,7 +19,9 @@ public final class BombConfig {
     public static final ModConfigSpec.IntValue SOLINIUM_RADIUS;
     public static final ModConfigSpec.IntValue N2_RADIUS;
     public static final ModConfigSpec.IntValue CHARGE_RADIUS;
+    public static final ModConfigSpec.IntValue BALEFIRE_BOMB_RADIUS;
 
+    private static final Map<Payload, ModConfigSpec.IntValue> MODULAR_CAPS = new EnumMap<>(Payload.class);
     private static final ModConfigSpec.IntValue BLAST_TIME;
     private static final ModConfigSpec.IntValue FALLOUT_TIME;
     private static final ModConfigSpec.IntValue FALLOUT_RANGE;
@@ -37,6 +42,12 @@ public final class BombConfig {
         SOLINIUM_RADIUS = radius(builder, "blue_rinse", 150);
         N2_RADIUS = radius(builder, "n2_mine", 200);
         CHARGE_RADIUS = radius(builder, "nuclear_charge", 100);
+        BALEFIRE_BOMB_RADIUS = radius(builder, "balefire_bomb", 250);
+        builder.pop();
+        builder.comment("The most of each payload that counts in a modular bomb.").push("modular_bomb");
+        for (Payload payload : Payload.values()) {
+            MODULAR_CAPS.put(payload, builder.defineInRange(payload.getSerializedName(), payload.defaultCap(), 1, 1000));
+        }
         builder.pop();
         builder.push("explosions");
         BLAST_TIME = builder
@@ -66,6 +77,10 @@ public final class BombConfig {
 
     private static ModConfigSpec.IntValue radius(ModConfigSpec.Builder builder, String name, int radius) {
         return builder.defineInRange(name, radius, 1, 1000);
+    }
+
+    public static int modularCap(Payload payload) {
+        return MODULAR_CAPS.get(payload).get();
     }
 
     public static boolean volatileItems() {

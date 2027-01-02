@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "hbm:demon_core_closed"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    }
+  },
+  "pattern": [
+    " D ",
+    "S S"
+  ],
+  "result": {
+    "id": "hbm:lamp_demon",
+    "count": 1
+  }
+}

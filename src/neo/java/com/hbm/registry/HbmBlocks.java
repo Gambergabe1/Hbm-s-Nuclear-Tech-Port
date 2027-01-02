@@ -1,6 +1,7 @@
 package com.hbm.registry;
 
 import com.hbm.block.AmbientRadiationGeneratorBlock;
+import com.hbm.block.BalefireBombBlock;
 import com.hbm.block.BigTankBlock;
 import com.hbm.block.ColliderAccessBlock;
 import com.hbm.block.ColliderCoreBlock;
@@ -13,11 +14,14 @@ import com.hbm.block.CreatureAssemblerBlock;
 import com.hbm.block.DarkFusionComponentBlock;
 import com.hbm.block.DarkFusionCoreBlock;
 import com.hbm.block.DecontaminatorBlock;
+import com.hbm.block.DemonLampBlock;
 import com.hbm.block.DudBlock;
 import com.hbm.block.DungeonChainBlock;
 import com.hbm.block.FactoryCoreBlock;
+import com.hbm.block.FireworkBatteryBlock;
 import com.hbm.block.FusionReactorBlock;
 import com.hbm.block.FusionReactorCoreBlock;
+import com.hbm.block.GlyphBrickBlock;
 import com.hbm.block.HydroreactiveBlock;
 import com.hbm.block.KeyForgeBlock;
 import com.hbm.block.LadderTopBlock;
@@ -28,6 +32,8 @@ import com.hbm.block.MagneticTankBlock;
 import com.hbm.block.MechanistCircleBlock;
 import com.hbm.block.MetalFenceBlock;
 import com.hbm.block.MissileAssemblyBlock;
+import com.hbm.block.ModularBombBlock;
+import com.hbm.block.MultiPurposeBombBlock;
 import com.hbm.block.PlasmaHeaterBlock;
 import com.hbm.block.PlasmaHeaterCoreBlock;
 import com.hbm.block.PlasticExplosiveBlock;
@@ -50,12 +56,15 @@ import com.hbm.block.SolarMirrorBlock;
 import com.hbm.block.SoyuzCapsuleBlock;
 import com.hbm.block.SoyuzCoreBlock;
 import com.hbm.block.SoyuzLauncherBlock;
+import com.hbm.block.SpinnyLightBlock;
 import com.hbm.block.SubstationBlock;
 import com.hbm.block.SupplyCrateBlock;
 import com.hbm.block.TeleporterBlock;
 import com.hbm.block.TeslaCoilBlock;
+import com.hbm.block.TrapBrickBlock;
 import com.hbm.block.TungstenCrateBlock;
 import com.hbm.block.TurbofanBlock;
+import com.hbm.block.TurretChipLinkerBlock;
 import com.hbm.block.VolcanoCoreBlock;
 import com.hbm.block.TaintBlock;
 import com.hbm.block.LaunchPadBlock;
@@ -1889,6 +1898,98 @@ public final class HbmBlocks {
                 .strength(5.0F, 10.0F)
                 .sound(SoundType.METAL)
                 .noOcclusion()
+        )
+    );
+    public static final DeferredBlock<ModularBombBlock> NUKE_CUSTOM = BLOCKS.register(
+        "nuke_custom",
+        () -> new ModularBombBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .strength(5.0F, 6000.0F)
+                .sound(SoundType.METAL)
+                .noOcclusion()
+        )
+    );
+    public static final DeferredBlock<BalefireBombBlock> NUKE_FSTBMB = BLOCKS.register(
+        "nuke_fstbmb",
+        () -> new BalefireBombBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .strength(5.0F, 6000.0F)
+                .sound(SoundType.METAL)
+                .noOcclusion()
+        )
+    );
+    public static final DeferredBlock<MultiPurposeBombBlock> BOMB_MULTI = BLOCKS.register(
+        "bomb_multi",
+        () -> new MultiPurposeBombBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .strength(0.5F, 6000.0F)
+                .sound(SoundType.METAL)
+                .noOcclusion()
+        )
+    );
+    public static final DeferredBlock<FireworkBatteryBlock> FIREWORKS = BLOCKS.register(
+        "fireworks",
+        () -> new FireworkBatteryBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .strength(0.5F, 5.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<DemonLampBlock> LAMP_DEMON = BLOCKS.register(
+        "lamp_demon",
+        () -> new DemonLampBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .strength(3.0F, 3.0F)
+                .sound(SoundType.METAL)
+                .noOcclusion()
+                .lightLevel(state -> 15)
+        )
+    );
+    public static final DeferredBlock<SpinnyLightBlock> SPINNY_LIGHT = BLOCKS.register(
+        "spinny_light",
+        () -> new SpinnyLightBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .strength(0.5F, 5.0F)
+                .sound(SoundType.METAL)
+                .noOcclusion()
+                .noCollission()
+                .lightLevel(state -> state.getValue(SpinnyLightBlock.POWERED) ? 5 : 0)
+        )
+    );
+    public static final DeferredBlock<TurretChipLinkerBlock> MACHINE_TELELINKER = BLOCKS.register(
+        "machine_telelinker",
+        () -> new TurretChipLinkerBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<GlyphBrickBlock> BRICK_JUNGLE_GLYPH = BLOCKS.register(
+        "brick_jungle_glyph",
+        () -> new GlyphBrickBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.COLOR_GREEN)
+                .requiresCorrectToolForDrops()
+                .strength(15.0F, 900.0F)
+                .sound(SoundType.STONE)
+        )
+    );
+    public static final DeferredBlock<TrapBrickBlock> BRICK_JUNGLE_TRAP = BLOCKS.register(
+        "brick_jungle_trap",
+        () -> new TrapBrickBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.COLOR_GREEN)
+                .requiresCorrectToolForDrops()
+                .strength(15.0F, 900.0F)
+                .sound(SoundType.STONE)
         )
     );
     public static final DeferredBlock<LiquefactorBlock> MACHINE_LIQUEFACTOR = BLOCKS.register(
