@@ -8,6 +8,7 @@ import com.hbm.item.CrateCallerItem;
 import com.hbm.item.CustomMissileItem;
 import com.hbm.item.DebugWandItem;
 import com.hbm.item.DoorSkinItem;
+import com.hbm.item.FuelRodItem;
 import com.hbm.item.GuideBookItem;
 import com.hbm.item.InfiniteBarrelItem;
 import com.hbm.item.JetpackItem;
@@ -22,9 +23,11 @@ import com.hbm.item.MirrorToolItem;
 import com.hbm.item.MissilePartItem;
 import com.hbm.item.PadlockItem;
 import com.hbm.item.PoweredArmorItem;
+import com.hbm.item.ReactorSensorItem;
 import com.hbm.item.SatelliteControllerItem;
 import com.hbm.item.SelfChargingBatteryItem;
 import com.hbm.item.SirenTrackItem;
+import com.hbm.item.StructureWandItem;
 import com.hbm.item.TelelinkerItem;
 import com.hbm.item.ToolingItem;
 import com.hbm.item.WatzPelletItem;
@@ -1944,6 +1947,21 @@ public final class HbmItems {
     public static final DeferredItem<Item> MISSILE_SOYUZ0 = registerSimpleControlItem("missile_soyuz0", properties -> properties.stacksTo(1).rarity(Rarity.UNCOMMON));
     public static final DeferredItem<Item> MISSILE_SOYUZ1 = registerSimpleControlItem("missile_soyuz1", properties -> properties.stacksTo(1).rarity(Rarity.RARE));
     public static final DeferredItem<Item> MISSILE_SOYUZ2 = registerSimpleControlItem("missile_soyuz2", properties -> properties.stacksTo(1).rarity(Rarity.EPIC));
+    public static final DeferredItem<BlockItem> MACHINE_REACTOR_SMALL = ITEMS.registerSimpleBlockItem("machine_reactor_small", HbmBlocks.MACHINE_REACTOR_SMALL);
+    public static final DeferredItem<BlockItem> REACTOR_ELEMENT = ITEMS.registerSimpleBlockItem("reactor_element", HbmBlocks.REACTOR_ELEMENT);
+    public static final DeferredItem<BlockItem> REACTOR_CONTROL = ITEMS.registerSimpleBlockItem("reactor_control", HbmBlocks.REACTOR_CONTROL);
+    public static final DeferredItem<BlockItem> REACTOR_CONDUCTOR = ITEMS.registerSimpleBlockItem("reactor_conductor", HbmBlocks.REACTOR_CONDUCTOR);
+    public static final DeferredItem<BlockItem> REACTOR_COMPUTER = ITEMS.registerSimpleBlockItem("reactor_computer", HbmBlocks.REACTOR_COMPUTER);
+    public static final DeferredItem<BlockItem> REACTOR_HATCH = ITEMS.registerSimpleBlockItem("reactor_hatch", HbmBlocks.REACTOR_HATCH);
+    public static final DeferredItem<BlockItem> REACTOR_EJECTOR = ITEMS.registerSimpleBlockItem("reactor_ejector", HbmBlocks.REACTOR_EJECTOR);
+    public static final DeferredItem<BlockItem> REACTOR_INSERTER = ITEMS.registerSimpleBlockItem("reactor_inserter", HbmBlocks.REACTOR_INSERTER);
+    public static final DeferredItem<BlockItem> MACHINE_CONTROLLER = ITEMS.registerSimpleBlockItem("machine_controller", HbmBlocks.MACHINE_CONTROLLER);
+    public static final DeferredItem<BlockItem> FACTORY_TITANIUM_FURNACE = ITEMS.registerSimpleBlockItem("factory_titanium_furnace", HbmBlocks.FACTORY_TITANIUM_FURNACE);
+    public static final DeferredItem<BlockItem> FACTORY_TITANIUM_CONDUCTOR = ITEMS.registerSimpleBlockItem("factory_titanium_conductor", HbmBlocks.FACTORY_TITANIUM_CONDUCTOR);
+    public static final DeferredItem<BlockItem> FACTORY_TITANIUM_CORE = ITEMS.registerSimpleBlockItem("factory_titanium_core", HbmBlocks.FACTORY_TITANIUM_CORE);
+    public static final DeferredItem<BlockItem> FACTORY_ADVANCED_FURNACE = ITEMS.registerSimpleBlockItem("factory_advanced_furnace", HbmBlocks.FACTORY_ADVANCED_FURNACE);
+    public static final DeferredItem<BlockItem> FACTORY_ADVANCED_CONDUCTOR = ITEMS.registerSimpleBlockItem("factory_advanced_conductor", HbmBlocks.FACTORY_ADVANCED_CONDUCTOR);
+    public static final DeferredItem<BlockItem> FACTORY_ADVANCED_CORE = ITEMS.registerSimpleBlockItem("factory_advanced_core", HbmBlocks.FACTORY_ADVANCED_CORE);
     public static final DeferredItem<BlockItem> MACHINE_LIQUEFACTOR = ITEMS.registerSimpleBlockItem("machine_liquefactor", HbmBlocks.MACHINE_LIQUEFACTOR);
     public static final DeferredItem<BlockItem> MACHINE_SOLIDIFIER = ITEMS.registerSimpleBlockItem("machine_solidifier", HbmBlocks.MACHINE_SOLIDIFIER);
     public static final DeferredItem<BlockItem> MACHINE_MIXER = ITEMS.registerSimpleBlockItem("machine_mixer", HbmBlocks.MACHINE_MIXER);
@@ -3170,6 +3188,7 @@ public final class HbmItems {
     public static final DeferredItem<Item> HS_SWORD = registerToolItem("hs_sword", properties -> new CleavingSwordItem(HbmToolTiers.CRUCIBLE, properties), () -> weaponProperties(10.0D, -2.4D, 1.0D));
     public static final DeferredItem<Item> HF_SWORD = registerToolItem("hf_sword", properties -> new CleavingSwordItem(HbmToolTiers.CRUCIBLE, properties), () -> weaponProperties(15.0D, -2.4D, 1.0D));
     public static final DeferredItem<Item> BOLTGUN = registerControlItem("boltgun", BoltgunItem::new, properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> REACTOR_SENSOR = registerConsumable("reactor_sensor", properties -> new ReactorSensorItem(properties.stacksTo(1)));
     public static final DeferredItem<Item> LINKER = registerConsumable("linker", properties -> new TelelinkerItem(properties.stacksTo(1)));
     public static final DeferredItem<Item> WIRING_RED_COPPER = registerConsumable("wiring_red_copper", WiringItem::new);
     public static final DeferredItem<Item> MIRROR_TOOL = registerConsumable("mirror_tool", properties -> new MirrorToolItem(properties.stacksTo(1)));
@@ -3193,6 +3212,7 @@ public final class HbmItems {
     /** In the creative tabs once for each {@link com.hbm.guide.GuideBook}. */
     public static final DeferredItem<Item> BOOK_GUIDE_BOOK = ITEMS.registerItem("book_guide_book", properties -> new GuideBookItem(properties.stacksTo(1)));
     public static final DeferredItem<Item> WAND_D = registerConsumable("wand_d", properties -> new DebugWandItem(properties.stacksTo(1)));
+    public static final DeferredItem<Item> WAND_S = registerConsumable("wand_s", properties -> new StructureWandItem(properties.stacksTo(1)));
     public static final DeferredItem<Item> WAND_K = registerConsumable("wand_k", properties -> new BuildingWandItem(properties.stacksTo(1)));
     public static final DeferredItem<Item> DETONATOR_DEADMAN = registerNukeItem("detonator_deadman", () -> new DeadmanDetonatorItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> DETONATOR_DE = registerNukeItem("detonator_de", () -> new LoreItem(new Item.Properties().stacksTo(1)));
@@ -4165,21 +4185,21 @@ public final class HbmItems {
     public static final DeferredItem<Item> COKE_PETROLEUM = registerFuelItem("coke_petroleum", 3200);
     public static final DeferredItem<Item> BRIQUETTE_LIGNITE = registerFuelItem("briquette_lignite", 1600);
     public static final DeferredItem<Item> CRYSTAL_COAL = registerFuelItem("crystal_coal", 6400);
-    public static final DeferredItem<Item> ROD_THORIUM_FUEL = registerSingleStackControlItem("rod_thorium_fuel");
-    public static final DeferredItem<Item> ROD_DUAL_THORIUM_FUEL = registerSingleStackControlItem("rod_dual_thorium_fuel");
-    public static final DeferredItem<Item> ROD_QUAD_THORIUM_FUEL = registerSingleStackControlItem("rod_quad_thorium_fuel");
-    public static final DeferredItem<Item> ROD_URANIUM_FUEL = registerSingleStackControlItem("rod_uranium_fuel");
-    public static final DeferredItem<Item> ROD_DUAL_URANIUM_FUEL = registerSingleStackControlItem("rod_dual_uranium_fuel");
-    public static final DeferredItem<Item> ROD_QUAD_URANIUM_FUEL = registerSingleStackControlItem("rod_quad_uranium_fuel");
-    public static final DeferredItem<Item> ROD_PLUTONIUM_FUEL = registerSingleStackControlItem("rod_plutonium_fuel");
-    public static final DeferredItem<Item> ROD_DUAL_PLUTONIUM_FUEL = registerSingleStackControlItem("rod_dual_plutonium_fuel");
-    public static final DeferredItem<Item> ROD_QUAD_PLUTONIUM_FUEL = registerSingleStackControlItem("rod_quad_plutonium_fuel");
-    public static final DeferredItem<Item> ROD_MOX_FUEL = registerSingleStackControlItem("rod_mox_fuel");
-    public static final DeferredItem<Item> ROD_DUAL_MOX_FUEL = registerSingleStackControlItem("rod_dual_mox_fuel");
-    public static final DeferredItem<Item> ROD_QUAD_MOX_FUEL = registerSingleStackControlItem("rod_quad_mox_fuel");
-    public static final DeferredItem<Item> ROD_SCHRABIDIUM_FUEL = registerSingleStackControlItem("rod_schrabidium_fuel");
-    public static final DeferredItem<Item> ROD_DUAL_SCHRABIDIUM_FUEL = registerSingleStackControlItem("rod_dual_schrabidium_fuel");
-    public static final DeferredItem<Item> ROD_QUAD_SCHRABIDIUM_FUEL = registerSingleStackControlItem("rod_quad_schrabidium_fuel");
+    public static final DeferredItem<Item> ROD_THORIUM_FUEL = registerReactorRod("rod_thorium_fuel", ROD_EMPTY);
+    public static final DeferredItem<Item> ROD_DUAL_THORIUM_FUEL = registerReactorRod("rod_dual_thorium_fuel", ROD_DUAL_EMPTY);
+    public static final DeferredItem<Item> ROD_QUAD_THORIUM_FUEL = registerReactorRod("rod_quad_thorium_fuel", ROD_QUAD_EMPTY);
+    public static final DeferredItem<Item> ROD_URANIUM_FUEL = registerReactorRod("rod_uranium_fuel", ROD_EMPTY);
+    public static final DeferredItem<Item> ROD_DUAL_URANIUM_FUEL = registerReactorRod("rod_dual_uranium_fuel", ROD_DUAL_EMPTY);
+    public static final DeferredItem<Item> ROD_QUAD_URANIUM_FUEL = registerReactorRod("rod_quad_uranium_fuel", ROD_QUAD_EMPTY);
+    public static final DeferredItem<Item> ROD_PLUTONIUM_FUEL = registerReactorRod("rod_plutonium_fuel", ROD_EMPTY);
+    public static final DeferredItem<Item> ROD_DUAL_PLUTONIUM_FUEL = registerReactorRod("rod_dual_plutonium_fuel", ROD_DUAL_EMPTY);
+    public static final DeferredItem<Item> ROD_QUAD_PLUTONIUM_FUEL = registerReactorRod("rod_quad_plutonium_fuel", ROD_QUAD_EMPTY);
+    public static final DeferredItem<Item> ROD_MOX_FUEL = registerReactorRod("rod_mox_fuel", ROD_EMPTY);
+    public static final DeferredItem<Item> ROD_DUAL_MOX_FUEL = registerReactorRod("rod_dual_mox_fuel", ROD_DUAL_EMPTY);
+    public static final DeferredItem<Item> ROD_QUAD_MOX_FUEL = registerReactorRod("rod_quad_mox_fuel", ROD_QUAD_EMPTY);
+    public static final DeferredItem<Item> ROD_SCHRABIDIUM_FUEL = registerReactorRod("rod_schrabidium_fuel", ROD_EMPTY);
+    public static final DeferredItem<Item> ROD_DUAL_SCHRABIDIUM_FUEL = registerReactorRod("rod_dual_schrabidium_fuel", ROD_DUAL_EMPTY);
+    public static final DeferredItem<Item> ROD_QUAD_SCHRABIDIUM_FUEL = registerReactorRod("rod_quad_schrabidium_fuel", ROD_QUAD_EMPTY);
     public static final DeferredItem<Item> METEORITE_SWORD = registerSwordItem("meteorite_sword", HbmToolTiers.METEORITE, 9.0D, 0.0D);
     public static final DeferredItem<Item> METEORITE_SWORD_SEARED = registerSwordItem("meteorite_sword_seared", HbmToolTiers.METEORITE, 14.0D, 0.0D);
     public static final DeferredItem<Item> METEORITE_SWORD_REFORGED = registerSwordItem("meteorite_sword_reforged", HbmToolTiers.METEORITE, 24.0D, 0.0D);
@@ -5100,6 +5120,10 @@ public final class HbmItems {
         DeferredItem<Item> item = registerLoreItem(name, propertiesFactory);
         CONTROL_TAB_DYNAMIC_ITEMS.add(item);
         return item;
+    }
+
+    private static DeferredItem<Item> registerReactorRod(String name, Supplier<? extends Item> empty) {
+        return registerControlItem(name, properties -> new FuelRodItem(properties, empty), properties -> properties.stacksTo(1));
     }
 
     private static DeferredItem<Item> registerRemainderLoreControlItem(String name, Supplier<? extends Item> remainder) {

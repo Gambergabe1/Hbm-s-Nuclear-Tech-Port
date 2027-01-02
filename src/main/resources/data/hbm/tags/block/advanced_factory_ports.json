@@ -1,0 +1,6 @@
+{
+  "values": [
+    "hbm:factory_advanced_conductor",
+    "hbm:factory_advanced_hull"
+  ]
+}

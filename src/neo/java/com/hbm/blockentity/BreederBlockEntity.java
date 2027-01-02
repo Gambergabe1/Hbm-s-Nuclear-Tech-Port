@@ -31,6 +31,7 @@ public final class BreederBlockEntity extends AbstractPoweredMachineBlockEntity 
     /** Menu values: progress, heat, operations left. */
     public static final int BREEDER_DATA_COUNT = 3;
 
+    private static final int FOREIGN_CHARGE = 2;
     private static final DustParticleOptions SPARK = new DustParticleOptions(new Vector3f(0.0F, 1.0F, 0.0F), 0.5F);
 
     private int heat;
@@ -62,6 +63,17 @@ public final class BreederBlockEntity extends AbstractPoweredMachineBlockEntity 
 
     public int getHeat() {
         return heat;
+    }
+
+    /** A nuclear reactor next to it can keep it going without fuel. */
+    public void heatUp(int newHeat) {
+        if (charge <= FOREIGN_CHARGE) {
+            charge = FOREIGN_CHARGE;
+            if (heat != newHeat) {
+                heat = newHeat;
+                syncToClients();
+            }
+        }
     }
 
     @Override

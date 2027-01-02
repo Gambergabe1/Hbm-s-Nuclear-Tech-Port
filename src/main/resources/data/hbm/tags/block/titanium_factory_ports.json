@@ -1,0 +1,6 @@
+{
+  "values": [
+    "hbm:factory_titanium_conductor",
+    "hbm:factory_titanium_hull"
+  ]
+}

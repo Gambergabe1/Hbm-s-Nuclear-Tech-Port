@@ -7,9 +7,11 @@ import com.hbm.block.ColliderAccessBlock;
 import com.hbm.block.SafeHatchBlock;
 import com.hbm.block.heater.AbstractHeaterBlock;
 import com.hbm.block.rbmk.RBMKColumnBlock;
+import com.hbm.block.reactor.CoreHatchBlock;
 import com.hbm.blockentity.AbstractPoweredMachineBlockEntity;
 import com.hbm.blockentity.AbstractTankMachineBlockEntity;
 import com.hbm.blockentity.BlastFurnaceBlockEntity;
+import com.hbm.blockentity.FactoryCoreBlockEntity;
 import com.hbm.blockentity.PylonBlockEntity;
 import com.hbm.blockentity.SatelliteDockBlockEntity;
 import com.hbm.blockentity.collider.ColliderCoreBlockEntity;
@@ -25,6 +27,7 @@ import com.hbm.registry.HbmBlocks;
 import com.hbm.registry.HbmItems;
 import com.hbm.registry.HbmRBMKBlocks;
 
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -109,6 +112,23 @@ public final class HbmCapabilityEvents {
             HbmBlocks.SAT_DOCK.get().machineAt(level, state, pos) instanceof SatelliteDockBlockEntity dock ? dock.getItemHandler() : null, HbmBlocks.SAT_DOCK.get());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HbmBlockEntityTypes.SOYUZ_CAPSULE.get(), (capsule, side) -> new InvWrapper(capsule));
         registerLargeMachine(event, HbmBlocks.SOYUZ_LAUNCHER.get());
+        registerLargeMachine(event, HbmBlocks.MACHINE_REACTOR_SMALL.get());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HbmBlockEntityTypes.MACHINE_CONTROLLER.get(), (control, side) -> control.getItemHandler());
+        event.registerBlock(Capabilities.FluidHandler.BLOCK, (level, pos, state, blockEntity, side) -> {
+            AbstractPoweredMachineBlockEntity core = HbmBlocks.REACTOR_HATCH.get().coreBehind(level, pos, state);
+            return core == null ? null : core.getFluidHandler();
+        }, HbmBlocks.REACTOR_HATCH.get());
+        for (CoreHatchBlock hatch : List.of(HbmBlocks.REACTOR_HATCH.get(), HbmBlocks.FACTORY_TITANIUM_FURNACE.get(), HbmBlocks.FACTORY_ADVANCED_FURNACE.get())) {
+            event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, blockEntity, side) -> {
+                AbstractPoweredMachineBlockEntity core = hatch.coreBehind(level, pos, state);
+                return core == null ? null : core.getItemHandler();
+            }, hatch);
+        }
+        event.registerBlock(Capabilities.EnergyStorage.BLOCK, (level, pos, state, blockEntity, side) -> {
+            BlockEntity above = level.getBlockEntity(pos.above());
+            BlockEntity core = above instanceof FactoryCoreBlockEntity ? above : level.getBlockEntity(pos.below());
+            return core instanceof FactoryCoreBlockEntity factory ? factory.getEnergyStorage() : null;
+        }, HbmBlocks.FACTORY_TITANIUM_CONDUCTOR.get(), HbmBlocks.FACTORY_ADVANCED_CONDUCTOR.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_COKER.get());
         registerLargeMachine(event, HbmBlocks.WATZ.get());
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, HbmBlockEntityTypes.MACHINE_TELEPORTER.get(), (teleporter, side) -> teleporter.getEnergyStorage());

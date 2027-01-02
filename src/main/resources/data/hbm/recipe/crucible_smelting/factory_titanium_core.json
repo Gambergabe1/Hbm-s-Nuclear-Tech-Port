@@ -1,0 +1,28 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:factory_titanium_core"
+  },
+  "results": [
+    {
+      "material": "hbm:titanium",
+      "amount": 2304
+    },
+    {
+      "material": "hbm:stone",
+      "amount": 1152
+    },
+    {
+      "material": "hbm:iron",
+      "amount": 288
+    },
+    {
+      "material": "hbm:redstone",
+      "amount": 288
+    },
+    {
+      "material": "hbm:carbon",
+      "amount": 84
+    }
+  ]
+}

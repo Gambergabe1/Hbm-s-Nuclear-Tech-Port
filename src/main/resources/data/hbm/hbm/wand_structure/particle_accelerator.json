@@ -1,0 +1,169 @@
+{
+  "name": {
+    "translate": "structure.hbm.particle_accelerator"
+  },
+  "depth": 5,
+  "key": {
+    ".": {
+      "Name": "minecraft:air"
+    },
+    "M": {
+      "Name": "hbm:hadron_coil_mese"
+    },
+    "A": {
+      "Name": "hbm:hadron_coil_alloy"
+    },
+    "B": {
+      "Name": "hbm:hadron_plating_black"
+    },
+    "Y": {
+      "Name": "hbm:hadron_plating_yellow"
+    },
+    "D": {
+      "Name": "hbm:hadron_plating_striped"
+    },
+    "G": {
+      "Name": "hbm:hadron_plating_glass"
+    },
+    "P": {
+      "Name": "hbm:hadron_power"
+    },
+    "H": {
+      "Name": "hbm:red_cable"
+    },
+    "W": {
+      "Name": "hbm:hadron_analysis"
+    },
+    "O": {
+      "Name": "hbm:hadron_analysis_glass"
+    },
+    "C": {
+      "Name": "hbm:hadron_core",
+      "Properties": {
+        "facing": "west"
+      }
+    },
+    "T": {
+      "Name": "hbm:hadron_access",
+      "Properties": {
+        "facing": "south"
+      }
+    }
+  },
+  "layers": [
+    [
+      "......D...D......",
+      ".YYYYYDYYYDYYYYY.",
+      ".YYYYYDYYYDYYYYY.",
+      ".YYYYYDYYYDYYYYY.",
+      ".YYY..D...D..YYY.",
+      ".YYY.........YYY.",
+      ".YYY.........YYY.",
+      ".YYY.........YYY.",
+      ".YYY.........YYY.",
+      ".YYY.........YYY.",
+      ".YYY.........YYY.",
+      ".YYY.........YYY.",
+      ".YYY..DWWWD..YYY.",
+      ".YYYYYDWWWDYYYYY.",
+      ".YYYYYDWWWDYYYYY.",
+      ".YYYYYDWWWDYYYYY.",
+      "......DWWWD......"
+    ],
+    [
+      ".BBBBBDYYYDBBBBB.",
+      "BAAAMMMMMMMMMAAAB",
+      "BAAAMMMMMMMMMAAAB",
+      "BAAAMMMMMMMMMAAAB",
+      "BMMMBBDYYYDBBMMMB",
+      "BMMMB.......BMMMB",
+      "BMMMB.......BMMMB",
+      "BMMMB.......BMMMB",
+      "BMMMB.......BMMMB",
+      "BMMMB.......BMMMB",
+      "BMMMB.......BMMMB",
+      "BMMMB.......BMMMB",
+      "BMMMBBDWOWDBBMMMB",
+      "BAAAMMA...AMMAAAB",
+      "BAAAMMA...AMMAAAB",
+      "BAAAMMA...AMMAAAB",
+      ".BBBBBDWOWDBBBBB."
+    ],
+    [
+      ".GGGGBDYTYDBGGGG.",
+      "GAAAMMMMMMMMMAAAG",
+      "GA......C......AG",
+      "GA.AMMMMMMMMMA.AG",
+      "GM.MGBDYYYDBGM.MG",
+      "GM.MG.......GM.MG",
+      "GM.MG.......GM.MG",
+      "GM.MG.......GM.MG",
+      "GM.MG.......GM.MG",
+      "GM.MG.......GM.MG",
+      "GM.MG.......GM.MG",
+      "GM.MG.......GM.MG",
+      "GM.MGBDWOWDBGM.MG",
+      "GA.AMMA...AMMA.AG",
+      "GA.............AG",
+      "GAAAMMA...AMMAAAG",
+      ".GGGGBDWOWDBGGGG."
+    ],
+    [
+      ".BBBBBDYYYDBBBBB.",
+      "BAAAMMMMMMMMMAAAB",
+      "BAAAMMMMMMMMMAAAB",
+      "BAAAMMMMMMMMMAAAB",
+      "BMMMBBDYYYDBBMMMB",
+      "BMMMB.......BMMMB",
+      "BMMMB.......BMMMB",
+      "BMMMB.......BMMMB",
+      "BMMMB.......BMMMB",
+      "BMMMB.......BMMMB",
+      "BMMMB.......BMMMB",
+      "BMMMB.......BMMMB",
+      "BMMMBBDWOWDBBMMMB",
+      "BAAAMMA...AMMAAAB",
+      "BAAAMMA...AMMAAAB",
+      "BAAAMMA...AMMAAAB",
+      ".BBBBBDWOWDBBBBB."
+    ],
+    [
+      "......D...D......",
+      ".YYYYYDYYYDYYYYY.",
+      ".YPPPPPPPPPPPPPY.",
+      ".YPYYYDYYYDYYYPY.",
+      ".YPY..D...D..YPY.",
+      ".YPY.........YPY.",
+      ".YPY.........YPY.",
+      ".YPY.........YPY.",
+      ".YPY.........YPY.",
+      ".YPY.........YPY.",
+      ".YPY.........YPY.",
+      ".YPY.........YPY.",
+      ".YPY..DWWWD..YPY.",
+      ".YPYYYDWWWDYYYPY.",
+      ".YPPPPDWWWDPPPPY.",
+      ".YYYYYDWWWDYYYYY.",
+      "......DWWWD......"
+    ],
+    [
+      ".................",
+      ".................",
+      "..HHHHHHHHHHHHH..",
+      "..H...........H..",
+      "..H...........H..",
+      "..H...........H..",
+      "..H...........H..",
+      "..H...........H..",
+      "..H...........H..",
+      "..H...........H..",
+      "..H...........H..",
+      "..H...........H..",
+      "..H...........H..",
+      "..H...........H..",
+      "..HHHH.....HHHH..",
+      ".................",
+      "................."
+    ]
+  ]
+}

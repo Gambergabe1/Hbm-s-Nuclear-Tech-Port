@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "hbm:brick_concrete"
+    },
+    "L": {
+      "tag": "c:cast_plates/advanced_alloy"
+    },
+    "M": {
+      "item": "hbm:motor"
+    },
+    "H": {
+      "item": "hbm:reactor_hatch"
+    }
+  },
+  "pattern": [
+    "CLC",
+    "MHM",
+    "CLC"
+  ],
+  "result": {
+    "id": "hbm:reactor_inserter",
+    "count": 1
+  }
+}

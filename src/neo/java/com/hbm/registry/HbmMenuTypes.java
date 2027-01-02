@@ -5,16 +5,20 @@ import com.hbm.menu.ColliderMenu;
 import com.hbm.menu.CombinationOvenMenu;
 import com.hbm.menu.CrateTungstenMenu;
 import com.hbm.menu.CustomLauncherMenu;
+import com.hbm.menu.FactoryMenu;
 import com.hbm.menu.FusionReactorMenu;
 import com.hbm.menu.KeyForgeMenu;
+import com.hbm.menu.LargeReactorMenu;
 import com.hbm.menu.LaunchPadMenu;
 import com.hbm.menu.MissileAssemblyMenu;
 import com.hbm.menu.PlasmaHeaterMenu;
 import com.hbm.menu.RadarMenu;
+import com.hbm.menu.ReactorControlMenu;
 import com.hbm.menu.SafeReactorMenu;
 import com.hbm.menu.SatelliteDockMenu;
 import com.hbm.menu.SatelliteLinkerMenu;
 import com.hbm.menu.SirenMenu;
+import com.hbm.menu.SmallReactorMenu;
 import com.hbm.menu.SoyuzCapsuleMenu;
 import com.hbm.menu.SoyuzLauncherMenu;
 import com.hbm.menu.TurretMenu;
@@ -218,6 +222,16 @@ public final class HbmMenuTypes {
         MENU_TYPES.register("soyuz_launcher", () -> new MenuType<>(SoyuzLauncherMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<SoyuzCapsuleMenu>> SOYUZ_CAPSULE =
         MENU_TYPES.register("soyuz_capsule", () -> new MenuType<>(SoyuzCapsuleMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<SmallReactorMenu>> MACHINE_REACTOR_SMALL =
+        MENU_TYPES.register("machine_reactor_small", () -> new MenuType<>(SmallReactorMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<LargeReactorMenu>> REACTOR_COMPUTER =
+        MENU_TYPES.register("reactor_computer", () -> new MenuType<>(LargeReactorMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<ReactorControlMenu>> MACHINE_CONTROLLER =
+        MENU_TYPES.register("machine_controller", () -> new MenuType<>(ReactorControlMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<FactoryMenu>> FACTORY_TITANIUM =
+        MENU_TYPES.register("factory_titanium", () -> new MenuType<>(FactoryMenu::titanium, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<FactoryMenu>> FACTORY_ADVANCED =
+        MENU_TYPES.register("factory_advanced", () -> new MenuType<>(FactoryMenu::advanced, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<LiquidConverterMenu>> MACHINE_LIQUEFACTOR =
         MENU_TYPES.register("machine_liquefactor", () -> new MenuType<>((id, inventory) -> new LiquidConverterMenu(LiquidConverterMenu.Kind.LIQUEFACTOR, id, inventory), FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<LiquidConverterMenu>> MACHINE_SOLIDIFIER =

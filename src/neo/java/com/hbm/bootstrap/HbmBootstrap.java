@@ -23,8 +23,11 @@ import com.hbm.event.HbmArmorEvents;
 import com.hbm.event.HbmCapabilityEvents;
 import com.hbm.foundry.FoundryMaterial;
 import com.hbm.lock.BlockLock;
+import com.hbm.machine.InstantStructure;
 import com.hbm.network.HbmNetwork;
 import com.hbm.network.HbmNetworkEvents;
+import com.hbm.reactor.ReactorFuelType;
+import com.hbm.reactor.SideBlock;
 import com.hbm.registry.HbmCreativeTabs;
 import com.hbm.registry.HbmDataMaps;
 import com.hbm.safe.SafeCore;
@@ -51,6 +54,8 @@ public final class HbmBootstrap {
         modEventBus.addListener(HbmDataMaps::register);
         modEventBus.addListener(FoundryMaterial::register);
         modEventBus.addListener(SirenTrack::register);
+        modEventBus.addListener(ReactorFuelType::register);
+        modEventBus.addListener(InstantStructure::register);
         modEventBus.addListener(GuideBook::register);
         modEventBus.addListener(Airstrike::register);
         modEventBus.addListener(HbmCreativeTabs::addVariants);
@@ -117,6 +122,7 @@ public final class HbmBootstrap {
             NeoForge.EVENT_BUS.addListener(FusionShield::addTooltip);
             NeoForge.EVENT_BUS.addListener(SafeCore::addTooltip);
             NeoForge.EVENT_BUS.addListener(CoilTooltip::addTooltip);
+            NeoForge.EVENT_BUS.addListener(SideBlock::addTooltip);
             NeoForge.EVENT_BUS.addListener(DarkFusionTooltip::addTooltip);
             NeoForge.EVENT_BUS.addListener(HbmClientEvents::onClientLogout);
             NeoForge.EVENT_BUS.addListener(HbmClientEvents::onRecipesUpdated);

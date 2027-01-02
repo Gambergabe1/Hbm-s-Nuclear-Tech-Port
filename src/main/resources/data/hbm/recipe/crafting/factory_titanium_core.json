@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": {
+      "item": "hbm:factory_titanium_hull"
+    },
+    "C": {
+      "item": "hbm:circuit_basic"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    }
+  },
+  "pattern": [
+    "HPH",
+    "PCP",
+    "HPH"
+  ],
+  "result": {
+    "id": "hbm:factory_titanium_core",
+    "count": 1
+  }
+}

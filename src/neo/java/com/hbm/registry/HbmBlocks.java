@@ -13,6 +13,7 @@ import com.hbm.block.DarkFusionCoreBlock;
 import com.hbm.block.DecontaminatorBlock;
 import com.hbm.block.DudBlock;
 import com.hbm.block.DungeonChainBlock;
+import com.hbm.block.FactoryCoreBlock;
 import com.hbm.block.FusionReactorBlock;
 import com.hbm.block.FusionReactorCoreBlock;
 import com.hbm.block.HydroreactiveBlock;
@@ -161,6 +162,11 @@ import com.hbm.block.heater.HeatExchangerBlock;
 import com.hbm.block.heater.HeatingOvenBlock;
 import com.hbm.block.heater.OilburnerBlock;
 import com.hbm.block.heater.RadioThermalHeaterBlock;
+import com.hbm.block.reactor.CoreHatchBlock;
+import com.hbm.block.reactor.LargeReactorCoreBlock;
+import com.hbm.block.reactor.ReactorControlBlock;
+import com.hbm.block.reactor.ReactorElementBlock;
+import com.hbm.block.reactor.SmallReactorBlock;
 import com.hbm.block.waste.AshLayerBlock;
 import com.hbm.block.waste.Exposure;
 import com.hbm.block.waste.FrozenGrassBlock;
@@ -172,9 +178,11 @@ import com.hbm.block.waste.WasteGrassBlock;
 import com.hbm.block.waste.WasteLeavesBlock;
 import com.hbm.block.waste.WasteSandBlock;
 import com.hbm.block.waste.WasteSoilBlock;
+import com.hbm.blockentity.reactor.LargeReactorBlockEntity;
 import com.hbm.bomb.NuclearBomb;
 import com.hbm.door.LargeDoor;
 import com.hbm.entity.effect.PoisonCloudEntity;
+import com.hbm.factory.FactoryTier;
 
 import net.minecraft.core.Direction;
 import net.minecraft.util.ColorRGBA;
@@ -1621,6 +1629,127 @@ public final class HbmBlocks {
                 .requiresCorrectToolForDrops()
                 .strength(5.0F, 10.0F)
                 .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<SmallReactorBlock> MACHINE_REACTOR_SMALL = BLOCKS.register(
+        "machine_reactor_small",
+        () -> new SmallReactorBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<ReactorElementBlock> REACTOR_ELEMENT = BLOCKS.register(
+        "reactor_element",
+        () -> new ReactorElementBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<Block> REACTOR_CONTROL = registerMetalBlock("reactor_control", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> REACTOR_CONDUCTOR = registerMetalBlock("reactor_conductor", 5.0F, 10.0F);
+    public static final DeferredBlock<LargeReactorCoreBlock> REACTOR_COMPUTER = BLOCKS.register(
+        "reactor_computer",
+        () -> new LargeReactorCoreBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<CoreHatchBlock> REACTOR_HATCH = BLOCKS.register(
+        "reactor_hatch",
+        () -> new CoreHatchBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 1000.0F)
+                .sound(SoundType.METAL),
+            LargeReactorBlockEntity.HATCH_DISTANCE, "chat.bigreactor"
+        )
+    );
+    public static final DeferredBlock<CoreHatchBlock> REACTOR_EJECTOR = BLOCKS.register(
+        "reactor_ejector",
+        () -> new CoreHatchBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 1000.0F)
+                .sound(SoundType.METAL),
+            LargeReactorBlockEntity.HATCH_DISTANCE, "chat.bigreactor"
+        )
+    );
+    public static final DeferredBlock<CoreHatchBlock> REACTOR_INSERTER = BLOCKS.register(
+        "reactor_inserter",
+        () -> new CoreHatchBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 1000.0F)
+                .sound(SoundType.METAL),
+            LargeReactorBlockEntity.HATCH_DISTANCE, "chat.bigreactor"
+        )
+    );
+    public static final DeferredBlock<ReactorControlBlock> MACHINE_CONTROLLER = BLOCKS.register(
+        "machine_controller",
+        () -> new ReactorControlBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<CoreHatchBlock> FACTORY_TITANIUM_FURNACE = BLOCKS.register(
+        "factory_titanium_furnace",
+        () -> new CoreHatchBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL),
+            1, "chat.factory"
+        )
+    );
+    public static final DeferredBlock<Block> FACTORY_TITANIUM_CONDUCTOR = registerMetalBlock("factory_titanium_conductor", 5.0F, 10.0F);
+    public static final DeferredBlock<FactoryCoreBlock> FACTORY_TITANIUM_CORE = BLOCKS.register(
+        "factory_titanium_core",
+        () -> new FactoryCoreBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL),
+            FactoryTier.TITANIUM
+        )
+    );
+    public static final DeferredBlock<CoreHatchBlock> FACTORY_ADVANCED_FURNACE = BLOCKS.register(
+        "factory_advanced_furnace",
+        () -> new CoreHatchBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL),
+            1, "chat.factoryadvanced"
+        )
+    );
+    public static final DeferredBlock<Block> FACTORY_ADVANCED_CONDUCTOR = registerMetalBlock("factory_advanced_conductor", 5.0F, 10.0F);
+    public static final DeferredBlock<FactoryCoreBlock> FACTORY_ADVANCED_CORE = BLOCKS.register(
+        "factory_advanced_core",
+        () -> new FactoryCoreBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL),
+            FactoryTier.ADVANCED
         )
     );
     public static final DeferredBlock<LiquefactorBlock> MACHINE_LIQUEFACTOR = BLOCKS.register(

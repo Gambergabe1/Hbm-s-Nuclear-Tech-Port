@@ -1,0 +1,86 @@
+{
+  "name": {
+    "translate": "reactor_fuel.hbm.mox"
+  },
+  "heat": 250000,
+  "fuels": [
+    {
+      "ingredient": {
+        "item": "hbm:nugget_mox_fuel"
+      },
+      "amount": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:billet_mox_fuel"
+      },
+      "amount": 6
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ingot_mox_fuel"
+      },
+      "amount": 9
+    },
+    {
+      "ingredient": {
+        "item": "hbm:block_mox_fuel"
+      },
+      "amount": 81
+    },
+    {
+      "ingredient": {
+        "item": "hbm:rod_mox_fuel"
+      },
+      "amount": 6
+    },
+    {
+      "ingredient": {
+        "item": "hbm:rod_dual_mox_fuel"
+      },
+      "amount": 12
+    },
+    {
+      "ingredient": {
+        "item": "hbm:rod_quad_mox_fuel"
+      },
+      "amount": 24
+    }
+  ],
+  "waste": {
+    "item": "hbm:waste_mox_hot",
+    "amount": 6
+  },
+  "casks": [
+    {
+      "empty": {
+        "item": "hbm:rod_empty"
+      },
+      "amount": 6,
+      "filled": {
+        "id": "hbm:rod_mox_fuel_depleted",
+        "count": 1
+      }
+    },
+    {
+      "empty": {
+        "item": "hbm:rod_dual_empty"
+      },
+      "amount": 12,
+      "filled": {
+        "id": "hbm:rod_dual_mox_fuel_depleted",
+        "count": 1
+      }
+    },
+    {
+      "empty": {
+        "item": "hbm:rod_quad_empty"
+      },
+      "amount": 24,
+      "filled": {
+        "id": "hbm:rod_quad_mox_fuel_depleted",
+        "count": 1
+      }
+    }
+  ]
+}

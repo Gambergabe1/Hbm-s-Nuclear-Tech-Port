@@ -5,6 +5,7 @@ import com.hbm.blockentity.CombinationOvenBlockEntity;
 import com.hbm.blockentity.CustomLauncherBlockEntity;
 import com.hbm.blockentity.DecontaminatorBlockEntity;
 import com.hbm.blockentity.DudBlockEntity;
+import com.hbm.blockentity.FactoryCoreBlockEntity;
 import com.hbm.blockentity.FusionReactorBlockEntity;
 import com.hbm.blockentity.GeyserBlockEntity;
 import com.hbm.blockentity.KeyForgeBlockEntity;
@@ -110,6 +111,9 @@ import com.hbm.blockentity.heater.HeatExchangerBlockEntity;
 import com.hbm.blockentity.heater.HeatingOvenBlockEntity;
 import com.hbm.blockentity.heater.OilburnerBlockEntity;
 import com.hbm.blockentity.heater.RadioThermalHeaterBlockEntity;
+import com.hbm.blockentity.reactor.LargeReactorBlockEntity;
+import com.hbm.blockentity.reactor.ReactorControlBlockEntity;
+import com.hbm.blockentity.reactor.SmallReactorBlockEntity;
 import com.hbm.blockentity.safe.SafeCoreBlockEntity;
 
 import net.minecraft.core.registries.Registries;
@@ -420,6 +424,16 @@ public final class HbmBlockEntityTypes {
         BLOCK_ENTITY_TYPES.register("soyuz_launcher", () -> BlockEntityType.Builder.of(SoyuzLauncherBlockEntity::new, HbmBlocks.SOYUZ_LAUNCHER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SoyuzCapsuleBlockEntity>> SOYUZ_CAPSULE =
         BLOCK_ENTITY_TYPES.register("soyuz_capsule", () -> BlockEntityType.Builder.of(SoyuzCapsuleBlockEntity::new, HbmBlocks.SOYUZ_CAPSULE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SmallReactorBlockEntity>> MACHINE_REACTOR_SMALL =
+        BLOCK_ENTITY_TYPES.register("machine_reactor_small", () -> BlockEntityType.Builder.of(SmallReactorBlockEntity::new, HbmBlocks.MACHINE_REACTOR_SMALL.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LargeReactorBlockEntity>> REACTOR_COMPUTER =
+        BLOCK_ENTITY_TYPES.register("reactor_computer", () -> BlockEntityType.Builder.of(LargeReactorBlockEntity::new, HbmBlocks.REACTOR_COMPUTER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ReactorControlBlockEntity>> MACHINE_CONTROLLER =
+        BLOCK_ENTITY_TYPES.register("machine_controller", () -> BlockEntityType.Builder.of(ReactorControlBlockEntity::new, HbmBlocks.MACHINE_CONTROLLER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FactoryCoreBlockEntity>> FACTORY_CORE =
+        BLOCK_ENTITY_TYPES.register("factory_core", () -> BlockEntityType.Builder.of(
+            FactoryCoreBlockEntity::new, HbmBlocks.FACTORY_TITANIUM_CORE.get(), HbmBlocks.FACTORY_ADVANCED_CORE.get()
+        ).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LiquefactorBlockEntity>> MACHINE_LIQUEFACTOR =
         BLOCK_ENTITY_TYPES.register("machine_liquefactor", () -> BlockEntityType.Builder.of(LiquefactorBlockEntity::new, HbmBlocks.MACHINE_LIQUEFACTOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolidifierBlockEntity>> MACHINE_SOLIDIFIER =

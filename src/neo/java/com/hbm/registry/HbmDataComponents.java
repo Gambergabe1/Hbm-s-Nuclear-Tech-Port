@@ -2,6 +2,7 @@ package com.hbm.registry;
 
 import com.hbm.airstrike.Airstrike;
 import com.hbm.guide.GuideBook;
+import com.hbm.machine.InstantStructure;
 import com.hbm.missile.MissileAssembly;
 import com.hbm.missile.MissileTarget;
 import com.hbm.HbmNuclearTech;
@@ -93,6 +94,10 @@ public final class HbmDataComponents {
     /** How much the lens of a stabilizer has been through. */
     /** How much flux a pellet has given off or taken in so far. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Double>> WATZ_FLUX_USED = register("watz_flux_used", builder -> builder.persistent(Codec.DOUBLE).networkSynchronized(ByteBufCodecs.DOUBLE));
+    /** For how many ticks a fuel rod has been used. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> REACTOR_ROD_USE = register("reactor_rod_use", builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    /** What a structure wand builds. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Holder<InstantStructure>>> WAND_STRUCTURE = register("wand_structure", builder -> builder.persistent(InstantStructure.CODEC).networkSynchronized(InstantStructure.STREAM_CODEC));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> LENS_WEAR = register("lens_wear", builder -> builder.persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG));
 
     /** Which of its abilities a tool uses, counted from 1; 0 is none. */

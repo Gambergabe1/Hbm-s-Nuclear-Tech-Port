@@ -1,0 +1,87 @@
+{
+  "name": {
+    "translate": "structure.hbm.nuclear_reactor"
+  },
+  "depth": 4,
+  "key": {
+    "B": {
+      "Name": "hbm:brick_concrete"
+    },
+    "D": {
+      "Name": "hbm:fluid_duct_mk2"
+    },
+    "E": {
+      "Name": "hbm:reactor_element"
+    },
+    "R": {
+      "Name": "hbm:reactor_control"
+    },
+    "S": {
+      "Name": "hbm:reactor_conductor"
+    },
+    "C": {
+      "Name": "hbm:reactor_computer"
+    },
+    "n": {
+      "Name": "hbm:reactor_hatch",
+      "Properties": {
+        "facing": "north"
+      }
+    },
+    "e": {
+      "Name": "hbm:reactor_hatch",
+      "Properties": {
+        "facing": "east"
+      }
+    },
+    "s": {
+      "Name": "hbm:reactor_hatch",
+      "Properties": {
+        "facing": "south"
+      }
+    },
+    "w": {
+      "Name": "hbm:reactor_hatch",
+      "Properties": {
+        "facing": "west"
+      }
+    }
+  },
+  "layers": [
+    [
+      "BBBBB",
+      "BBBBB",
+      "BBDBB",
+      "BBBBB",
+      "BBBBB"
+    ],
+    [
+      "BBBBB",
+      "BEREB",
+      "BRSRB",
+      "BEREB",
+      "BBBBB"
+    ],
+    [
+      "BBnBB",
+      "BEREB",
+      "wRCRe",
+      "BEREB",
+      "BBsBB"
+    ],
+    [
+      "BBBBB",
+      "BEREB",
+      "BRSRB",
+      "BEREB",
+      "BBBBB"
+    ],
+    [
+      "BBBBB",
+      "BBBBB",
+      "BBDBB",
+      "BBBBB",
+      "BBBBB"
+    ]
+  ]
+}

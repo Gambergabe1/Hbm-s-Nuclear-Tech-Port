@@ -47,6 +47,11 @@ public final class HbmTags {
     public static final TagKey<Item> CHAINSAW_DROPS = modItem("chainsaw_drops");
 
     /** What may surround the coils of a particle accelerator. */
+    /** Radiation of a reactor does not get through these. */
+    public static final TagKey<Block> RADIATION_SHIELDING = modBlock("radiation_shielding");
+    /** What may be at the top and the bottom of a factory. */
+    public static final TagKey<Block> TITANIUM_FACTORY_PORTS = modBlock("titanium_factory_ports");
+    public static final TagKey<Block> ADVANCED_FACTORY_PORTS = modBlock("advanced_factory_ports");
     public static final TagKey<Block> COLLIDER_PLATING = modBlock("collider_plating");
     /** What its analysis chamber is made of. */
     public static final TagKey<Block> COLLIDER_ANALYSIS = modBlock("collider_analysis");

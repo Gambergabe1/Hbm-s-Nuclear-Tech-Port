@@ -10,6 +10,8 @@ import com.hbm.gas.Outgassing;
 import com.hbm.gun.Ammunition;
 import com.hbm.gun.Gun;
 import com.hbm.gun.VolatileItem;
+import com.hbm.reactor.FuelRod;
+import com.hbm.reactor.SideBlock;
 import com.hbm.safe.SafeCore;
 import com.hbm.satellite.Satellite;
 import com.hbm.satellite.SoyuzSkin;
@@ -289,6 +291,14 @@ public final class HbmDataMaps {
     public static final DataMapType<Item, ArmorSet> ARMOR_SETS = DataMapType.builder(
         ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "armor_sets"), Registries.ITEM, ArmorSet.CODEC).synced(ArmorSet.CODEC, true).build();
 
+    /** Rods that nuclear reactors burn. */
+    public static final DataMapType<Item, FuelRod> REACTOR_RODS = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "reactor_rods"), Registries.ITEM, FuelRod.CODEC).synced(FuelRod.CODEC, true).build();
+
+    /** Blocks that change how a nuclear reactor they touch works. */
+    public static final DataMapType<Block, SideBlock> REACTOR_SIDE_BLOCKS = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "reactor_side_blocks"), Registries.BLOCK, SideBlock.CODEC).synced(SideBlock.CODEC, true).build();
+
     /** Items that a Watz reactor runs on or is slowed down with. */
     public static final DataMapType<Item, WatzFuel> WATZ_FUELS = DataMapType.builder(
         ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "watz_fuels"), Registries.ITEM, WatzFuel.CODEC).synced(WatzFuel.CODEC, true).build();
@@ -317,6 +327,8 @@ public final class HbmDataMaps {
         event.register(GEOTHERMAL_HEAT);
         event.register(OUTGASSING);
         event.register(WATZ_FUELS);
+        event.register(REACTOR_RODS);
+        event.register(REACTOR_SIDE_BLOCKS);
         event.register(BOLTING);
         event.register(TOOL_ABILITIES);
         event.register(HAZARD_PROTECTION);

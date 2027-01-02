@@ -1,0 +1,86 @@
+{
+  "name": {
+    "translate": "reactor_fuel.hbm.plutonium"
+  },
+  "heat": 312500,
+  "fuels": [
+    {
+      "ingredient": {
+        "tag": "c:nuggets/plutonium_fuel"
+      },
+      "amount": 1
+    },
+    {
+      "ingredient": {
+        "tag": "c:billets/plutonium_fuel"
+      },
+      "amount": 6
+    },
+    {
+      "ingredient": {
+        "tag": "c:ingots/plutonium_fuel"
+      },
+      "amount": 9
+    },
+    {
+      "ingredient": {
+        "tag": "c:storage_blocks/plutonium_fuel"
+      },
+      "amount": 81
+    },
+    {
+      "ingredient": {
+        "item": "hbm:rod_plutonium_fuel"
+      },
+      "amount": 6
+    },
+    {
+      "ingredient": {
+        "item": "hbm:rod_dual_plutonium_fuel"
+      },
+      "amount": 12
+    },
+    {
+      "ingredient": {
+        "item": "hbm:rod_quad_plutonium_fuel"
+      },
+      "amount": 24
+    }
+  ],
+  "waste": {
+    "item": "hbm:waste_plutonium_hot",
+    "amount": 6
+  },
+  "casks": [
+    {
+      "empty": {
+        "item": "hbm:rod_empty"
+      },
+      "amount": 6,
+      "filled": {
+        "id": "hbm:rod_plutonium_fuel_depleted",
+        "count": 1
+      }
+    },
+    {
+      "empty": {
+        "item": "hbm:rod_dual_empty"
+      },
+      "amount": 12,
+      "filled": {
+        "id": "hbm:rod_dual_plutonium_fuel_depleted",
+        "count": 1
+      }
+    },
+    {
+      "empty": {
+        "item": "hbm:rod_quad_empty"
+      },
+      "amount": 24,
+      "filled": {
+        "id": "hbm:rod_quad_plutonium_fuel_depleted",
+        "count": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": {
+      "tag": "hbm:ingots/any_resistant_alloy"
+    },
+    "D": {
+      "item": "hbm:circuit_crt_tube"
+    },
+    "C": {
+      "item": "hbm:circuit_advanced"
+    }
+  },
+  "pattern": [
+    "TDT",
+    "DCD",
+    "TDT"
+  ],
+  "result": {
+    "id": "hbm:machine_controller",
+    "count": 1
+  }
+}

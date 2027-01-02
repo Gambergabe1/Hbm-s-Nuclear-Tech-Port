@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/steel",
+      "count": 4
+    },
+    {
+      "tag": "c:ingots/lead",
+      "count": 6
+    },
+    {
+      "item": "hbm:bolt_tungsten",
+      "count": 6
+    },
+    {
+      "item": "hbm:motor",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:reactor_control",
+    "count": 1
+  },
+  "duration": 100
+}

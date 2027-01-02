@@ -1,0 +1,34 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:chopper_blades",
+      "count": 5
+    },
+    {
+      "item": "hbm:chopper_gun",
+      "count": 1
+    },
+    {
+      "item": "hbm:chopper_head",
+      "count": 1
+    },
+    {
+      "item": "hbm:chopper_tail",
+      "count": 1
+    },
+    {
+      "item": "hbm:chopper_torso",
+      "count": 1
+    },
+    {
+      "item": "hbm:chopper_wing",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:spawn_chopper",
+    "count": 1
+  },
+  "duration": 300
+}

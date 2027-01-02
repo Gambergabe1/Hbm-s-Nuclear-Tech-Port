@@ -1,0 +1,38 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/advanced_alloy",
+      "count": 6
+    },
+    {
+      "tag": "c:plates/advanced_alloy",
+      "count": 6
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 8
+    },
+    {
+      "item": "hbm:coil_advanced_alloy",
+      "count": 2
+    },
+    {
+      "item": "hbm:motor",
+      "count": 16
+    },
+    {
+      "item": "minecraft:piston",
+      "count": 6
+    },
+    {
+      "tag": "c:storage_blocks/polymer",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:factory_advanced_core",
+    "count": 1
+  },
+  "duration": 100
+}

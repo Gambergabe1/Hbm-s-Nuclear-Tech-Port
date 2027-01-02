@@ -1,0 +1,42 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:seg_15",
+      "count": 1
+    },
+    {
+      "item": "hbm:plate_polymer",
+      "count": 16
+    },
+    {
+      "item": "hbm:reactor_element",
+      "count": 2
+    },
+    {
+      "tag": "c:ingots/desh",
+      "count": 16
+    },
+    {
+      "tag": "c:plates/saturnite",
+      "count": 24
+    },
+    {
+      "tag": "c:welded_plates/copper",
+      "count": 4
+    },
+    {
+      "item": "hbm:ingot_uranium_fuel",
+      "count": 8
+    },
+    {
+      "item": "hbm:pipes_steel",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:mp_thruster_15_balefire",
+    "count": 1
+  },
+  "duration": 500
+}

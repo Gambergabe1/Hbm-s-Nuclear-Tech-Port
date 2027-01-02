@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": {
+      "item": "hbm:factory_titanium_hull"
+    },
+    "M": {
+      "item": "hbm:motor"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    }
+  },
+  "pattern": [
+    "HMH",
+    "MFM",
+    "HMH"
+  ],
+  "result": {
+    "id": "hbm:factory_titanium_furnace",
+    "count": 1
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "values": {
+    "minecraft:lava": {
+      "hull_heat": 3.0,
+      "steam": 0.5
+    },
+    "minecraft:redstone_block": {
+      "steam": 1.15
+    },
+    "minecraft:coal_block": {
+      "hull_heat": 1.1
+    },
+    "hbm:block_lead": {
+      "decay": 1
+    },
+    "hbm:block_uranium": {
+      "core_heat": 1.05
+    },
+    "hbm:block_beryllium": {
+      "hull_heat": 0.95,
+      "steam": 1.05
+    },
+    "hbm:block_schrabidium": {
+      "decay": 1,
+      "hull_heat": 1.1,
+      "steam": 1.25
+    },
+    "hbm:block_waste": {
+      "decay": 3
+    },
+    "hbm:block_waste_painted": {
+      "decay": 3
+    },
+    "minecraft:water": {
+      "water": 25
+    },
+    "hbm:block_niter": {
+      "coolant": 10
+    },
+    "hbm:block_niter_reinforced": {
+      "coolant": 10
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:reactor_conductor",
+      "count": 2
+    },
+    {
+      "item": "hbm:circuit_controller",
+      "count": 4
+    },
+    {
+      "item": "hbm:circuit_crt_tube",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:reactor_computer",
+    "count": 1
+  },
+  "duration": 250
+}

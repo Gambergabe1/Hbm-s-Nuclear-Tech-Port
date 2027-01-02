@@ -1,0 +1,36 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:factory_advanced_core"
+  },
+  "results": [
+    {
+      "material": "hbm:iron",
+      "amount": 3456
+    },
+    {
+      "material": "hbm:mingrade",
+      "amount": 3584
+    },
+    {
+      "material": "hbm:stone",
+      "amount": 1728
+    },
+    {
+      "material": "hbm:advanced_alloy",
+      "amount": 1008
+    },
+    {
+      "material": "hbm:steel",
+      "amount": 576
+    },
+    {
+      "material": "hbm:redstone",
+      "amount": 432
+    },
+    {
+      "material": "hbm:carbon",
+      "amount": 252
+    }
+  ]
+}

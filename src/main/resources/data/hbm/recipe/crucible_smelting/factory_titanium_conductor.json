@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:factory_titanium_conductor"
+  },
+  "results": [
+    {
+      "material": "hbm:titanium",
+      "amount": 288
+    },
+    {
+      "material": "hbm:steel",
+      "amount": 216
+    },
+    {
+      "material": "hbm:tungsten",
+      "amount": 27
+    }
+  ]
+}

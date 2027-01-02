@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/advanced_alloy",
+      "count": 4
+    },
+    {
+      "tag": "c:plates/advanced_alloy",
+      "count": 4
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 8
+    },
+    {
+      "tag": "c:ingots/polymer",
+      "count": 4
+    },
+    {
+      "item": "hbm:coil_advanced_alloy",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:factory_advanced_furnace",
+    "count": 1
+  },
+  "duration": 100
+}

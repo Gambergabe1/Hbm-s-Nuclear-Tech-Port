@@ -2,30 +2,53 @@
 
 ## Session update (2027-01-02)
 
-**Numbers, counted on a running server:** 3,352 items, 831 blocks, 116 block
-entity types, 84 menus and 43 recipe types of its own are registered, with 6,609
+**Numbers, counted on a running server:** 3,373 items, 847 blocks, 120 block
+entity types, 89 menus and 43 recipe types of its own are registered, with 6,647
 recipes. The numbers in the sections below are older.
 
 **Build and run status:** `./gradlew build` succeeds. The dedicated server starts
 without errors, with and without KubeJS, and no recipe fails to load.
 
-**Items:** of the legacy items that were real items, 5 are left. Each of them
-belongs to something that is missing as a whole:
-- `spawn_chopper`, `spawn_worm`, `spawn_ufo`: the bosses
-- `reactor_sensor`: the small reactor
-- `wand_s`: the structure wand
+**Items:** every legacy item that was a real item now has a counterpart. Some of
+them still wait for a source or for the machine they belong to. Machines that are
+missing below also count as missing items, as their blocks do not exist yet.
 
-**Blocks:** 178 legacy names have no block of the same name. Around a third of
+**Blocks:** 162 legacy names have no block of the same name. Around a third of
 these are not needed any more: the filler blocks of old multiblock machines and
 the lit twins of furnaces. The large pieces that are missing are
-the small and large reactors, the AMS, conveyors and
-cranes, several power generators, the mining laser and the excavator, and some RBMK parts.
+the AMS, conveyors and cranes, several power generators, the mining laser and the excavator, and some RBMK parts.
 
-**Survival progression:** 2,568 of 3,340 items can be obtained, according to the
-same static check as before. 275 have a recipe but are out of reach, mostly
-because of the runes, the bosses and the last exotic metals.
+**Survival progression:** 2,591 of 3,361 items can be obtained, according to the
+same static check as before. 274 have a recipe but are out of reach, mostly
+because of the runes, the mask man and the last exotic metals.
 
 **New since the last update, tried in game unless noted:**
+- **Small nuclear reactor:** twelve rods, water and coolant in, three grades of
+  steam out. What stands at its open sides changes how it works, water next to it
+  flows in, a breeder next to it gets heat, and it glows blue in water. Without
+  coolant it melted down.
+  - Two small reactors that drive each other have not been tried.
+- **Big nuclear reactor:** built in layers around the reactor computer, with
+  hatches, an inserter and an ejector for chests. It ran with uranium at different
+  rod positions, gave steam to pipes and to hatches, and melted down without
+  coolant. Filling empty rods with waste in its window has not been seen.
+  - Unlike the original, it also takes blocks of MOX fuel.
+- **Reactor remote control and sensor:** shows a reactor, moves its rods, switches
+  with redstone, and shuts the reactor down when coolant runs low. The number keys
+  and the mouse wheel have not been tried.
+- **Titanium and advanced factories:** smelt two or four stacks at once and get
+  faster with every batch. They were watched up to speed 3, not at full speed.
+- **Structure wand:** builds both factories, the big reactor, the particle
+  accelerator and the S.A.F.E. reactor for players in creative mode. All five
+  work as built.
+- For scripts: rods (`reactor_rods`) and side blocks (`reactor_side_blocks`) are
+  data maps; fuels of the big reactor (`hbm/reactor_fuel`) and structures of the
+  wand (`hbm/wand_structure`) are datapack registries. One of each was added on a
+  server with KubeJS.
+- **Bosses:** the hunter chopper, the martian ship and Balls-O-Tron Prime, with
+  their weapons, drops and spawn items. Each was fought and killed in game.
+  - Not tried: saving and loading the worm in the middle of a fight, sounds, and
+    the chopper's mines under a player.
 - **Satellites:** all eight, with the ID manager that links them to chips, the
   control interface and the designator.
   - The interface shows a live map of the surface, of ores or of creatures, and a
@@ -123,8 +146,8 @@ because of the runes, the bosses and the last exotic metals.
   at noon. That it sets fire to creatures near an idle, hot boiler has not been
   seen.
 - **Infinite fluid barrel:** gives more of whatever a tank already holds.
-- **Bobmazon catalogs** with 176 offers, and the manuals. 4 offers wait for their
-  items.
+- **Bobmazon catalogs** with 179 offers, and the manuals. The offer of the telelinker
+  machine waits for its block.
 
 ## Session update (2027-01-01)
 

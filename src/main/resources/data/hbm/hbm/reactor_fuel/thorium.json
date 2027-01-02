@@ -1,0 +1,86 @@
+{
+  "name": {
+    "translate": "reactor_fuel.hbm.thorium"
+  },
+  "heat": 200000,
+  "fuels": [
+    {
+      "ingredient": {
+        "tag": "c:nuggets/thorium_fuel"
+      },
+      "amount": 1
+    },
+    {
+      "ingredient": {
+        "tag": "c:billets/thorium_fuel"
+      },
+      "amount": 6
+    },
+    {
+      "ingredient": {
+        "tag": "c:ingots/thorium_fuel"
+      },
+      "amount": 9
+    },
+    {
+      "ingredient": {
+        "tag": "c:storage_blocks/thorium_fuel"
+      },
+      "amount": 81
+    },
+    {
+      "ingredient": {
+        "item": "hbm:rod_thorium_fuel"
+      },
+      "amount": 6
+    },
+    {
+      "ingredient": {
+        "item": "hbm:rod_dual_thorium_fuel"
+      },
+      "amount": 12
+    },
+    {
+      "ingredient": {
+        "item": "hbm:rod_quad_thorium_fuel"
+      },
+      "amount": 24
+    }
+  ],
+  "waste": {
+    "item": "hbm:waste_thorium_hot",
+    "amount": 6
+  },
+  "casks": [
+    {
+      "empty": {
+        "item": "hbm:rod_empty"
+      },
+      "amount": 6,
+      "filled": {
+        "id": "hbm:rod_thorium_fuel_depleted",
+        "count": 1
+      }
+    },
+    {
+      "empty": {
+        "item": "hbm:rod_dual_empty"
+      },
+      "amount": 12,
+      "filled": {
+        "id": "hbm:rod_dual_thorium_fuel_depleted",
+        "count": 1
+      }
+    },
+    {
+      "empty": {
+        "item": "hbm:rod_quad_empty"
+      },
+      "amount": 24,
+      "filled": {
+        "id": "hbm:rod_quad_thorium_fuel_depleted",
+        "count": 1
+      }
+    }
+  ]
+}

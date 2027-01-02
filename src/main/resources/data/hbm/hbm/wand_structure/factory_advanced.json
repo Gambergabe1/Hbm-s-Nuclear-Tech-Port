@@ -1,0 +1,58 @@
+{
+  "name": {
+    "translate": "structure.hbm.factory_advanced"
+  },
+  "depth": 2,
+  "key": {
+    "H": {
+      "Name": "hbm:factory_advanced_hull"
+    },
+    "P": {
+      "Name": "hbm:factory_advanced_conductor"
+    },
+    "C": {
+      "Name": "hbm:factory_advanced_core"
+    },
+    "n": {
+      "Name": "hbm:factory_advanced_furnace",
+      "Properties": {
+        "facing": "north"
+      }
+    },
+    "e": {
+      "Name": "hbm:factory_advanced_furnace",
+      "Properties": {
+        "facing": "east"
+      }
+    },
+    "s": {
+      "Name": "hbm:factory_advanced_furnace",
+      "Properties": {
+        "facing": "south"
+      }
+    },
+    "w": {
+      "Name": "hbm:factory_advanced_furnace",
+      "Properties": {
+        "facing": "west"
+      }
+    }
+  },
+  "layers": [
+    [
+      "HHH",
+      "HPH",
+      "HHH"
+    ],
+    [
+      "HnH",
+      "wCe",
+      "HsH"
+    ],
+    [
+      "HHH",
+      "HPH",
+      "HHH"
+    ]
+  ]
+}

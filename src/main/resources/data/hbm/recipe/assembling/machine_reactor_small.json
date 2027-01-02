@@ -1,0 +1,42 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:hull_big_steel",
+      "count": 4
+    },
+    {
+      "item": "hbm:steel_scaffold",
+      "count": 4
+    },
+    {
+      "item": "hbm:brick_compound",
+      "count": 16
+    },
+    {
+      "item": "hbm:deco_pipe_quad",
+      "count": 8
+    },
+    {
+      "item": "hbm:motor",
+      "count": 4
+    },
+    {
+      "tag": "c:ingots/boron",
+      "count": 8
+    },
+    {
+      "tag": "c:ingots/graphite",
+      "count": 16
+    },
+    {
+      "item": "hbm:circuit_basic",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_reactor_small",
+    "count": 1
+  },
+  "duration": 600
+}

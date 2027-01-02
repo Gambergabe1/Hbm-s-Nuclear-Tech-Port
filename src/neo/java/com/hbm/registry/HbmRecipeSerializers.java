@@ -32,6 +32,7 @@ import com.hbm.recipe.RBMKPelletRecipe;
 import com.hbm.recipe.ShredderRecipe;
 import com.hbm.recipe.SolderingRecipe;
 import com.hbm.recipe.SparkInfusionRecipe;
+import com.hbm.recipe.UnloadRodRecipe;
 import com.hbm.recipe.WasteDecayingRecipe;
 import com.hbm.recipe.WeldingRecipe;
 
@@ -348,6 +349,9 @@ public final class HbmRecipeSerializers {
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<RBMKPelletRecipe>> RBMK_PELLET_SERIALIZER =
         RECIPE_SERIALIZERS.register("rbmk_pellets", () -> new net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<>(RBMKPelletRecipe::new));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<UnloadRodRecipe>> UNLOAD_ROD_SERIALIZER =
+        RECIPE_SERIALIZERS.register("unload_reactor_rods", () -> new net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<>(UnloadRodRecipe::new));
 
     private HbmRecipeSerializers() {
     }

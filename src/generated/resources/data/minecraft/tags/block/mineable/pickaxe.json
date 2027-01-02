@@ -727,6 +727,21 @@
     "hbm:soyuz_launcher",
     "hbm:struct_soyuz_core",
     "hbm:soyuz_capsule",
-    "hbm:brick_jungle_circle"
+    "hbm:brick_jungle_circle",
+    "hbm:machine_reactor_small",
+    "hbm:reactor_element",
+    "hbm:reactor_control",
+    "hbm:reactor_conductor",
+    "hbm:reactor_computer",
+    "hbm:reactor_hatch",
+    "hbm:reactor_ejector",
+    "hbm:reactor_inserter",
+    "hbm:machine_controller",
+    "hbm:factory_titanium_furnace",
+    "hbm:factory_titanium_conductor",
+    "hbm:factory_titanium_core",
+    "hbm:factory_advanced_furnace",
+    "hbm:factory_advanced_conductor",
+    "hbm:factory_advanced_core"
   ]
 }

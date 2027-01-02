@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/steel",
+      "count": 4
+    },
+    {
+      "tag": "c:plates/copper",
+      "count": 12
+    },
+    {
+      "item": "hbm:wire_tungsten",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:reactor_conductor",
+    "count": 1
+  },
+  "duration": 130
+}

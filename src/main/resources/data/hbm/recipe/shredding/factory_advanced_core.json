@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:factory_advanced_core"
+  },
+  "result": {
+    "id": "hbm:powder_red_copper",
+    "count": 49
+  }
+}

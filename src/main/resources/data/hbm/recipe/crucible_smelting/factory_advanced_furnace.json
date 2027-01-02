@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:factory_advanced_furnace"
+  },
+  "results": [
+    {
+      "material": "hbm:advanced_alloy",
+      "amount": 720
+    },
+    {
+      "material": "hbm:steel",
+      "amount": 576
+    },
+    {
+      "material": "hbm:iron",
+      "amount": 144
+    }
+  ]
+}
