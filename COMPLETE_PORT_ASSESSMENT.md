@@ -40,8 +40,8 @@ Little Boy made 40 scorched and 1 schrabidium ore out of 86 that survived it.
     too hot for it, it bursts back into its blocks, with an explosion, fire and
     radiation. The core now drops: left in place, it put an undamaged reactor
     back together at once.
-  - Byproducts, which are random, were not seen in a run. The Watz, ICF and FWatz
-    reactors and the dark fusion core are still missing.
+  - It also made its byproduct: 4 charged pellets in about 3,000 ticks. The Watz,
+    ICF and FWatz reactors and the dark fusion core are still missing.
 - **Combination oven:** chars coal, wood, glowstone and others over a heater and
   catches the fluid that comes out. It is the first source of chlorine, and with
   that of PVC, polycarbonate and the launch pad. Checked with glowstone.
