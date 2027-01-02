@@ -44,6 +44,7 @@ public final class HbmBootstrap {
         NeoForge.EVENT_BUS.addListener(com.hbm.util.HazardHandler::onLivingTick);
         NeoForge.EVENT_BUS.addListener(com.hbm.radiation.ChunkRadiation::onLevelTick);
         NeoForge.EVENT_BUS.addListener(com.hbm.gun.VolatileItems::onEntityTick);
+        NeoForge.EVENT_BUS.addListener(com.hbm.item.GrenadeItem::onRightClickItem);
         NeoForge.EVENT_BUS.addListener(GunHandler::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(GunHandler::onPlayerLoggedOut);
         if (FMLEnvironment.dist.isClient()) {
@@ -82,6 +83,7 @@ public final class HbmBootstrap {
     }
 
     private static void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(com.hbm.item.GrenadeItem::registerDispenserBehavior);
         event.enqueueWork(() -> HbmNuclearTech.LOGGER.info(
             "Lifecycle scaffold online: bootstrap, attachments, and packet registration now run through NeoForge entrypoints"
         ));

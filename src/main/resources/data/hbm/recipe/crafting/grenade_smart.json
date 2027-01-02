@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "hbm:grenade_strong"
+    },
+    "C": {
+      "item": "hbm:circuit_chip"
+    }
+  },
+  "pattern": [
+    " A ",
+    "ACA",
+    " A "
+  ],
+  "result": {
+    "id": "hbm:grenade_smart",
+    "count": 4
+  }
+}

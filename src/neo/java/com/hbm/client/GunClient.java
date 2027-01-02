@@ -3,11 +3,13 @@ package com.hbm.client;
 import com.hbm.HbmNuclearTech;
 import com.hbm.entity.projectile.BulletEntity;
 import com.hbm.gun.Ammunition;
+import com.hbm.gun.Grenade;
 import com.hbm.gun.Gun;
 import com.hbm.gun.GunHandler;
 import com.hbm.gun.LoadedMagazine;
 import com.hbm.network.payload.GunTriggerPayload;
 import com.hbm.registry.HbmDataComponents;
+import com.hbm.item.GrenadeItem;
 import com.hbm.util.LegacyTooltipUtil;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -222,11 +224,16 @@ public final class GunClient {
         if (gun != null) {
             describe(gun, stack, lines);
         }
+        Grenade grenade = Grenade.of(stack);
+        if (grenade != null) {
+            GrenadeItem.describe(grenade, lines);
+        }
         Ammunition ammunition = Gun.ammunition(stack.getItem());
-        if (ammunition != null) {
+        // Fragments of a grenade may be made of the grenade itself.
+        if (ammunition != null && grenade == null) {
             describe(ammunition, lines);
         }
-        if (gun != null || ammunition != null) {
+        if (gun != null || ammunition != null || grenade != null) {
             LegacyTooltipUtil.appendLegacyDescription(stack.getItem(), stack, lines);
         }
     }

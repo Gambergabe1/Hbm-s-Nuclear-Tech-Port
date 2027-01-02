@@ -23,6 +23,8 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.List;
 import java.util.Locale;
@@ -230,7 +232,9 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
      * What happens where a projectile ends up.
      *
      * @param nuclear      radius of a nuclear explosion, in blocks
-     * @param energySphere radius of a schrabidium explosion, in blocks
+     * @param energySphere a schrabidium or solinium explosion
+     * @param lightning    whether lightning strikes
+     * @param places       what it leaves behind
      * @param annihilates  radius in which every block is gone, in blocks
      * @param emp          radius in which machines lose their energy, in blocks
      * @param shrapnel     how many splinters fly off
@@ -240,7 +244,7 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
     public record Impact(
         Optional<Explosion> explosion,
         int nuclear,
-        int energySphere,
+        EnergySphere energySphere,
         int annihilates,
         int emp,
         int shrapnel,
@@ -251,15 +255,18 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
         Optional<BlackHole> blackHole,
         int freezes,
         float jolt,
-        Optional<Spray> particles
+        Optional<Spray> particles,
+        boolean lightning,
+        List<Placement> places
     ) {
-        static final Impact NOTHING = new Impact(
-            Optional.empty(), 0, 0, 0, 0, 0, false, Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), 0, 0.0F, Optional.empty());
+        public static final Impact NOTHING = new Impact(
+            Optional.empty(), 0, EnergySphere.NONE, 0, 0, 0, false, Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), 0, 0.0F,
+            Optional.empty(), false, List.of());
         private static final Codec<Integer> RADIUS = Codec.intRange(0, 256);
         public static final Codec<Impact> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Explosion.CODEC.optionalFieldOf("explosion").forGetter(Impact::explosion),
             RADIUS.optionalFieldOf("nuclear", 0).forGetter(Impact::nuclear),
-            RADIUS.optionalFieldOf("energy_sphere", 0).forGetter(Impact::energySphere),
+            EnergySphere.CODEC.optionalFieldOf("energy_sphere", EnergySphere.NONE).forGetter(Impact::energySphere),
             Codec.intRange(0, 32).optionalFieldOf("annihilates", 0).forGetter(Impact::annihilates),
             Codec.intRange(0, 64).optionalFieldOf("emp", 0).forGetter(Impact::emp),
             RADIUS.optionalFieldOf("shrapnel", 0).forGetter(Impact::shrapnel),
@@ -270,12 +277,15 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
             BlackHole.CODEC.optionalFieldOf("black_hole").forGetter(Impact::blackHole),
             Codec.intRange(0, 32).optionalFieldOf("freezes", 0).forGetter(Impact::freezes),
             NON_NEGATIVE.optionalFieldOf("jolt", 0.0F).forGetter(Impact::jolt),
-            Spray.CODEC.optionalFieldOf("particles").forGetter(Impact::particles)
+            Spray.CODEC.optionalFieldOf("particles").forGetter(Impact::particles),
+            Codec.BOOL.optionalFieldOf("lightning", false).forGetter(Impact::lightning),
+            Placement.CODEC.listOf().optionalFieldOf("places", List.of()).forGetter(Impact::places)
         ).apply(instance, Impact::new));
 
         private static Impact of(Optional<Explosion> explosion, int nuclear, int energySphere, Optional<BlackHole> blackHole) {
             return new Impact(
-                explosion, nuclear, energySphere, 0, 0, 0, false, Optional.empty(), Optional.empty(), Optional.empty(), blackHole, 0, 0.0F, Optional.empty());
+                explosion, nuclear, new EnergySphere(energySphere, false), 0, 0, 0, false, Optional.empty(), Optional.empty(), Optional.empty(), blackHole, 0, 0.0F,
+                Optional.empty(), false, List.of());
         }
 
         static Impact explosion(float radius) {
@@ -307,6 +317,42 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
             Codec.BOOL.optionalFieldOf("hurts_creatures", true).forGetter(Explosion::hurtsCreatures),
             Codec.BOOL.optionalFieldOf("balefire", false).forGetter(Explosion::balefire)
         ).apply(instance, Explosion::new));
+    }
+
+    /**
+     * @param radius    in blocks; none if 0
+     * @param cleansing whether it only takes what is radioactive, as solinium does
+     */
+    public record EnergySphere(int radius, boolean cleansing) {
+        static final EnergySphere NONE = new EnergySphere(0, false);
+        private static final Codec<Integer> RADIUS = Codec.intRange(0, 256);
+        /** Just a number means a schrabidium explosion. */
+        static final Codec<EnergySphere> CODEC = Codec.either(
+            RADIUS,
+            RecordCodecBuilder.<EnergySphere>create(instance -> instance.group(
+                RADIUS.fieldOf("radius").forGetter(EnergySphere::radius),
+                Codec.BOOL.optionalFieldOf("cleansing", false).forGetter(EnergySphere::cleansing)
+            ).apply(instance, EnergySphere::new))
+        ).xmap(
+            either -> either.map(radius -> new EnergySphere(radius, false), sphere -> sphere),
+            sphere -> sphere.cleansing() ? Either.right(sphere) : Either.left(sphere.radius())
+        );
+    }
+
+    /**
+     * Puts blocks where there is nothing in the way.
+     *
+     * @param onGround whether only on top of other blocks
+     */
+    public record Placement(BlockState block, int radius, boolean onGround, float chance) {
+        private static final Codec<BlockState> BLOCK = Codec.withAlternative(
+            BlockState.CODEC, BuiltInRegistries.BLOCK.byNameCodec().xmap(Block::defaultBlockState, BlockState::getBlock));
+        static final Codec<Placement> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            BLOCK.fieldOf("block").forGetter(Placement::block),
+            Codec.intRange(0, 32).fieldOf("radius").forGetter(Placement::radius),
+            Codec.BOOL.optionalFieldOf("on_ground", false).forGetter(Placement::onGround),
+            CHANCE.optionalFieldOf("chance", 1.0F).forGetter(Placement::chance)
+        ).apply(instance, Placement::new));
     }
 
     /** Affects every creature around that the projectile can see, once. */

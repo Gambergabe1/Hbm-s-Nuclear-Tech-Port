@@ -3,6 +3,7 @@ package com.hbm.registry;
 import com.hbm.gun.Ammunition;
 import com.hbm.gun.Gun;
 import com.hbm.HbmNuclearTech;
+import com.hbm.gun.Grenade;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -177,6 +178,9 @@ public final class HbmDataMaps {
     /** Items that guns can fire; which guns is up to the guns. */
     public static final DataMapType<Item, Ammunition> AMMUNITION = DataMapType.builder(
         ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "ammunition"), Registries.ITEM, Ammunition.CODEC).synced(Ammunition.CODEC, true).build();
+    /** Items that can be thrown and go off. */
+    public static final DataMapType<Item, Grenade> GRENADES = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "grenades"), Registries.ITEM, Grenade.CODEC).synced(Grenade.CODEC, true).build();
     /** What items do when they are dropped. */
     public static final DataMapType<Item, Ammunition.Impact> VOLATILE_ITEMS = DataMapType.builder(
         ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "volatile_items"), Registries.ITEM, Ammunition.Impact.CODEC).build();
@@ -193,6 +197,7 @@ public final class HbmDataMaps {
         event.register(GUNS);
         event.register(AMMUNITION);
         event.register(VOLATILE_ITEMS);
+        event.register(GRENADES);
     }
 
     public static int flareFuel(FluidStack fluid) {

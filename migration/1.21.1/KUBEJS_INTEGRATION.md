@@ -249,7 +249,8 @@ Notes:
   `armor_damage`, `kill_chance`, `cures`, `empties_inventory`, `drops`. Where it ends,
   `impact`: `explosion`, `nuclear`, `energy_sphere`, `annihilates`, `emp`,
   `shrapnel`, `mushroom_cloud`, `burst`, `gas`, `barrage`, `black_hole`, `freezes`, `jolt`,
-  `particles`.
+  `particles`, `lightning`, `places` (blocks it leaves behind). `energy_sphere`
+  is a radius, or `{ radius, cleansing: true }` for a solinium explosion.
   The built-in files show each of them in use:
   `data/hbm/data_maps/item/ammunition.json` and `guns.json`.
 - Each shot costs the gun `wear` points of durability. A worn-out gun stops
@@ -285,6 +286,40 @@ server config option `volatile_items` turns all of them off. Black holes are
 `singularity`, `counter_resonant`, `super_heated`, `raging` or `black_hole`; only
 the last one stays until something from the item tag
 `#hbm:collapses_black_holes` falls in.
+
+## Grenades
+
+`hbm:grenades` is an item data map, synced to clients. Any item with an entry can
+be thrown with the use button.
+
+```js
+// kubejs/server_scripts/grenades.js
+ServerEvents.generateData('after_mods', event => {
+  event.json('hbm:data_maps/item/grenades', { values: {
+    'minecraft:snowball': {
+      fuse: 30,
+      impact: {
+        explosion: { radius: 2, breaks_blocks: false },
+        places: [{ block: 'minecraft:snow', radius: 3, on_ground: true }]
+      },
+      fragments: [{ item: 'minecraft:spectral_arrow', count: 12, direction: 'up' }]
+    }
+  }})
+})
+```
+
+- `fuse` in ticks; without one it goes off when it hits something. `speed` (1.5),
+  `bounce` (0.375, above 1 it gains speed), `arming_time` (hits something earlier:
+  it drops as an item), `persistence` (chance to go on after going off), `fire`,
+  `loosens` (blocks in this radius fall), `erases` (deletes everything in this
+  range, bedrock too), `sound`, `flare` (`duration`, `color`) and `model`
+  (`model`, `texture`, `scale`).
+- `impact` is the same as for ammunition.
+- `fragments` is a list of `item`, `count`, `direction` (`any`, `up`, `down`,
+  `along`), `speed`, `spread` and `damage` (arrows only). The item can be
+  ammunition, another grenade or an arrow. `sputters` (`after`, `fragments`)
+  throws fragments in every tick before it goes off.
+- Dispensers throw the grenades of this mod, not items that became one by data.
 
 ## Radiation, bombs and kits
 

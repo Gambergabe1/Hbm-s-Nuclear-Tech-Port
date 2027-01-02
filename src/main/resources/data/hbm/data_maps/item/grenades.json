@@ -1,0 +1,626 @@
+{
+  "values": {
+    "hbm:grenade_generic": {
+      "fuse": 80,
+      "impact": {
+        "explosion": {
+          "radius": 2
+        }
+      }
+    },
+    "hbm:grenade_strong": {
+      "fuse": 100,
+      "impact": {
+        "explosion": {
+          "radius": 5
+        }
+      }
+    },
+    "hbm:grenade_frag": {
+      "fuse": 80,
+      "sound": "minecraft:entity.generic.explode",
+      "fragments": [
+        {
+          "item": "minecraft:arrow",
+          "count": 100,
+          "direction": "up",
+          "damage": 2.5
+        }
+      ]
+    },
+    "hbm:grenade_fire": {
+      "fuse": 80,
+      "fire": true,
+      "sound": "minecraft:entity.generic.explode",
+      "fragments": [
+        {
+          "item": "minecraft:arrow",
+          "count": 100,
+          "direction": "up",
+          "damage": 2.5
+        }
+      ],
+      "impact": {
+        "places": [
+          {
+            "block": "minecraft:fire",
+            "radius": 4,
+            "on_ground": true
+          }
+        ]
+      }
+    },
+    "hbm:grenade_shrapnel": {
+      "fuse": 80,
+      "impact": {
+        "explosion": {
+          "radius": 2
+        },
+        "shrapnel": 25
+      }
+    },
+    "hbm:grenade_cluster": {
+      "fuse": 100,
+      "impact": {
+        "explosion": {
+          "radius": 1.5
+        }
+      },
+      "fragments": [
+        {
+          "item": "hbm:grenade_cluster",
+          "count": 10,
+          "direction": "up",
+          "speed": 0.8
+        }
+      ]
+    },
+    "hbm:grenade_flare": {
+      "fuse": 0,
+      "flare": {
+        "duration": 250,
+        "color": "#898B33"
+      }
+    },
+    "hbm:grenade_electric": {
+      "fuse": 100,
+      "impact": {
+        "explosion": {
+          "radius": 2
+        },
+        "lightning": true
+      }
+    },
+    "hbm:grenade_poison": {
+      "fuse": 80,
+      "sound": "minecraft:block.glass.break",
+      "impact": {
+        "burst": {
+          "radius": 30,
+          "effects": [
+            {
+              "id": "minecraft:blindness",
+              "duration": 100
+            },
+            {
+              "id": "minecraft:poison",
+              "duration": 400,
+              "amplifier": 2
+            },
+            {
+              "id": "minecraft:wither",
+              "duration": 20,
+              "amplifier": 1
+            },
+            {
+              "id": "minecraft:slowness",
+              "duration": 600,
+              "amplifier": 1
+            },
+            {
+              "id": "minecraft:mining_fatigue",
+              "duration": 600,
+              "amplifier": 2
+            }
+          ]
+        },
+        "gas": {
+          "radius": 8,
+          "duration": 700,
+          "color": "#C8E646",
+          "effects": [
+            {
+              "id": "minecraft:blindness",
+              "duration": 100
+            },
+            {
+              "id": "minecraft:poison",
+              "duration": 400,
+              "amplifier": 2
+            },
+            {
+              "id": "minecraft:wither",
+              "duration": 20,
+              "amplifier": 1
+            },
+            {
+              "id": "minecraft:slowness",
+              "duration": 600,
+              "amplifier": 1
+            },
+            {
+              "id": "minecraft:mining_fatigue",
+              "duration": 600,
+              "amplifier": 2
+            }
+          ]
+        }
+      }
+    },
+    "hbm:grenade_gas": {
+      "fuse": 80,
+      "sound": "minecraft:entity.generic.explode",
+      "impact": {
+        "gas": {
+          "radius": 7,
+          "duration": 700,
+          "color": "#C8E646",
+          "effects": [
+            {
+              "id": "minecraft:blindness",
+              "duration": 100
+            },
+            {
+              "id": "minecraft:poison",
+              "duration": 400,
+              "amplifier": 2
+            },
+            {
+              "id": "minecraft:wither",
+              "duration": 20,
+              "amplifier": 1
+            },
+            {
+              "id": "minecraft:slowness",
+              "duration": 600,
+              "amplifier": 1
+            },
+            {
+              "id": "minecraft:mining_fatigue",
+              "duration": 600,
+              "amplifier": 2
+            }
+          ]
+        }
+      }
+    },
+    "hbm:grenade_cloud": {
+      "sound": "minecraft:block.glass.break",
+      "impact": {
+        "gas": {
+          "radius": 10,
+          "duration": 1000,
+          "color": "#E0B860",
+          "effects": [
+            {
+              "id": "minecraft:wither",
+              "duration": 100,
+              "amplifier": 3
+            }
+          ]
+        }
+      }
+    },
+    "hbm:grenade_pink_cloud": {
+      "sound": "minecraft:block.glass.break",
+      "impact": {
+        "gas": {
+          "radius": 14,
+          "duration": 1000,
+          "color": "#F0A0C8",
+          "effects": [
+            {
+              "id": "minecraft:wither",
+              "duration": 100,
+              "amplifier": 4
+            }
+          ]
+        }
+      }
+    },
+    "hbm:grenade_smart": {
+      "arming_time": 10,
+      "impact": {
+        "explosion": {
+          "radius": 5
+        }
+      }
+    },
+    "hbm:grenade_mirv": {
+      "fuse": 20,
+      "fragments": [
+        {
+          "item": "hbm:grenade_smart",
+          "count": 8,
+          "direction": "along",
+          "spread": 0.25
+        }
+      ]
+    },
+    "hbm:grenade_breach": {
+      "persistence": 0.9,
+      "impact": {
+        "explosion": {
+          "radius": 2.5
+        }
+      }
+    },
+    "hbm:grenade_burst": {
+      "fuse": 20,
+      "fragments": [
+        {
+          "item": "hbm:grenade_breach",
+          "count": 8,
+          "direction": "down",
+          "speed": 0.25,
+          "spread": 0.1
+        }
+      ]
+    },
+    "hbm:grenade_pulse": {
+      "fuse": 80,
+      "sound": "minecraft:entity.generic.explode",
+      "loosens": 5,
+      "impact": {
+        "particles": {
+          "type": {
+            "type": "minecraft:poof"
+          },
+          "count": 24,
+          "speed": 0.5
+        }
+      }
+    },
+    "hbm:grenade_plasma": {
+      "fuse": 100,
+      "impact": {
+        "explosion": {
+          "radius": 2
+        },
+        "places": [
+          {
+            "block": "hbm:plasma",
+            "radius": 5
+          }
+        ]
+      }
+    },
+    "hbm:grenade_tau": {
+      "fuse": 100,
+      "impact": {
+        "explosion": {
+          "radius": 2
+        }
+      },
+      "fragments": [
+        {
+          "item": "hbm:grenade_tau",
+          "count": 80,
+          "speed": 5.0
+        },
+        {
+          "item": "hbm:grenade_if_brimstone",
+          "count": 20,
+          "speed": 5.0
+        }
+      ]
+    },
+    "hbm:grenade_schrabidium": {
+      "fuse": 140,
+      "impact": {
+        "explosion": {
+          "radius": 1.5
+        }
+      },
+      "fragments": [
+        {
+          "item": "hbm:grenade_schrabidium",
+          "count": 50,
+          "direction": "up"
+        }
+      ]
+    },
+    "hbm:grenade_nuke": {
+      "impact": {
+        "explosion": {
+          "radius": 30
+        }
+      }
+    },
+    "hbm:grenade_lemon": {
+      "fuse": 80,
+      "fire": true,
+      "impact": {
+        "explosion": {
+          "radius": 5
+        }
+      }
+    },
+    "hbm:grenade_gascan": {
+      "fire": true,
+      "impact": {
+        "explosion": {
+          "radius": 5,
+          "breaks_blocks": false
+        }
+      }
+    },
+    "hbm:grenade_mk2": {
+      "fuse": 100,
+      "impact": {
+        "explosion": {
+          "radius": 7.5
+        }
+      },
+      "model": {
+        "model": "hbm:models/weapons/grenade_frag.obj",
+        "texture": "hbm:textures/models/weapons/grenade_mk2.png"
+      }
+    },
+    "hbm:grenade_aschrab": {
+      "sound": "minecraft:entity.generic.explode",
+      "impact": {
+        "energy_sphere": 20
+      },
+      "model": {
+        "model": "hbm:models/weapons/grenade_aschrab.obj",
+        "texture": "hbm:textures/models/weapons/grenade_aschrab.png"
+      }
+    },
+    "hbm:grenade_nuclear": {
+      "fuse": 140,
+      "impact": {
+        "nuclear": 25
+      }
+    },
+    "hbm:grenade_zomg": {
+      "fuse": 140,
+      "sound": "hbm:weapon.zomgshoot",
+      "fragments": [
+        {
+          "item": "hbm:nugget_euphemium",
+          "count": 20
+        }
+      ]
+    },
+    "hbm:grenade_solinium": {
+      "fuse": 120,
+      "sound": "minecraft:entity.generic.explode",
+      "impact": {
+        "energy_sphere": {
+          "radius": 15,
+          "cleansing": true
+        }
+      }
+    },
+    "hbm:grenade_black_hole": {
+      "fuse": 140,
+      "impact": {
+        "explosion": {
+          "radius": 1.5
+        },
+        "black_hole": {
+          "size": 1.5,
+          "kind": "black_hole"
+        }
+      }
+    },
+    "hbm:grenade_if_generic": {
+      "fuse": 80,
+      "impact": {
+        "explosion": {
+          "radius": 5
+        },
+        "jolt": 5
+      }
+    },
+    "hbm:grenade_if_he": {
+      "fuse": 100,
+      "impact": {
+        "explosion": {
+          "radius": 7
+        },
+        "jolt": 7.5
+      }
+    },
+    "hbm:grenade_if_bouncy": {
+      "fuse": 80,
+      "bounce": 1.125,
+      "impact": {
+        "explosion": {
+          "radius": 5
+        },
+        "jolt": 5
+      }
+    },
+    "hbm:grenade_if_sticky": {
+      "fuse": 80,
+      "bounce": 0.075,
+      "impact": {
+        "explosion": {
+          "radius": 5
+        },
+        "jolt": 5
+      }
+    },
+    "hbm:grenade_if_impact": {
+      "impact": {
+        "explosion": {
+          "radius": 5
+        },
+        "jolt": 5
+      }
+    },
+    "hbm:grenade_if_incendiary": {
+      "fuse": 80,
+      "fire": true,
+      "impact": {
+        "explosion": {
+          "radius": 5
+        },
+        "jolt": 5,
+        "burst": {
+          "radius": 8,
+          "fire": 5
+        },
+        "places": [
+          {
+            "block": "minecraft:fire",
+            "radius": 7,
+            "on_ground": true
+          }
+        ]
+      }
+    },
+    "hbm:grenade_if_toxic": {
+      "fuse": 80,
+      "impact": {
+        "explosion": {
+          "radius": 2
+        },
+        "jolt": 3,
+        "burst": {
+          "radius": 24,
+          "effects": [
+            {
+              "id": "minecraft:blindness",
+              "duration": 100
+            },
+            {
+              "id": "minecraft:poison",
+              "duration": 400,
+              "amplifier": 2
+            },
+            {
+              "id": "minecraft:wither",
+              "duration": 20,
+              "amplifier": 1
+            },
+            {
+              "id": "minecraft:slowness",
+              "duration": 600,
+              "amplifier": 1
+            },
+            {
+              "id": "minecraft:mining_fatigue",
+              "duration": 600,
+              "amplifier": 2
+            }
+          ]
+        },
+        "gas": {
+          "radius": 8,
+          "duration": 700,
+          "color": "#C8E646",
+          "effects": [
+            {
+              "id": "minecraft:blindness",
+              "duration": 100
+            },
+            {
+              "id": "minecraft:poison",
+              "duration": 400,
+              "amplifier": 2
+            },
+            {
+              "id": "minecraft:wither",
+              "duration": 20,
+              "amplifier": 1
+            },
+            {
+              "id": "minecraft:slowness",
+              "duration": 600,
+              "amplifier": 1
+            },
+            {
+              "id": "minecraft:mining_fatigue",
+              "duration": 600,
+              "amplifier": 2
+            }
+          ]
+        }
+      }
+    },
+    "hbm:grenade_if_concussion": {
+      "fuse": 80,
+      "impact": {
+        "explosion": {
+          "radius": 15,
+          "breaks_blocks": false
+        }
+      }
+    },
+    "hbm:grenade_if_brimstone": {
+      "fuse": 100,
+      "impact": {
+        "explosion": {
+          "radius": 5,
+          "breaks_blocks": false
+        }
+      },
+      "sputters": {
+        "after": 65,
+        "fragments": {
+          "item": "hbm:grenade_if_brimstone",
+          "count": 1
+        }
+      },
+      "fragments": [
+        {
+          "item": "hbm:grenade_if_brimstone",
+          "count": 100,
+          "speed": 0.5
+        }
+      ]
+    },
+    "hbm:grenade_if_mystery": {
+      "fuse": 100,
+      "impact": {
+        "explosion": {
+          "radius": 10,
+          "breaks_blocks": false
+        }
+      },
+      "fragments": [
+        {
+          "item": "hbm:grenade_if_mystery",
+          "count": 100,
+          "direction": "up",
+          "speed": 4.0
+        }
+      ]
+    },
+    "hbm:grenade_if_hopwire": {
+      "fuse": 120,
+      "impact": {
+        "black_hole": {
+          "size": 0.75,
+          "kind": "raging"
+        }
+      }
+    },
+    "hbm:grenade_if_spark": {
+      "fuse": 140,
+      "impact": {
+        "black_hole": {
+          "size": 1.5,
+          "kind": "raging"
+        }
+      }
+    },
+    "hbm:grenade_if_null": {
+      "fuse": 160,
+      "erases": 3
+    }
+  }
+}

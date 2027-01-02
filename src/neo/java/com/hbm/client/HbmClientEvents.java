@@ -102,6 +102,7 @@ import com.hbm.menu.OilDrillMenu;
 import com.hbm.recipe.FoundryRecipes;
 import com.hbm.client.renderer.projectile.BulletRenderer;
 import com.hbm.client.renderer.projectile.FallingStructureRenderer;
+import com.hbm.client.renderer.projectile.GrenadeRenderer;
 import com.hbm.registry.HbmBlockEntityTypes;
 import com.hbm.registry.HbmBlocks;
 import com.hbm.registry.HbmEntityTypes;
@@ -149,7 +150,7 @@ public final class HbmClientEvents {
         event.registerEntityRenderer(HbmEntityTypes.ENTITY_NUCLEAR_CREEPER.get(), NuclearCreeperRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.ENTITY_TAINTED_CREEPER.get(), TaintedCreeperRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.ENTITY_CYBER_CRAB.get(), CyberCrabRenderer::new);
-        event.registerEntityRenderer(HbmEntityTypes.ENTITY_GRENADE_GENERIC.get(), context -> new ThrownItemRenderer<>(context, 1.0F, false));
+        event.registerEntityRenderer(HbmEntityTypes.ENTITY_GRENADE_GENERIC.get(), GrenadeRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.ENTITY_AA_SHELL.get(), context -> new ThrownItemRenderer<>(context, 1.0F, false));
         event.registerEntityRenderer(HbmEntityTypes.ENTITY_ROCKET.get(), context -> new ThrownItemRenderer<>(context, 1.0F, false));
         event.registerEntityRenderer(HbmEntityTypes.ENTITY_FALLING_NUKE.get(), context -> new ThrownItemRenderer<>(context, 1.0F, false));

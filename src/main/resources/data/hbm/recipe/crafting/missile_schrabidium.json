@@ -9,17 +9,7 @@
       "item": "hbm:ducttape"
     },
     {
-      "type": "neoforge:components",
-      "items": "hbm:cell",
-      "components": {
-        "hbm:fluid": {
-          "id": "hbm:sas3",
-          "amount": 1000
-        }
-      }
-    },
-    {
-      "tag": "c:ingots/pvc"
+      "item": "hbm:grenade_aschrab"
     }
   ],
   "result": {

@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:dusts/sulfur"
+    },
+    "P": {
+      "item": "hbm:powder_poison"
+    },
+    "C": {
+      "tag": "c:dusts/copper"
+    },
+    "A": {
+      "type": "neoforge:components",
+      "items": "hbm:fluid_tank_full",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:acid",
+          "amount": 1000
+        }
+      }
+    }
+  },
+  "pattern": [
+    "SPS",
+    "CAC",
+    "SPS"
+  ],
+  "result": {
+    "id": "hbm:grenade_cloud",
+    "count": 1
+  }
+}

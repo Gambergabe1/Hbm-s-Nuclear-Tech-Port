@@ -78,6 +78,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PickaxeItem;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
@@ -234,10 +235,6 @@ public final class HbmItems {
     public static final DeferredItem<Item> ASSEMBLY_CALAMITY = ITEMS.registerSimpleItem("assembly_calamity");
     public static final DeferredItem<Item> ASSEMBLY_LACUNAE = ITEMS.registerSimpleItem("assembly_lacunae");
     public static final DeferredItem<Item> ASSEMBLY_NUKE = ITEMS.registerSimpleItem("assembly_nuke");
-    public static final DeferredItem<Item> GRENADE_GENERIC = ITEMS.register(
-        "grenade_generic",
-        () -> new GrenadeItem(new Item.Properties().stacksTo(16), 100)
-    );
     public static final DeferredItem<Item> ENTITY_GLOWING_ONE_SPAWN_EGG = ITEMS.register(
         "entity_glowing_one_spawn_egg",
         () -> new DeferredSpawnEggItem(HbmEntityTypes.ENTITY_GLOWING_ONE, 0x357C2E, 0x4CFF00, new Item.Properties())
@@ -2543,40 +2540,49 @@ public final class HbmItems {
     public static final DeferredItem<Item> AMMO_FOLLY_NUCLEAR = registerSimpleWeaponItem("ammo_folly_nuclear");
     public static final DeferredItem<Item> AMMO_FOLLY_DU = registerSimpleWeaponItem("ammo_folly_du");
 
-    // --- Bulk-ported grenade items (ItemGrenade; no throw/entity behavior yet, same as ammo) ---
-    public static final DeferredItem<Item> GRENADE_STRONG = registerSimpleWeaponItem("grenade_strong");
-    public static final DeferredItem<Item> GRENADE_FRAG = registerSimpleWeaponItem("grenade_frag");
-    public static final DeferredItem<Item> GRENADE_FIRE = registerSimpleWeaponItem("grenade_fire");
-    public static final DeferredItem<Item> GRENADE_SHRAPNEL = registerSimpleWeaponItem("grenade_shrapnel");
-    public static final DeferredItem<Item> GRENADE_CLUSTER = registerSimpleWeaponItem("grenade_cluster");
-    public static final DeferredItem<Item> GRENADE_FLARE = registerSimpleWeaponItem("grenade_flare");
-    public static final DeferredItem<Item> GRENADE_ELECTRIC = registerSimpleWeaponItem("grenade_electric");
-    public static final DeferredItem<Item> GRENADE_POISON = registerSimpleWeaponItem("grenade_poison");
-    public static final DeferredItem<Item> GRENADE_GAS = registerSimpleWeaponItem("grenade_gas");
-    public static final DeferredItem<Item> GRENADE_MIRV = registerSimpleWeaponItem("grenade_mirv");
-    public static final DeferredItem<Item> GRENADE_BURST = registerSimpleWeaponItem("grenade_burst");
-    public static final DeferredItem<Item> GRENADE_PULSE = registerSimpleWeaponItem("grenade_pulse");
-    public static final DeferredItem<Item> GRENADE_PLASMA = registerSimpleWeaponItem("grenade_plasma");
-    public static final DeferredItem<Item> GRENADE_TAU = registerSimpleWeaponItem("grenade_tau");
-    public static final DeferredItem<Item> GRENADE_SCHRABIDIUM = registerSimpleWeaponItem("grenade_schrabidium");
-    public static final DeferredItem<Item> GRENADE_LEMON = registerSimpleWeaponItem("grenade_lemon");
-    public static final DeferredItem<Item> GRENADE_MK2 = registerSimpleWeaponItem("grenade_mk2");
-    public static final DeferredItem<Item> GRENADE_NUCLEAR = registerSimpleWeaponItem("grenade_nuclear");
-    public static final DeferredItem<Item> GRENADE_ZOMG = registerSimpleWeaponItem("grenade_zomg");
-    public static final DeferredItem<Item> GRENADE_SOLINIUM = registerSimpleWeaponItem("grenade_solinium");
-    public static final DeferredItem<Item> GRENADE_BLACK_HOLE = registerSimpleWeaponItem("grenade_black_hole");
-    public static final DeferredItem<Item> GRENADE_IF_GENERIC = registerSimpleWeaponItem("grenade_if_generic");
-    public static final DeferredItem<Item> GRENADE_IF_HE = registerSimpleWeaponItem("grenade_if_he");
-    public static final DeferredItem<Item> GRENADE_IF_BOUNCY = registerSimpleWeaponItem("grenade_if_bouncy");
-    public static final DeferredItem<Item> GRENADE_IF_STICKY = registerSimpleWeaponItem("grenade_if_sticky");
-    public static final DeferredItem<Item> GRENADE_IF_INCENDIARY = registerSimpleWeaponItem("grenade_if_incendiary");
-    public static final DeferredItem<Item> GRENADE_IF_TOXIC = registerSimpleWeaponItem("grenade_if_toxic");
-    public static final DeferredItem<Item> GRENADE_IF_CONCUSSION = registerSimpleWeaponItem("grenade_if_concussion");
-    public static final DeferredItem<Item> GRENADE_IF_BRIMSTONE = registerSimpleWeaponItem("grenade_if_brimstone");
-    public static final DeferredItem<Item> GRENADE_IF_MYSTERY = registerSimpleWeaponItem("grenade_if_mystery");
-    public static final DeferredItem<Item> GRENADE_IF_HOPWIRE = registerSimpleWeaponItem("grenade_if_hopwire");
-    public static final DeferredItem<Item> GRENADE_IF_SPARK = registerSimpleWeaponItem("grenade_if_spark");
-    public static final DeferredItem<Item> GRENADE_IF_NULL = registerSimpleWeaponItem("grenade_if_null");
+    // --- Grenades; what they do is in the grenades data map ---
+    public static final DeferredItem<Item> GRENADE_GENERIC = registerGrenade("grenade_generic", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_STRONG = registerGrenade("grenade_strong", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_FRAG = registerGrenade("grenade_frag", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_FIRE = registerGrenade("grenade_fire", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_SHRAPNEL = registerGrenade("grenade_shrapnel", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_CLUSTER = registerGrenade("grenade_cluster", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_FLARE = registerGrenade("grenade_flare", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_ELECTRIC = registerGrenade("grenade_electric", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_POISON = registerGrenade("grenade_poison", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_GAS = registerGrenade("grenade_gas", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_CLOUD = registerGrenade("grenade_cloud", Rarity.RARE);
+    public static final DeferredItem<Item> GRENADE_PINK_CLOUD = registerGrenade("grenade_pink_cloud", Rarity.EPIC);
+    public static final DeferredItem<Item> GRENADE_SMART = registerGrenade("grenade_smart", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_MIRV = registerGrenade("grenade_mirv", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_BREACH = registerGrenade("grenade_breach", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_BURST = registerGrenade("grenade_burst", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_PULSE = registerGrenade("grenade_pulse", Rarity.UNCOMMON);
+    public static final DeferredItem<Item> GRENADE_PLASMA = registerGrenade("grenade_plasma", Rarity.EPIC);
+    public static final DeferredItem<Item> GRENADE_TAU = registerGrenade("grenade_tau", Rarity.UNCOMMON);
+    public static final DeferredItem<Item> GRENADE_SCHRABIDIUM = registerGrenade("grenade_schrabidium", Rarity.RARE);
+    public static final DeferredItem<Item> GRENADE_NUKE = registerGrenade("grenade_nuke", Rarity.UNCOMMON);
+    public static final DeferredItem<Item> GRENADE_LEMON = registerGrenade("grenade_lemon", Rarity.UNCOMMON);
+    public static final DeferredItem<Item> GRENADE_GASCAN = registerGrenade("grenade_gascan", Rarity.UNCOMMON);
+    public static final DeferredItem<Item> GRENADE_MK2 = registerGrenade("grenade_mk2", Rarity.UNCOMMON);
+    public static final DeferredItem<Item> GRENADE_ASCHRAB = registerGrenade("grenade_aschrab", Rarity.RARE);
+    public static final DeferredItem<Item> GRENADE_NUCLEAR = registerGrenade("grenade_nuclear", Rarity.UNCOMMON);
+    public static final DeferredItem<Item> GRENADE_ZOMG = registerGrenade("grenade_zomg", Rarity.EPIC);
+    public static final DeferredItem<Item> GRENADE_SOLINIUM = registerGrenade("grenade_solinium", Rarity.EPIC);
+    public static final DeferredItem<Item> GRENADE_BLACK_HOLE = registerGrenade("grenade_black_hole", Rarity.EPIC);
+    public static final DeferredItem<Item> GRENADE_IF_GENERIC = registerGrenade("grenade_if_generic", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_IF_HE = registerGrenade("grenade_if_he", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_IF_BOUNCY = registerGrenade("grenade_if_bouncy", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_IF_STICKY = registerGrenade("grenade_if_sticky", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_IF_IMPACT = registerGrenade("grenade_if_impact", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_IF_INCENDIARY = registerGrenade("grenade_if_incendiary", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_IF_TOXIC = registerGrenade("grenade_if_toxic", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_IF_CONCUSSION = registerGrenade("grenade_if_concussion", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_IF_BRIMSTONE = registerGrenade("grenade_if_brimstone", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_IF_MYSTERY = registerGrenade("grenade_if_mystery", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_IF_HOPWIRE = registerGrenade("grenade_if_hopwire", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_IF_SPARK = registerGrenade("grenade_if_spark", Rarity.COMMON);
+    public static final DeferredItem<Item> GRENADE_IF_NULL = registerGrenade("grenade_if_null", Rarity.COMMON);
 
     // --- Bulk-ported gun items (ItemGunBase; no firing/ammo-compatibility system yet, durability preserved where the legacy declaration set one) ---
     public static final DeferredItem<Item> GUN_SUPERSHOTGUN = registerGunItem("gun_supershotgun", 3000);
@@ -3660,6 +3666,7 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> BLOCK_ZIRCONIUM = ITEMS.registerSimpleBlockItem("block_zirconium", HbmBlocks.BLOCK_ZIRCONIUM);
 
     public static final DeferredItem<BlockItem> BLOCK_SCRAP = ITEMS.registerSimpleBlockItem("block_scrap", HbmBlocks.BLOCK_SCRAP);
+    public static final DeferredItem<BlockItem> PLASMA = ITEMS.registerSimpleBlockItem("plasma", HbmBlocks.PLASMA);
     public static final DeferredItem<BlockItem> BLOCK_ELECTRICAL_SCRAP = ITEMS.registerSimpleBlockItem("block_electrical_scrap", HbmBlocks.BLOCK_ELECTRICAL_SCRAP);
     public static final DeferredItem<BlockItem> ORE_OIL_SAND = ITEMS.registerSimpleBlockItem("ore_oil_sand", HbmBlocks.ORE_OIL_SAND);
     public static final DeferredItem<BlockItem> GRAVEL_OBSIDIAN = ITEMS.registerSimpleBlockItem("gravel_obsidian", HbmBlocks.GRAVEL_OBSIDIAN);
@@ -4067,6 +4074,12 @@ public final class HbmItems {
 
     private static DeferredItem<Item> registerSimpleWeaponItem(String name) {
         DeferredItem<Item> item = ITEMS.registerSimpleItem(name);
+        WEAPON_TAB_DYNAMIC_ITEMS.add(item);
+        return item;
+    }
+
+    private static DeferredItem<Item> registerGrenade(String name, Rarity rarity) {
+        DeferredItem<Item> item = ITEMS.register(name, () -> new GrenadeItem(new Item.Properties().rarity(rarity)));
         WEAPON_TAB_DYNAMIC_ITEMS.add(item);
         return item;
     }

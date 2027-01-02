@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "hbm:grenade_smart"
+    },
+    "P": {
+      "tag": "c:plates/saturnite"
+    }
+  },
+  "pattern": [
+    "G",
+    "G",
+    "P"
+  ],
+  "result": {
+    "id": "hbm:grenade_breach",
+    "count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "hbm:canister_fuel",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:diesel",
+          "amount": 1000
+        }
+      }
+    },
+    {
+      "item": "minecraft:flint"
+    }
+  ],
+  "result": {
+    "id": "hbm:grenade_gascan",
+    "count": 1
+  }
+}

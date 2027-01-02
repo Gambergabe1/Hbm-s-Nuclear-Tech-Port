@@ -607,7 +607,6 @@ public final class HbmCreativeTabs {
         sup(Items.CROSSBOW),
         sup(Items.IRON_SWORD),
         sup(Items.SHIELD),
-        HbmItems.GRENADE_GENERIC,
         HbmItems.ENTITY_GLOWING_ONE_SPAWN_EGG,
         HbmItems.ENTITY_NUCLEAR_CREEPER_SPAWN_EGG,
         HbmItems.ENTITY_TAINTED_CREEPER_SPAWN_EGG

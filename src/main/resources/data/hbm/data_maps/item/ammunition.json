@@ -4566,6 +4566,182 @@
           }
         ]
       }
+    },
+    "hbm:grenade_cluster": {
+      "damage": 2,
+      "wear": 0,
+      "velocity": 1,
+      "spread": 0,
+      "gravity": 0.05,
+      "lifetime": 300,
+      "particle": {
+        "type": "minecraft:smoke"
+      },
+      "look": {
+        "shape": "rocket"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 5
+        },
+        "shrapnel": 5
+      }
+    },
+    "hbm:grenade_tau": {
+      "damage": {
+        "min": 35,
+        "max": 45
+      },
+      "wear": 0,
+      "velocity": 1,
+      "spread": 0,
+      "breaks_glass": true,
+      "look": {
+        "shape": "bullet",
+        "texture": "hbm:textures/models/projectiles/tau.png"
+      }
+    },
+    "hbm:grenade_if_brimstone": {
+      "damage": {
+        "min": 100,
+        "max": 400
+      },
+      "wear": 0,
+      "velocity": 1,
+      "spread": 0,
+      "breaks_glass": true,
+      "look": {
+        "shape": "bullet",
+        "texture": "hbm:textures/models/projectiles/tau.png"
+      }
+    },
+    "hbm:grenade_schrabidium": {
+      "damage": 2,
+      "wear": 0,
+      "velocity": 1,
+      "spread": 0,
+      "gravity": 0.0125,
+      "lifetime": 300,
+      "particle": {
+        "type": "minecraft:dust",
+        "color": [
+          0,
+          1,
+          1
+        ],
+        "scale": 1.0
+      },
+      "look": {
+        "shape": "orb",
+        "color": "#40E0E0"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 2.5
+        },
+        "lightning": true,
+        "burst": {
+          "radius": 40,
+          "effects": [
+            {
+              "id": "minecraft:blindness",
+              "duration": 100
+            },
+            {
+              "id": "minecraft:poison",
+              "duration": 400,
+              "amplifier": 2
+            },
+            {
+              "id": "minecraft:wither",
+              "duration": 20,
+              "amplifier": 1
+            },
+            {
+              "id": "minecraft:slowness",
+              "duration": 600,
+              "amplifier": 1
+            },
+            {
+              "id": "minecraft:mining_fatigue",
+              "duration": 600,
+              "amplifier": 2
+            }
+          ]
+        },
+        "places": [
+          {
+            "block": "minecraft:fire",
+            "radius": 7,
+            "on_ground": true,
+            "chance": 0.3
+          }
+        ]
+      }
+    },
+    "hbm:grenade_if_mystery": {
+      "damage": 0,
+      "wear": 0,
+      "velocity": 1,
+      "spread": 0,
+      "gravity": 0.1,
+      "drag": 0.14,
+      "lifetime": 300,
+      "particle": {
+        "type": "minecraft:dust",
+        "color": [
+          1,
+          0.5,
+          0
+        ],
+        "scale": 1.0
+      },
+      "look": {
+        "shape": "none"
+      },
+      "impact": {
+        "burst": {
+          "radius": 4,
+          "effects": [
+            {
+              "id": "minecraft:blindness",
+              "duration": 100
+            },
+            {
+              "id": "minecraft:poison",
+              "duration": 400,
+              "amplifier": 2
+            },
+            {
+              "id": "minecraft:wither",
+              "duration": 20,
+              "amplifier": 1
+            },
+            {
+              "id": "minecraft:slowness",
+              "duration": 600,
+              "amplifier": 1
+            },
+            {
+              "id": "minecraft:mining_fatigue",
+              "duration": 600,
+              "amplifier": 2
+            }
+          ]
+        },
+        "particles": {
+          "type": {
+            "type": "minecraft:dust",
+            "color": [
+              1,
+              0.5,
+              0
+            ],
+            "scale": 1.5
+          },
+          "count": 10
+        }
+      }
     }
   }
 }

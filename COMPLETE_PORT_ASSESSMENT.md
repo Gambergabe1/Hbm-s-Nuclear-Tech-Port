@@ -17,12 +17,12 @@ This replaces the 2026-11-03 section, which was written without a compiler.
   its GUIs. Armor, mobs, larger cable and pipe networks and most other GUIs have **not**
   been exercised in game.
 
-**Coverage:** 1,959 / 2,322 legacy item declarations (84.4%) and 597 / 990
-block declarations (60.3%) have a registered counterpart. **Registered does not
+**Coverage:** 1,951 / 2,322 legacy item declarations (84.0%) and 598 / 990
+block declarations (60.4%) have a registered counterpart. **Registered does not
 mean working:** many bulk-ported items are inert, and large systems (missiles,
 turrets, many machines, worldgen structures) are still missing.
 
-**Survival progression:** 1,958 of 2,756 mod items can now be obtained in
+**Survival progression:** 1,968 of 2,765 mod items can now be obtained in
 survival, up from 205 at the start of this session, according to a script that
 follows ores, drops and recipes. It is a static check, not a playthrough. 410
 items have a recipe but are still out of reach. Silicon, microchips, the gas
@@ -31,6 +31,14 @@ rest is balefire, combine steel and the fusion reactor's products.
 The first schrabidium comes from a nuclear bomb, as in the original: fallout
 turns some of the uranium ore it reaches into schrabidium ore. In a scripted run
 Little Boy made 40 scorched and 1 schrabidium ore out of 86 that survived it.
+- **Grenades:** all 42 thrown grenades of the original work; before, only the
+  plain one did. They bounce, roll, stick or go off on impact, and dispensers
+  throw them. In a scripted run 38 of them were thrown and did what they should.
+  Not thrown: Jar of Pink Cloud, IF Grenade, IF HE Grenade and IF S.-Grenade,
+  which share their code with others.
+  - Gas is one cloud with effects instead of hundreds of small ones, and a gas
+    mask does not protect from it yet. The mystery grenade does not clean the
+    ground as solinium does, and the schrabidium grenade leaves no waste earth.
 - **Guns:** 74 guns and 165 kinds of ammunition shoot, reload, wear out and show
   their crosshair, ammunition counter and tooltip, with the old 3D models in
   hand, on the ground and in frames. New are the super and occult shotguns, both

@@ -16,13 +16,16 @@ import com.hbm.util.HbmEffectUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -152,8 +155,8 @@ public final class BulletImpact {
         if (impact.jolt() > 0.0F) {
             ExplosionLarge.jolt(level, pos.x, pos.y, pos.z, source.getDeltaMovement(), impact.jolt(), JOLT_DEPTH);
         }
-        if (impact.energySphere() > 0) {
-            EnergySphereEntity.detonate(level, pos, impact.energySphere(), false);
+        if (impact.energySphere().radius() > 0) {
+            EnergySphereEntity.detonate(level, pos, impact.energySphere().radius(), impact.energySphere().cleansing());
         }
         if (impact.nuclear() > 0) {
             level.playSound(null, pos.x, pos.y, pos.z, HbmSoundEvents.WEAPON_MUKE_EXPLOSION, SoundSource.HOSTILE, 15.0F, 1.0F);
@@ -166,6 +169,13 @@ public final class BulletImpact {
         if (impact.freezes() > 0) {
             Freezing.freeze(level, block, impact.freezes());
         }
+        if (impact.lightning()) {
+            LightningBolt bolt = new LightningBolt(EntityType.LIGHTNING_BOLT, level);
+            bolt.setPos(pos);
+            bolt.setCause(owner instanceof ServerPlayer player ? player : null);
+            level.addFreshEntity(bolt);
+        }
+        impact.places().forEach(placement -> place(level, placement, BlockPos.containing(pos)));
     }
 
     private static void breakBlock(ServerLevel level, BulletEntity bullet, Ammunition.Flight flight, BlockPos pos, BlockState state) {
@@ -174,6 +184,21 @@ public final class BulletImpact {
         if (flight.breaksBlocks() && !state.isAir() && hardness >= 0.0F && hardness <= MAX_HARDNESS
             || flight.breaksGlass() && glass && level.getBlockState(pos) == state) {
             level.destroyBlock(pos, false, bullet);
+        }
+    }
+
+    private static void place(ServerLevel level, Ammunition.Placement placement, BlockPos center) {
+        int radius = placement.radius();
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius))) {
+            if (pos.distSqr(center) > radius * radius || level.random.nextFloat() >= placement.chance()
+                || !level.getBlockState(pos).canBeReplaced() || !level.getFluidState(pos).isEmpty()
+                || placement.onGround() && level.getBlockState(pos.below()).canBeReplaced()) {
+                continue;
+            }
+            BlockState state = placement.block().is(Blocks.FIRE) ? BaseFireBlock.getState(level, pos) : placement.block();
+            if (state.canSurvive(level, pos)) {
+                level.setBlockAndUpdate(pos, state);
+            }
         }
     }
 

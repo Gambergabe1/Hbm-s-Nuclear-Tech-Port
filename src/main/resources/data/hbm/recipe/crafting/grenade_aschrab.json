@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:glass_panes/colorless"
+    },
+    "R": {
+      "item": "hbm:wire_mingrade"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "T": {
+      "type": "neoforge:components",
+      "items": "hbm:cell",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:aschrab",
+          "amount": 1000
+        }
+      }
+    }
+  },
+  "pattern": [
+    "RS ",
+    "ITI",
+    " S "
+  ],
+  "result": {
+    "id": "hbm:grenade_aschrab",
+    "count": 1
+  }
+}

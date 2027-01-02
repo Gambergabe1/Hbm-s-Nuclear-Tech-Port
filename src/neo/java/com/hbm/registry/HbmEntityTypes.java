@@ -16,7 +16,7 @@ import com.hbm.entity.mob.TaintedCreeperEntity;
 import com.hbm.entity.projectile.AAShellEntity;
 import com.hbm.entity.projectile.ChopperMineEntity;
 import com.hbm.entity.projectile.FallingNukeEntity;
-import com.hbm.entity.projectile.GenericGrenadeEntity;
+import com.hbm.entity.projectile.GrenadeEntity;
 import com.hbm.entity.projectile.RocketEntity;
 
 import net.minecraft.core.registries.Registries;
@@ -60,12 +60,12 @@ public final class HbmEntityTypes {
             .updateInterval(3)
             .build("entity_cyber_crab")
     );
-    public static final DeferredHolder<EntityType<?>, EntityType<GenericGrenadeEntity>> ENTITY_GRENADE_GENERIC = ENTITY_TYPES.register(
+    public static final DeferredHolder<EntityType<?>, EntityType<GrenadeEntity>> ENTITY_GRENADE_GENERIC = ENTITY_TYPES.register(
         "entity_grenade_generic",
-        () -> EntityType.Builder.<GenericGrenadeEntity>of((type, level) -> new GenericGrenadeEntity(type, level), MobCategory.MISC)
+        () -> EntityType.Builder.<GrenadeEntity>of((type, level) -> new GrenadeEntity(type, level), MobCategory.MISC)
             .sized(0.25F, 0.25F)
-            .clientTrackingRange(8)
-            .updateInterval(2)
+            .clientTrackingRange(16)
+            .updateInterval(1)
             .build("entity_grenade_generic")
     );
     public static final DeferredHolder<EntityType<?>, EntityType<AAShellEntity>> ENTITY_AA_SHELL = ENTITY_TYPES.register(
