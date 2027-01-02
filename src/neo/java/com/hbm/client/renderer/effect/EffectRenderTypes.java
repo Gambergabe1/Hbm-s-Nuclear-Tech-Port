@@ -24,7 +24,7 @@ public final class EffectRenderTypes extends RenderStateShard {
     static final RenderType ACCRETION_DISC = create("hbm_accretion_disc", "textures/entity/bholedisc.png", TRANSLUCENT_TRANSPARENCY);
     static final RenderType ACCRETION_DISC_GLOW = create("hbm_accretion_disc_glow", "textures/entity/bholedisc.png", LIGHTNING_TRANSPARENCY);
     /** Solid color without any light on it. */
-    static final RenderType DARKNESS = RenderType.create("hbm_darkness", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, BUFFER_SIZE, false, false,
+    public static final RenderType DARKNESS = RenderType.create("hbm_darkness", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, BUFFER_SIZE, false, false,
         RenderType.CompositeState.builder()
             .setShaderState(RenderStateShard.POSITION_COLOR_SHADER)
             .setCullState(NO_CULL)

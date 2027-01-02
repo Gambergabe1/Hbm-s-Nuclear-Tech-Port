@@ -5,6 +5,7 @@ import com.hbm.attachment.HbmAttachmentAccess;
 import com.hbm.attachment.HbmLivingData;
 import com.hbm.config.RadiationConfig;
 import com.hbm.radiation.ChunkRadiation;
+import com.hbm.registry.HbmAdvancements;
 import com.hbm.registry.HbmDamageTypes;
 import com.hbm.registry.HbmDataComponents;
 import com.hbm.registry.HbmDataMaps;
@@ -15,6 +16,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
@@ -34,6 +36,9 @@ import java.util.List;
 import java.util.Locale;
 
 public final class HazardHandler {
+    /** Enough to notice, even if it does not hurt yet. */
+    private static final float RADIATION_POISONING = 100.0F;
+
     private static final TagKey<Item> SHIELDS_EYES =
         TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "shields_eyes"));
     private static final float MIN_MUTATION_RADS = 100.0F;
@@ -90,6 +95,9 @@ public final class HazardHandler {
 
         // Apply radiation effects
         float rads = data.getRads();
+        if (rads >= RADIATION_POISONING && living.tickCount % 20 == 0 && living instanceof ServerPlayer player) {
+            HbmAdvancements.award(player, "achradpoison");
+        }
         if (rads > RadiationConfig.hungerThreshold()) {
             living.addEffect(new MobEffectInstance(MobEffects.HUNGER, 40, 0, false, false));
         }

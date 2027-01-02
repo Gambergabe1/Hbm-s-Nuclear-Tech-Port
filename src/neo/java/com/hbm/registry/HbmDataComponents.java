@@ -76,6 +76,9 @@ public final class HbmDataComponents {
     /** The turret that a controller aims. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<GlobalPos>> TURRET_LINK = register("turret_link", builder -> builder.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
 
+    /** How much the lens of a stabilizer has been through. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> LENS_WEAR = register("lens_wear", builder -> builder.persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG));
+
     private static <T> DeferredHolder<DataComponentType<?>, DataComponentType<T>> register(String name, UnaryOperator<DataComponentType.Builder<T>> builder) {
         return COMPONENTS.register(name, () -> builder.apply(DataComponentType.builder()).build());
     }

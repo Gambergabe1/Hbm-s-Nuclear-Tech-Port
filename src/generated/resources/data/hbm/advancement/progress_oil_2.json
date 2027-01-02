@@ -1,20 +1,26 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:barrier"
+      "id": "hbm:machine_pumpjack"
     },
     "title": {
       "translate": "hbm.achievement.progress_oil_2"
     },
     "description": {
       "translate": "hbm.achievement.progress_oil_2.desc"
-    },
-    "hidden": true
+    }
   },
   "parent": "hbm:progress_oil_1",
   "criteria": {
-    "crafting_table": {
-      "trigger": "minecraft:impossible"
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:machine_pumpjack"
+          }
+        ]
+      }
     }
   },
   "rewards": {

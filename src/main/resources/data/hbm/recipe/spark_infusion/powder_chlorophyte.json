@@ -1,0 +1,16 @@
+{
+  "type": "hbm:spark_infusion",
+  "ingredient": [
+    {
+      "tag": "c:dusts/magnetized_tungsten"
+    },
+    {
+      "tag": "c:ingots/magnetized_tungsten"
+    }
+  ],
+  "result": {
+    "id": "hbm:powder_chlorophyte",
+    "count": 1
+  },
+  "sparks": 60000000
+}

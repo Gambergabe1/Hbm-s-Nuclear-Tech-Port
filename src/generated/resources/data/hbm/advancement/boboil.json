@@ -8,13 +8,26 @@
     },
     "description": {
       "translate": "hbm.achievement.boboil.desc"
-    },
-    "hidden": true
+    }
   },
   "parent": "hbm:bobchemistry",
   "criteria": {
-    "crafting_table": {
-      "trigger": "minecraft:impossible"
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "hbm:oil_tar_coal",
+              "hbm:oil_tar_crack",
+              "hbm:oil_tar_crude",
+              "hbm:oil_tar_paraffin",
+              "hbm:oil_tar_wax",
+              "hbm:oil_tar_wood"
+            ]
+          }
+        ]
+      }
     }
   },
   "rewards": {

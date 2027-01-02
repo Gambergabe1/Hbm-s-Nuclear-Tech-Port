@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:storage_blocks/tungsten"
+    },
+    "P": {
+      "tag": "c:cast_plates/copper"
+    },
+    "C": {
+      "item": "hbm:crate_steel"
+    }
+  },
+  "pattern": [
+    "BPB",
+    "PCP",
+    "BPB"
+  ],
+  "result": {
+    "id": "hbm:crate_tungsten",
+    "count": 1
+  }
+}

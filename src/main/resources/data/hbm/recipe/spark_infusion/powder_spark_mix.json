@@ -1,0 +1,11 @@
+{
+  "type": "hbm:spark_infusion",
+  "ingredient": {
+    "item": "hbm:powder_nitan_mix"
+  },
+  "result": {
+    "id": "hbm:powder_spark_mix",
+    "count": 1
+  },
+  "sparks": 2500000000
+}

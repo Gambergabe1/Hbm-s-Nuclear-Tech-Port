@@ -17,21 +17,39 @@ This replaces the 2026-11-03 section, which was written without a compiler.
   its GUIs. Armor, mobs, larger cable and pipe networks and most other GUIs have **not**
   been exercised in game.
 
-**Coverage:** 1,961 / 2,322 legacy item declarations (84.5%) and 652 / 990
-block declarations (65.9%) have a registered counterpart. **Registered does not
+**Coverage:** 1,975 / 2,322 legacy item declarations (85.1%) and 658 / 990
+block declarations (66.5%) have a registered counterpart. **Registered does not
 mean working:** many bulk-ported items are inert, and large systems (custom
 missiles, satellites, many machines, worldgen structures) are still missing.
 
-**Survival progression:** 2,097 of 2,827 mod items can now be obtained in
+**Survival progression:** 2,104 of 2,847 mod items can now be obtained in
 survival, up from 205 at the start of this session, according to a script that
-follows ores, drops and recipes. It is a static check, not a playthrough. 299
+follows ores, drops and recipes. It is a static check, not a playthrough. 319
 items have a recipe but are still out of reach. Silicon, microchips, the gas
 centrifuge and enriched uranium can now be made. What holds back most of the
-rest is balefire, combine steel and the products of the dark fusion core and
-the hadron collider.
+rest is balefire, combine steel and the products of the hadron collider and of
+the safe.
 The first schrabidium comes from a nuclear bomb, as in the original: fallout
 turns some of the uranium ore it reaches into schrabidium ore. In a scripted run
 Little Boy made 40 scorched and 1 schrabidium ore out of 86 that survived it.
+- **Dark fusion core:** emitter, receiver, injector, stabilizer and the core, with
+  their menus, beams and glow, 4 cores, 15 catalysts, 5 lenses and the tungsten
+  crate that the beam turns into a furnace. In scripted runs the core multiplied
+  the beam, the receiver turned it into power, lenses wore out, the crate smelted
+  and infused items, an uncooled receiver melted into lava, creatures nearby
+  burned, and without a field the core broke out.
+  - In survival it cannot be built yet: the emitter and the stabilizer need
+    welded osmiridium plates, which depend on machines that are still missing.
+  - Sounds have not been heard. The unstable uranium ingot, the crucible sword and
+    the "glitch", which the crate also handled, are not ported.
+- **Artificial xen crystal and infinite water tanks:** dropped, the crystal lifts
+  the ground and everyone on it 75 blocks up, seen in game. Unlike the original,
+  bedrock stays, and chests keep their contents.
+- **Advancements:** 25 that could not be earned work again, since their items
+  exist by now, and so do radiation poisoning, death by radiation, the burst of
+  a fusion reactor and the tainted creeper under a boxcar. 10 still show a
+  placeholder icon, and more wait for bosses, satellites and machines. Those for
+  radiation poisoning and the burst reactor have not been triggered in a test.
 - **Fusion reactor:** the reactor and the plasma heater are built around their
   cores out of 372 and 135 blocks; a core shows what is still missing. In scripted
   runs the heater turned deuterium and tritium into plasma, and the reactor made
@@ -41,7 +59,7 @@ Little Boy made 40 scorched and 1 schrabidium ore out of 86 that survived it.
     radiation. The core now drops: left in place, it put an undamaged reactor
     back together at once.
   - It also made its byproduct: 4 charged pellets in about 3,000 ticks. The Watz,
-    ICF and FWatz reactors and the dark fusion core are still missing.
+    ICF and FWatz reactors are still missing.
 - **Combination oven:** chars coal, wood, glowstone and others over a heater and
   catches the fluid that comes out. It is the first source of chlorine, and with
   that of PVC, polycarbonate and the launch pad. Checked with glowstone.
@@ -119,7 +137,7 @@ Little Boy made 40 scorched and 1 schrabidium ore out of 86 that survived it.
     heard in game.
   - In survival all of them can be crafted; the transmutator needs schrabidium
     from ore first. The charged pellet, which the cyclotron also makes
-    schrabidium from, comes from the fusion reactor, which is not ported.
+    schrabidium from, comes from the fusion reactor.
   - Left out: the SILEX recipe for electronium and three irradiation recipes
     (lithium block, tiny gold and lead dust), whose items do not exist here.
 - **Nuclear bombs:** The Gadget, Little Boy, Fat Man, Ivy Mike, Tsar Bomba,
@@ -260,7 +278,7 @@ layer over the real base block, so they follow resource packs.
   logged errors and lost blocks.
 - All 94 advancements were in the 1.12 format: none was visible, and the 66
   with item criteria were granted (with XP) for picking up anything. 33 of them
-  need items that are not ported, so they are hidden and unobtainable for now.
+  needed items that were not ported; 8 of those are still hidden.
 - All 21 non-English translations were double-encoded and showed as garbage.
 - Dedicated servers crashed at startup: packet classes loaded client-only code.
 - Nearly all hand-migrated blocks (430) had no model, and no HBM texture

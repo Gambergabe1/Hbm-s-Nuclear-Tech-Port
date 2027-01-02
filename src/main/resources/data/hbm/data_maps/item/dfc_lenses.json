@@ -1,0 +1,29 @@
+{
+  "values": {
+    "hbm:ams_focus_blank": {
+      "durability": 400000,
+      "field": 0.5,
+      "drain": 1.75
+    },
+    "hbm:ams_lens": {
+      "durability": 500000000,
+      "field": 1.0,
+      "drain": 1.0
+    },
+    "hbm:ams_focus_limiter": {
+      "durability": 2500000000,
+      "field": 0.8,
+      "drain": 0.5
+    },
+    "hbm:ams_focus_booster": {
+      "durability": 100000000,
+      "field": 1.5,
+      "drain": 1.75
+    },
+    "hbm:ams_focus_omega": {
+      "durability": 1000000000,
+      "field": 5.0,
+      "drain": 10.0
+    }
+  }
+}

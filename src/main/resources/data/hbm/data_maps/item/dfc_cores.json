@@ -1,0 +1,24 @@
+{
+  "values": {
+    "hbm:ams_core_sing": {
+      "power": 500,
+      "heat": 0.8,
+      "fuel": 1.5
+    },
+    "hbm:ams_core_wormhole": {
+      "power": 650,
+      "heat": 1.5,
+      "fuel": 0.8
+    },
+    "hbm:ams_core_eyeofharmony": {
+      "power": 800,
+      "heat": 1.5,
+      "fuel": 2.0
+    },
+    "hbm:ams_core_thingy": {
+      "power": 2500,
+      "heat": 0.7,
+      "fuel": 0.7
+    }
+  }
+}

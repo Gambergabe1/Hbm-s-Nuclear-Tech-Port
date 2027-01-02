@@ -1,0 +1,12 @@
+{
+  "values": [
+    "hbm:hazmat_paa_helmet",
+    "hbm:hazmat_paa_plate",
+    "hbm:hazmat_paa_legs",
+    "hbm:hazmat_paa_boots",
+    "hbm:paa_helmet",
+    "hbm:paa_plate",
+    "hbm:paa_legs",
+    "hbm:paa_boots"
+  ]
+}

@@ -574,6 +574,12 @@
     "hbm:deco_pipe_quad_red",
     "hbm:deco_pipe_quad_marked",
     "hbm:iter",
-    "hbm:plasma_heater"
+    "hbm:plasma_heater",
+    "hbm:dfc_core",
+    "hbm:dfc_emitter",
+    "hbm:dfc_injector",
+    "hbm:dfc_receiver",
+    "hbm:dfc_stabilizer",
+    "hbm:crate_tungsten"
   ]
 }

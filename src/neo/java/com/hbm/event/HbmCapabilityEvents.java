@@ -112,6 +112,15 @@ public final class HbmCapabilityEvents {
         registerLargeMachine(event, HbmBlocks.MACHINE_SOLIDIFIER.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_LIQUEFACTOR.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_COKER.get());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HbmBlockEntityTypes.DFC_CORE.get(), (core, side) -> core.getItemHandler());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, HbmBlockEntityTypes.DFC_EMITTER.get(), (emitter, side) -> emitter.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, HbmBlockEntityTypes.DFC_EMITTER.get(), (emitter, side) -> emitter.getFluidHandler());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, HbmBlockEntityTypes.DFC_RECEIVER.get(), (receiver, side) -> receiver.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, HbmBlockEntityTypes.DFC_RECEIVER.get(), (receiver, side) -> receiver.getFluidHandler());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, HbmBlockEntityTypes.DFC_INJECTOR.get(), (injector, side) -> injector.getFluidHandler());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, HbmBlockEntityTypes.DFC_STABILIZER.get(), (stabilizer, side) -> stabilizer.getPowerInput());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HbmBlockEntityTypes.DFC_STABILIZER.get(), (stabilizer, side) -> stabilizer.getItemHandler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HbmBlockEntityTypes.CRATE_TUNGSTEN.get(), (crate, side) -> new InvWrapper(crate));
         registerLargeMachine(event, HbmBlocks.FURNACE_COMBINATION.get());
         registerLargeMachine(event, HbmBlocks.ITER.get());
         registerLargeMachine(event, HbmBlocks.PLASMA_HEATER.get());

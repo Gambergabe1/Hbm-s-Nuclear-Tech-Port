@@ -1,0 +1,11 @@
+{
+  "type": "hbm:spark_infusion",
+  "ingredient": {
+    "tag": "c:dusts/verticium"
+  },
+  "result": {
+    "id": "hbm:powder_radspice",
+    "count": 1
+  },
+  "sparks": 40000000000
+}

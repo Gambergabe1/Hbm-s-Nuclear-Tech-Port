@@ -1,20 +1,26 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:barrier"
+      "id": "hbm:machine_schrabidium_transmutator"
     },
     "title": {
       "translate": "hbm.achievement.progress_transmut"
     },
     "description": {
       "translate": "hbm.achievement.progress_transmut.desc"
-    },
-    "hidden": true
+    }
   },
   "parent": "hbm:progress_ore_schrab",
   "criteria": {
-    "crafting_table": {
-      "trigger": "minecraft:impossible"
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:machine_schrabidium_transmutator"
+          }
+        ]
+      }
     }
   },
   "rewards": {

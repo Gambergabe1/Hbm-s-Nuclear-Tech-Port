@@ -58,6 +58,10 @@ public abstract class AbstractPoweredMachineMenu extends AbstractMachineMenu {
         return Math.max(1, getDataValue(5) & 0xFFFF | getDataValue(6) << 16);
     }
 
+    public final boolean isActive() {
+        return getDataValue(4) != 0;
+    }
+
     public final int getOption() {
         return getDataValue(7) & 0xFFFF;
     }

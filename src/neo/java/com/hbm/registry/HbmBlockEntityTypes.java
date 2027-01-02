@@ -5,6 +5,7 @@ import com.hbm.blockentity.FusionReactorBlockEntity;
 import com.hbm.blockentity.LaunchPadBlockEntity;
 import com.hbm.blockentity.PlasmaHeaterBlockEntity;
 import com.hbm.blockentity.StructureCoreBlockEntity;
+import com.hbm.blockentity.TungstenCrateBlockEntity;
 import com.hbm.blockentity.TurretBlockEntity;
 import com.hbm.HbmNuclearTech;
 import com.hbm.blockentity.ArcWelderBlockEntity;
@@ -70,6 +71,11 @@ import com.hbm.blockentity.TransmutatorBlockEntity;
 import com.hbm.blockentity.TurbineBlockEntity;
 import com.hbm.blockentity.VacuumDistilleryBlockEntity;
 import com.hbm.blockentity.WasteDrumBlockEntity;
+import com.hbm.blockentity.darkfusion.DarkFusionCoreBlockEntity;
+import com.hbm.blockentity.darkfusion.DarkFusionEmitterBlockEntity;
+import com.hbm.blockentity.darkfusion.DarkFusionInjectorBlockEntity;
+import com.hbm.blockentity.darkfusion.DarkFusionReceiverBlockEntity;
+import com.hbm.blockentity.darkfusion.DarkFusionStabilizerBlockEntity;
 import com.hbm.blockentity.foundry.CrucibleBlockEntity;
 import com.hbm.blockentity.foundry.FoundryChannelBlockEntity;
 import com.hbm.blockentity.foundry.FoundryMoldBlockEntity;
@@ -302,6 +308,18 @@ public final class HbmBlockEntityTypes {
         BLOCK_ENTITY_TYPES.register("iter", () -> BlockEntityType.Builder.of(FusionReactorBlockEntity::new, HbmBlocks.ITER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PlasmaHeaterBlockEntity>> PLASMA_HEATER =
         BLOCK_ENTITY_TYPES.register("plasma_heater", () -> BlockEntityType.Builder.of(PlasmaHeaterBlockEntity::new, HbmBlocks.PLASMA_HEATER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DarkFusionCoreBlockEntity>> DFC_CORE =
+        BLOCK_ENTITY_TYPES.register("dfc_core", () -> BlockEntityType.Builder.of(DarkFusionCoreBlockEntity::new, HbmBlocks.DFC_CORE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DarkFusionEmitterBlockEntity>> DFC_EMITTER =
+        BLOCK_ENTITY_TYPES.register("dfc_emitter", () -> BlockEntityType.Builder.of(DarkFusionEmitterBlockEntity::new, HbmBlocks.DFC_EMITTER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DarkFusionInjectorBlockEntity>> DFC_INJECTOR =
+        BLOCK_ENTITY_TYPES.register("dfc_injector", () -> BlockEntityType.Builder.of(DarkFusionInjectorBlockEntity::new, HbmBlocks.DFC_INJECTOR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DarkFusionReceiverBlockEntity>> DFC_RECEIVER =
+        BLOCK_ENTITY_TYPES.register("dfc_receiver", () -> BlockEntityType.Builder.of(DarkFusionReceiverBlockEntity::new, HbmBlocks.DFC_RECEIVER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DarkFusionStabilizerBlockEntity>> DFC_STABILIZER =
+        BLOCK_ENTITY_TYPES.register("dfc_stabilizer", () -> BlockEntityType.Builder.of(DarkFusionStabilizerBlockEntity::new, HbmBlocks.DFC_STABILIZER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TungstenCrateBlockEntity>> CRATE_TUNGSTEN =
+        BLOCK_ENTITY_TYPES.register("crate_tungsten", () -> BlockEntityType.Builder.of(TungstenCrateBlockEntity::new, HbmBlocks.CRATE_TUNGSTEN.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LiquefactorBlockEntity>> MACHINE_LIQUEFACTOR =
         BLOCK_ENTITY_TYPES.register("machine_liquefactor", () -> BlockEntityType.Builder.of(LiquefactorBlockEntity::new, HbmBlocks.MACHINE_LIQUEFACTOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolidifierBlockEntity>> MACHINE_SOLIDIFIER =

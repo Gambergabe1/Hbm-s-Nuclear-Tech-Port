@@ -1,0 +1,22 @@
+{
+	"keys": [
+		{
+			"name": "result",
+			"role": "output",
+			"type": "item_stack"
+		},
+		{
+			"name": "ingredient",
+			"role": "input",
+			"type": "ingredient"
+		},
+		{
+			"name": "sparks",
+			"role": "other",
+			"type": "positive_long"
+		}
+	],
+	"unique": [
+		"ingredient"
+	]
+}

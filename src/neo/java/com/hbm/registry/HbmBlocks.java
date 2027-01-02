@@ -1,10 +1,13 @@
 package com.hbm.registry;
 
 import com.hbm.block.CombinationOvenBlock;
+import com.hbm.block.DarkFusionComponentBlock;
+import com.hbm.block.DarkFusionCoreBlock;
 import com.hbm.block.FusionReactorBlock;
 import com.hbm.block.FusionReactorCoreBlock;
 import com.hbm.block.PlasmaHeaterBlock;
 import com.hbm.block.PlasmaHeaterCoreBlock;
+import com.hbm.block.TungstenCrateBlock;
 import com.hbm.block.VolcanoCoreBlock;
 import com.hbm.block.TaintBlock;
 import com.hbm.block.LaunchPadBlock;
@@ -314,7 +317,7 @@ public final class HbmBlocks {
             BlockBehaviour.Properties.of()
                 .mapColor(MapColor.METAL)
                 .requiresCorrectToolForDrops()
-                .strength(7.5F, 300.0F)
+                .strength(15.0F, 6000.0F)
                 .sound(SoundType.METAL)
         )
     );
@@ -971,6 +974,32 @@ public final class HbmBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(2.0F, 5.0F).sound(SoundType.METAL).noOcclusion()
         )))
         .toList();
+    public static final DeferredBlock<DarkFusionCoreBlock> DFC_CORE = BLOCKS.register(
+        "dfc_core",
+        () -> new DarkFusionCoreBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+                .lightLevel(state -> 15)
+                .noOcclusion()
+        )
+    );
+    public static final DeferredBlock<DarkFusionComponentBlock> DFC_EMITTER = registerDarkFusionComponent(DarkFusionComponentBlock.Kind.EMITTER);
+    public static final DeferredBlock<DarkFusionComponentBlock> DFC_INJECTOR = registerDarkFusionComponent(DarkFusionComponentBlock.Kind.INJECTOR);
+    public static final DeferredBlock<DarkFusionComponentBlock> DFC_RECEIVER = registerDarkFusionComponent(DarkFusionComponentBlock.Kind.RECEIVER);
+    public static final DeferredBlock<DarkFusionComponentBlock> DFC_STABILIZER = registerDarkFusionComponent(DarkFusionComponentBlock.Kind.STABILIZER);
+    public static final DeferredBlock<TungstenCrateBlock> CRATE_TUNGSTEN = BLOCKS.register(
+        "crate_tungsten",
+        () -> new TungstenCrateBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(7.5F, 300.0F)
+                .sound(SoundType.METAL)
+        )
+    );
     public static final DeferredBlock<LiquefactorBlock> MACHINE_LIQUEFACTOR = BLOCKS.register(
         "machine_liquefactor",
         () -> new LiquefactorBlock(
@@ -1634,6 +1663,18 @@ public final class HbmBlocks {
     public static final DeferredBlock<Block> SAND_QUARTZ = registerFallingBlock("sand_quartz", MapColor.SAND, 0.5F, 0.5F, SoundType.SAND, false);
     public static final DeferredBlock<Block> SAND_GOLD = registerFallingBlock("sand_gold", MapColor.SAND, 0.5F, 0.5F, SoundType.SAND, false);
     public static final DeferredBlock<Block> SAND_GOLD198 = registerFallingBlock("sand_gold198", MapColor.SAND, 0.5F, 0.5F, SoundType.SAND, false);
+
+    private static DeferredBlock<DarkFusionComponentBlock> registerDarkFusionComponent(DarkFusionComponentBlock.Kind kind) {
+        return BLOCKS.register("dfc_" + kind.getSerializedName(), () -> new DarkFusionComponentBlock(
+            kind,
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+                .noOcclusion()
+        ));
+    }
 
     private static DeferredBlock<DeadPlantBlock> registerDeadPlant(String name) {
         return BLOCKS.register(name, () -> new DeadPlantBlock(

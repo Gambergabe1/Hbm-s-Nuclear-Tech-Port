@@ -1,9 +1,14 @@
 package com.hbm.registry;
 
+import com.hbm.darkfusion.DarkFusionCatalyst;
+import com.hbm.darkfusion.DarkFusionCore;
+import com.hbm.darkfusion.DarkFusionFuel;
+import com.hbm.darkfusion.StabilizerLens;
 import com.hbm.fusion.FusionPlasma;
 import com.hbm.fusion.FusionShield;
 import com.hbm.gun.Ammunition;
 import com.hbm.gun.Gun;
+import com.hbm.gun.VolatileItem;
 import com.hbm.turret.Turret;
 import com.hbm.HbmNuclearTech;
 import com.hbm.gun.Grenade;
@@ -196,8 +201,8 @@ public final class HbmDataMaps {
     public static final DataMapType<Item, Missile> MISSILES = DataMapType.builder(
         ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "missiles"), Registries.ITEM, Missile.CODEC).synced(Missile.CODEC, true).build();
     /** What items do when they are dropped. */
-    public static final DataMapType<Item, Ammunition.Impact> VOLATILE_ITEMS = DataMapType.builder(
-        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "volatile_items"), Registries.ITEM, Ammunition.Impact.CODEC).build();
+    public static final DataMapType<Item, VolatileItem> VOLATILE_ITEMS = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "volatile_items"), Registries.ITEM, VolatileItem.CODEC).build();
 
     /** What fluids do in a fusion reactor. */
     public static final DataMapType<Fluid, FusionPlasma> FUSION_PLASMAS = DataMapType.builder(
@@ -205,6 +210,19 @@ public final class HbmDataMaps {
     /** Items that line a fusion reactor. */
     public static final DataMapType<Item, FusionShield> FUSION_SHIELDS = DataMapType.builder(
         ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "fusion_shields"), Registries.ITEM, FusionShield.CODEC).synced(FusionShield.CODEC, true).build();
+
+    /** Items that start the reaction in a dark fusion core. */
+    public static final DataMapType<Item, DarkFusionCatalyst> DFC_CATALYSTS = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "dfc_catalysts"), Registries.ITEM, DarkFusionCatalyst.CODEC).synced(DarkFusionCatalyst.CODEC, true).build();
+    /** Items at the heart of a dark fusion core. */
+    public static final DataMapType<Item, DarkFusionCore> DFC_CORES = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "dfc_cores"), Registries.ITEM, DarkFusionCore.CODEC).synced(DarkFusionCore.CODEC, true).build();
+    /** Lenses for the stabilizers of a dark fusion core. */
+    public static final DataMapType<Item, StabilizerLens> DFC_LENSES = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "dfc_lenses"), Registries.ITEM, StabilizerLens.CODEC).synced(StabilizerLens.CODEC, true).build();
+    /** Fluids that a dark fusion core burns. */
+    public static final DataMapType<Fluid, DarkFusionFuel> DFC_FUELS = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "dfc_fuels"), Registries.FLUID, DarkFusionFuel.CODEC).synced(DarkFusionFuel.CODEC, true).build();
 
     public static void register(RegisterDataMapTypesEvent event) {
         event.register(BLAST_FURNACE_FUELS);
@@ -223,6 +241,10 @@ public final class HbmDataMaps {
         event.register(TURRETS);
         event.register(FUSION_PLASMAS);
         event.register(FUSION_SHIELDS);
+        event.register(DFC_CATALYSTS);
+        event.register(DFC_CORES);
+        event.register(DFC_LENSES);
+        event.register(DFC_FUELS);
     }
 
     public static int flareFuel(FluidStack fluid) {

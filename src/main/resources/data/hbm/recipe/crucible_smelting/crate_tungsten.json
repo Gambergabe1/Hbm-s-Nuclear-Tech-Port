@@ -1,0 +1,20 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:crate_tungsten"
+  },
+  "results": [
+    {
+      "material": "hbm:tungsten",
+      "amount": 2592
+    },
+    {
+      "material": "hbm:copper",
+      "amount": 1728
+    },
+    {
+      "material": "hbm:steel",
+      "amount": 576
+    }
+  ]
+}

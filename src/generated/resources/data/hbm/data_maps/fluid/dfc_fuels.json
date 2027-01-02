@@ -1,0 +1,70 @@
+{
+  "values": {
+    "hbm:hydrogen": {
+      "efficiency": 1.0
+    },
+    "hbm:deuterium": {
+      "efficiency": 1.2
+    },
+    "hbm:tritium": {
+      "efficiency": 1.3
+    },
+    "hbm:nitan": {
+      "efficiency": 1.6
+    },
+    "hbm:uf6": {
+      "efficiency": 1.3
+    },
+    "hbm:puf6": {
+      "efficiency": 1.4
+    },
+    "hbm:sas3": {
+      "efficiency": 1.5
+    },
+    "hbm:schrabidic": {
+      "efficiency": 1.7
+    },
+    "hbm:amat": {
+      "efficiency": 2.2
+    },
+    "hbm:aschrab": {
+      "efficiency": 2.5
+    },
+    "hbm:acid": {
+      "efficiency": 1.05
+    },
+    "hbm:sulfuric_acid": {
+      "efficiency": 1.3
+    },
+    "hbm:nitric_acid": {
+      "efficiency": 1.4
+    },
+    "hbm:solvent": {
+      "efficiency": 1.45
+    },
+    "hbm:radiosolvent": {
+      "efficiency": 1.6
+    },
+    "hbm:nitroglycerin": {
+      "efficiency": 1.5
+    },
+    "hbm:liquid_osmiridium": {
+      "efficiency": 1.8
+    },
+    "hbm:oxygen": {
+      "efficiency": 1.1
+    },
+    "hbm:xenon": {
+      "efficiency": 1.25
+    },
+    "hbm:balefire": {
+      "efficiency": 2.4
+    },
+    "hbm:experience": {
+      "efficiency": 1.1
+    },
+    "hbm:ic2uu_matter": {
+      "efficiency": 2.0
+    }
+  }
+}

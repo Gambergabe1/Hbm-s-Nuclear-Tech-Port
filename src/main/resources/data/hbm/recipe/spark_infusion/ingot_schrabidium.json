@@ -1,0 +1,11 @@
+{
+  "type": "hbm:spark_infusion",
+  "ingredient": {
+    "tag": "c:ingots/uranium"
+  },
+  "result": {
+    "id": "hbm:ingot_schrabidium",
+    "count": 1
+  },
+  "sparks": 2000000000
+}

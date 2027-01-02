@@ -1,0 +1,11 @@
+{
+  "type": "hbm:spark_infusion",
+  "ingredient": {
+    "item": "hbm:billet_thorium_fuel"
+  },
+  "result": {
+    "id": "hbm:billet_zfb_bismuth",
+    "count": 1
+  },
+  "sparks": 800000000
+}

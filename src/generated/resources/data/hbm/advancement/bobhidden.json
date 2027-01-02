@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:barrier"
+      "id": "hbm:gun_dampfmaschine"
     },
     "title": {
       "translate": "hbm.achievement.bobhidden"

@@ -1,6 +1,8 @@
 package com.hbm.registry;
 
 import com.hbm.item.DesignatorItem;
+import com.hbm.item.InfiniteWaterItem;
+import com.hbm.item.StabilizerLensItem;
 import com.hbm.item.TurretControllerItem;
 import com.hbm.item.TurretChipItem;
 import com.hbm.gun.DartGunItem;
@@ -1514,6 +1516,22 @@ public final class HbmItems {
     public static final DeferredItem<Item> FUSION_SHIELD_DESH = registerSimpleControlItem("fusion_shield_desh", properties -> properties.durability(20 * 60 * 60 * 12).setNoRepair());
     public static final DeferredItem<Item> FUSION_SHIELD_CHLOROPHYTE = registerSimpleControlItem("fusion_shield_chlorophyte", properties -> properties.durability(20 * 60 * 60 * 24).setNoRepair());
     public static final DeferredItem<Item> FUSION_SHIELD_VAPORWAVE = registerSimpleControlItem("fusion_shield_vaporwave", properties -> properties.durability(20 * 60 * 60 * 24 * 7).setNoRepair());
+    public static final DeferredItem<Item> AMS_CORE_SING = registerSimpleControlItem("ams_core_sing", properties -> properties.stacksTo(1).rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> AMS_CORE_WORMHOLE = registerSimpleControlItem("ams_core_wormhole", properties -> properties.stacksTo(1).rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> AMS_CORE_EYEOFHARMONY = registerSimpleControlItem("ams_core_eyeofharmony", properties -> properties.stacksTo(1).rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> AMS_CORE_THINGY = registerSimpleControlItem("ams_core_thingy", properties -> properties.stacksTo(1).rarity(Rarity.EPIC));
+    public static final DeferredItem<Item> AMS_FOCUS_BLANK = registerStabilizerLens("ams_focus_blank");
+    public static final DeferredItem<Item> AMS_LENS = registerStabilizerLens("ams_lens");
+    public static final DeferredItem<Item> AMS_FOCUS_LIMITER = registerStabilizerLens("ams_focus_limiter");
+    public static final DeferredItem<Item> AMS_FOCUS_BOOSTER = registerStabilizerLens("ams_focus_booster");
+    public static final DeferredItem<Item> AMS_FOCUS_OMEGA = registerStabilizerLens("ams_focus_omega");
+    public static final DeferredItem<Item> CRYSTAL_XEN = registerSingleStackControlItem("crystal_xen");
+    public static final List<DeferredItem<InfiniteWaterItem>> INFINITE_WATER_TANKS = List.of(
+        registerInfiniteWater("inf_water", 50),
+        registerInfiniteWater("inf_water_mk2", 500),
+        registerInfiniteWater("inf_water_mk3", 5_000),
+        registerInfiniteWater("inf_water_mk4", 50_000)
+    );
     public static final DeferredItem<Item> PISTON_SELENIUM = registerSimpleControlItem("piston_selenium", properties -> properties.stacksTo(1));
     public static final DeferredItem<Item> THERMO_ELEMENT = registerSimpleControlItem("thermo_element", properties -> properties.stacksTo(16));
     public static final DeferredItem<Item> CATALYTIC_CONVERTER = registerSimpleControlItem("catalytic_converter", properties -> properties.stacksTo(1));
@@ -1697,6 +1715,12 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> ITER = ITEMS.registerSimpleBlockItem("iter", HbmBlocks.ITER);
     public static final DeferredItem<BlockItem> PLASMA_HEATER = ITEMS.registerSimpleBlockItem("plasma_heater", HbmBlocks.PLASMA_HEATER);
     public static final List<DeferredItem<BlockItem>> DECO_PIPES = HbmBlocks.DECO_PIPES.stream().map(ITEMS::registerSimpleBlockItem).toList();
+    public static final DeferredItem<BlockItem> DFC_CORE = ITEMS.registerSimpleBlockItem("dfc_core", HbmBlocks.DFC_CORE);
+    public static final DeferredItem<BlockItem> DFC_EMITTER = ITEMS.registerSimpleBlockItem("dfc_emitter", HbmBlocks.DFC_EMITTER);
+    public static final DeferredItem<BlockItem> DFC_INJECTOR = ITEMS.registerSimpleBlockItem("dfc_injector", HbmBlocks.DFC_INJECTOR);
+    public static final DeferredItem<BlockItem> DFC_RECEIVER = ITEMS.registerSimpleBlockItem("dfc_receiver", HbmBlocks.DFC_RECEIVER);
+    public static final DeferredItem<BlockItem> DFC_STABILIZER = ITEMS.registerSimpleBlockItem("dfc_stabilizer", HbmBlocks.DFC_STABILIZER);
+    public static final DeferredItem<BlockItem> CRATE_TUNGSTEN = ITEMS.registerSimpleBlockItem("crate_tungsten", HbmBlocks.CRATE_TUNGSTEN);
     public static final DeferredItem<BlockItem> MACHINE_LIQUEFACTOR = ITEMS.registerSimpleBlockItem("machine_liquefactor", HbmBlocks.MACHINE_LIQUEFACTOR);
     public static final DeferredItem<BlockItem> MACHINE_SOLIDIFIER = ITEMS.registerSimpleBlockItem("machine_solidifier", HbmBlocks.MACHINE_SOLIDIFIER);
     public static final DeferredItem<BlockItem> MACHINE_MIXER = ITEMS.registerSimpleBlockItem("machine_mixer", HbmBlocks.MACHINE_MIXER);
@@ -4047,6 +4071,18 @@ public final class HbmItems {
 
     private static DeferredItem<Item> registerPellet(String name, int heat, DeferredItem<Item> decayed, long halfLife, int halfLives) {
         DeferredItem<Item> item = ITEMS.register(name, () -> new com.hbm.item.RTGPelletItem(new Item.Properties(), heat, decayed, halfLife, halfLives));
+        CONTROL_TAB_DYNAMIC_ITEMS.add(item);
+        return item;
+    }
+
+    private static DeferredItem<InfiniteWaterItem> registerInfiniteWater(String name, int flow) {
+        DeferredItem<InfiniteWaterItem> item = ITEMS.register(name, () -> new InfiniteWaterItem(new Item.Properties().stacksTo(1), flow));
+        CONTROL_TAB_DYNAMIC_ITEMS.add(item);
+        return item;
+    }
+
+    private static DeferredItem<Item> registerStabilizerLens(String name) {
+        DeferredItem<Item> item = ITEMS.register(name, () -> new StabilizerLensItem(new Item.Properties().stacksTo(1)));
         CONTROL_TAB_DYNAMIC_ITEMS.add(item);
         return item;
     }

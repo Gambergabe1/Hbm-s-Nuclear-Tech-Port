@@ -65,6 +65,12 @@
         "radius": 100
       },
       "shrapnel": 15
+    },
+    "hbm:crystal_xen": {
+      "lifts": {
+        "radius": 25,
+        "height": 75
+      }
     }
   }
 }

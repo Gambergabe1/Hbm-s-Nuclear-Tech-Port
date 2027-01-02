@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:barrier"
+      "id": "hbm:machine_fracking_tower"
     },
     "title": {
       "translate": "hbm.achievement.progress_oil_3"
@@ -9,13 +9,19 @@
     "description": {
       "translate": "hbm.achievement.progress_oil_3.desc"
     },
-    "frame": "goal",
-    "hidden": true
+    "frame": "goal"
   },
   "parent": "hbm:progress_oil_2",
   "criteria": {
-    "crafting_table": {
-      "trigger": "minecraft:impossible"
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:machine_fracking_tower"
+          }
+        ]
+      }
     }
   },
   "rewards": {

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "hbm:dfc_stabilizer"
+    },
+    "R": {
+      "item": "hbm:ams_focus_limiter"
+    },
+    "G": {
+      "item": "hbm:ams_focus_booster"
+    },
+    "E": {
+      "item": "hbm:laser_crystal_digamma"
+    },
+    "F": {
+      "item": "hbm:fusion_shield_vaporwave"
+    }
+  },
+  "pattern": [
+    "PFP",
+    "REG",
+    "PFP"
+  ],
+  "result": {
+    "id": "hbm:ams_focus_omega",
+    "count": 1
+  }
+}

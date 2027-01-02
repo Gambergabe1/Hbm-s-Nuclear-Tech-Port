@@ -266,7 +266,7 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
             Optional.empty(), 0, EnergySphere.NONE, 0, 0, 0, false, Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), 0, 0.0F,
             Optional.empty(), false, List.of());
         private static final Codec<Integer> RADIUS = Codec.intRange(0, 256);
-        public static final Codec<Impact> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+        public static final MapCodec<Impact> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Explosion.CODEC.optionalFieldOf("explosion").forGetter(Impact::explosion),
             RADIUS.optionalFieldOf("nuclear", 0).forGetter(Impact::nuclear),
             EnergySphere.CODEC.optionalFieldOf("energy_sphere", EnergySphere.NONE).forGetter(Impact::energySphere),
@@ -284,6 +284,7 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
             Codec.BOOL.optionalFieldOf("lightning", false).forGetter(Impact::lightning),
             Placement.CODEC.listOf().optionalFieldOf("places", List.of()).forGetter(Impact::places)
         ).apply(instance, Impact::new));
+        public static final Codec<Impact> CODEC = MAP_CODEC.codec();
 
         private static Impact of(Optional<Explosion> explosion, int nuclear, int energySphere, Optional<BlackHole> blackHole) {
             return new Impact(

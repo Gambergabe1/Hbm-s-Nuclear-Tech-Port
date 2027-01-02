@@ -28,6 +28,10 @@ public final class HbmDamageTypes {
     public static final ResourceKey<DamageType> BUILDING = key("building");
     public static final ResourceKey<DamageType> BOAT = key("boat");
 
+    /** What a dark fusion core does to those who see it, and to those who get too close or into a beam. */
+    public static final ResourceKey<DamageType> CORE_RADIATION = key("core_radiation");
+    public static final ResourceKey<DamageType> SINGULARITY = key("singularity");
+
     private static ResourceKey<DamageType> key(String name) {
         return ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, name));
     }

@@ -1,0 +1,11 @@
+{
+  "type": "hbm:spark_infusion",
+  "ingredient": {
+    "tag": "c:nuggets/plutonium"
+  },
+  "result": {
+    "id": "hbm:nugget_euphemium",
+    "count": 1
+  },
+  "sparks": 20000000000
+}

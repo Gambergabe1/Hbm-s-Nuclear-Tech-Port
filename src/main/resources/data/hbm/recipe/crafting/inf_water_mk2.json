@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "hbm:inf_water"
+    },
+    "P": {
+      "item": "hbm:fluid_duct_mk2"
+    },
+    "T": {
+      "item": "hbm:barrel_steel"
+    }
+  },
+  "pattern": [
+    "BPB",
+    "PTP",
+    "BPB"
+  ],
+  "result": {
+    "id": "hbm:inf_water_mk2",
+    "count": 1
+  }
+}

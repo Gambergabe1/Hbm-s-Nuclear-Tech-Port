@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "hbm:plate_dineutronium"
+    },
+    "G": {
+      "item": "hbm:reinforced_glass"
+    },
+    "A": {
+      "item": "hbm:rune_thurisaz"
+    },
+    "B": {
+      "item": "hbm:hull_big_aluminium"
+    },
+    "C": {
+      "item": "hbm:rune_jera"
+    }
+  },
+  "pattern": [
+    "PAP",
+    "GBG",
+    "PCP"
+  ],
+  "result": {
+    "id": "hbm:ams_focus_blank",
+    "count": 1
+  }
+}

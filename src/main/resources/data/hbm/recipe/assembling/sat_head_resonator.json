@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:cast_plates/steel",
+      "count": 6
+    },
+    {
+      "tag": "c:ingots/starmetal",
+      "count": 12
+    },
+    {
+      "tag": "hbm:ingots/any_plastic",
+      "count": 48
+    },
+    {
+      "item": "hbm:crystal_xen",
+      "count": 1
+    },
+    {
+      "item": "hbm:circuit_advanced",
+      "count": 16
+    }
+  ],
+  "result": {
+    "id": "hbm:sat_head_resonator",
+    "count": 1
+  },
+  "duration": 1000
+}

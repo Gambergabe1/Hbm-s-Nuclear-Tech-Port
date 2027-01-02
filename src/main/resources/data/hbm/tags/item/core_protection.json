@@ -1,0 +1,21 @@
+{
+  "values": [
+    "#hbm:heavy_core_protection",
+    "hbm:hazmat_helmet",
+    "hbm:hazmat_plate",
+    "hbm:hazmat_legs",
+    "hbm:hazmat_boots",
+    "hbm:hazmat_helmet_red",
+    "hbm:hazmat_plate_red",
+    "hbm:hazmat_legs_red",
+    "hbm:hazmat_boots_red",
+    "hbm:hazmat_helmet_grey",
+    "hbm:hazmat_plate_grey",
+    "hbm:hazmat_legs_grey",
+    "hbm:hazmat_boots_grey",
+    "hbm:schrabidium_helmet",
+    "hbm:schrabidium_plate",
+    "hbm:schrabidium_legs",
+    "hbm:schrabidium_boots"
+  ]
+}

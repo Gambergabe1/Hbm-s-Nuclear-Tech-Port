@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "hbm:plate_dalekanium"
+    },
+    "L": {
+      "type": "neoforge:components",
+      "items": "hbm:fluid_barrel_full",
+      "components": {
+        "hbm:fluid": {
+          "id": "minecraft:lava",
+          "amount": 16000
+        }
+      }
+    },
+    "S": {
+      "item": "hbm:black_hole"
+    }
+  },
+  "pattern": [
+    "ALA",
+    "LSL",
+    "ALA"
+  ],
+  "result": {
+    "id": "hbm:ams_core_eyeofharmony",
+    "count": 1
+  }
+}

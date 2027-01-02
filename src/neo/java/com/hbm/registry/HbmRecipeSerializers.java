@@ -28,6 +28,7 @@ import com.hbm.recipe.PressRecipe;
 import com.hbm.recipe.RBMKPelletRecipe;
 import com.hbm.recipe.ShredderRecipe;
 import com.hbm.recipe.SolderingRecipe;
+import com.hbm.recipe.SparkInfusionRecipe;
 import com.hbm.recipe.WasteDecayingRecipe;
 import com.hbm.recipe.WeldingRecipe;
 
@@ -264,6 +265,13 @@ public final class HbmRecipeSerializers {
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, ConversionRecipe.Serializer> FUSION_BREEDING_SERIALIZER =
         RECIPE_SERIALIZERS.register("fusion_breeding", () -> new ConversionRecipe.Serializer(ConversionRecipe.Kind.FUSION_BREEDING));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<SparkInfusionRecipe>> SPARK_INFUSION_TYPE =
+        RECIPE_TYPES.register("spark_infusion", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "spark_infusion")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, SparkInfusionRecipe.Serializer> SPARK_INFUSION_SERIALIZER =
+        RECIPE_SERIALIZERS.register("spark_infusion", SparkInfusionRecipe.Serializer::new);
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<CyclotronRecipe>> CYCLOTRON_TYPE =
         RECIPE_TYPES.register("cyclotron", () -> net.minecraft.world.item.crafting.RecipeType.simple(

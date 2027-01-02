@@ -1,6 +1,7 @@
 package com.hbm.registry;
 
 import com.hbm.menu.CombinationOvenMenu;
+import com.hbm.menu.CrateTungstenMenu;
 import com.hbm.menu.FusionReactorMenu;
 import com.hbm.menu.LaunchPadMenu;
 import com.hbm.menu.PlasmaHeaterMenu;
@@ -49,6 +50,11 @@ import com.hbm.menu.StorageDrumMenu;
 import com.hbm.menu.TransmutatorMenu;
 import com.hbm.menu.TurbineMenu;
 import com.hbm.menu.WasteDrumMenu;
+import com.hbm.menu.darkfusion.DarkFusionCoreMenu;
+import com.hbm.menu.darkfusion.DarkFusionEmitterMenu;
+import com.hbm.menu.darkfusion.DarkFusionInjectorMenu;
+import com.hbm.menu.darkfusion.DarkFusionReceiverMenu;
+import com.hbm.menu.darkfusion.DarkFusionStabilizerMenu;
 import com.hbm.menu.heater.FireboxMenu;
 import com.hbm.menu.heater.HeatExchangerMenu;
 import com.hbm.menu.heater.OilburnerMenu;
@@ -161,6 +167,18 @@ public final class HbmMenuTypes {
         MENU_TYPES.register("iter", () -> new MenuType<>(FusionReactorMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<PlasmaHeaterMenu>> PLASMA_HEATER =
         MENU_TYPES.register("plasma_heater", () -> new MenuType<>(PlasmaHeaterMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<DarkFusionCoreMenu>> DFC_CORE =
+        MENU_TYPES.register("dfc_core", () -> new MenuType<>(DarkFusionCoreMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<DarkFusionEmitterMenu>> DFC_EMITTER =
+        MENU_TYPES.register("dfc_emitter", () -> new MenuType<>(DarkFusionEmitterMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<DarkFusionInjectorMenu>> DFC_INJECTOR =
+        MENU_TYPES.register("dfc_injector", () -> new MenuType<>(DarkFusionInjectorMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<DarkFusionReceiverMenu>> DFC_RECEIVER =
+        MENU_TYPES.register("dfc_receiver", () -> new MenuType<>(DarkFusionReceiverMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<DarkFusionStabilizerMenu>> DFC_STABILIZER =
+        MENU_TYPES.register("dfc_stabilizer", () -> new MenuType<>(DarkFusionStabilizerMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<CrateTungstenMenu>> CRATE_TUNGSTEN =
+        MENU_TYPES.register("crate_tungsten", () -> new MenuType<>(CrateTungstenMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<LiquidConverterMenu>> MACHINE_LIQUEFACTOR =
         MENU_TYPES.register("machine_liquefactor", () -> new MenuType<>((id, inventory) -> new LiquidConverterMenu(LiquidConverterMenu.Kind.LIQUEFACTOR, id, inventory), FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<LiquidConverterMenu>> MACHINE_SOLIDIFIER =

@@ -4,7 +4,10 @@ import com.hbm.HbmNuclearTech;
 
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntitySelector;
+import net.minecraft.world.phys.AABB;
 
 /** Advancements that no vanilla trigger can detect. */
 public final class HbmAdvancements {
@@ -18,6 +21,13 @@ public final class HbmAdvancements {
             for (String criterion : player.getAdvancements().getOrStartProgress(advancement).getRemainingCriteria()) {
                 player.getAdvancements().award(advancement, criterion);
             }
+        }
+    }
+
+    /** For everyone who is there to see it. */
+    public static void awardNearby(ServerLevel level, AABB area, String name) {
+        for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, area, EntitySelector.NO_SPECTATORS)) {
+            award(player, name);
         }
     }
 }

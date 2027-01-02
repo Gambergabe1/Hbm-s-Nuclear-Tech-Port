@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "hbm:rune_dagaz"
+    },
+    "G": {
+      "item": "hbm:ams_focus_blank"
+    },
+    "E": {
+      "item": "hbm:upgrade_overdrive_3"
+    },
+    "F": {
+      "item": "hbm:fusion_shield_tungsten"
+    }
+  },
+  "pattern": [
+    "PFP",
+    "GEG",
+    "PFP"
+  ],
+  "result": {
+    "id": "hbm:ams_lens",
+    "count": 1
+  }
+}

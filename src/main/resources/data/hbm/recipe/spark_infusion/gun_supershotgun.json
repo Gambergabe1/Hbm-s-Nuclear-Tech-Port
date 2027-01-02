@@ -1,0 +1,11 @@
+{
+  "type": "hbm:spark_infusion",
+  "ingredient": {
+    "item": "hbm:gun_uboinik"
+  },
+  "result": {
+    "id": "hbm:gun_supershotgun",
+    "count": 1
+  },
+  "sparks": 690000000000
+}

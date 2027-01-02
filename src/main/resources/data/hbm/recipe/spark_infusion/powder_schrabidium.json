@@ -1,0 +1,11 @@
+{
+  "type": "hbm:spark_infusion",
+  "ingredient": {
+    "tag": "c:dusts/uranium"
+  },
+  "result": {
+    "id": "hbm:powder_schrabidium",
+    "count": 1
+  },
+  "sparks": 2000000000
+}

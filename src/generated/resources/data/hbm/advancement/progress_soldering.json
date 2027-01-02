@@ -1,20 +1,26 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:barrier"
+      "id": "hbm:machine_soldering_station"
     },
     "title": {
       "translate": "hbm.achievement.progress_soldering"
     },
     "description": {
       "translate": "hbm.achievement.progress_soldering.desc"
-    },
-    "hidden": true
+    }
   },
   "parent": "hbm:progress_crucible",
   "criteria": {
-    "crafting_table": {
-      "trigger": "minecraft:impossible"
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:machine_soldering_station"
+          }
+        ]
+      }
     }
   },
   "rewards": {

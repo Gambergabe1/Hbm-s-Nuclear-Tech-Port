@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "hbm:plate_euphemium"
+    },
+    "A": {
+      "type": "neoforge:components",
+      "items": "hbm:cell",
+      "components": {
+        "hbm:fluid": {
+          "id": "hbm:aschrab",
+          "amount": 1000
+        }
+      }
+    },
+    "S": {
+      "item": "hbm:singularity"
+    }
+  },
+  "pattern": [
+    "EAE",
+    "ASA",
+    "EAE"
+  ],
+  "result": {
+    "id": "hbm:ams_core_sing",
+    "count": 1
+  }
+}

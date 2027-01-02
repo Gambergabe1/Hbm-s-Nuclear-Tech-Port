@@ -1,20 +1,26 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:barrier"
+      "id": "hbm:machine_cyclotron"
     },
     "title": {
       "translate": "hbm.achievement.progress_cyclotron"
     },
     "description": {
       "translate": "hbm.achievement.progress_cyclotron.desc"
-    },
-    "hidden": true
+    }
   },
   "parent": "hbm:progress_desh",
   "criteria": {
-    "crafting_table": {
-      "trigger": "minecraft:impossible"
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:machine_cyclotron"
+          }
+        ]
+      }
     }
   },
   "rewards": {

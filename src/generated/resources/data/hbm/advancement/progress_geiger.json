@@ -1,20 +1,26 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:barrier"
+      "id": "hbm:geiger_counter"
     },
     "title": {
       "translate": "hbm.achievement.progress_geiger"
     },
     "description": {
       "translate": "hbm.achievement.progress_geiger.desc"
-    },
-    "hidden": true
+    }
   },
   "parent": "hbm:progress_dosimeter",
   "criteria": {
-    "crafting_table": {
-      "trigger": "minecraft:impossible"
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:geiger_counter"
+          }
+        ]
+      }
     }
   },
   "rewards": {

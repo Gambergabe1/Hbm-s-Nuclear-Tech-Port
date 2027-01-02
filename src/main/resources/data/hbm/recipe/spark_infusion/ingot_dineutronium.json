@@ -1,0 +1,11 @@
+{
+  "type": "hbm:spark_infusion",
+  "ingredient": {
+    "tag": "c:ingots/schrabidate"
+  },
+  "result": {
+    "id": "hbm:ingot_dineutronium",
+    "count": 1
+  },
+  "sparks": 200000000000
+}

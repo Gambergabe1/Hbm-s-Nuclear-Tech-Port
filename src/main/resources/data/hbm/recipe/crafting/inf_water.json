@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": {
+      "item": "minecraft:water_bucket"
+    },
+    "2": {
+      "tag": "c:plates/aluminium"
+    },
+    "3": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "pattern": [
+    "222",
+    "131",
+    "222"
+  ],
+  "result": {
+    "id": "hbm:inf_water",
+    "count": 1
+  }
+}

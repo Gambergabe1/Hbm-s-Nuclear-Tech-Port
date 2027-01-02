@@ -1,6 +1,7 @@
 package com.hbm.fusion;
 
 import com.hbm.registry.HbmDataMaps;
+import com.hbm.util.ColorCodec;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -27,7 +28,7 @@ public record FusionPlasma(int steam, int breedingLevel, Optional<ItemStack> byp
         ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("breeding_level", 0).forGetter(FusionPlasma::breedingLevel),
         ItemStack.CODEC.optionalFieldOf("byproduct").forGetter(FusionPlasma::byproduct),
         ExtraCodecs.POSITIVE_INT.optionalFieldOf("byproduct_time", 1_200).forGetter(FusionPlasma::byproductTime),
-        Codec.INT.optionalFieldOf("color", 0xFFFFFF).forGetter(FusionPlasma::color)
+        ColorCodec.RGB.optionalFieldOf("color", 0xFFFFFF).forGetter(FusionPlasma::color)
     ).apply(instance, FusionPlasma::new));
 
     /** Null if the reactor has no use for the fluid. */

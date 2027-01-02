@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:welded_plates/osmiridium"
+    },
+    "D": {
+      "tag": "c:plates/combine_steel"
+    },
+    "T": {
+      "item": "hbm:machine_fluidtank"
+    },
+    "X": {
+      "item": "hbm:motor"
+    },
+    "L": {
+      "item": "hbm:pipes_steel"
+    }
+  },
+  "pattern": [
+    "SDS",
+    "TXL",
+    "SDS"
+  ],
+  "result": {
+    "id": "hbm:dfc_injector",
+    "count": 1
+  }
+}

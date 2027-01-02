@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:welded_plates/osmiridium"
+    },
+    "D": {
+      "item": "hbm:plate_desh"
+    },
+    "T": {
+      "item": "hbm:singularity_spark"
+    },
+    "X": {
+      "item": "hbm:fusion_conductor"
+    },
+    "L": {
+      "item": "hbm:crystal_xen"
+    }
+  },
+  "pattern": [
+    "SDS",
+    "TXL",
+    "SDS"
+  ],
+  "result": {
+    "id": "hbm:dfc_stabilizer",
+    "count": 1
+  }
+}

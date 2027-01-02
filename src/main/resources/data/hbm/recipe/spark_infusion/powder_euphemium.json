@@ -1,0 +1,11 @@
+{
+  "type": "hbm:spark_infusion",
+  "ingredient": {
+    "tag": "c:dusts/plutonium"
+  },
+  "result": {
+    "id": "hbm:powder_euphemium",
+    "count": 1
+  },
+  "sparks": 20000000000
+}

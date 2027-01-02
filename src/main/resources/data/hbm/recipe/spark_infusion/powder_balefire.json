@@ -1,0 +1,11 @@
+{
+  "type": "hbm:spark_infusion",
+  "ingredient": {
+    "item": "hbm:powder_chlorophyte"
+  },
+  "result": {
+    "id": "hbm:powder_balefire",
+    "count": 1
+  },
+  "sparks": 200000000
+}

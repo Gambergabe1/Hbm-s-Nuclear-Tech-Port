@@ -1,0 +1,11 @@
+{
+  "type": "hbm:spark_infusion",
+  "ingredient": {
+    "tag": "c:storage_blocks/redstone"
+  },
+  "result": {
+    "id": "hbm:bottle_mercury",
+    "count": 1
+  },
+  "sparks": 2000000
+}

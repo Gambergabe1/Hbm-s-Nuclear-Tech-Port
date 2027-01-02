@@ -11,6 +11,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
 public final class HbmTags {
+    /** Armor that keeps out what a dark fusion core radiates, if all four pieces are worn. */
+    public static final TagKey<Item> CORE_PROTECTION = modItem("core_protection");
+    /** The same, but even right next to the core. */
+    public static final TagKey<Item> HEAVY_CORE_PROTECTION = modItem("heavy_core_protection");
+
     public static final String COMMON_NAMESPACE = "c";
 
     private HbmTags() {

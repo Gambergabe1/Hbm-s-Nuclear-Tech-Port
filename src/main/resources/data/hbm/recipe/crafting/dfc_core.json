@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "hbm:ingot_bismuth"
+    },
+    "L": {
+      "tag": "c:storage_blocks/dineutronium"
+    },
+    "M": {
+      "item": "hbm:circuit_bismoid"
+    }
+  },
+  "pattern": [
+    "DLD",
+    "LML",
+    "DLD"
+  ],
+  "result": {
+    "id": "hbm:dfc_core",
+    "count": 1
+  }
+}

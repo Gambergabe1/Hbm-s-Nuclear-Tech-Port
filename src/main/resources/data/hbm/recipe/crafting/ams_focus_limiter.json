@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "hbm:rune_isa"
+    },
+    "G": {
+      "item": "hbm:ams_focus_blank"
+    },
+    "E": {
+      "item": "hbm:upgrade_power_3"
+    },
+    "F": {
+      "item": "hbm:inf_water_mk4"
+    }
+  },
+  "pattern": [
+    "PFP",
+    "GEG",
+    "PFP"
+  ],
+  "result": {
+    "id": "hbm:ams_focus_limiter",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "hbm:spark_infusion",
+  "ingredient": {
+    "item": "hbm:particle_hydrogen"
+  },
+  "result": {
+    "id": "hbm:particle_amat",
+    "count": 1
+  },
+  "sparks": 5000000000
+}

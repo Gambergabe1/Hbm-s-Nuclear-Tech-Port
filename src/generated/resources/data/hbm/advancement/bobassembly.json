@@ -8,13 +8,34 @@
     },
     "description": {
       "translate": "hbm.achievement.bobassembly.desc"
-    },
-    "hidden": true
+    }
   },
   "parent": "hbm:bobmetalworks",
   "criteria": {
-    "crafting_table": {
-      "trigger": "minecraft:impossible"
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "hbm:circuit_advanced",
+              "hbm:circuit_analog",
+              "hbm:circuit_basic",
+              "hbm:circuit_bismoid",
+              "hbm:circuit_capacitor",
+              "hbm:circuit_capacitor_tantalium",
+              "hbm:circuit_chip",
+              "hbm:circuit_chip_bismoid",
+              "hbm:circuit_chip_quantum",
+              "hbm:circuit_controller",
+              "hbm:circuit_controller_advanced",
+              "hbm:circuit_controller_quantum",
+              "hbm:circuit_quantum",
+              "hbm:circuit_vacuum_tube"
+            ]
+          }
+        ]
+      }
     }
   },
   "rewards": {

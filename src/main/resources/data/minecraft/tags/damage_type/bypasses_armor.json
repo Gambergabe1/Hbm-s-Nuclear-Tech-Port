@@ -9,6 +9,8 @@
     "hbm:black_hole",
     "hbm:suicide",
     "hbm:electricity",
-    "hbm:taint"
+    "hbm:taint",
+    "hbm:core_radiation",
+    "hbm:singularity"
   ]
 }

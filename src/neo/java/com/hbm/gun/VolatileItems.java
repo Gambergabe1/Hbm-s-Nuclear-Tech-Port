@@ -17,10 +17,12 @@ public final class VolatileItems {
             || !item.onGround() && !item.isOnFire()) {
             return;
         }
-        Ammunition.Impact impact = item.getItem().getItemHolder().getData(HbmDataMaps.VOLATILE_ITEMS);
-        if (impact != null && BombConfig.volatileItems()) {
+        VolatileItem effect = item.getItem().getItemHolder().getData(HbmDataMaps.VOLATILE_ITEMS);
+        if (effect != null && BombConfig.volatileItems()) {
             item.discard();
+            Ammunition.Impact impact = effect.impact();
             BulletImpact.apply(level, item, item.getOwner(), impact, impact.explosion().isPresent(), item.position(), item.blockPosition());
+            effect.lifts().ifPresent(levitation -> levitation.lift(level, item.blockPosition()));
         }
     }
 }

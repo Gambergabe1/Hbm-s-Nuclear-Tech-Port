@@ -1,20 +1,26 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:barrier"
+      "id": "hbm:template_folder"
     },
     "title": {
       "translate": "hbm.achievement.progress_folder"
     },
     "description": {
       "translate": "hbm.achievement.progress_folder.desc"
-    },
-    "hidden": true
+    }
   },
   "parent": "hbm:progress_assembler",
   "criteria": {
-    "crafting_table": {
-      "trigger": "minecraft:impossible"
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:template_folder"
+          }
+        ]
+      }
     }
   },
   "rewards": {

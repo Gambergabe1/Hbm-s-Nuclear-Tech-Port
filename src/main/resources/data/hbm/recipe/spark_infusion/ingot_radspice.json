@@ -1,0 +1,11 @@
+{
+  "type": "hbm:spark_infusion",
+  "ingredient": {
+    "tag": "c:ingots/verticium"
+  },
+  "result": {
+    "id": "hbm:ingot_radspice",
+    "count": 1
+  },
+  "sparks": 40000000000
+}

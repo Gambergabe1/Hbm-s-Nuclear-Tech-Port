@@ -1,20 +1,26 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:barrier"
+      "id": "hbm:anvil_iron"
     },
     "title": {
       "translate": "hbm.achievement.progress_anvil"
     },
     "description": {
       "translate": "hbm.achievement.progress_anvil.desc"
-    },
-    "hidden": true
+    }
   },
   "parent": "hbm:root",
   "criteria": {
-    "crafting_table": {
-      "trigger": "minecraft:impossible"
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:anvil_iron"
+          }
+        ]
+      }
     }
   },
   "rewards": {

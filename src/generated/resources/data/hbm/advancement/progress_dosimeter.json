@@ -1,20 +1,26 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:barrier"
+      "id": "hbm:dosimeter"
     },
     "title": {
       "translate": "hbm.achievement.progress_dosimeter"
     },
     "description": {
       "translate": "hbm.achievement.progress_dosimeter.desc"
-    },
-    "hidden": true
+    }
   },
   "parent": "hbm:progress_burnerpress",
   "criteria": {
-    "crafting_table": {
-      "trigger": "minecraft:impossible"
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:dosimeter"
+          }
+        ]
+      }
     }
   },
   "rewards": {

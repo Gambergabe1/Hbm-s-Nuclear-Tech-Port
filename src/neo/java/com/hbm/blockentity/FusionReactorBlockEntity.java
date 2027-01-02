@@ -12,6 +12,7 @@ import com.hbm.machine.ShownFluid;
 import com.hbm.menu.FusionReactorMenu;
 import com.hbm.radiation.ChunkRadiation;
 import com.hbm.recipe.ConversionRecipe;
+import com.hbm.registry.HbmAdvancements;
 import com.hbm.registry.HbmBlockEntityTypes;
 import com.hbm.registry.HbmBlocks;
 import com.hbm.registry.HbmFluids;
@@ -34,6 +35,7 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -226,6 +228,7 @@ public final class FusionReactorBlockEntity extends AbstractPoweredMachineBlockE
         // left in its place, the core would put an undamaged reactor back together at once
         Block.popResource(serverLevel, core, new ItemStack(HbmBlocks.STRUCT_ITER_CORE.get()));
         ChunkRadiation.increase(serverLevel, worldPosition, MELTDOWN_RADIATION, MELTDOWN_RADIATION_LIMIT);
+        HbmAdvancements.awardNearby(serverLevel, new AABB(worldPosition).inflate(50.0D, 10.0D, 50.0D), "achmeltdown");
     }
 
     @Override

@@ -1,0 +1,11 @@
+{
+  "type": "hbm:spark_infusion",
+  "ingredient": {
+    "item": "hbm:nugget_unobtainium_lesser"
+  },
+  "result": {
+    "id": "hbm:nugget_unobtainium_greater",
+    "count": 1
+  },
+  "sparks": 1500000000
+}

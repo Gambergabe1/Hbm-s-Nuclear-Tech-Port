@@ -7,7 +7,7 @@ KubeJS is optional. HBM has no compile-time dependency on it and runs without it
 Checked on a dedicated server with KubeJS 2101.7.2-build.382:
 
 - KubeJS loads alongside HBM.
-- Scripts can add recipes to all 39 HBM recipe types, and the recipes are present
+- Scripts can add recipes to all 40 HBM recipe types, and the recipes are present
   in the recipe manager afterwards:
 
   ```js
@@ -285,7 +285,8 @@ touch the ground or burn. An entry takes the same fields as `impact` above. The
 server config option `volatile_items` turns all of them off. Black holes are
 `singularity`, `counter_resonant`, `super_heated`, `raging` or `black_hole`; only
 the last one stays until something from the item tag
-`#hbm:collapses_black_holes` falls in.
+`#hbm:collapses_black_holes` falls in. `lifts: { radius: 25, height: 75 }` takes
+the ground and everyone on it up into the air.
 
 ## Grenades
 
@@ -431,6 +432,45 @@ ServerEvents.generateData('after_mods', event => {
   average number of ticks for one) and the `color` of the glow. Its temperature
   is that of the fluid. A plasma at or above the `max_temperature` of the shield,
   in °C, makes the reactor burst.
+
+## Dark fusion core
+
+```js
+// kubejs/server_scripts/dark_fusion.js
+ServerEvents.generateData('after_mods', event => {
+  event.json('hbm:data_maps/item/dfc_cores', { values: {
+    'minecraft:nether_star': { power: 300, heat: 2, fuel: 1 }
+  }})
+  event.json('hbm:data_maps/item/dfc_catalysts', { values: {
+    'minecraft:blaze_powder': { color: '#FF8000', power_bonus: 5000, power: 1.2, heat: 1.5, fuel: 1 }
+  }})
+  event.json('hbm:data_maps/item/dfc_lenses', { values: {
+    'minecraft:glass': { durability: 100000, field: 0.25, drain: 2 }
+  }})
+  event.json('hbm:data_maps/fluid/dfc_fuels', { values: {
+    'minecraft:lava': { efficiency: 0.5 }
+  }})
+  // what protects from the heat of a running core, as a full suit
+  event.json('hbm:tags/item/core_protection', { values: [
+    'minecraft:netherite_helmet', 'minecraft:netherite_chestplate', 'minecraft:netherite_leggings', 'minecraft:netherite_boots'
+  ]})
+})
+
+ServerEvents.recipes(event => {
+  event.recipes.hbm.spark_infusion('minecraft:netherite_ingot', '#c:ingots/gold', 5000000)
+})
+```
+
+- `hbm:spark_infusion` is what an emitter's beam does to a tungsten crate: result,
+  ingredient and the sparks for one item, which may be more than an `int` holds.
+  Everything else in the crate is smelted with the vanilla smelting recipes.
+- `hbm:dfc_cores`, `hbm:dfc_catalysts` and `hbm:dfc_lenses` are item data maps and
+  `hbm:dfc_fuels` is a **fluid** data map; all are synced, so the values show up
+  in the tooltips. `power`, `heat`, `fuel`, `field`, `drain` and `efficiency` are
+  factors; `power_bonus` is in sparks and may be negative. Colors are `'#RRGGBB'`.
+- A core that gets more heat than its field holds for a second breaks out.
+- `#hbm:core_protection` holds the armor that keeps the heat of a running core
+  off, and `#hbm:heavy_core_protection` what helps close to it.
 
 ## Radiation, bombs and kits
 

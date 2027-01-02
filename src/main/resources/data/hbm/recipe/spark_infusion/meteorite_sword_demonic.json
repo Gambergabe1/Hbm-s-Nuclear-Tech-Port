@@ -1,0 +1,11 @@
+{
+  "type": "hbm:spark_infusion",
+  "ingredient": {
+    "item": "hbm:meteorite_sword_warped"
+  },
+  "result": {
+    "id": "hbm:meteorite_sword_demonic",
+    "count": 1
+  },
+  "sparks": 100000000000
+}

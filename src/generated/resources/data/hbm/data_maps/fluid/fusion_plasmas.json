@@ -8,7 +8,7 @@
         "count": 1
       },
       "byproduct_time": 600,
-      "color": 16728002
+      "color": "#FF3FC2"
     },
     "hbm:plasma_hd": {
       "steam": 150,
@@ -18,7 +18,7 @@
         "count": 1
       },
       "byproduct_time": 1200,
-      "color": 15417343
+      "color": "#EB3FFF"
     },
     "hbm:plasma_ht": {
       "steam": 188,
@@ -28,7 +28,7 @@
         "count": 1
       },
       "byproduct_time": 900,
-      "color": 10436607
+      "color": "#9F3FFF"
     },
     "hbm:plasma_xm": {
       "steam": 450,
@@ -38,7 +38,7 @@
         "count": 1
       },
       "byproduct_time": 1200,
-      "color": 4194303
+      "color": "#3FFFFF"
     },
     "hbm:plasma_put": {
       "steam": 600,
@@ -48,7 +48,7 @@
         "count": 1
       },
       "byproduct_time": 1000,
-      "color": 4168191
+      "color": "#3F99FF"
     },
     "hbm:plasma_bf": {
       "steam": 1200,
@@ -58,7 +58,7 @@
         "count": 1
       },
       "byproduct_time": 150,
-      "color": 12123967
+      "color": "#B8FF3F"
     }
   }
 }

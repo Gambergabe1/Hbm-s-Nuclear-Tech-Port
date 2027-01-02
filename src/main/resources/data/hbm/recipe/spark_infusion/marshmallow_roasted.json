@@ -1,0 +1,11 @@
+{
+  "type": "hbm:spark_infusion",
+  "ingredient": {
+    "item": "hbm:marshmallow"
+  },
+  "result": {
+    "id": "hbm:marshmallow_roasted",
+    "count": 1
+  },
+  "sparks": 100000
+}
