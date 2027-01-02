@@ -37,8 +37,9 @@ because of the runes, the bosses and the last exotic metals.
   - The keypad door takes a code of up to six digits, the other sliding blast
     door has three skins, and the vault door 32 looks (sneak and click).
   - The silo hatch opener fills a flat square of silo hatch frames with hatches
-    and takes them away. Unlike the original, the hatches notice a missing corner of the
-    frame only at the next click.
+    and takes them away. Breaking a side of the frame removes the hatches. Breaking
+    only a corner does not, unlike in the original; they stay until the corner is
+    back or a side breaks.
   - The original recipe of the small QE containment door asks for welded lead
     plates, which do not exist. It takes cast ones here.
   - Not tried in game: the sounds, climbing in the open small hatch, the 32 looks of the
