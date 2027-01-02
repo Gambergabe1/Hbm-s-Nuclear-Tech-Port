@@ -22,12 +22,15 @@ block declarations (60.3%) have a registered counterpart. **Registered does not
 mean working:** most bulk-ported items are inert, and the large systems (guns,
 missiles, most machines, worldgen structures) are still missing.
 
-**Survival progression:** 1,672 of 2,726 mod items can now be obtained in
+**Survival progression:** 1,810 of 2,726 mod items can now be obtained in
 survival, up from 205 at the start of this session, according to a script that
-follows ores, drops and recipes. It is a static check, not a playthrough. 607
+follows ores, drops and recipes. It is a static check, not a playthrough. 490
 items have a recipe but are still out of reach. Silicon, microchips, the gas
 centrifuge and enriched uranium can now be made. What holds back most of the
-rest is schrabidium, guns' ammunition and balefire.
+rest is balefire, ammunition, combine steel and the fusion reactor's products.
+The first schrabidium comes from a nuclear bomb, as in the original: fallout
+turns some of the uranium ore it reaches into schrabidium ore. In a scripted run
+Little Boy made 40 scorched and 1 schrabidium ore out of 86 that survived it.
 - **Isotope machines:** cyclotron, schrabidium transmutator, breeding reactor,
   spent fuel pool drum, nuclear waste storage drum, SILEX with the free electron
   laser and its crystals, and the RBMK irradiation channel (outgasser), with
@@ -39,9 +42,9 @@ rest is schrabidium, guns' ammunition and balefire.
   - The rare nuclear blast after a cyclotron explosion, the gas and liquid the
     storage drum gives off through pipes, and the sounds have not been seen or
     heard in game.
-  - In survival all but the transmutator can be crafted; that one needs
-    magnetized tungsten. Schrabidium is still out of reach, because the charged
-    pellet needs the ion gel fluid, which is not ported.
+  - In survival all of them can be crafted; the transmutator needs schrabidium
+    from ore first. The charged pellet, which the cyclotron also makes
+    schrabidium from, comes from the fusion reactor, which is not ported.
   - Left out: the SILEX recipe for electronium and three irradiation recipes
     (lithium block, tiny gold and lead dust), whose items do not exist here.
 - **Nuclear bombs:** The Gadget, Little Boy, Fat Man, Ivy Mike, Tsar Bomba,
@@ -52,8 +55,8 @@ rest is schrabidium, guns' ammunition and balefire.
     shockwave, mushroom cloud, falling ash, sellafite and contaminated land. The
     Blue Rinse cleaned that land up again; F.L.E.I.J.A. and the N² charge left
     their craters. The other bombs were placed and opened but not set off.
-  - In survival F.L.E.I.J.A., The Blue Rinse and The Prototype cannot be completed
-    yet: they need schrabidium, solinium or euphemium.
+  - All nine can be completed in survival; F.L.E.I.J.A., The Blue Rinse and The
+    Prototype need schrabidium from an earlier explosion.
   - Radii, fallout and time per tick are in `hbm-bombs-server.toml`.
   - Not ported: balefire bomb, custom nuke, naval mine, multi-purpose bomb,
     mines, defuser, dead man's detonators, mining charge.
