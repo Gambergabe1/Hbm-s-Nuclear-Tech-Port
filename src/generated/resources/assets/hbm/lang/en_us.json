@@ -9501,5 +9501,6 @@
     "entity.hbm.bomber":  "Bomber",
     "entity.hbm.meteor":  "Meteor",
     "item.hbm.containment_box":  "Lead-Lined Box",
-    "item.hbm.bismuth_tool.desc":  "Extracts antimatter from balefire bombs, into empty cells$§cThis might go wrong"
+    "item.hbm.bismuth_tool.desc":  "Extracts antimatter from balefire bombs, into empty cells$§cThis might go wrong",
+    "tag.item.hbm.missile_solid_fuel":  "Solid Missile Fuel"
 }

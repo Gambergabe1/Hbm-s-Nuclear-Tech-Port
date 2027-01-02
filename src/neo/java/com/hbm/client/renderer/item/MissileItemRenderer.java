@@ -14,6 +14,8 @@ import com.mojang.math.Axis;
 
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -32,6 +34,9 @@ public final class MissileItemRenderer extends BlockEntityWithoutLevelRenderer {
     private static final float SCALE_IN_HAND = 0.25F;
     private static final float MAX_SIZE_IN_HAND = 3.0F;
     private static final float SIZE_IN_INVENTORY = 1.35F;
+
+    private static final float DEPTH_IN_GUI = 100.0F;
+    private static final float MAX_SCALE_IN_GUI = 16.0F;
 
     private MissileItemRenderer(Minecraft minecraft) {
         super(minecraft.getBlockEntityRenderDispatcher(), minecraft.getEntityModels());
@@ -79,6 +84,25 @@ public final class MissileItemRenderer extends BlockEntityWithoutLevelRenderer {
         poseStack.scale(scale, scale, scale);
         poseStack.translate(0.0F, -(bottom + top) / 2.0F, 0.0F);
         MissileRenderer.renderModels(models, poseStack, buffers, light);
+        poseStack.popPose();
+    }
+
+    /**
+     * Draws the models turning around their axis.
+     *
+     * @param x    where the middle is, in pixels
+     * @param tilt how far they lean to the left, in degrees
+     * @param size what their length and width together may be, in pixels
+     */
+    public static void renderInGui(GuiGraphics guiGraphics, List<Missile.Model> models, int x, int y, float tilt, float size) {
+        PoseStack poseStack = guiGraphics.pose();
+        poseStack.pushPose();
+        poseStack.translate(x, y, DEPTH_IN_GUI);
+        poseStack.scale(1.0F, -1.0F, 1.0F);
+        poseStack.mulPose(Axis.ZP.rotationDegrees(tilt));
+        poseStack.mulPose(Axis.YP.rotationDegrees(Util.getMillis() / MILLIS_PER_DEGREE % 360L));
+        renderFitted(models, poseStack, guiGraphics.bufferSource(), LightTexture.FULL_BRIGHT, size, MAX_SCALE_IN_GUI);
+        guiGraphics.flush();
         poseStack.popPose();
     }
 

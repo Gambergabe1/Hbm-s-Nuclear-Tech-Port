@@ -103,6 +103,9 @@ public final class HbmCapabilityEvents {
         registerLargeMachine(event, HbmBlocks.MACHINE_SOLIDIFIER.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_LIQUEFACTOR.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_COKER.get());
+        registerLargeMachine(event, HbmBlocks.COMPACT_LAUNCHER.get());
+        registerLargeMachine(event, HbmBlocks.LAUNCH_TABLE.get());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HbmBlockEntityTypes.MACHINE_MISSILE_ASSEMBLY.get(), (station, side) -> station.getItemHandler());
         event.registerBlock(Capabilities.FluidHandler.BLOCK, (level, pos, state, blockEntity, side) -> {
             SafeCoreBlockEntity core = SafeHatchBlock.coreBehind(level, pos, state);
             return core == null ? null : core.getFluidHandler();

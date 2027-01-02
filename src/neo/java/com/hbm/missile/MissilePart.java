@@ -94,6 +94,19 @@ public record MissilePart(Kind kind, float health, Optional<Rarity> rarity, Opti
             ExtraCodecs.POSITIVE_INT.fieldOf("capacity").forGetter(Fuselage::capacity)
         ).apply(instance, Fuselage::new));
 
+        /** How much has to go into the tank for fuel, in millibuckets. */
+        public int neededFuel() {
+            return fuel.isFluid() ? capacity : 0;
+        }
+
+        public int neededOxidizer() {
+            return fuel.needsOxidizer() ? capacity : 0;
+        }
+
+        public int neededSolidFuel() {
+            return fuel.isFluid() ? 0 : capacity;
+        }
+
         @Override
         public Type type() {
             return Type.FUSELAGE;
@@ -157,12 +170,17 @@ public record MissilePart(Kind kind, float health, Optional<Rarity> rarity, Opti
         MEDIUM("1.5m", ChatFormatting.GOLD),
         LARGE("2.0m", ChatFormatting.RED);
 
-        private static final Codec<Size> CODEC = StringRepresentable.fromEnum(Size::values);
+        private static final StringRepresentable.EnumCodec<Size> CODEC = StringRepresentable.fromEnum(Size::values);
 
         private final Component label;
 
         Size(String label, ChatFormatting color) {
             this.label = Component.literal(label).withStyle(color);
+        }
+
+        /** The smallest one if there is none of that name. */
+        public static Size byName(String name) {
+            return CODEC.byName(name, SMALL);
         }
 
         public Component label() {

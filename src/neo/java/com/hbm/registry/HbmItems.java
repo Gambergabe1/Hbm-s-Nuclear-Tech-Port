@@ -2962,6 +2962,11 @@ public final class HbmItems {
     public static final DeferredItem<Item> BALEFIRE_KIT = registerSimpleNukeItem("balefire_kit");
     public static final DeferredItem<Item> MULTI_KIT = registerSimpleNukeItem("multi_kit");
     public static final DeferredItem<Item> CUSTOM_KIT = registerSimpleNukeItem("custom_kit");
+    public static final DeferredItem<BlockItem> STRUCT_LAUNCHER_CORE = registerMissileTabItem(ITEMS.registerSimpleBlockItem("struct_launcher_core", HbmBlocks.STRUCT_LAUNCHER_CORE));
+    public static final DeferredItem<BlockItem> STRUCT_LAUNCHER_CORE_LARGE = registerMissileTabItem(ITEMS.registerSimpleBlockItem("struct_launcher_core_large", HbmBlocks.STRUCT_LAUNCHER_CORE_LARGE));
+    public static final DeferredItem<BlockItem> COMPACT_LAUNCHER = registerMissileTabItem(ITEMS.registerSimpleBlockItem("compact_launcher", HbmBlocks.COMPACT_LAUNCHER));
+    public static final DeferredItem<BlockItem> LAUNCH_TABLE = registerMissileTabItem(ITEMS.registerSimpleBlockItem("launch_table", HbmBlocks.LAUNCH_TABLE));
+    public static final DeferredItem<BlockItem> MACHINE_MISSILE_ASSEMBLY = registerMissileTabItem(ITEMS.registerSimpleBlockItem("machine_missile_assembly", HbmBlocks.MACHINE_MISSILE_ASSEMBLY));
     public static final DeferredItem<BlockItem> LAUNCH_PAD = registerMissileTabItem(ITEMS.registerSimpleBlockItem("launch_pad", HbmBlocks.LAUNCH_PAD));
     public static final DeferredItem<DesignatorItem> DESIGNATOR = registerDesignator("designator", DesignatorItem.Kind.SHORT_RANGE);
     public static final DeferredItem<DesignatorItem> DESIGNATOR_RANGE = registerDesignator("designator_range", DesignatorItem.Kind.LONG_RANGE);

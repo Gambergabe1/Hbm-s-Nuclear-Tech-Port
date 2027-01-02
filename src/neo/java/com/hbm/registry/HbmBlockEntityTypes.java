@@ -1,10 +1,12 @@
 package com.hbm.registry;
 
 import com.hbm.blockentity.CombinationOvenBlockEntity;
+import com.hbm.blockentity.CustomLauncherBlockEntity;
 import com.hbm.blockentity.DudBlockEntity;
 import com.hbm.blockentity.FusionReactorBlockEntity;
 import com.hbm.blockentity.KeyForgeBlockEntity;
 import com.hbm.blockentity.LaunchPadBlockEntity;
+import com.hbm.blockentity.MissileAssemblyBlockEntity;
 import com.hbm.blockentity.PlasmaHeaterBlockEntity;
 import com.hbm.blockentity.SirenBlockEntity;
 import com.hbm.blockentity.StructureCoreBlockEntity;
@@ -309,7 +311,9 @@ public final class HbmBlockEntityTypes {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CombinationOvenBlockEntity>> FURNACE_COMBINATION =
         BLOCK_ENTITY_TYPES.register("furnace_combination", () -> BlockEntityType.Builder.of(CombinationOvenBlockEntity::new, HbmBlocks.FURNACE_COMBINATION.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StructureCoreBlockEntity>> STRUCTURE_CORE =
-        BLOCK_ENTITY_TYPES.register("structure_core", () -> BlockEntityType.Builder.of(StructureCoreBlockEntity::new, HbmBlocks.STRUCT_ITER_CORE.get(), HbmBlocks.STRUCT_PLASMA_CORE.get()).build(null));
+        BLOCK_ENTITY_TYPES.register("structure_core", () -> BlockEntityType.Builder.of(
+            StructureCoreBlockEntity::new, HbmBlocks.STRUCT_ITER_CORE.get(), HbmBlocks.STRUCT_PLASMA_CORE.get(), HbmBlocks.STRUCT_LAUNCHER_CORE.get(), HbmBlocks.STRUCT_LAUNCHER_CORE_LARGE.get()
+        ).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FusionReactorBlockEntity>> ITER =
         BLOCK_ENTITY_TYPES.register("iter", () -> BlockEntityType.Builder.of(FusionReactorBlockEntity::new, HbmBlocks.ITER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PlasmaHeaterBlockEntity>> PLASMA_HEATER =
@@ -341,6 +345,10 @@ public final class HbmBlockEntityTypes {
             DudBlockEntity::new,
             HbmBlocks.CRASHED_BOMB_BALEFIRE.get(), HbmBlocks.CRASHED_BOMB_CONVENTIONAL.get(), HbmBlocks.CRASHED_BOMB_NUKE.get(), HbmBlocks.CRASHED_BOMB_SALTED.get()
         ).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CustomLauncherBlockEntity>> CUSTOM_LAUNCHER =
+        BLOCK_ENTITY_TYPES.register("custom_launcher", () -> BlockEntityType.Builder.of(CustomLauncherBlockEntity::new, HbmBlocks.COMPACT_LAUNCHER.get(), HbmBlocks.LAUNCH_TABLE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MissileAssemblyBlockEntity>> MACHINE_MISSILE_ASSEMBLY =
+        BLOCK_ENTITY_TYPES.register("machine_missile_assembly", () -> BlockEntityType.Builder.of(MissileAssemblyBlockEntity::new, HbmBlocks.MACHINE_MISSILE_ASSEMBLY.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LiquefactorBlockEntity>> MACHINE_LIQUEFACTOR =
         BLOCK_ENTITY_TYPES.register("machine_liquefactor", () -> BlockEntityType.Builder.of(LiquefactorBlockEntity::new, HbmBlocks.MACHINE_LIQUEFACTOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolidifierBlockEntity>> MACHINE_SOLIDIFIER =

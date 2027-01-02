@@ -3,6 +3,7 @@ package com.hbm.block;
 import com.hbm.blockentity.StructureCoreBlockEntity;
 import com.hbm.machine.StructureBlueprint;
 
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -30,6 +31,11 @@ public abstract class AbstractStructureCoreBlock extends BaseEntityBlock {
 
     public abstract StructureBlueprint blueprint();
 
+    /** The ways in which the machine may stand around the core. */
+    protected List<Direction> facings(BlockState state) {
+        return List.of(state.getValue(FACING));
+    }
+
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING);
@@ -53,8 +59,11 @@ public abstract class AbstractStructureCoreBlock extends BaseEntityBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         return level.isClientSide ? null : (serverLevel, pos, core, blockEntity) -> {
-            if (serverLevel.getGameTime() % CHECK_INTERVAL == 0 && blueprint().pattern().isComplete(serverLevel, pos, core.getValue(FACING))) {
-                blueprint().assemble(serverLevel, pos, core.getValue(FACING));
+            if (serverLevel.getGameTime() % CHECK_INTERVAL == 0) {
+                facings(core).stream()
+                    .filter(facing -> blueprint().pattern().isComplete(serverLevel, pos, facing))
+                    .findFirst()
+                    .ifPresent(facing -> blueprint().assemble(serverLevel, pos, facing));
             }
         };
     }

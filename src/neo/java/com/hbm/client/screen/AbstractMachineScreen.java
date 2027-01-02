@@ -67,7 +67,7 @@ public abstract class AbstractMachineScreen<T extends AbstractContainerMenu> ext
 
     @Override
     protected final void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
-        guiGraphics.blit(texture, leftPos, topPos, 0, 0, imageWidth, imageHeight, textureWidth, textureHeight);
+        guiGraphics.blit(texture(), leftPos, topPos, 0, 0, imageWidth, imageHeight, textureWidth, textureHeight);
         renderMachineGraphics(guiGraphics, mouseX, mouseY, partialTick);
     }
 
@@ -83,7 +83,7 @@ public abstract class AbstractMachineScreen<T extends AbstractContainerMenu> ext
     protected void renderExtraTooltips(GuiGraphics guiGraphics, int mouseX, int mouseY) {
     }
 
-    protected final ResourceLocation texture() {
+    protected ResourceLocation texture() {
         return texture;
     }
 
@@ -102,7 +102,7 @@ public abstract class AbstractMachineScreen<T extends AbstractContainerMenu> ext
         }
 
         guiGraphics.blit(
-            texture,
+            texture(),
             leftPos + x,
             topPos + y + maxHeight - filledHeight,
             u,
@@ -129,7 +129,7 @@ public abstract class AbstractMachineScreen<T extends AbstractContainerMenu> ext
         }
 
         guiGraphics.blit(
-            texture,
+            texture(),
             leftPos + x,
             topPos + y,
             u,
@@ -142,7 +142,7 @@ public abstract class AbstractMachineScreen<T extends AbstractContainerMenu> ext
     }
 
     protected final void blitTexture(GuiGraphics guiGraphics, int x, int y, int u, int v, int width, int height) {
-        guiGraphics.blit(texture, leftPos + x, topPos + y, u, v, width, height, textureWidth, textureHeight);
+        guiGraphics.blit(texture(), leftPos + x, topPos + y, u, v, width, height, textureWidth, textureHeight);
     }
 
     protected final boolean isHoveringArea(int x, int y, int width, int height, int mouseX, int mouseY) {

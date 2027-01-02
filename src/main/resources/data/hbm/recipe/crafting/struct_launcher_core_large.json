@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "hbm:circuit_advanced"
+    },
+    "I": {
+      "item": "minecraft:iron_bars"
+    },
+    "C": {
+      "item": "hbm:circuit_advanced"
+    },
+    "B": {
+      "item": "hbm:struct_launcher"
+    },
+    "E": {
+      "item": "hbm:machine_battery"
+    }
+  },
+  "pattern": [
+    "SIS",
+    "ICI",
+    "BEB"
+  ],
+  "result": {
+    "id": "hbm:struct_launcher_core_large",
+    "count": 1
+  }
+}

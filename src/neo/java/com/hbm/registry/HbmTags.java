@@ -26,6 +26,8 @@ public final class HbmTags {
     public static final TagKey<Block> DEPTH_ROCK = modBlock("depth_rock");
     /** Blocks that there is too much of to mine all that are connected. */
     public static final TagKey<Block> VEIN_MINER_IMMUNE = modBlock("vein_miner_immune");
+    /** What goes into missiles that burn solid fuel. */
+    public static final TagKey<Item> MISSILE_SOLID_FUEL = modItem("missile_solid_fuel");
     /** Held, it keeps one away from dangerous items: no burns and much less radiation. */
     public static final TagKey<Item> REACHERS = modItem("reachers");
     /** Helmets with which one can eat metal. */

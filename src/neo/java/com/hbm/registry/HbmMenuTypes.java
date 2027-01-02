@@ -4,9 +4,11 @@ import com.hbm.menu.BoxcarsBookMenu;
 import com.hbm.menu.ColliderMenu;
 import com.hbm.menu.CombinationOvenMenu;
 import com.hbm.menu.CrateTungstenMenu;
+import com.hbm.menu.CustomLauncherMenu;
 import com.hbm.menu.FusionReactorMenu;
 import com.hbm.menu.KeyForgeMenu;
 import com.hbm.menu.LaunchPadMenu;
+import com.hbm.menu.MissileAssemblyMenu;
 import com.hbm.menu.PlasmaHeaterMenu;
 import com.hbm.menu.SafeReactorMenu;
 import com.hbm.menu.SirenMenu;
@@ -194,6 +196,10 @@ public final class HbmMenuTypes {
         MENU_TYPES.register("machine_keyforge", () -> new MenuType<>(KeyForgeMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<SirenMenu>> MACHINE_SIREN =
         MENU_TYPES.register("machine_siren", () -> new MenuType<>(SirenMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<CustomLauncherMenu>> CUSTOM_LAUNCHER =
+        MENU_TYPES.register("custom_launcher", () -> new MenuType<>(CustomLauncherMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<MissileAssemblyMenu>> MACHINE_MISSILE_ASSEMBLY =
+        MENU_TYPES.register("machine_missile_assembly", () -> new MenuType<>(MissileAssemblyMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<LiquidConverterMenu>> MACHINE_LIQUEFACTOR =
         MENU_TYPES.register("machine_liquefactor", () -> new MenuType<>((id, inventory) -> new LiquidConverterMenu(LiquidConverterMenu.Kind.LIQUEFACTOR, id, inventory), FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<LiquidConverterMenu>> MACHINE_SOLIDIFIER =

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "hbm:pedestal_steel"
+    },
+    "W": {
+      "item": "hbm:wrench"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "C": {
+      "item": "hbm:steel_scaffold"
+    }
+  },
+  "pattern": [
+    "PWP",
+    "SSS",
+    "CCC"
+  ],
+  "result": {
+    "id": "hbm:machine_missile_assembly",
+    "count": 1
+  }
+}

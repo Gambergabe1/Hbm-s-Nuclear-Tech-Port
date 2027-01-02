@@ -602,6 +602,11 @@
     "hbm:crashed_bomb_balefire",
     "hbm:crashed_bomb_conventional",
     "hbm:crashed_bomb_nuke",
-    "hbm:crashed_bomb_salted"
+    "hbm:crashed_bomb_salted",
+    "hbm:struct_launcher_core",
+    "hbm:struct_launcher_core_large",
+    "hbm:compact_launcher",
+    "hbm:launch_table",
+    "hbm:machine_missile_assembly"
   ]
 }

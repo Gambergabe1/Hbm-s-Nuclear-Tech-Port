@@ -2,7 +2,9 @@ package com.hbm.missile;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 import javax.annotation.Nullable;
 
@@ -20,6 +22,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 /** The parts that a custom missile was made of. Fins are not strictly necessary. */
 public record MissileAssembly(Holder<Item> chip, Holder<Item> warhead, Holder<Item> fuselage, Optional<Holder<Item>> fins, Holder<Item> thruster) {
@@ -96,13 +99,31 @@ public record MissileAssembly(Holder<Item> chip, Holder<Item> warhead, Holder<It
         )).orElse(null);
     }
 
-    /** From the bottom to the top. */
     public List<Missile.Model> models() {
+        return models(warhead, fuselage, fins.orElse(Items.AIR.builtInRegistryHolder()), thruster);
+    }
+
+    /** Puts parts on top of each other, from the bottom to the top. Items that are no parts are left out. */
+    public static List<Missile.Model> models(Holder<Item> warhead, Holder<Item> fuselage, Holder<Item> fins, Holder<Item> thruster) {
         List<Missile.Model> models = new ArrayList<>();
         float height = add(models, thruster, 0.0F);
-        fins.ifPresent(part -> add(models, part, height));
+        add(models, fins, height);
         add(models, warhead, add(models, fuselage, height));
         return models;
+    }
+
+    /** How tall parts are that stand on top of each other; fins do not count. */
+    public static float height(Holder<Item> warhead, Holder<Item> fuselage, Holder<Item> thruster) {
+        return Stream.of(warhead, fuselage, thruster)
+            .map(MissilePart::of)
+            .filter(Objects::nonNull)
+            .flatMap(part -> part.shape().stream())
+            .map(MissilePart.Shape::height)
+            .reduce(0.0F, Float::sum);
+    }
+
+    public float height() {
+        return height(warhead, fuselage, thruster);
     }
 
     private static float add(List<Missile.Model> models, Holder<Item> item, float height) {

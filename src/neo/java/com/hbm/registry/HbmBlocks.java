@@ -5,12 +5,17 @@ import com.hbm.block.ColliderCoreBlock;
 import com.hbm.block.ColliderDiodeBlock;
 import com.hbm.block.ColliderPlugBlock;
 import com.hbm.block.CombinationOvenBlock;
+import com.hbm.block.CompactLauncherBlock;
+import com.hbm.block.CompactLauncherCoreBlock;
 import com.hbm.block.DarkFusionComponentBlock;
 import com.hbm.block.DarkFusionCoreBlock;
 import com.hbm.block.DudBlock;
 import com.hbm.block.FusionReactorBlock;
 import com.hbm.block.FusionReactorCoreBlock;
 import com.hbm.block.KeyForgeBlock;
+import com.hbm.block.LaunchTableBlock;
+import com.hbm.block.LaunchTableCoreBlock;
+import com.hbm.block.MissileAssemblyBlock;
 import com.hbm.block.PlasmaHeaterBlock;
 import com.hbm.block.PlasmaHeaterCoreBlock;
 import com.hbm.block.SafeCoreBlock;
@@ -1176,6 +1181,57 @@ public final class HbmBlocks {
         ));
     }
 
+    public static final DeferredBlock<CompactLauncherCoreBlock> STRUCT_LAUNCHER_CORE = BLOCKS.register(
+        "struct_launcher_core",
+        () -> new CompactLauncherCoreBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<LaunchTableCoreBlock> STRUCT_LAUNCHER_CORE_LARGE = BLOCKS.register(
+        "struct_launcher_core_large",
+        () -> new LaunchTableCoreBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<CompactLauncherBlock> COMPACT_LAUNCHER = BLOCKS.register(
+        "compact_launcher",
+        () -> new CompactLauncherBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<LaunchTableBlock> LAUNCH_TABLE = BLOCKS.register(
+        "launch_table",
+        () -> new LaunchTableBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<MissileAssemblyBlock> MACHINE_MISSILE_ASSEMBLY = BLOCKS.register(
+        "machine_missile_assembly",
+        () -> new MissileAssemblyBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+                .noOcclusion()
+        )
+    );
     public static final DeferredBlock<LiquefactorBlock> MACHINE_LIQUEFACTOR = BLOCKS.register(
         "machine_liquefactor",
         () -> new LiquefactorBlock(
