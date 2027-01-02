@@ -1,6 +1,8 @@
 package com.hbm.entity.projectile;
 
 import com.hbm.block.VolcanoCoreBlock;
+import com.hbm.gas.Outgassing;
+import com.hbm.registry.HbmBlocks;
 import com.hbm.registry.HbmDamageTypes;
 import com.hbm.registry.HbmEntityTypes;
 import com.hbm.registry.HbmFluids;
@@ -38,6 +40,15 @@ public class VolcanicBombEntity extends ThrowableItemProjectile {
 
     public static void launchMud(ServerLevel level, Vec3 from, Vec3 motion) {
         launch(level, from, motion, new ItemStack(HbmItems.INGOT_MUD.get()));
+    }
+
+    /** Hurts, but does not leave anything behind. */
+    public static void launchRock(ServerLevel level, Vec3 from, Vec3 motion) {
+        launch(level, from, motion, new ItemStack(Items.NETHERRACK));
+    }
+
+    private boolean isRock() {
+        return getItem().is(Items.NETHERRACK);
     }
 
     private boolean isMud() {
@@ -87,10 +98,15 @@ public class VolcanicBombEntity extends ThrowableItemProjectile {
             if (level.getBlockState(landing).canBeReplaced()) {
                 level.setBlockAndUpdate(landing, HbmFluids.MUD_FLUID.block().get().defaultBlockState());
             }
+        } else if (isRock()) {
+            level.sendParticles(ParticleTypes.LAVA, getX(), getY(), getZ(), 5, 0.0D, 0.0D, 0.0D, 0.0D);
         } else if (getDeltaMovement().y > 0.0D) {
             VolcanoCoreBlock.melt(level, result.getBlockPos().getCenter(), CEILING_BLAST);
         } else if (level.getBlockState(landing).canBeReplaced()) {
             level.setBlockAndUpdate(landing, HbmFluids.VOLCANIC_LAVA_FLUID.source().get().defaultFluidState().createLegacyBlock());
+            for (BlockPos target : BlockPos.betweenClosed(landing.offset(-1, -1, -1), landing.offset(1, 1, 1))) {
+                Outgassing.fill(level, target, HbmBlocks.GAS_MONOXIDE.get().defaultBlockState());
+            }
         }
         level.playSound(null, getX(), getY(), getZ(), SoundEvents.LAVA_EXTINGUISH, SoundSource.HOSTILE, 1.0F, 1.0F);
     }

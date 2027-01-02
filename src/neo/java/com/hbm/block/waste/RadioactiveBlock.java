@@ -1,5 +1,6 @@
 package com.hbm.block.waste;
 
+import com.hbm.gas.Outgassing;
 import com.hbm.radiation.Contamination;
 import com.mojang.serialization.MapCodec;
 
@@ -25,5 +26,6 @@ public class RadioactiveBlock extends Block {
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         Contamination.irradiateChunk(level, pos, state);
+        Outgassing.seep(state, level, pos, random);
     }
 }

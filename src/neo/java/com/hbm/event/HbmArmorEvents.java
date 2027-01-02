@@ -1,21 +1,29 @@
 package com.hbm.event;
 
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.List;
 
 import com.hbm.armor.ArmorModSlot;
 import com.hbm.armor.HbmArmorUtil;
 import com.hbm.armor.HbmArmorUtil.ServoStats;
 import com.hbm.attachment.HbmAttachmentAccess;
+import com.hbm.block.gas.GasBlock;
 import com.hbm.item.InsertArmorModItem;
 import com.hbm.item.ReviveArmorModItem;
 import com.hbm.registry.HbmDamageTypes;
 import com.hbm.registry.HbmDataComponents;
 import com.hbm.registry.HbmItems;
 import com.hbm.registry.HbmMobEffects;
+import com.hbm.registry.HbmSoundEvents;
 
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -48,6 +56,8 @@ public final class HbmArmorEvents {
         EquipmentSlot.LEGS,
         EquipmentSlot.FEET
     };
+
+    private static final int SENSOR_INTERVAL = 20;
 
     private HbmArmorEvents() {
     }
@@ -119,6 +129,36 @@ public final class HbmArmorEvents {
         }
 
         tryTriggerAutoInjector(player);
+
+        if (player.tickCount % SENSOR_INTERVAL == 0 && HbmArmorUtil.hasInstalledMod(player, HbmItems.GAS_SENSOR.get())) {
+            senseGas(player);
+        }
+    }
+
+    /** One warning per kind of gas that is near. */
+    private static void senseGas(Player player) {
+        BlockPos eyes = BlockPos.containing(player.getEyePosition());
+        EnumSet<GasBlock.Kind> found = EnumSet.noneOf(GasBlock.Kind.class);
+        for (BlockPos pos : BlockPos.betweenClosed(eyes.offset(-2, -1, -2), eyes.offset(2, 1, 2))) {
+            if (player.level().getBlockState(pos).getBlock() instanceof GasBlock gas) {
+                found.add(gas.kind().radioactive() ? GasBlock.Kind.RADON : gas.kind());
+            }
+        }
+        for (GasBlock.Kind kind : found) {
+            switch (kind) {
+                case EXPLOSIVE -> warn(player, "explosive", ChatFormatting.RED, HbmSoundEvents.WEAPON_FOLLY_AQUIRED);
+                case FLAMMABLE -> warn(player, "flammable", ChatFormatting.GOLD, HbmSoundEvents.WEAPON_FOLLY_AQUIRED);
+                case MONOXIDE -> warn(player, "mono", ChatFormatting.GRAY, HbmSoundEvents.ITEM_TECH_BOOP);
+                case ASBESTOS -> warn(player, "asbestos", ChatFormatting.WHITE, HbmSoundEvents.ITEM_TECH_BOOP);
+                case COAL -> warn(player, "coal", ChatFormatting.DARK_GRAY, HbmSoundEvents.ITEM_TECH_BOOP);
+                default -> warn(player, "rad", ChatFormatting.DARK_GREEN, HbmSoundEvents.BLOCK_BUTTON_NO);
+            }
+        }
+    }
+
+    private static void warn(Player player, String gas, ChatFormatting color, SoundEvent sound) {
+        player.displayClientMessage(Component.translatable("chat.gas_sensor." + gas).withStyle(color), true);
+        player.level().playSound(null, player.blockPosition(), sound, SoundSource.PLAYERS, 0.5F, 1.0F);
     }
 
     /** Food that was poisoned on an anvil. */

@@ -12,7 +12,8 @@
     "hbm:ore_depth_nether_nitan_floor",
     "hbm:ore_depth_nether_nitan_roof",
     "hbm:ore_nether_coal",
-    "hbm:ore_nether_smoldering"
+    "hbm:ore_nether_smoldering",
+    "hbm:nether_geyser"
   ],
   "step": "underground_ores"
 }

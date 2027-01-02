@@ -19,6 +19,8 @@
     "hbm:teleporter",
     "hbm:mud_poisoning",
     "hbm:pink_cloud",
-    "hbm:spikes"
+    "hbm:spikes",
+    "hbm:cloud",
+    "hbm:monoxide"
   ]
 }

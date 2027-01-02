@@ -691,6 +691,18 @@
     "hbm:tape_recorder",
     "hbm:pole_satellite_receiver",
     "hbm:pole_top",
-    "hbm:reinforced_lamp_off"
+    "hbm:reinforced_lamp_off",
+    "hbm:vent_chlorine",
+    "hbm:vent_chlorine_seal",
+    "hbm:vent_cloud",
+    "hbm:vent_pink_cloud",
+    "hbm:residue",
+    "hbm:geysir_water",
+    "hbm:geysir_chlorine",
+    "hbm:geysir_vapor",
+    "hbm:geysir_nether",
+    "hbm:ore_coal_oil",
+    "hbm:ore_coal_oil_burning",
+    "hbm:machine_amgen"
   ]
 }

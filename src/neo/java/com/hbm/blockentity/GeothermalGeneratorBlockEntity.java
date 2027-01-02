@@ -1,6 +1,7 @@
 package com.hbm.blockentity;
 
 import com.hbm.registry.HbmBlockEntityTypes;
+import com.hbm.registry.HbmDataMaps;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -30,14 +31,19 @@ public final class GeothermalGeneratorBlockEntity extends AbstractPassiveGenerat
             production = 0;
             for (Direction side : Direction.values()) {
                 BlockPos pos = worldPosition.relative(side);
-                production += level.isLoaded(pos) ? powerOf(level.getFluidState(pos), pos) : 0;
+                production += level.isLoaded(pos) ? powerOf(pos) : 0;
             }
         }
         return production;
     }
 
     /** Ordinary lava does not count, as in the original. */
-    private int powerOf(FluidState fluid, BlockPos pos) {
+    private int powerOf(BlockPos pos) {
+        Integer heat = level.getBlockState(pos).getBlockHolder().getData(HbmDataMaps.GEOTHERMAL_HEAT);
+        if (heat != null) {
+            return heat;
+        }
+        FluidState fluid = level.getFluidState(pos);
         return fluid.isEmpty() || fluid.getFluidType() == NeoForgeMod.LAVA_TYPE.value()
             ? 0
             : Math.max(0, fluid.getFluidType().getTemperature(fluid, level, pos) - MIN_TEMPERATURE) / KELVINS_PER_POWER;

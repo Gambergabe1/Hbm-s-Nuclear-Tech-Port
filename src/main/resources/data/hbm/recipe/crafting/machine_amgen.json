@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/dura_steel"
+    },
+    "T": {
+      "item": "hbm:thermo_element"
+    },
+    "P": {
+      "tag": "c:cast_plates/saturnite"
+    },
+    "C": {
+      "item": "hbm:absorber"
+    }
+  },
+  "pattern": [
+    "ITI",
+    "PCP",
+    "ITI"
+  ],
+  "result": {
+    "id": "hbm:machine_amgen",
+    "count": 1
+  }
+}

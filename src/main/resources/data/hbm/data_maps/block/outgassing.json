@@ -1,0 +1,153 @@
+{
+  "values": {
+    "hbm:ore_uranium": {
+      "gas": "hbm:gas_radon",
+      "seeping": 1.0,
+      "mining": {
+        "where": "inside"
+      }
+    },
+    "hbm:ore_uranium_scorched": {
+      "gas": "hbm:gas_radon",
+      "seeping": 1.0,
+      "mining": {
+        "where": "inside"
+      }
+    },
+    "hbm:ore_gneiss_uranium": {
+      "gas": "hbm:gas_radon",
+      "seeping": 1.0,
+      "mining": {
+        "where": "inside"
+      }
+    },
+    "hbm:ore_gneiss_uranium_scorched": {
+      "gas": "hbm:gas_radon",
+      "seeping": 1.0,
+      "mining": {
+        "where": "inside"
+      }
+    },
+    "hbm:ore_nether_uranium": {
+      "gas": "hbm:gas_radon",
+      "seeping": 1.0,
+      "mining": {
+        "where": "inside"
+      }
+    },
+    "hbm:ore_nether_uranium_scorched": {
+      "gas": "hbm:gas_radon",
+      "seeping": 1.0,
+      "mining": {
+        "where": "inside"
+      }
+    },
+    "hbm:block_asbestos": {
+      "gas": "hbm:gas_asbestos",
+      "seeping": 1.0,
+      "walking": 0.1,
+      "mining": {
+        "where": "inside"
+      }
+    },
+    "hbm:deco_asbestos": {
+      "gas": "hbm:gas_asbestos",
+      "seeping": 1.0,
+      "walking": 0.1,
+      "mining": {
+        "where": "inside"
+      }
+    },
+    "hbm:brick_asbestos": {
+      "gas": "hbm:gas_asbestos",
+      "seeping": 1.0,
+      "walking": 0.1,
+      "mining": {
+        "where": "inside"
+      }
+    },
+    "hbm:tile_lab_broken": {
+      "gas": "hbm:gas_asbestos",
+      "seeping": 1.0,
+      "walking": 0.1,
+      "mining": {
+        "where": "inside"
+      }
+    },
+    "hbm:basalt_asbestos": {
+      "gas": "hbm:gas_asbestos",
+      "seeping": 1.0,
+      "walking": 0.1,
+      "mining": {
+        "where": "inside"
+      }
+    },
+    "hbm:block_corium_cobble": {
+      "gas": "hbm:gas_radon_dense",
+      "seeping": 1.0,
+      "disturbed": true,
+      "radiation": {
+        "amount": 1000.0,
+        "limit": 10000.0
+      },
+      "mining": {
+        "where": "inside"
+      }
+    },
+    "hbm:ancient_scrap": {
+      "gas": "hbm:gas_radon_tomb",
+      "seeping": 1.0,
+      "disturbed": true,
+      "radiation": {
+        "amount": 150.0,
+        "limit": 1500.0
+      },
+      "mining": {
+        "where": "burst"
+      }
+    },
+    "hbm:block_waste": {
+      "gas": "hbm:gas_radon_dense",
+      "seeping": 0.5
+    },
+    "hbm:block_waste_painted": {
+      "gas": "hbm:gas_radon_dense",
+      "seeping": 0.5
+    },
+    "hbm:block_waste_vitrified": {
+      "gas": "hbm:gas_radon_dense",
+      "seeping": 0.5
+    },
+    "hbm:ore_nether_coal": {
+      "gas": "hbm:gas_monoxide",
+      "mining": {
+        "where": "inside"
+      }
+    },
+    "hbm:ore_coal_oil_burning": {
+      "gas": "hbm:gas_monoxide",
+      "seeping": 1.0
+    },
+    "#minecraft:coal_ores": {
+      "gas": "hbm:gas_coal",
+      "mining": {
+        "where": "around",
+        "chance": 0.5
+      }
+    },
+    "minecraft:coal_block": {
+      "gas": "hbm:gas_coal",
+      "mining": {
+        "where": "around",
+        "chance": 0.5
+      }
+    },
+    "hbm:ore_lignite": {
+      "gas": "hbm:gas_coal",
+      "mining": {
+        "where": "around",
+        "chance": 0.5
+      }
+    }
+  }
+}

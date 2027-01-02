@@ -134,13 +134,13 @@ public final class HbmEffectUtil {
         return Math.max(resistance, 1.0F);
     }
 
-    /** Whether a filter keeps it out, which wears the filter down. */
     /** Protection that does not wear out. */
     private static boolean shields(ItemStack item, HbmHazardClass hazard) {
         List<HbmHazardClass> hazards = item.getItemHolder().getData(com.hbm.registry.HbmDataMaps.HAZARD_PROTECTION);
         return hazards != null && hazards.contains(hazard);
     }
 
+    /** Whether a filter keeps it out, which wears the filter down. */
     public static boolean isProtectedFrom(LivingEntity livingEntity, HbmHazardClass hazard) {
         ItemStack helmet = livingEntity.getItemBySlot(EquipmentSlot.HEAD);
         if (!helmet.isEmpty()) {
@@ -169,31 +169,6 @@ public final class HbmEffectUtil {
             }
         }
         return false;
-    }
-
-    public static void applyGasExposure(LivingEntity livingEntity, HbmHazardClass hazard) {
-        if (livingEntity.level().isClientSide()) {
-            return;
-        }
-
-        if (!isProtectedFrom(livingEntity, hazard)) {
-            applyHazardEffects(livingEntity, hazard);
-        }
-    }
-
-    private static void applyHazardEffects(LivingEntity livingEntity, HbmHazardClass hazard) {
-        switch (hazard) {
-            case GAS_CHLORINE -> {
-                livingEntity.hurt(livingEntity.damageSources().generic(), 2.0F);
-                livingEntity.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 100, 0));
-            }
-            case RAD_GAS -> applyRadiation(livingEntity, 0.5F);
-            case NERVE_AGENT -> {
-                livingEntity.hurt(livingEntity.damageSources().generic(), 4.0F);
-                livingEntity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 2));
-            }
-            // Add more as needed
-        }
     }
 
     public static float getRadiationResistance(LivingEntity livingEntity) {

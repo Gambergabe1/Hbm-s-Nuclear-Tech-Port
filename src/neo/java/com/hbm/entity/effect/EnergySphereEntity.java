@@ -17,6 +17,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -152,7 +153,7 @@ public class EnergySphereEntity extends AbstractExplosionEntity {
             if (state.isAir()) {
                 continue;
             }
-            BlockState result = cleansing ? cleanse(state) : state.getBlock().getExplosionResistance() > INDESTRUCTIBLE ? null : Blocks.AIR.defaultBlockState();
+            BlockState result = cleansing ? cleanse(state, random) : state.getBlock().getExplosionResistance() > INDESTRUCTIBLE ? null : Blocks.AIR.defaultBlockState();
             if (result != null) {
                 if (state.hasBlockEntity()) {
                     level.removeBlockEntity(pos);
@@ -166,7 +167,7 @@ public class EnergySphereEntity extends AbstractExplosionEntity {
 
     /** Null if solinium leaves the block alone. */
     @Nullable
-    private BlockState cleanse(BlockState state) {
+    static BlockState cleanse(BlockState state, RandomSource random) {
         if (is(state, HbmBlocks.SELLAFIELD_SLAKED.get())) {
             return Blocks.STONE.defaultBlockState();
         } else if (is(state, HbmBlocks.SELLAFIELD_0.get(), HbmBlocks.SELLAFIELD_1.get())) {

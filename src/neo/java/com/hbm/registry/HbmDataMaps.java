@@ -6,6 +6,7 @@ import com.hbm.darkfusion.DarkFusionFuel;
 import com.hbm.darkfusion.StabilizerLens;
 import com.hbm.fusion.FusionPlasma;
 import com.hbm.fusion.FusionShield;
+import com.hbm.gas.Outgassing;
 import com.hbm.gun.Ammunition;
 import com.hbm.gun.Gun;
 import com.hbm.gun.VolatileItem;
@@ -292,7 +293,17 @@ public final class HbmDataMaps {
     public static final DataMapType<Block, Bolting> BOLTING = DataMapType.builder(
         ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "bolting"), Registries.BLOCK, Bolting.CODEC).synced(Bolting.CODEC, true).build();
 
+    /** Gas that gets out of blocks; {@code data/hbm/data_maps/block/outgassing.json}. */
+    public static final DataMapType<Block, Outgassing> OUTGASSING = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "outgassing"), Registries.BLOCK, Outgassing.CODEC).synced(Outgassing.CODEC, true).build();
+
+    /** How much a geothermal generator next to a block makes, in HE per tick; {@code data/hbm/data_maps/block/geothermal_heat.json}. Hot liquids work without an entry. */
+    public static final DataMapType<Block, Integer> GEOTHERMAL_HEAT = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "geothermal_heat"), Registries.BLOCK, ENERGY).synced(ENERGY, true).build();
+
     public static void register(RegisterDataMapTypesEvent event) {
+        event.register(GEOTHERMAL_HEAT);
+        event.register(OUTGASSING);
         event.register(WATZ_FUELS);
         event.register(BOLTING);
         event.register(TOOL_ABILITIES);

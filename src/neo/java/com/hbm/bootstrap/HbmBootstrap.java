@@ -78,6 +78,7 @@ public final class HbmBootstrap {
         NeoForge.EVENT_BUS.addListener(ToolAbilities::onBreakSpeed);
         NeoForge.EVENT_BUS.addListener(ToolAbilities::onBlockBroken);
         NeoForge.EVENT_BUS.addListener(ToolAbilities::onDrops);
+        NeoForge.EVENT_BUS.addListener(com.hbm.gas.Outgassing::onBreak);
         NeoForge.EVENT_BUS.addListener(ToolAbilities::onDamage);
         NeoForge.EVENT_BUS.addListener(GunHandler::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(GunHandler::onPlayerLoggedOut);

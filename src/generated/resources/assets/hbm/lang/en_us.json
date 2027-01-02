@@ -9382,7 +9382,6 @@
     "info.hbm.oil_drill.gas2":  "Gas is being burned off",
     "info.hbm.soldering.fluid_only":  "Recipe Collision Prevention",
     "info.hbm.soldering.fluid_only.desc":  "Prevents no-fluid recipes from being processed when fluid is present.",
-    "block.hbm.gas_chlorine":  "Chlorine Gas",
     "block.hbm.rbmk_control_rod":  "RBMK Control Rods",
     "block.hbm.rbmk_fuel_rod":  "RBMK Fuel Channel",
     "item.hbm.mp_thruster_15_balefire_large_rad.desc":  "§fby The Master",

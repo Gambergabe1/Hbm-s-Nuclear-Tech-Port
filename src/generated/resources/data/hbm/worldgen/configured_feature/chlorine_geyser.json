@@ -1,0 +1,11 @@
+{
+  "type": "hbm:template",
+  "config": {
+    "template": "hbm:chlorine_geyser",
+    "offset": [
+      -2,
+      -6,
+      -2
+    ]
+  }
+}

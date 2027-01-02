@@ -14,6 +14,7 @@ import com.hbm.client.renderer.blockentity.PylonRenderer;
 import com.hbm.client.renderer.blockentity.SafeCoreRenderer;
 import com.hbm.client.renderer.blockentity.SolarMirrorRenderer;
 import com.hbm.client.renderer.blockentity.StructureCoreRenderer;
+import com.hbm.client.renderer.effect.PoisonCloudRenderer;
 import com.hbm.client.renderer.item.MissileItemRenderer;
 import com.hbm.client.renderer.projectile.BomberRenderer;
 import com.hbm.client.renderer.projectile.BombletRenderer;
@@ -202,6 +203,7 @@ public final class HbmClientEvents {
         event.registerEntityRenderer(HbmEntityTypes.ENTITY_CYBER_CRAB.get(), CyberCrabRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.ENTITY_GRENADE_GENERIC.get(), GrenadeRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.MISSILE.get(), MissileRenderer::new);
+        event.registerEntityRenderer(HbmEntityTypes.POISON_CLOUD.get(), PoisonCloudRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.BOMBLET.get(), BombletRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.BOMBER.get(), BomberRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.METEOR.get(), MeteorRenderer::new);

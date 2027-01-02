@@ -4,6 +4,7 @@ import com.hbm.HbmNuclearTech;
 import com.hbm.world.feature.DepthDepositFeature;
 import com.hbm.world.feature.OilBubbleFeature;
 import com.hbm.world.feature.OilSpotFeature;
+import com.hbm.world.feature.TemplateFeature;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -20,6 +21,8 @@ public final class HbmFeatures {
         register("oil_spot", OilSpotFeature::new);
     public static final DeferredHolder<Feature<?>, Feature<com.hbm.world.feature.config.OilBubbleConfig>> OIL_BUBBLE =
         register("oil_bubble", OilBubbleFeature::new);
+    public static final DeferredHolder<Feature<?>, Feature<com.hbm.world.feature.config.TemplateConfig>> TEMPLATE =
+        register("template", TemplateFeature::new);
 
     private static <C extends FeatureConfiguration> DeferredHolder<Feature<?>, Feature<C>> register(
         String name,

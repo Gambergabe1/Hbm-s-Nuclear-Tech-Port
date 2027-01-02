@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "hbm:flammable_gas_bubble",
+    "hbm:explosive_gas_bubble"
+  ],
+  "step": "underground_decoration"
+}

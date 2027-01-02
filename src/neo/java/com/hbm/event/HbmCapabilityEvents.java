@@ -195,6 +195,7 @@ public final class HbmCapabilityEvents {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, HbmBlockEntityTypes.MACHINE_BOILER_RTG.get(), (blockEntity, context) -> blockEntity.getFluidHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HbmBlockEntityTypes.MACHINE_BOILER_RTG.get(), (blockEntity, context) -> blockEntity.getItemHandler());
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, HbmBlockEntityTypes.MACHINE_GEO.get(), (blockEntity, context) -> blockEntity.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, HbmBlockEntityTypes.MACHINE_AMGEN.get(), (blockEntity, context) -> blockEntity.getEnergyStorage());
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, HbmBlockEntityTypes.ISOTOPE_CELL.get(), (blockEntity, context) -> blockEntity.getEnergyStorage());
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, HbmBlockEntityTypes.MACHINE_TRANSMUTATOR.get(), (blockEntity, context) -> blockEntity.getEnergyStorage());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HbmBlockEntityTypes.MACHINE_TRANSMUTATOR.get(), (blockEntity, context) -> blockEntity.getItemHandler());

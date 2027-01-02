@@ -1,6 +1,7 @@
 package com.hbm.registry;
 
 import com.hbm.entity.effect.HeatWaveEntity;
+import com.hbm.entity.effect.PoisonCloudEntity;
 import com.hbm.entity.projectile.BomberEntity;
 import com.hbm.entity.projectile.BombletEntity;
 import com.hbm.entity.projectile.DeliveryRocketEntity;
@@ -188,6 +189,15 @@ public final class HbmEntityTypes {
             .updateInterval(1000)
             .fireImmune()
             .build("balefire_explosion")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<PoisonCloudEntity>> POISON_CLOUD = ENTITY_TYPES.register(
+        "poison_cloud",
+        () -> EntityType.Builder.<PoisonCloudEntity>of(PoisonCloudEntity::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .clientTrackingRange(8)
+            .updateInterval(20)
+            .fireImmune()
+            .build("poison_cloud")
     );
     public static final DeferredHolder<EntityType<?>, EntityType<BuriedFalloutEntity>> BURIED_FALLOUT = ENTITY_TYPES.register(
         "buried_fallout",

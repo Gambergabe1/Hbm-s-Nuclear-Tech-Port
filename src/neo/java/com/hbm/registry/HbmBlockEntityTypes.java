@@ -1,10 +1,12 @@
 package com.hbm.registry;
 
+import com.hbm.blockentity.AmbientRadiationGeneratorBlockEntity;
 import com.hbm.blockentity.CombinationOvenBlockEntity;
 import com.hbm.blockentity.CustomLauncherBlockEntity;
 import com.hbm.blockentity.DecontaminatorBlockEntity;
 import com.hbm.blockentity.DudBlockEntity;
 import com.hbm.blockentity.FusionReactorBlockEntity;
+import com.hbm.blockentity.GeyserBlockEntity;
 import com.hbm.blockentity.KeyForgeBlockEntity;
 import com.hbm.blockentity.LandmineBlockEntity;
 import com.hbm.blockentity.LaunchPadBlockEntity;
@@ -300,6 +302,8 @@ public final class HbmBlockEntityTypes {
         BLOCK_ENTITY_TYPES.register("machine_rtg_furnace_off", () -> BlockEntityType.Builder.of(RTGFurnaceBlockEntity::new, HbmBlocks.MACHINE_RTG_FURNACE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RTGBoilerBlockEntity>> MACHINE_BOILER_RTG =
         BLOCK_ENTITY_TYPES.register("machine_boiler_rtg_off", () -> BlockEntityType.Builder.of(RTGBoilerBlockEntity::new, HbmBlocks.MACHINE_BOILER_RTG.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AmbientRadiationGeneratorBlockEntity>> MACHINE_AMGEN =
+        BLOCK_ENTITY_TYPES.register("machine_amgen", () -> BlockEntityType.Builder.of(AmbientRadiationGeneratorBlockEntity::new, HbmBlocks.MACHINE_AMGEN.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GeothermalGeneratorBlockEntity>> MACHINE_GEO =
         BLOCK_ENTITY_TYPES.register("machine_geo", () -> BlockEntityType.Builder.of(GeothermalGeneratorBlockEntity::new, HbmBlocks.MACHINE_GEO.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<IsotopeCellBlockEntity>> ISOTOPE_CELL =
@@ -350,6 +354,9 @@ public final class HbmBlockEntityTypes {
         BLOCK_ENTITY_TYPES.register("machine_keyforge", () -> BlockEntityType.Builder.of(KeyForgeBlockEntity::new, HbmBlocks.MACHINE_KEYFORGE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SirenBlockEntity>> MACHINE_SIREN =
         BLOCK_ENTITY_TYPES.register("machine_siren", () -> BlockEntityType.Builder.of(SirenBlockEntity::new, HbmBlocks.MACHINE_SIREN.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GeyserBlockEntity>> GEYSER =
+        BLOCK_ENTITY_TYPES.register("geyser", () -> BlockEntityType.Builder.of(GeyserBlockEntity::new,
+            HbmBlocks.GEYSIR_WATER.get(), HbmBlocks.GEYSIR_CHLORINE.get(), HbmBlocks.GEYSIR_VAPOR.get(), HbmBlocks.GEYSIR_NETHER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DudBlockEntity>> DUD =
         BLOCK_ENTITY_TYPES.register("dud", () -> BlockEntityType.Builder.of(
             DudBlockEntity::new,

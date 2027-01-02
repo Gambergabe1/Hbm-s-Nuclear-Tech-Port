@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/saturnite"
+    },
+    "S": {
+      "tag": "c:ingots/starmetal"
+    },
+    "C": {
+      "item": "hbm:chlorine_pinwheel"
+    }
+  },
+  "pattern": [
+    "ISI",
+    "SCS",
+    "ISI"
+  ],
+  "result": {
+    "id": "hbm:vent_chlorine_seal",
+    "count": 1
+  }
+}

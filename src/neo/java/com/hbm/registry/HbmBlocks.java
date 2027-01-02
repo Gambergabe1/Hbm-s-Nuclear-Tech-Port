@@ -1,5 +1,6 @@
 package com.hbm.registry;
 
+import com.hbm.block.AmbientRadiationGeneratorBlock;
 import com.hbm.block.ColliderAccessBlock;
 import com.hbm.block.ColliderCoreBlock;
 import com.hbm.block.ColliderDiodeBlock;
@@ -46,7 +47,6 @@ import com.hbm.block.TaintBlock;
 import com.hbm.block.LaunchPadBlock;
 import com.hbm.block.BalefireBlock;
 import com.hbm.HbmNuclearTech;
-import com.hbm.armor.HbmHazardClass;
 import com.hbm.block.AnvilBlock;
 import com.hbm.block.ArcWelderBlock;
 import com.hbm.block.AssemblerBlock;
@@ -86,7 +86,6 @@ import com.hbm.block.FrackingTowerBlock;
 import com.hbm.block.FractionSpacerBlock;
 import com.hbm.block.FractionTowerBlock;
 import com.hbm.block.FreeElectronLaserBlock;
-import com.hbm.block.GasBlock;
 import com.hbm.block.GasCentrifugeBlock;
 import com.hbm.block.GasFlareBlock;
 import com.hbm.block.GeigerCounterBlock;
@@ -134,6 +133,13 @@ import com.hbm.block.foundry.CrucibleBlock;
 import com.hbm.block.foundry.FoundryChannelBlock;
 import com.hbm.block.foundry.FoundryMoldBlock;
 import com.hbm.block.foundry.FoundryOutletBlock;
+import com.hbm.block.gas.ChlorineGasBlock;
+import com.hbm.block.gas.CloudResidueBlock;
+import com.hbm.block.gas.GasBlock;
+import com.hbm.block.gas.GeyserBlock;
+import com.hbm.block.gas.OilyCoalBlock;
+import com.hbm.block.gas.OutgassingBlock;
+import com.hbm.block.gas.VentBlock;
 import com.hbm.block.hazard.BarbedWireBlock;
 import com.hbm.block.hazard.LandmineBlock;
 import com.hbm.block.hazard.SpikesBlock;
@@ -157,9 +163,11 @@ import com.hbm.block.waste.WasteLeavesBlock;
 import com.hbm.block.waste.WasteSandBlock;
 import com.hbm.block.waste.WasteSoilBlock;
 import com.hbm.bomb.NuclearBomb;
+import com.hbm.entity.effect.PoisonCloudEntity;
 
 import net.minecraft.core.Direction;
 import net.minecraft.util.ColorRGBA;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ColoredFallingBlock;
@@ -186,9 +194,11 @@ import java.util.function.Supplier;
 import java.util.List;
 import java.util.stream.Stream;
 
+import org.jetbrains.annotations.Nullable;
+
 public final class HbmBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(HbmNuclearTech.MODID);
-    public static final DeferredBlock<Block> ASPHALT = registerStoneBlock("asphalt", MapColor.COLOR_BLACK, 2.0F, 10.0F);
+    public static final DeferredBlock<Block> ASPHALT = registerStoneBlock("asphalt", MapColor.COLOR_BLACK, 15.0F, 100.0F);
     public static final DeferredBlock<Block> BLOCK_SLAG = registerStoneBlock("block_slag", MapColor.COLOR_BLACK, 2.0F, 5.0F);
     public static final DeferredBlock<Block> STONE_GNEISS = registerStoneBlock("stone_gneiss", MapColor.STONE, 1.5F, 10.0F);
     public static final DeferredBlock<Block> STONE_CRACKED = registerStoneBlock("stone_cracked", MapColor.STONE, 5.0F, 10.0F);
@@ -224,7 +234,7 @@ public final class HbmBlocks {
                 .noOcclusion()
         )
     );
-    public static final DeferredBlock<Block> REINFORCED_STONE = registerStoneBlock("reinforced_stone", MapColor.STONE, 5.0F, 10.0F);
+    public static final DeferredBlock<Block> REINFORCED_STONE = registerStoneBlock("reinforced_stone", MapColor.STONE, 15.0F, 3000.0F);
     public static final DeferredBlock<StairBlock> REINFORCED_STONE_STAIRS = registerStairsBlock("reinforced_stone_stairs", REINFORCED_STONE);
     public static final DeferredBlock<SlabBlock> REINFORCED_STONE_SLAB = registerSlabBlock("reinforced_stone_slab", REINFORCED_STONE);
     public static final DeferredBlock<Block> BRICK_CONCRETE = registerStoneBlock("brick_concrete", MapColor.STONE, 15.0F, 6000.0F);
@@ -279,10 +289,10 @@ public final class HbmBlocks {
     public static final DeferredBlock<Block> TILE_LAB_CRACKED = registerStoneBlock("tile_lab_cracked", MapColor.SNOW, 1.0F, 20.0F, SoundType.GLASS);
     public static final DeferredBlock<StairBlock> TILE_LAB_CRACKED_STAIRS = registerStairsBlock("tile_lab_cracked_stairs", TILE_LAB_CRACKED);
     public static final DeferredBlock<SlabBlock> TILE_LAB_CRACKED_SLAB = registerSlabBlock("tile_lab_cracked_slab", TILE_LAB_CRACKED);
-    public static final DeferredBlock<Block> TILE_LAB_BROKEN = registerStoneBlock("tile_lab_broken", MapColor.SNOW, 1.0F, 20.0F, SoundType.GLASS);
+    public static final DeferredBlock<Block> TILE_LAB_BROKEN = registerOutgassingBlock("tile_lab_broken", 0, 1.0F, 20.0F, SoundType.GLASS);
     public static final DeferredBlock<StairBlock> TILE_LAB_BROKEN_STAIRS = registerStairsBlock("tile_lab_broken_stairs", TILE_LAB_BROKEN);
     public static final DeferredBlock<SlabBlock> TILE_LAB_BROKEN_SLAB = registerSlabBlock("tile_lab_broken_slab", TILE_LAB_BROKEN);
-    public static final DeferredBlock<Block> CONCRETE = registerStoneBlock("concrete", MapColor.STONE, 5.0F, 10.0F);
+    public static final DeferredBlock<Block> CONCRETE = registerStoneBlock("concrete", MapColor.STONE, 15.0F, 4000.0F);
     public static final DeferredBlock<StairBlock> CONCRETE_STAIRS = registerStairsBlock("concrete_stairs", CONCRETE);
     public static final DeferredBlock<SlabBlock> CONCRETE_SLAB = registerSlabBlock("concrete_slab", CONCRETE);
     public static final DeferredBlock<Block> CONCRETE_SMOOTH = registerStoneBlock("concrete_smooth", MapColor.STONE, 15.0F, 4000.0F);
@@ -336,7 +346,7 @@ public final class HbmBlocks {
     public static final DeferredBlock<Block> CONCRETE_BLACK = registerStoneBlock("concrete_black", MapColor.COLOR_BLACK, 15.0F, 4000.0F);
     public static final DeferredBlock<StairBlock> CONCRETE_BLACK_STAIRS = registerStairsBlock("concrete_black_stairs", CONCRETE_BLACK);
     public static final DeferredBlock<SlabBlock> CONCRETE_BLACK_SLAB = registerSlabBlock("concrete_black_slab", CONCRETE_BLACK);
-    public static final DeferredBlock<Block> CONCRETE_HAZARD = registerStoneBlock("concrete_hazard", MapColor.COLOR_YELLOW, 5.0F, 10.0F);
+    public static final DeferredBlock<Block> CONCRETE_HAZARD = registerStoneBlock("concrete_hazard", MapColor.COLOR_YELLOW, 15.0F, 4000.0F);
     public static final DeferredBlock<IronCrateBlock> CRATE_IRON = BLOCKS.register(
         "crate_iron",
         () -> new IronCrateBlock(
@@ -878,6 +888,16 @@ public final class HbmBlocks {
                 .sound(SoundType.METAL)
         )
     );
+    public static final DeferredBlock<AmbientRadiationGeneratorBlock> MACHINE_AMGEN = BLOCKS.register(
+        "machine_amgen",
+        () -> new AmbientRadiationGeneratorBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
     public static final DeferredBlock<IsotopeCellBlock> MACHINE_MINIRTG = BLOCKS.register(
         "machine_minirtg",
         () -> new IsotopeCellBlock(
@@ -1365,9 +1385,9 @@ public final class HbmBlocks {
     public static final DeferredBlock<Block> ORE_DEPTH_NETHER_NEODYMIUM = registerStoneBlock("ore_depth_nether_neodymium", MapColor.NETHER, 5.0F, 10.0F);
     public static final DeferredBlock<Block> ORE_DEPTH_NETHER_NITAN = registerStoneBlock("ore_depth_nether_nitan", MapColor.NETHER, 5.0F, 10.0F);
     public static final DeferredBlock<SmolderingOreBlock> ORE_NETHER_COAL = BLOCKS.register("ore_nether_coal",
-        () -> new SmolderingOreBlock(false, BlockBehaviour.Properties.of().mapColor(MapColor.NETHER).requiresCorrectToolForDrops().strength(0.4F, 10.0F).sound(SoundType.NETHERRACK).lightLevel(state -> 10)));
+        () -> new SmolderingOreBlock(SmolderingOreBlock.Kind.COAL, BlockBehaviour.Properties.of().mapColor(MapColor.NETHER).requiresCorrectToolForDrops().strength(0.4F, 10.0F).sound(SoundType.NETHERRACK).lightLevel(state -> 10)));
     public static final DeferredBlock<SmolderingOreBlock> ORE_NETHER_SMOLDERING = BLOCKS.register("ore_nether_smoldering",
-        () -> new SmolderingOreBlock(true, BlockBehaviour.Properties.of().mapColor(MapColor.NETHER).requiresCorrectToolForDrops().strength(0.4F, 10.0F).sound(SoundType.NETHERRACK).lightLevel(state -> 15)));
+        () -> new SmolderingOreBlock(SmolderingOreBlock.Kind.PHOSPHORUS, BlockBehaviour.Properties.of().mapColor(MapColor.NETHER).requiresCorrectToolForDrops().strength(0.4F, 10.0F).sound(SoundType.NETHERRACK).lightLevel(state -> 15)));
     public static final DeferredBlock<PorousStoneBlock> STONE_POROUS = BLOCKS.register("stone_porous",
         () -> new PorousStoneBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).requiresCorrectToolForDrops().strength(1.5F, 30.0F).sound(SoundType.STONE)));
     public static final DeferredBlock<HydroreactiveBlock> BLOCK_LITHIUM = BLOCKS.register("block_lithium",
@@ -1376,6 +1396,29 @@ public final class HbmBlocks {
     public static final DeferredBlock<Block> BLOCK_WASTE = registerRadioactiveBlock("block_waste", MapColor.METAL, 5.0F, 10.0F, SoundType.METAL);
     public static final DeferredBlock<Block> BLOCK_WASTE_PAINTED = registerRadioactiveBlock("block_waste_painted", MapColor.COLOR_YELLOW, 5.0F, 10.0F, SoundType.METAL);
     public static final DeferredBlock<Block> BLOCK_WASTE_VITRIFIED = registerRadioactiveBlock("block_waste_vitrified", MapColor.METAL, 5.0F, 10.0F, SoundType.METAL);
+    public static final DeferredBlock<GasBlock> GAS_RADON = registerGas("gas_radon", GasBlock.Kind.RADON);
+    public static final DeferredBlock<GasBlock> GAS_RADON_DENSE = registerGas("gas_radon_dense", GasBlock.Kind.RADON_DENSE);
+    public static final DeferredBlock<GasBlock> GAS_RADON_TOMB = registerGas("gas_radon_tomb", GasBlock.Kind.RADON_TOMB);
+    public static final DeferredBlock<GasBlock> GAS_MONOXIDE = registerGas("gas_monoxide", GasBlock.Kind.MONOXIDE);
+    public static final DeferredBlock<GasBlock> GAS_ASBESTOS = registerGas("gas_asbestos", GasBlock.Kind.ASBESTOS);
+    public static final DeferredBlock<GasBlock> GAS_COAL = registerGas("gas_coal", GasBlock.Kind.COAL);
+    public static final DeferredBlock<GasBlock> GAS_FLAMMABLE = registerGas("gas_flammable", GasBlock.Kind.FLAMMABLE);
+    public static final DeferredBlock<GasBlock> GAS_EXPLOSIVE = registerGas("gas_explosive", GasBlock.Kind.EXPLOSIVE);
+    public static final DeferredBlock<ChlorineGasBlock> CHLORINE_GAS = BLOCKS.register("chlorine_gas", () -> new ChlorineGasBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).sound(SoundType.WOOL)));
+    public static final DeferredBlock<VentBlock> VENT_CHLORINE = registerVent("vent_chlorine", PoisonCloudEntity.Kind.CHLORINE, 1.5D);
+    public static final DeferredBlock<VentBlock> VENT_CLOUD = registerVent("vent_cloud", PoisonCloudEntity.Kind.CORROSIVE, 1.75D);
+    public static final DeferredBlock<VentBlock> VENT_PINK_CLOUD = registerVent("vent_pink_cloud", PoisonCloudEntity.Kind.PINK, 2.0D);
+    public static final DeferredBlock<VentBlock> VENT_CHLORINE_SEAL = registerVent("vent_chlorine_seal", null, 0.0D);
+    public static final DeferredBlock<CloudResidueBlock> RESIDUE = BLOCKS.register("residue",
+        () -> new CloudResidueBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.5F, 0.5F).noCollission().noOcclusion()));
+    public static final DeferredBlock<GeyserBlock> GEYSIR_WATER = registerGeyser("geysir_water", GeyserBlock.Kind.WATER, MapColor.STONE, 5.0F);
+    public static final DeferredBlock<GeyserBlock> GEYSIR_CHLORINE = registerGeyser("geysir_chlorine", GeyserBlock.Kind.CHLORINE, MapColor.STONE, 5.0F);
+    public static final DeferredBlock<GeyserBlock> GEYSIR_VAPOR = registerGeyser("geysir_vapor", GeyserBlock.Kind.VAPOR, MapColor.STONE, 5.0F);
+    public static final DeferredBlock<GeyserBlock> GEYSIR_NETHER = registerGeyser("geysir_nether", GeyserBlock.Kind.NETHER, MapColor.NETHER, 2.0F);
+    public static final DeferredBlock<OilyCoalBlock> ORE_COAL_OIL = BLOCKS.register("ore_coal_oil",
+        () -> new OilyCoalBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).requiresCorrectToolForDrops().strength(5.0F, 15.0F).sound(SoundType.STONE)));
+    public static final DeferredBlock<SmolderingOreBlock> ORE_COAL_OIL_BURNING = BLOCKS.register("ore_coal_oil_burning",
+        () -> new SmolderingOreBlock(SmolderingOreBlock.Kind.OILY_COAL, BlockBehaviour.Properties.of().mapColor(MapColor.STONE).requiresCorrectToolForDrops().noLootTable().strength(5.0F, 15.0F).sound(SoundType.STONE).lightLevel(state -> 10)));
     public static final DeferredBlock<VolatileBarrelBlock> RED_BARREL = BLOCKS.register("red_barrel",
         () -> new VolatileBarrelBlock(VolatileBarrelBlock.Contents.FUEL, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.5F, 2.5F).sound(SoundType.METAL).noOcclusion()));
     public static final DeferredBlock<VolatileBarrelBlock> PINK_BARREL = BLOCKS.register("pink_barrel",
@@ -1780,20 +1823,6 @@ public final class HbmBlocks {
             .sound(SoundType.WOOD)
     );
 
-    public static final DeferredBlock<Block> CHLORINE_GAS = BLOCKS.register(
-        "gas_chlorine",
-        () -> new GasBlock(
-            HbmHazardClass.GAS_CHLORINE,
-            BlockBehaviour.Properties.of()
-                .mapColor(MapColor.COLOR_LIGHT_GREEN)
-                .noCollission()
-                .noOcclusion()
-                .randomTicks()
-                .replaceable()
-                .pushReaction(PushReaction.DESTROY)
-        )
-    );
-
     // --- Bulk-ported simple blocks (BlockHazard equivalents; radiation behavior TODO once the radiation system exists) ---
 
     // --- Bulk-ported simple blocks (BlockRadResistant equivalents; radiation shielding TODO once the radiation system exists) ---
@@ -1845,45 +1874,45 @@ public final class HbmBlocks {
     // --- Bulk-ported ore blocks (BlockNTMOre; world generation not wired up yet - see migration notes) ---
     public static final DeferredBlock<Block> BASALT_FLUORITE = registerOreBlock("basalt_fluorite", 2);
     public static final DeferredBlock<Block> BASALT_SULFUR = registerOreBlock("basalt_sulfur", 2);
-    public static final DeferredBlock<Block> BLOCK_METEOR = registerOreBlock("block_meteor", 2);
-    public static final DeferredBlock<Block> BLOCK_METEOR_BROKEN = registerOreBlock("block_meteor_broken", 0);
-    public static final DeferredBlock<Block> BLOCK_METEOR_COBBLE = registerOreBlock("block_meteor_cobble", 0);
-    public static final DeferredBlock<Block> BLOCK_METEOR_TREASURE = registerOreBlock("block_meteor_treasure", 2);
-    public static final DeferredBlock<Block> ORE_ASBESTOS = registerOreBlock("ore_asbestos", 6);
+    public static final DeferredBlock<Block> BLOCK_METEOR = registerOreBlock("block_meteor", 2, 15.0F, 900.0F);
+    public static final DeferredBlock<Block> BLOCK_METEOR_BROKEN = registerOreBlock("block_meteor_broken", 0, 15.0F, 900.0F);
+    public static final DeferredBlock<Block> BLOCK_METEOR_COBBLE = registerOreBlock("block_meteor_cobble", 0, 15.0F, 900.0F);
+    public static final DeferredBlock<Block> BLOCK_METEOR_TREASURE = registerOreBlock("block_meteor_treasure", 2, 15.0F, 900.0F);
+    public static final DeferredBlock<Block> ORE_ASBESTOS = registerOreBlock("ore_asbestos", 6, 5.0F, 15.0F);
     public static final DeferredBlock<Block> ORE_AUSTRALIUM = registerOreBlock("ore_australium", 10000);
-    public static final DeferredBlock<Block> ORE_COLTAN = registerOreBlock("ore_coltan", 20);
+    public static final DeferredBlock<Block> ORE_COLTAN = registerOreBlock("ore_coltan", 20, 15.0F, 10.0F);
     public static final DeferredBlock<Block> ORE_DAFFERGON = registerOreBlock("ore_daffergon", 10000000);
-    public static final DeferredBlock<Block> ORE_GNEISS_ASBESTOS = registerOreBlock("ore_gneiss_asbestos", 2);
-    public static final DeferredBlock<Block> ORE_GNEISS_COPPER = registerOreBlock("ore_gneiss_copper", 2);
-    public static final DeferredBlock<Block> ORE_GNEISS_GAS = registerOreBlock("ore_gneiss_gas", 2);
-    public static final DeferredBlock<Block> ORE_GNEISS_GOLD = registerOreBlock("ore_gneiss_gold", 2);
-    public static final DeferredBlock<Block> ORE_GNEISS_IRON = registerOreBlock("ore_gneiss_iron", 2);
-    public static final DeferredBlock<Block> ORE_GNEISS_LITHIUM = registerOreBlock("ore_gneiss_lithium", 2);
-    public static final DeferredBlock<Block> ORE_GNEISS_RARE = registerOreBlock("ore_gneiss_rare", 2);
-    public static final DeferredBlock<Block> ORE_GNEISS_SCHRABIDIUM = registerOreBlock("ore_gneiss_schrabidium", 2);
-    public static final DeferredBlock<Block> ORE_HEMATITE = registerOreBlock("ore_hematite", 2);
-    public static final DeferredBlock<Block> ORE_LIGNITE = registerOreBlock("ore_lignite", 2);
-    public static final DeferredBlock<Block> ORE_MALACHITE = registerOreBlock("ore_malachite", 2);
+    public static final DeferredBlock<Block> ORE_GNEISS_ASBESTOS = registerOreBlock("ore_gneiss_asbestos", 2, 1.5F, 10.0F);
+    public static final DeferredBlock<Block> ORE_GNEISS_COPPER = registerOreBlock("ore_gneiss_copper", 2, 1.5F, 10.0F);
+    public static final DeferredBlock<Block> ORE_GNEISS_GAS = registerOreBlock("ore_gneiss_gas", 2, 1.5F, 10.0F);
+    public static final DeferredBlock<Block> ORE_GNEISS_GOLD = registerOreBlock("ore_gneiss_gold", 2, 1.5F, 10.0F);
+    public static final DeferredBlock<Block> ORE_GNEISS_IRON = registerOreBlock("ore_gneiss_iron", 2, 1.5F, 10.0F);
+    public static final DeferredBlock<Block> ORE_GNEISS_LITHIUM = registerOreBlock("ore_gneiss_lithium", 2, 1.5F, 10.0F);
+    public static final DeferredBlock<Block> ORE_GNEISS_RARE = registerOreBlock("ore_gneiss_rare", 2, 1.5F, 10.0F);
+    public static final DeferredBlock<Block> ORE_GNEISS_SCHRABIDIUM = registerOreBlock("ore_gneiss_schrabidium", 2, 1.5F, 10.0F);
+    public static final DeferredBlock<Block> ORE_HEMATITE = registerOreBlock("ore_hematite", 2, 7.0F, 20.0F);
+    public static final DeferredBlock<Block> ORE_LIGNITE = registerOreBlock("ore_lignite", 2, 5.0F, 15.0F);
+    public static final DeferredBlock<Block> ORE_MALACHITE = registerOreBlock("ore_malachite", 2, 7.0F, 20.0F);
     public static final DeferredBlock<Block> ORE_METEOR_ALUMINIUM = registerOreBlock("ore_meteor_aluminium", 30);
     public static final DeferredBlock<Block> ORE_METEOR_COPPER = registerOreBlock("ore_meteor_copper", 30);
     public static final DeferredBlock<Block> ORE_METEOR_LEAD = registerOreBlock("ore_meteor_lead", 30);
     public static final DeferredBlock<Block> ORE_METEOR_LITHIUM = registerOreBlock("ore_meteor_lithium", 30);
-    public static final DeferredBlock<Block> ORE_METEOR_STARMETAL = registerOreBlock("ore_meteor_starmetal", 60);
+    public static final DeferredBlock<Block> ORE_METEOR_STARMETAL = registerOreBlock("ore_meteor_starmetal", 60, 10.0F, 100.0F);
     public static final DeferredBlock<Block> ORE_METEOR_SULFUR = registerOreBlock("ore_meteor_sulfur", 30);
     public static final DeferredBlock<Block> ORE_METEOR_THORIUM = registerOreBlock("ore_meteor_thorium", 30);
     public static final DeferredBlock<Block> ORE_METEOR_TITANIUM = registerOreBlock("ore_meteor_titanium", 30);
     public static final DeferredBlock<Block> ORE_METEOR_TUNGSTEN = registerOreBlock("ore_meteor_tungsten", 30);
     public static final DeferredBlock<Block> ORE_METEOR_URANIUM = registerOreBlock("ore_meteor_uranium", 30);
-    public static final DeferredBlock<Block> ORE_NETHER_COBALT = registerOreBlock("ore_nether_cobalt", 2);
-    public static final DeferredBlock<Block> ORE_NETHER_FIRE = registerOreBlock("ore_nether_fire", 2);
-    public static final DeferredBlock<Block> ORE_NETHER_PLUTONIUM = registerOreBlock("ore_nether_plutonium", 2);
-    public static final DeferredBlock<Block> ORE_NETHER_SCHRABIDIUM = registerOreBlock("ore_nether_schrabidium", 2);
-    public static final DeferredBlock<Block> ORE_NETHER_SULFUR = registerOreBlock("ore_nether_sulfur", 2);
-    public static final DeferredBlock<Block> ORE_NETHER_TUNGSTEN = registerOreBlock("ore_nether_tungsten", 2);
+    public static final DeferredBlock<Block> ORE_NETHER_COBALT = registerOreBlock("ore_nether_cobalt", 2, 0.4F, 10.0F);
+    public static final DeferredBlock<Block> ORE_NETHER_FIRE = registerOreBlock("ore_nether_fire", 2, 0.4F, 10.0F);
+    public static final DeferredBlock<Block> ORE_NETHER_PLUTONIUM = registerOreBlock("ore_nether_plutonium", 2, 0.4F, 10.0F);
+    public static final DeferredBlock<Block> ORE_NETHER_SCHRABIDIUM = registerOreBlock("ore_nether_schrabidium", 2, 15.0F, 600.0F);
+    public static final DeferredBlock<Block> ORE_NETHER_SULFUR = registerOreBlock("ore_nether_sulfur", 2, 0.4F, 10.0F);
+    public static final DeferredBlock<Block> ORE_NETHER_TUNGSTEN = registerOreBlock("ore_nether_tungsten", 2, 0.4F, 10.0F);
     public static final DeferredBlock<Block> ORE_OIL = registerOreBlock("ore_oil", 2);
     public static final DeferredBlock<Block> ORE_RARE = registerOreBlock("ore_rare", 12);
     public static final DeferredBlock<Block> ORE_REIIUM = registerOreBlock("ore_reiium", 100);
-    public static final DeferredBlock<Block> ORE_SCHRABIDIUM = registerOreBlock("ore_schrabidium", 300);
+    public static final DeferredBlock<Block> ORE_SCHRABIDIUM = registerOreBlock("ore_schrabidium", 300, 15.0F, 600.0F);
     public static final DeferredBlock<Block> ORE_THORIUM = registerOreBlock("ore_thorium", 2);
     public static final DeferredBlock<Block> ORE_TIKITE = registerOreBlock("ore_tikite", 2);
     public static final DeferredBlock<Block> ORE_UNOBTAINIUM = registerOreBlock("ore_unobtainium", 1000000);
@@ -1902,27 +1931,27 @@ public final class HbmBlocks {
     public static final DeferredBlock<LadderBlock> LADDER_STEEL = registerLadderBlock("ladder_steel");
     public static final DeferredBlock<LadderBlock> LADDER_TUNGSTEN = registerLadderBlock("ladder_tungsten");
 
-    // --- Bulk-ported BlockOutgas-equivalent blocks (radiation outgassing tick behavior not carried over) ---
-    public static final DeferredBlock<Block> BRICK_ASBESTOS = registerStoneBlock("brick_asbestos", MapColor.STONE, 15.0F, 1000.0F);
+    // --- Bulk-ported BlockOutgas-equivalent blocks ---
+    public static final DeferredBlock<Block> BRICK_ASBESTOS = registerOutgassingBlock("brick_asbestos", 0, 15.0F, 1000.0F);
     public static final DeferredBlock<Block> CONCRETE_ASBESTOS = registerStoneBlock("concrete_asbestos", MapColor.STONE, 15.0F, 4000.0F);
-    public static final DeferredBlock<Block> ORE_URANIUM = registerOreBlock("ore_uranium", 2);
-    public static final DeferredBlock<Block> ORE_URANIUM_SCORCHED = registerOreBlock("ore_uranium_scorched", 2);
-    public static final DeferredBlock<Block> ORE_GNEISS_URANIUM = registerOreBlock("ore_gneiss_uranium", 2);
-    public static final DeferredBlock<Block> ORE_GNEISS_URANIUM_SCORCHED = registerOreBlock("ore_gneiss_uranium_scorched", 2);
-    public static final DeferredBlock<Block> ORE_NETHER_URANIUM = registerOreBlock("ore_nether_uranium", 2);
-    public static final DeferredBlock<Block> ORE_NETHER_URANIUM_SCORCHED = registerOreBlock("ore_nether_uranium_scorched", 2);
-    public static final DeferredBlock<Block> DECO_ASBESTOS = registerStoneBlock("deco_asbestos", MapColor.STONE, 5.0F, 10.0F);
+    public static final DeferredBlock<Block> ORE_URANIUM = registerOutgassingBlock("ore_uranium", 2, 5.0F, 10.0F);
+    public static final DeferredBlock<Block> ORE_URANIUM_SCORCHED = registerOutgassingBlock("ore_uranium_scorched", 2, 5.0F, 10.0F);
+    public static final DeferredBlock<Block> ORE_GNEISS_URANIUM = registerOutgassingBlock("ore_gneiss_uranium", 2, 1.5F, 10.0F);
+    public static final DeferredBlock<Block> ORE_GNEISS_URANIUM_SCORCHED = registerOutgassingBlock("ore_gneiss_uranium_scorched", 2, 1.5F, 10.0F);
+    public static final DeferredBlock<Block> ORE_NETHER_URANIUM = registerOutgassingBlock("ore_nether_uranium", 2, 0.4F, 10.0F);
+    public static final DeferredBlock<Block> ORE_NETHER_URANIUM_SCORCHED = registerOutgassingBlock("ore_nether_uranium_scorched", 2, 0.4F, 10.0F);
+    public static final DeferredBlock<Block> DECO_ASBESTOS = registerOutgassingBlock("deco_asbestos", 0, 5.0F, 10.0F);
     public static final DeferredBlock<StairBlock> BRICK_ASBESTOS_STAIRS = registerStairsBlock("brick_asbestos_stairs", BRICK_ASBESTOS);
     public static final DeferredBlock<SlabBlock> BRICK_ASBESTOS_SLAB = registerSlabBlock("brick_asbestos_slab", BRICK_ASBESTOS);
     public static final DeferredBlock<StairBlock> CONCRETE_ASBESTOS_STAIRS = registerStairsBlock("concrete_asbestos_stairs", CONCRETE_ASBESTOS);
     public static final DeferredBlock<SlabBlock> CONCRETE_ASBESTOS_SLAB = registerSlabBlock("concrete_asbestos_slab", CONCRETE_ASBESTOS);
     public static final DeferredBlock<StairBlock> PINK_STAIRS = registerStairsBlock("pink_stairs", PINK_PLANKS);
     public static final DeferredBlock<SlabBlock> PINK_SLAB = registerSlabBlock("pink_slab", PINK_PLANKS);
-    public static final DeferredBlock<Block> BLOCK_ASBESTOS = registerStoneBlock("block_asbestos", MapColor.STONE, 10.0F, 10.0F);
+    public static final DeferredBlock<Block> BLOCK_ASBESTOS = registerOutgassingBlock("block_asbestos", 0, 10.0F, 10.0F);
     public static final DeferredBlock<Block> BASALT_GEM = registerOreBlock("basalt_gem", 2);
-    public static final DeferredBlock<Block> BASALT_ASBESTOS = registerOreBlock("basalt_asbestos", 2);
-    public static final DeferredBlock<Block> BLOCK_CORIUM_COBBLE = registerOreBlock("block_corium_cobble", 2);
-    public static final DeferredBlock<Block> ANCIENT_SCRAP = registerOreBlock("ancient_scrap", 2);
+    public static final DeferredBlock<Block> BASALT_ASBESTOS = registerOutgassingBlock("basalt_asbestos", 2, 5.0F, 10.0F);
+    public static final DeferredBlock<Block> BLOCK_CORIUM_COBBLE = registerOutgassingBlock("block_corium_cobble", 2, 100.0F, 6000.0F);
+    public static final DeferredBlock<Block> ANCIENT_SCRAP = registerOutgassingBlock("ancient_scrap", 2, 100.0F, 6000.0F);
 
     // --- Bulk-ported DecoBlock / BlockHadronPlating / BlockHadronCoil / BlockDepth blocks as plain
     //     blocks (hadron coil strength, depth-block pickaxe gating not ported) ---
@@ -2438,14 +2467,48 @@ public final class HbmBlocks {
     }
 
     private static DeferredBlock<Block> registerOreBlock(String name, int xp, float explosionResistance) {
+        return registerOreBlock(name, xp, 5.0F, explosionResistance);
+    }
+
+    private static DeferredBlock<Block> registerOreBlock(String name, int xp, float destroyTime, float explosionResistance) {
         return BLOCKS.register(name, () -> new DropExperienceBlock(
             ConstantInt.of(xp),
             BlockBehaviour.Properties.of()
                 .mapColor(MapColor.STONE)
                 .requiresCorrectToolForDrops()
-                .strength(5.0F, explosionResistance)
+                .strength(destroyTime, explosionResistance)
                 .sound(SoundType.STONE)
         ));
+    }
+
+    /** Ore and building blocks with gas inside. */
+    private static DeferredBlock<Block> registerOutgassingBlock(String name, int xp, float destroyTime, float explosionResistance) {
+        return registerOutgassingBlock(name, xp, destroyTime, explosionResistance, SoundType.STONE);
+    }
+
+    private static DeferredBlock<Block> registerOutgassingBlock(String name, int xp, float destroyTime, float explosionResistance, SoundType sound) {
+        return BLOCKS.register(name, () -> new OutgassingBlock(
+            xp, BlockBehaviour.Properties.of().mapColor(MapColor.STONE).requiresCorrectToolForDrops().strength(destroyTime, explosionResistance).sound(sound)));
+    }
+
+    static {
+        // The placeholder that it used to have
+        BLOCKS.addAlias(ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "gas_chlorine"), ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "chlorine_gas"));
+    }
+
+    private static DeferredBlock<GasBlock> registerGas(String name, GasBlock.Kind kind) {
+        return BLOCKS.register(name, () -> new GasBlock(kind, BlockBehaviour.Properties.of().mapColor(MapColor.NONE)));
+    }
+
+    private static DeferredBlock<VentBlock> registerVent(String name, PoisonCloudEntity.@Nullable Kind cloud, double spread) {
+        return BLOCKS.register(name, () -> new VentBlock(
+            cloud, spread, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(5.0F, 10.0F).sound(SoundType.METAL)));
+    }
+
+    private static DeferredBlock<GeyserBlock> registerGeyser(String name, GeyserBlock.Kind kind, MapColor color, float destroyTime) {
+        return BLOCKS.register(name, () -> new GeyserBlock(
+            kind, BlockBehaviour.Properties.of().mapColor(color).requiresCorrectToolForDrops().strength(destroyTime, destroyTime).sound(SoundType.STONE)
+                .lightLevel(state -> kind == GeyserBlock.Kind.NETHER ? 15 : 0)));
     }
 
     private static DeferredBlock<StairBlock> registerStairsBlock(String name, DeferredBlock<? extends Block> baseBlock) {

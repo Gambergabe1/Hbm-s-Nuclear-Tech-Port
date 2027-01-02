@@ -1,0 +1,8 @@
+{
+  "values": {
+    "hbm:geysir_water": 75,
+    "hbm:geysir_chlorine": 100,
+    "hbm:geysir_vapor": 50,
+    "hbm:geysir_nether": 500
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#c:is_wet/overworld",
+  "features": [
+    "hbm:chlorine_geyser"
+  ],
+  "step": "surface_structures"
+}

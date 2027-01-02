@@ -1,0 +1,11 @@
+{
+  "type": "hbm:template",
+  "config": {
+    "template": "hbm:water_geyser",
+    "offset": [
+      -4,
+      -5,
+      -4
+    ]
+  }
+}

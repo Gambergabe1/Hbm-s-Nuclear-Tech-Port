@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#c:is_desert",
+  "features": [
+    "hbm:water_geyser"
+  ],
+  "step": "surface_structures"
+}

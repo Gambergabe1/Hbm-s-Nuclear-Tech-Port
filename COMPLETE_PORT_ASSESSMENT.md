@@ -2,7 +2,7 @@
 
 ## Session update (2027-01-02)
 
-**Numbers, counted on a running server and updated since by hand:** 3,300 items, 787 blocks, 108 block
+**Numbers, counted on a running server and updated since by hand:** 3,321 items, 807 blocks, 110 block
 entity types, 79 menus and 43 recipe types of its own are registered, with about
 6,500 recipes. The numbers in the sections below are older.
 
@@ -18,18 +18,41 @@ belongs to something that is missing as a whole:
 - `reactor_sensor`: the small reactor
 - `wand_s`: the structure wand
 
-**Blocks:** 223 legacy names have no block of the same name. Around a third of
+**Blocks:** 202 legacy names have no block of the same name. Around a third of
 these are not needed any more: the filler blocks of old multiblock machines and
 the lit twins of furnaces. The large pieces that are missing are
 the small and large reactors, the AMS, satellites and radar, conveyors and
-cranes, the large doors, gases, geysers and vents, several
+cranes, the large doors, several
 power generators, the mining laser and the excavator, and some RBMK parts.
 
-**Survival progression:** 2,525 of 3,287 items can be obtained, according to the
-same static check as before. 274 have a recipe but are out of reach, mostly
+**Survival progression:** 2,540 of 3,309 items can be obtained, according to the
+same static check as before. 275 have a recipe but are out of reach, mostly
 because of the runes, the bosses and the last exotic metals.
 
 **New since the last update, tried in game unless noted:**
+- **Gases, geysers and vents:**
+  - Eight invisible gases drift through the air: three kinds of radon, carbon
+    monoxide, asbestos and coal dust, flammable and explosive gas. They
+    irradiate, suffocate, settle in the lungs, or burn and blow up at a torch.
+    Ash glasses make them visible and the gas sensor warns of them.
+  - Ores and blocks give off gas by themselves or when broken, such as uranium
+    ore, coal and ancient scrap. Which block releases what is a data map
+    (`hbm:outgassing`) that KubeJS can extend.
+  - Vents blow chlorine, corrosive or pink clouds on a redstone signal, and the
+    chlorine seal fills a closed room. Corrosive clouds leave residue on walls.
+  - Water, chlorine, vapor and Nether geysers, oily coal ore and pockets of
+    flammable and explosive gas generate in the world. The test made them more
+    common than they are to find them; the real rarities were not checked.
+  - Unlike the original, chlorine geysers appear in wet biomes, since its
+    rainfall condition can never be met in this version, and Nether geysers
+    throw rocks and flames, which the original had code for but never used.
+  - Not tried in game: whether a gas mask protects from each gas, and the
+    message for every gas on the sensor (only the radioactive one was seen).
+- **Ambience radiation generator**, which makes power from the contamination of
+  its chunk and uses it up. **Geothermal generators** now also run on geysers;
+  how much each block gives is a data map (`hbm:geothermal_heat`).
+- **Hardness and blast resistance** of about 35 ores, concretes and meteor blocks
+  are back to the values of the original.
 - **76 smaller blocks:**
   - Land mines (anti-personnel, anti-tank, shrapnel, nuclear) that a defuser
     takes apart, six kinds of barbed wire, and spikes.
@@ -259,9 +282,9 @@ Little Boy made 40 scorched and 1 schrabidium ore out of 86 that survived it.
 - **Generators:** combustion, diesel, radial engine, RTG, three isotope cells and
   geothermal, plus the RTG furnace and RTG boiler. 41 fluids have a fuel grade
   and energy, as in the original, in a data map. The geothermal generator needs
-  corium or volcanic lava next to it; the geysers it also used are not ported.
+  corium, volcanic lava or a geyser next to it.
   The actinium and polonium cells have recipes, but their pellets cannot be made
-  in survival yet. Not ported: turbofan, decay generator and radiation generator.
+  in survival yet. Not ported: turbofan and radiation generator.
 - **Cables and pipes** now reach out to what they are connected to, have a
   matching outline, and pipes take the color of what flowed through them last.
   They were plain cubes before. The coated and sealed cable blocks are new, which
