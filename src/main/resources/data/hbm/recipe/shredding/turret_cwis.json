@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:turret_cwis"
+  },
+  "result": {
+    "id": "hbm:powder_steel",
+    "count": 16
+  }
+}

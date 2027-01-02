@@ -2,6 +2,7 @@ package com.hbm.registry;
 
 import com.hbm.gun.Ammunition;
 import com.hbm.gun.Gun;
+import com.hbm.turret.Turret;
 import com.hbm.HbmNuclearTech;
 import com.hbm.gun.Grenade;
 import com.mojang.serialization.Codec;
@@ -16,6 +17,7 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
@@ -172,6 +174,12 @@ public final class HbmDataMaps {
     private HbmDataMaps() {
     }
 
+    /** {@code data/hbm/data_maps/block/turrets.json}. */
+    public static final DataMapType<Block, Turret> TURRETS = DataMapType
+        .builder(ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "turrets"), Registries.BLOCK, Turret.CODEC)
+        .synced(Turret.CODEC, true)
+        .build();
+
     /** Items that shoot. */
     public static final DataMapType<Item, Gun> GUNS = DataMapType.builder(
         ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "guns"), Registries.ITEM, Gun.CODEC).synced(Gun.CODEC, true).build();
@@ -198,6 +206,7 @@ public final class HbmDataMaps {
         event.register(AMMUNITION);
         event.register(VOLATILE_ITEMS);
         event.register(GRENADES);
+        event.register(TURRETS);
     }
 
     public static int flareFuel(FluidStack fluid) {

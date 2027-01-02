@@ -321,6 +321,50 @@ ServerEvents.generateData('after_mods', event => {
   throws fragments in every tick before it goes off.
 - Dispensers throw the grenades of this mod, not items that became one by data.
 
+## Turrets
+
+`hbm:turrets` is a **block** data map, synced to clients. It decides how each of
+the mod's turrets sees, turns and shoots. An entry replaces the built-in one.
+
+```js
+// kubejs/server_scripts/turrets.js
+ServerEvents.generateData('after_mods', event => {
+  event.json('hbm:data_maps/item/ammunition', { values: {
+    'minecraft:iron_nugget': { damage: 1, rounds: 5 }
+  }})
+  event.json('hbm:data_maps/block/turrets', { values: {
+    'hbm:turret_light': {
+      sight: { range: 48, min_range: 0, yaw_speed: 30, pitch_speed: 20, elevation: 60 },
+      fire: { interval: 4, height: 0.87, barrel: 1.4, sound: 'hbm:weapon.rifleshoot' },
+      ammo: ['hbm:turret_light_ammo', 'minecraft:iron_nugget']
+    }
+  }})
+})
+```
+
+- `sight`: `range` (32), `min_range` (3), `player_range`, `elevation` and
+  `depression` (30), `yaw_speed` (4.5) and `pitch_speed` (3) per tick,
+  `tolerance` (5), all angles in degrees; `thermal` (sees the invisible, true),
+  `through_walls` and `only` (a `#tag` of entity types).
+- `energy`: `capacity`, `per_tick` (100), `per_shot`. Without it the turret needs
+  no power. The small turrets have no connection for power.
+- `fire`: `interval`, `spin_up`, `velocity` (multiplies that of the ammunition),
+  `height` and `barrel` (where shots come from), `sound`, `volume`, `pitch`,
+  `start_sound`, `reload_sound`.
+- `ammo`: items and `#tags`. Each needs an entry in `hbm:ammunition`, whose
+  `rounds` says how many shots an item has. `magazine` (`capacity`,
+  `reload_time`) adds a pause.
+- `hitscan` hits at once instead of firing projectiles: `damage`, `chance`,
+  `damage_type`, `relentless`, `fire`, `beam` (`color`, `width`, `duration`).
+- `fluid` burns a fluid of the data map `hbm:flare_fuels` instead: `capacity`,
+  `per_shot`, `ammunition`, `damage` (for each unit of heat), `refills`.
+- `upgradable` puts upgrades where the ammunition goes, `autonomous` makes the
+  turret shoot at everyone without a menu.
+- Entity type tags: `hbm:turret_machines` (what the button for machines means) and
+  `hbm:turret_ignored` (never shot at). `hbm:missiles` is empty until there are
+  missiles; the CIWS shoots at nothing else.
+- Ammunition has a `fuse` now: it goes off that many blocks from a creature.
+
 ## Radiation, bombs and kits
 
 What an item does to whoever carries it is the data map `hbm:hazards`:

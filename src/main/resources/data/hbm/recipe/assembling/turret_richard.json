@@ -1,0 +1,42 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:machine_saturnite_battery",
+      "count": 1
+    },
+    {
+      "tag": "c:ingots/steel",
+      "count": 16
+    },
+    {
+      "item": "hbm:motor",
+      "count": 2
+    },
+    {
+      "item": "hbm:circuit_advanced",
+      "count": 1
+    },
+    {
+      "tag": "hbm:ingots/any_plastic",
+      "count": 2
+    },
+    {
+      "tag": "c:shells/steel",
+      "count": 8
+    },
+    {
+      "item": "hbm:crate_steel",
+      "count": 1
+    },
+    {
+      "item": "hbm:circuit_crt_tube",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:turret_richard",
+    "count": 1
+  },
+  "duration": 200
+}

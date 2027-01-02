@@ -1,0 +1,46 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:machine_saturnite_battery",
+      "count": 1
+    },
+    {
+      "tag": "c:ingots/steel",
+      "count": 16
+    },
+    {
+      "tag": "hbm:ingots/any_plastic",
+      "count": 4
+    },
+    {
+      "item": "hbm:motor",
+      "count": 2
+    },
+    {
+      "item": "hbm:circuit_advanced",
+      "count": 1
+    },
+    {
+      "item": "hbm:motor_desh",
+      "count": 1
+    },
+    {
+      "tag": "c:ingots/copper",
+      "count": 32
+    },
+    {
+      "item": "hbm:battery_lithium",
+      "count": 1
+    },
+    {
+      "item": "hbm:circuit_crt_tube",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:turret_tauon",
+    "count": 1
+  },
+  "duration": 200
+}

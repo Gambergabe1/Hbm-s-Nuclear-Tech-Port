@@ -2,6 +2,8 @@ package com.hbm.network;
 
 import com.hbm.network.payload.GunTriggerPayload;
 import com.hbm.network.payload.TemplatePayload;
+import com.hbm.network.payload.TurretNamePayload;
+import com.hbm.network.payload.TurretStatePayload;
 import com.hbm.attachment.HbmAttachmentAccess;
 import com.hbm.network.payload.AnvilCraftPayload;
 import com.hbm.network.payload.BarrelModePayload;
@@ -44,12 +46,14 @@ public final class HbmNetwork {
         registrar.playToClient(BarrelStatePayload.TYPE, BarrelStatePayload.STREAM_CODEC, BarrelStatePayload::handle);
         registrar.playToClient(SurveyStatePayload.TYPE, SurveyStatePayload.STREAM_CODEC, SurveyStatePayload::handle);
         registrar.playToClient(BeamPayload.TYPE, BeamPayload.STREAM_CODEC, BeamPayload::handle);
+        registrar.playToClient(TurretStatePayload.TYPE, TurretStatePayload.STREAM_CODEC, TurretStatePayload::handle);
         registrar.playToServer(KeybindStatePayload.TYPE, KeybindStatePayload.STREAM_CODEC, KeybindStatePayload::handle);
         registrar.playToServer(BarrelModePayload.TYPE, BarrelModePayload.STREAM_CODEC, BarrelModePayload::handle);
         registrar.playToServer(RBMKConsolePayload.TYPE, RBMKConsolePayload.STREAM_CODEC, RBMKConsolePayload::handle);
         registrar.playToServer(AnvilCraftPayload.TYPE, AnvilCraftPayload.STREAM_CODEC, AnvilCraftPayload::handle);
         registrar.playToServer(MachineSettingPayload.TYPE, MachineSettingPayload.STREAM_CODEC, MachineSettingPayload::handle);
         registrar.playToServer(GunTriggerPayload.TYPE, GunTriggerPayload.STREAM_CODEC, GunTriggerPayload::handle);
+        registrar.playToServer(TurretNamePayload.TYPE, TurretNamePayload.STREAM_CODEC, TurretNamePayload::handle);
         registrar.playToServer(TemplatePayload.TYPE, TemplatePayload.STREAM_CODEC, TemplatePayload::handle);
     }
 

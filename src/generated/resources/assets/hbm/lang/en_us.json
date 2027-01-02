@@ -9221,5 +9221,8 @@
     "item.hbm.grenade_if_spark.desc":  "§7§o\"We can't rewind, we've gone too far.\"",
     "item.hbm.grenade_if_hopwire.desc":  "§7§o\"All I ever wished for was a bike that didn't fall over.\"",
     "item.hbm.grenade_if_null.desc":  "§7§ojava.lang.NullPointerException",
-    "item.hbm.grenade_smart.desc":  "§7\"Why did it not blow up????\"$§7§oIf it didn't blow up it means it worked."
+    "item.hbm.grenade_smart.desc":  "§7\"Why did it not blow up????\"$§7§oIf it didn't blow up it means it worked.",
+    "turret.rounds":  "Rounds: %s",
+    "block.hbm.turret_brandon":  "Rocket Launcher Turret \"Brandon\"",
+    "container.turretBrandon":  "Brandon"
 }

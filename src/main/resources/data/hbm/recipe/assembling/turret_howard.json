@@ -1,0 +1,42 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:machine_battery",
+      "count": 1
+    },
+    {
+      "tag": "c:ingots/steel",
+      "count": 24
+    },
+    {
+      "item": "hbm:motor",
+      "count": 2
+    },
+    {
+      "item": "hbm:motor_desh",
+      "count": 2
+    },
+    {
+      "item": "hbm:circuit_advanced",
+      "count": 3
+    },
+    {
+      "tag": "c:pipes/steel",
+      "count": 10
+    },
+    {
+      "item": "hbm:crate_steel",
+      "count": 1
+    },
+    {
+      "item": "hbm:circuit_crt_tube",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:turret_howard",
+    "count": 1
+  },
+  "duration": 200
+}

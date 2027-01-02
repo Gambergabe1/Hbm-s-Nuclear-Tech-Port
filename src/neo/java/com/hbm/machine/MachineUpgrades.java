@@ -18,7 +18,8 @@ public enum MachineUpgrades {
     },
     POWER(List.of(HbmItems.UPGRADE_POWER_1, HbmItems.UPGRADE_POWER_2, HbmItems.UPGRADE_POWER_3)),
     OVERDRIVE(List.of(HbmItems.UPGRADE_OVERDRIVE_1, HbmItems.UPGRADE_OVERDRIVE_2, HbmItems.UPGRADE_OVERDRIVE_3)),
-    EFFECT(List.of(HbmItems.UPGRADE_EFFECT_1, HbmItems.UPGRADE_EFFECT_2, HbmItems.UPGRADE_EFFECT_3));
+    EFFECT(List.of(HbmItems.UPGRADE_EFFECT_1, HbmItems.UPGRADE_EFFECT_2, HbmItems.UPGRADE_EFFECT_3)),
+    AFTERBURN(List.of(HbmItems.UPGRADE_AFTERBURN_1, HbmItems.UPGRADE_AFTERBURN_2, HbmItems.UPGRADE_AFTERBURN_3));
 
     private final List<? extends Supplier<Item>> tiers;
 

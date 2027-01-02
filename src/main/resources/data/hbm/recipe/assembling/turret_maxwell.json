@@ -1,0 +1,42 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:machine_saturnite_battery",
+      "count": 1
+    },
+    {
+      "tag": "c:ingots/steel",
+      "count": 24
+    },
+    {
+      "item": "hbm:motor",
+      "count": 2
+    },
+    {
+      "item": "hbm:circuit_advanced",
+      "count": 2
+    },
+    {
+      "tag": "c:pipes/steel",
+      "count": 4
+    },
+    {
+      "item": "hbm:magnetron",
+      "count": 16
+    },
+    {
+      "tag": "hbm:ingots/any_resistant_alloy",
+      "count": 8
+    },
+    {
+      "item": "hbm:circuit_crt_tube",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:turret_maxwell",
+    "count": 1
+  },
+  "duration": 200
+}

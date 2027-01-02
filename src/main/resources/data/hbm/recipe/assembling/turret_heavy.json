@@ -1,0 +1,38 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/steel",
+      "count": 8
+    },
+    {
+      "tag": "c:ingots/aluminium",
+      "count": 4
+    },
+    {
+      "item": "hbm:pipes_steel",
+      "count": 2
+    },
+    {
+      "item": "hbm:hull_small_steel",
+      "count": 1
+    },
+    {
+      "tag": "c:ingots/mingrade",
+      "count": 4
+    },
+    {
+      "item": "hbm:motor",
+      "count": 2
+    },
+    {
+      "item": "hbm:circuit_basic",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "hbm:turret_heavy",
+    "count": 1
+  },
+  "duration": 250
+}

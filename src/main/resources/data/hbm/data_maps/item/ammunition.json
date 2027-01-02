@@ -724,7 +724,8 @@
             "chance": 0.05
           }
         ]
-      }
+      },
+      "rounds": 200
     },
     "hbm:ammo_rocket": {
       "damage": {
@@ -4741,6 +4742,136 @@
           },
           "count": 10
         }
+      }
+    },
+    "hbm:turret_light_ammo": {
+      "damage": {
+        "min": 2,
+        "max": 3
+      },
+      "rounds": 100,
+      "velocity": 1.5,
+      "spread": 0.005,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      }
+    },
+    "hbm:turret_heavy_ammo": {
+      "damage": {
+        "min": 15,
+        "max": 20
+      },
+      "rounds": 25,
+      "velocity": 1.5,
+      "spread": 0.005,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      }
+    },
+    "hbm:turret_cheapo_ammo": {
+      "damage": {
+        "min": 3,
+        "max": 5
+      },
+      "rounds": 100,
+      "velocity": 1.5,
+      "spread": 0.005,
+      "breaks_glass": true,
+      "ricochet": {
+        "angle": 5,
+        "chance": 0.95,
+        "steep_chance": 0.02,
+        "speed": 0.8
+      }
+    },
+    "hbm:turret_tau_ammo": {
+      "damage": {
+        "min": 10,
+        "max": 14
+      },
+      "rounds": 100,
+      "look": {
+        "shape": "bullet",
+        "texture": "hbm:textures/models/projectiles/tau.png"
+      }
+    },
+    "hbm:turret_cwis_ammo": {
+      "damage": 10,
+      "rounds": 250
+    },
+    "hbm:turret_rocket_ammo": {
+      "damage": {
+        "min": 10,
+        "max": 15
+      },
+      "rounds": 8,
+      "velocity": 1.5,
+      "lifetime": 300,
+      "look": {
+        "shape": "rocket"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 5
+        },
+        "shrapnel": 5
+      }
+    },
+    "hbm:turret_flamer_ammo": {
+      "damage": {
+        "min": 2,
+        "max": 4
+      },
+      "rounds": 200,
+      "velocity": 1.5,
+      "spread": 0.025,
+      "lifetime": 20,
+      "pierces": true,
+      "particle": {
+        "type": "minecraft:flame"
+      },
+      "look": {
+        "shape": "none"
+      },
+      "hit": {
+        "fire": 10
+      },
+      "impact": {
+        "particles": {
+          "type": {
+            "type": "minecraft:flame"
+          },
+          "count": 15,
+          "speed": 0.1
+        }
+      }
+    },
+    "hbm:turret_spitfire_ammo": {
+      "damage": 20,
+      "rounds": 2,
+      "velocity": 2.5,
+      "spread": 0.0,
+      "lifetime": 30,
+      "fuse": 5,
+      "look": {
+        "shape": "grenade"
+      },
+      "particle": {
+        "type": "minecraft:smoke"
+      },
+      "impact": {
+        "explosion": {
+          "radius": 20
+        },
+        "shrapnel": 8
       }
     }
   }

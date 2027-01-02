@@ -521,6 +521,24 @@
     "hbm:machine_storage_drum",
     "hbm:machine_silex",
     "hbm:machine_fel",
-    "hbm:rbmk_outgasser"
+    "hbm:rbmk_outgasser",
+    "hbm:turret_chekhov",
+    "hbm:turret_friendly",
+    "hbm:turret_jeremy",
+    "hbm:turret_tauon",
+    "hbm:turret_richard",
+    "hbm:turret_howard",
+    "hbm:turret_howard_damaged",
+    "hbm:turret_maxwell",
+    "hbm:turret_fritz",
+    "hbm:turret_brandon",
+    "hbm:turret_light",
+    "hbm:turret_heavy",
+    "hbm:turret_rocket",
+    "hbm:turret_flamer",
+    "hbm:turret_tau",
+    "hbm:turret_spitfire",
+    "hbm:turret_cwis",
+    "hbm:turret_cheapo"
   ]
 }

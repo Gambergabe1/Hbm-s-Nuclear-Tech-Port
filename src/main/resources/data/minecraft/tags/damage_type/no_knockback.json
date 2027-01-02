@@ -2,6 +2,7 @@
   "values": [
     "hbm:gluon",
     "hbm:tau",
-    "hbm:black_hole"
+    "hbm:black_hole",
+    "hbm:shrapnel"
   ]
 }

@@ -1,0 +1,9 @@
+{
+  "values": [
+    "hbm:ammo_shell",
+    "hbm:ammo_shell_explosive",
+    "hbm:ammo_shell_apfsds_t",
+    "hbm:ammo_shell_apfsds_du",
+    "hbm:ammo_shell_w9"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "1": {
+      "item": "hbm:circuit_capacitor_board"
+    },
+    "2": {
+      "item": "hbm:circuit_advanced"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "I": {
+      "tag": "c:ingots/steel"
+    }
+  },
+  "pattern": [
+    "R12",
+    "PPI",
+    "  I"
+  ],
+  "result": {
+    "id": "hbm:turret_control",
+    "count": 1
+  }
+}

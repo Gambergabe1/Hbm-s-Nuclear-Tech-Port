@@ -80,6 +80,7 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
      * @param breaksGlass  whether it shatters glass
      * @param breaksBlocks whether it breaks any block it hits
      * @param guided       whether it goes where its shooter looks
+     * @param fuse         how close to a creature it goes off, in blocks, or 0 if it has to hit something
      */
     public record Flight(
         float velocity,
@@ -91,6 +92,7 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
         boolean breaksGlass,
         boolean breaksBlocks,
         boolean guided,
+        float fuse,
         Optional<Ricochet> ricochet,
         Optional<Homing> homing,
         Optional<Split> split,
@@ -106,6 +108,7 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
             Codec.BOOL.optionalFieldOf("breaks_glass", false).forGetter(Flight::breaksGlass),
             Codec.BOOL.optionalFieldOf("breaks_blocks", false).forGetter(Flight::breaksBlocks),
             Codec.BOOL.optionalFieldOf("guided", false).forGetter(Flight::guided),
+            Codec.floatRange(0.0F, 16.0F).optionalFieldOf("fuse", 0.0F).forGetter(Flight::fuse),
             Ricochet.CODEC.optionalFieldOf("ricochet").forGetter(Flight::ricochet),
             Homing.CODEC.optionalFieldOf("homing").forGetter(Flight::homing),
             Split.CODEC.optionalFieldOf("split").forGetter(Flight::split),
@@ -454,6 +457,7 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
                 flight.breaksGlass,
                 flight.breaksBlocks,
                 flight.guided || modifiers.guided,
+                flight.fuse,
                 modifiers.guided ? Optional.empty() : flight.ricochet,
                 modifiers.homing.or(flight::homing),
                 flight.split,

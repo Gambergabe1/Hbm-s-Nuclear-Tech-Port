@@ -61,6 +61,8 @@ import com.hbm.block.MixerBlock;
 import com.hbm.block.NuclearBombBlock;
 import com.hbm.block.OilDerrickBlock;
 import com.hbm.block.PlasmaBlock;
+import com.hbm.block.SmallTurretBlock;
+import com.hbm.block.TurretBlock;
 import com.hbm.block.PoweredCondenserBlock;
 import com.hbm.block.PumpjackBlock;
 import com.hbm.block.RTGBlock;
@@ -1406,6 +1408,24 @@ public final class HbmBlocks {
     // --- BlockFallingBase / BlockHazardFalling. The hazard variants do not emit radiation yet. ---
     public static final DeferredBlock<Block> BLOCK_SCRAP = registerFallingBlock("block_scrap", MapColor.DIRT, 2.5F, 5.0F, SoundType.GRAVEL, false);
     public static final DeferredBlock<Block> BLOCK_ELECTRICAL_SCRAP = registerFallingBlock("block_electrical_scrap", MapColor.METAL, 2.5F, 5.0F, SoundType.METAL, true);
+    public static final DeferredBlock<TurretBlock> TURRET_CHEKHOV = registerTurret("turret_chekhov", 600.0F);
+    public static final DeferredBlock<TurretBlock> TURRET_FRIENDLY = registerTurret("turret_friendly", 10.0F);
+    public static final DeferredBlock<TurretBlock> TURRET_JEREMY = registerTurret("turret_jeremy", 600.0F);
+    public static final DeferredBlock<TurretBlock> TURRET_TAUON = registerTurret("turret_tauon", 600.0F);
+    public static final DeferredBlock<TurretBlock> TURRET_RICHARD = registerTurret("turret_richard", 600.0F);
+    public static final DeferredBlock<TurretBlock> TURRET_HOWARD = registerTurret("turret_howard", 600.0F);
+    public static final DeferredBlock<TurretBlock> TURRET_HOWARD_DAMAGED = registerTurret("turret_howard_damaged", 600.0F);
+    public static final DeferredBlock<TurretBlock> TURRET_MAXWELL = registerTurret("turret_maxwell", 600.0F);
+    public static final DeferredBlock<TurretBlock> TURRET_FRITZ = registerTurret("turret_fritz", 600.0F);
+    public static final DeferredBlock<TurretBlock> TURRET_BRANDON = registerTurret("turret_brandon", 600.0F);
+    public static final DeferredBlock<SmallTurretBlock> TURRET_LIGHT = registerSmallTurret("turret_light");
+    public static final DeferredBlock<SmallTurretBlock> TURRET_HEAVY = registerSmallTurret("turret_heavy");
+    public static final DeferredBlock<SmallTurretBlock> TURRET_ROCKET = registerSmallTurret("turret_rocket");
+    public static final DeferredBlock<SmallTurretBlock> TURRET_FLAMER = registerSmallTurret("turret_flamer");
+    public static final DeferredBlock<SmallTurretBlock> TURRET_TAU = registerSmallTurret("turret_tau");
+    public static final DeferredBlock<SmallTurretBlock> TURRET_SPITFIRE = registerSmallTurret("turret_spitfire");
+    public static final DeferredBlock<SmallTurretBlock> TURRET_CWIS = registerSmallTurret("turret_cwis");
+    public static final DeferredBlock<SmallTurretBlock> TURRET_CHEAPO = registerSmallTurret("turret_cheapo");
     public static final DeferredBlock<PlasmaBlock> PLASMA = BLOCKS.registerBlock(
         "plasma",
         PlasmaBlock::new,
@@ -1680,6 +1700,22 @@ public final class HbmBlocks {
                     .noOcclusion(),
                 tier
             )
+        );
+    }
+
+    private static DeferredBlock<TurretBlock> registerTurret(String name, float resistance) {
+        return BLOCKS.registerBlock(
+            name,
+            TurretBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(5.0F, resistance).sound(SoundType.METAL)
+        );
+    }
+
+    private static DeferredBlock<SmallTurretBlock> registerSmallTurret(String name) {
+        return BLOCKS.registerBlock(
+            name,
+            SmallTurretBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(5.0F, 10.0F).sound(SoundType.METAL).noOcclusion()
         );
     }
 

@@ -85,19 +85,7 @@ public record Gun(Mode primary, Optional<Mode> secondary, Crosshair crosshair) {
 
         /** Everything the gun takes, in the order in which it is picked. */
         public List<Item> ammoItems() {
-            List<Item> items = new ArrayList<>();
-            for (TagOrElementLocation entry : ammo) {
-                if (entry.tag()) {
-                    for (Holder<Item> holder : BuiltInRegistries.ITEM.getTagOrEmpty(TagKey.create(Registries.ITEM, entry.id()))) {
-                        if (!items.contains(holder.value())) {
-                            items.add(holder.value());
-                        }
-                    }
-                } else {
-                    BuiltInRegistries.ITEM.getOptional(entry.id()).filter(item -> !items.contains(item)).ifPresent(items::add);
-                }
-            }
-            return items;
+            return resolve(ammo);
         }
     }
 
@@ -201,6 +189,23 @@ public record Gun(Mode primary, Optional<Mode> secondary, Crosshair crosshair) {
         public String getSerializedName() {
             return name().toLowerCase(Locale.ROOT);
         }
+    }
+
+    /** Every item that one of the entries stands for, once. */
+    public static List<Item> resolve(List<TagOrElementLocation> entries) {
+        List<Item> items = new ArrayList<>();
+        for (TagOrElementLocation entry : entries) {
+            if (entry.tag()) {
+                for (Holder<Item> holder : BuiltInRegistries.ITEM.getTagOrEmpty(TagKey.create(Registries.ITEM, entry.id()))) {
+                    if (!items.contains(holder.value())) {
+                        items.add(holder.value());
+                    }
+                }
+            } else {
+                BuiltInRegistries.ITEM.getOptional(entry.id()).filter(item -> !items.contains(item)).ifPresent(items::add);
+            }
+        }
+        return items;
     }
 
     /** Null if the item is not a gun. */

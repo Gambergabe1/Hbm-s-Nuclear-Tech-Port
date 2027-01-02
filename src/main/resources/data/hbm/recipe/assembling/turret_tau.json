@@ -1,0 +1,38 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/steel",
+      "count": 16
+    },
+    {
+      "tag": "c:ingots/titanium",
+      "count": 8
+    },
+    {
+      "tag": "c:plates/advanced_alloy",
+      "count": 4
+    },
+    {
+      "item": "hbm:redcoil_capacitor",
+      "count": 3
+    },
+    {
+      "tag": "c:ingots/mingrade",
+      "count": 12
+    },
+    {
+      "item": "hbm:motor",
+      "count": 2
+    },
+    {
+      "item": "hbm:circuit_advanced",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:turret_tau",
+    "count": 1
+  },
+  "duration": 350
+}

@@ -76,7 +76,7 @@ public final class BulletImpact {
     /** Hurts a creature. */
     public static void strike(ServerLevel level, BulletEntity bullet, Ammunition ammunition, Entity target) {
         Ammunition.Hit hit = ammunition.hit();
-        float damage = ammunition.damage().sample(level.random);
+        float damage = bullet.damage(ammunition);
         if (damage > 0.0F) {
             target.hurt(damageSource(level, bullet), damage);
         }

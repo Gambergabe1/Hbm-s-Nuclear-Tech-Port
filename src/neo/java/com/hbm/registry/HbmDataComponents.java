@@ -7,6 +7,7 @@ import com.hbm.gun.LoadedMagazine;
 import com.mojang.serialization.Codec;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
@@ -66,6 +67,11 @@ public final class HbmDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> GUN_PUMPED_AT = register("gun_pumped_at", builder -> builder.persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG));
     /** Whom a dart gun has hit last. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<UUID>> TRACKED_PLAYER = register("tracked_player", builder -> builder.persistent(UUIDUtil.CODEC).networkSynchronized(UUIDUtil.STREAM_CODEC));
+
+    /** Names of the players whom a turret with this chip leaves alone. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<String>>> TURRET_WHITELIST = register("turret_whitelist", builder -> builder.persistent(Codec.STRING.listOf()).networkSynchronized(ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list())));
+    /** The turret that a controller aims. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<GlobalPos>> TURRET_LINK = register("turret_link", builder -> builder.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
 
     private static <T> DeferredHolder<DataComponentType<?>, DataComponentType<T>> register(String name, UnaryOperator<DataComponentType.Builder<T>> builder) {
         return COMPONENTS.register(name, () -> builder.apply(DataComponentType.builder()).build());

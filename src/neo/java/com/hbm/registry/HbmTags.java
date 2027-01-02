@@ -5,6 +5,7 @@ import com.hbm.HbmNuclearTech;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -45,6 +46,10 @@ public final class HbmTags {
 
     public static TagKey<Block> commonStorageBlock(String material) {
         return commonBlock("storage_blocks/" + material);
+    }
+
+    public static TagKey<EntityType<?>> modEntityType(String path) {
+        return TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, path));
     }
 
     public static TagKey<Item> modItem(String path) {

@@ -1,5 +1,6 @@
 {
   "values": [
-    "hbm:bullet"
+    "hbm:bullet",
+    "hbm:shrapnel"
   ]
 }

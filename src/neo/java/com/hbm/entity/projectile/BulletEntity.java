@@ -56,12 +56,18 @@ public class BulletEntity extends Projectile implements IEntityWithComplexSpawn 
     private static final double GUIDED_DISTANCE = 100.0D;
     private static final double TRAIL_SPACING = 0.75D;
     private static final int MAX_TRAIL = 16;
+    /** In ticks, so that it does not go off in the barrel. */
+    private static final int FUSE_DELAY = 5;
+    /** What is smaller does not set off a proximity fuse. */
+    private static final double FUSE_SIZE = 0.5D;
 
     private Item ammo = Items.AIR;
     private Item gun = Items.AIR;
     private boolean secondary;
     /** How much energy has gone into it; only known to the server. */
     private int charge;
+    /** Replaces the damage of the ammunition unless it is negative; only known to the server. */
+    private float damage = -1.0F;
     private int age;
     @Nullable
     private Entity target;
@@ -83,6 +89,14 @@ public class BulletEntity extends Projectile implements IEntityWithComplexSpawn 
 
     public void setCharge(int charge) {
         this.charge = charge;
+    }
+
+    public void setDamage(float damage) {
+        this.damage = damage;
+    }
+
+    public float damage(Ammunition ammunition) {
+        return damage < 0.0F ? ammunition.damage().sample(random) : damage;
     }
 
     public Item gun() {
@@ -162,6 +176,11 @@ public class BulletEntity extends Projectile implements IEntityWithComplexSpawn 
         }
         if (level() instanceof ServerLevel level) {
             steer(level, flight);
+            if (flight.fuse() > 0.0F && age >= FUSE_DELAY && isNearCreature(level, flight.fuse())) {
+                BulletImpact.apply(level, this, ammunition, position(), blockPosition());
+                discard();
+                return;
+            }
             if (flight.split().isPresent() && age == flight.split().get().after()) {
                 BulletImpact.split(level, this, flight.split().get());
                 discard();
@@ -174,6 +193,10 @@ public class BulletEntity extends Projectile implements IEntityWithComplexSpawn 
         if (++age > flight.lifetime()) {
             discard();
         }
+    }
+
+    private boolean isNearCreature(ServerLevel level, float distance) {
+        return !level.getEntities(this, getBoundingBox().inflate(distance), entity -> canHitEntity(entity) && entity.getBoundingBox().getSize() >= FUSE_SIZE).isEmpty();
     }
 
     /** Returns whether the projectile is gone. */
@@ -312,6 +335,7 @@ public class BulletEntity extends Projectile implements IEntityWithComplexSpawn 
         super.addAdditionalSaveData(tag);
         tag.putString("ammo", BuiltInRegistries.ITEM.getKey(ammo).toString());
         tag.putInt("age", age);
+        tag.putFloat("damage", damage);
     }
 
     @Override
@@ -320,6 +344,7 @@ public class BulletEntity extends Projectile implements IEntityWithComplexSpawn 
         ResourceLocation id = ResourceLocation.tryParse(tag.getString("ammo"));
         ammo = id == null ? Items.AIR : BuiltInRegistries.ITEM.get(id);
         age = tag.getInt("age");
+        damage = tag.contains("damage") ? tag.getFloat("damage") : -1.0F;
     }
 
     @Override

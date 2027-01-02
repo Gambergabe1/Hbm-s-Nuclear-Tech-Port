@@ -124,6 +124,9 @@ public final class HbmCapabilityEvents {
         registerLargeMachine(event, HbmBlocks.MACHINE_REACTOR.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_SILEX.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_FEL.get());
+        for (var turret : List.of(HbmBlocks.TURRET_CHEKHOV, HbmBlocks.TURRET_FRIENDLY, HbmBlocks.TURRET_JEREMY, HbmBlocks.TURRET_TAUON, HbmBlocks.TURRET_RICHARD, HbmBlocks.TURRET_HOWARD, HbmBlocks.TURRET_MAXWELL, HbmBlocks.TURRET_FRITZ, HbmBlocks.TURRET_BRANDON)) {
+            registerLargeMachine(event, turret.get());
+        }
         for (var heater : List.of(HbmBlocks.HEATER_FIREBOX, HbmBlocks.HEATER_OVEN, HbmBlocks.HEATER_ELECTRIC, HbmBlocks.HEATER_OILBURNER, HbmBlocks.HEATER_HEATEX, HbmBlocks.HEATER_RT)) {
             registerHeater(event, heater.get());
         }

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "item": "hbm:wire_gold"
+    },
+    "P": {
+      "tag": "hbm:ingots/any_plastic"
+    },
+    "C": {
+      "item": "hbm:circuit_advanced"
+    }
+  },
+  "pattern": [
+    "WWW",
+    "CPC",
+    "WWW"
+  ],
+  "result": {
+    "id": "hbm:turret_chip",
+    "count": 1
+  }
+}

@@ -1,5 +1,6 @@
 package com.hbm.registry;
 
+import com.hbm.blockentity.TurretBlockEntity;
 import com.hbm.HbmNuclearTech;
 import com.hbm.blockentity.ArcWelderBlockEntity;
 import com.hbm.blockentity.AssemblerBlockEntity;
@@ -239,6 +240,28 @@ public final class HbmBlockEntityTypes {
         BLOCK_ENTITY_TYPES.register("machine_coal_off", () -> BlockEntityType.Builder.of(CombustionGeneratorBlockEntity::new, HbmBlocks.MACHINE_COAL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DieselGeneratorBlockEntity>> MACHINE_DIESEL =
         BLOCK_ENTITY_TYPES.register("machine_diesel", () -> BlockEntityType.Builder.of(DieselGeneratorBlockEntity::new, HbmBlocks.MACHINE_DIESEL.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TurretBlockEntity>> TURRET =
+        BLOCK_ENTITY_TYPES.register("turret", () -> BlockEntityType.Builder.of(
+            TurretBlockEntity::new,
+            HbmBlocks.TURRET_CHEKHOV.get(),
+            HbmBlocks.TURRET_FRIENDLY.get(),
+            HbmBlocks.TURRET_JEREMY.get(),
+            HbmBlocks.TURRET_TAUON.get(),
+            HbmBlocks.TURRET_RICHARD.get(),
+            HbmBlocks.TURRET_HOWARD.get(),
+            HbmBlocks.TURRET_HOWARD_DAMAGED.get(),
+            HbmBlocks.TURRET_MAXWELL.get(),
+            HbmBlocks.TURRET_FRITZ.get(),
+            HbmBlocks.TURRET_BRANDON.get(),
+            HbmBlocks.TURRET_LIGHT.get(),
+            HbmBlocks.TURRET_HEAVY.get(),
+            HbmBlocks.TURRET_ROCKET.get(),
+            HbmBlocks.TURRET_FLAMER.get(),
+            HbmBlocks.TURRET_TAU.get(),
+            HbmBlocks.TURRET_SPITFIRE.get(),
+            HbmBlocks.TURRET_CWIS.get(),
+            HbmBlocks.TURRET_CHEAPO.get()
+        ).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RadialEngineBlockEntity>> MACHINE_SELENIUM =
         BLOCK_ENTITY_TYPES.register("machine_selenium", () -> BlockEntityType.Builder.of(RadialEngineBlockEntity::new, HbmBlocks.MACHINE_SELENIUM.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RTGBlockEntity>> MACHINE_RTG_GREY =

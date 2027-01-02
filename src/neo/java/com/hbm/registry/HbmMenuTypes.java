@@ -1,5 +1,6 @@
 package com.hbm.registry;
 
+import com.hbm.menu.TurretMenu;
 import com.hbm.HbmNuclearTech;
 import com.hbm.menu.AnvilMenu;
 import com.hbm.menu.ArcWelderMenu;
@@ -82,6 +83,8 @@ public final class HbmMenuTypes {
         MENU_TYPES.register("machine_battery", () -> IMenuTypeExtension.create(BatteryStorageMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<ShredderMenu>> MACHINE_SHREDDER =
         MENU_TYPES.register("machine_shredder", () -> new MenuType<>(ShredderMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<TurretMenu>> TURRET =
+        MENU_TYPES.register("turret", () -> IMenuTypeExtension.create(TurretMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<FluidBarrelMenu>> BARREL =
         MENU_TYPES.register("barrel", () -> IMenuTypeExtension.create(FluidBarrelMenu::new));
     public static final DeferredHolder<MenuType<?>, MenuType<RBMKFuelRodMenu>> RBMK_ROD =

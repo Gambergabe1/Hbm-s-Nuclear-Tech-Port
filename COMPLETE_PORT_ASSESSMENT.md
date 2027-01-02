@@ -17,20 +17,27 @@ This replaces the 2026-11-03 section, which was written without a compiler.
   its GUIs. Armor, mobs, larger cable and pipe networks and most other GUIs have **not**
   been exercised in game.
 
-**Coverage:** 1,951 / 2,322 legacy item declarations (84.0%) and 598 / 990
-block declarations (60.4%) have a registered counterpart. **Registered does not
+**Coverage:** 1,954 / 2,322 legacy item declarations (84.2%) and 616 / 990
+block declarations (62.2%) have a registered counterpart. **Registered does not
 mean working:** many bulk-ported items are inert, and large systems (missiles,
-turrets, many machines, worldgen structures) are still missing.
+many machines, worldgen structures) are still missing.
 
-**Survival progression:** 1,968 of 2,765 mod items can now be obtained in
+**Survival progression:** 1,986 of 2,784 mod items can now be obtained in
 survival, up from 205 at the start of this session, according to a script that
-follows ores, drops and recipes. It is a static check, not a playthrough. 410
+follows ores, drops and recipes. It is a static check, not a playthrough. 411
 items have a recipe but are still out of reach. Silicon, microchips, the gas
 centrifuge and enriched uranium can now be made. What holds back most of the
 rest is balefire, combine steel and the fusion reactor's products.
 The first schrabidium comes from a nuclear bomb, as in the original: fallout
 turns some of the uranium ore it reaches into schrabidium ore. In a scripted run
 Little Boy made 40 scorched and 1 schrabidium ore out of 86 that survived it.
+- **Turrets:** all 18 are in, with their 3D models in the world and in hand, the
+  menu with its list of friends, chips, and the handheld controller. In scripted
+  runs 16 of them turned to a target, shot and hurt it.
+  - The small CIWS only shoots at missiles, which do not exist yet. Turret
+    "Brandon" does nothing, as in the original.
+  - Not tried: multiplayer and the biometric scanner. Sounds have not been heard. The recipe of "Fritz" needs a steel
+    barrel, which is not ported, so it is creative only.
 - **Grenades:** all 42 thrown grenades of the original work; before, only the
   plain one did. They bounce, roll, stick or go off on impact, and dispensers
   throw them. In a scripted run 38 of them were thrown and did what they should.

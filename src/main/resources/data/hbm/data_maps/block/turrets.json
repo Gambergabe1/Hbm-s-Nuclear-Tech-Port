@@ -1,0 +1,441 @@
+{
+  "values": {
+    "hbm:turret_chekhov": {
+      "sight": {
+        "elevation": 45,
+        "tolerance": 15
+      },
+      "energy": {
+        "capacity": 10000
+      },
+      "fire": {
+        "interval": 2,
+        "spin_up": 20,
+        "barrel": 3.5,
+        "sound": "hbm:turret.chekhov_fire",
+        "volume": 2
+      },
+      "ammo": [
+        "#hbm:gun_ammo/50_bmg",
+        "#hbm:gun_ammo/50_bmg_flechette"
+      ]
+    },
+    "hbm:turret_friendly": {
+      "sight": {
+        "elevation": 45,
+        "tolerance": 15
+      },
+      "energy": {
+        "capacity": 10000
+      },
+      "fire": {
+        "interval": 5,
+        "spin_up": 20,
+        "barrel": 3.5,
+        "sound": "hbm:turret.chekhov_fire",
+        "volume": 2
+      },
+      "ammo": [
+        "#hbm:gun_ammo/5mm"
+      ]
+    },
+    "hbm:turret_jeremy": {
+      "sight": {
+        "range": 80,
+        "min_range": 16,
+        "depression": 45
+      },
+      "energy": {
+        "capacity": 10000
+      },
+      "fire": {
+        "interval": 40,
+        "barrel": 4.25,
+        "sound": "hbm:turret.jeremy_fire",
+        "volume": 4,
+        "reload_sound": "hbm:turret.jeremy_reload"
+      },
+      "ammo": [
+        "#hbm:gun_ammo/shell"
+      ]
+    },
+    "hbm:turret_tauon": {
+      "sight": {
+        "range": 128,
+        "elevation": 35,
+        "depression": 35,
+        "yaw_speed": 9,
+        "pitch_speed": 6
+      },
+      "energy": {
+        "capacity": 100000,
+        "per_tick": 1000
+      },
+      "fire": {
+        "interval": 5,
+        "barrel": 1.9375,
+        "sound": "hbm:weapon.taushoot",
+        "volume": 4
+      },
+      "ammo": [
+        "hbm:gun_xvl1456_ammo"
+      ],
+      "hitscan": {
+        "damage": {
+          "type": "minecraft:uniform",
+          "min_inclusive": 30,
+          "max_exclusive": 41
+        },
+        "damage_type": "hbm:electricity",
+        "beam": {
+          "color": "#FFA200",
+          "width": 0.15,
+          "duration": 3
+        }
+      }
+    },
+    "hbm:turret_richard": {
+      "sight": {
+        "range": 64,
+        "min_range": 8,
+        "elevation": 25,
+        "depression": 25
+      },
+      "energy": {
+        "capacity": 10000
+      },
+      "fire": {
+        "interval": 10,
+        "barrel": 1.25,
+        "velocity": 0.75,
+        "sound": "hbm:turret.richard_fire",
+        "volume": 2
+      },
+      "ammo": [
+        "#hbm:gun_ammo/rocket"
+      ],
+      "magazine": {
+        "capacity": 17,
+        "reload_time": 100
+      }
+    },
+    "hbm:turret_howard": {
+      "sight": {
+        "range": 300,
+        "player_range": 48,
+        "elevation": 90,
+        "depression": 50,
+        "yaw_speed": 12,
+        "pitch_speed": 8
+      },
+      "energy": {
+        "capacity": 50000,
+        "per_tick": 500
+      },
+      "fire": {
+        "interval": 2,
+        "height": 2.25,
+        "barrel": 3.25,
+        "sound": "hbm:turret.howard_fire",
+        "volume": 4,
+        "reload_sound": "hbm:turret.howard_reload"
+      },
+      "ammo": [
+        "hbm:ammo_dgk"
+      ],
+      "hitscan": {
+        "damage": {
+          "type": "minecraft:uniform",
+          "min_inclusive": 2,
+          "max_exclusive": 4
+        },
+        "chance": 0.5,
+        "damage_type": "hbm:shrapnel",
+        "relentless": true
+      }
+    },
+    "hbm:turret_howard_damaged": {
+      "sight": {
+        "range": 16,
+        "min_range": 5,
+        "elevation": 90,
+        "depression": 50,
+        "yaw_speed": 3,
+        "pitch_speed": 2,
+        "thermal": false
+      },
+      "fire": {
+        "interval": 4,
+        "height": 2.25,
+        "barrel": 3.25,
+        "sound": "hbm:turret.howard_fire",
+        "volume": 4
+      },
+      "hitscan": {
+        "damage": {
+          "type": "minecraft:uniform",
+          "min_inclusive": 2,
+          "max_exclusive": 4
+        },
+        "chance": 0.25,
+        "damage_type": "hbm:shrapnel",
+        "relentless": true
+      },
+      "autonomous": true
+    },
+    "hbm:turret_maxwell": {
+      "sight": {
+        "range": 64,
+        "min_range": 5,
+        "elevation": 40,
+        "depression": 35,
+        "yaw_speed": 9,
+        "pitch_speed": 6,
+        "tolerance": 2
+      },
+      "energy": {
+        "capacity": 100000000,
+        "per_tick": 50000,
+        "per_shot": 500000
+      },
+      "fire": {
+        "interval": 1,
+        "height": 2,
+        "barrel": 2.125
+      },
+      "hitscan": {
+        "damage": 0.25,
+        "damage_type": "hbm:gluon",
+        "relentless": true,
+        "beam": {
+          "color": "#00487F",
+          "width": 0.35,
+          "duration": 5
+        }
+      },
+      "upgradable": true
+    },
+    "hbm:turret_fritz": {
+      "sight": {
+        "min_range": 2,
+        "elevation": 45,
+        "tolerance": 15
+      },
+      "energy": {
+        "capacity": 10000
+      },
+      "fire": {
+        "interval": 1,
+        "barrel": 2.25,
+        "sound": "hbm:weapon.flamethrowershoot",
+        "volume": 2
+      },
+      "fluid": {
+        "capacity": 16000,
+        "per_shot": 2,
+        "ammunition": "hbm:ammo_fuel",
+        "damage": 0.002,
+        "refills": [
+          {
+            "item": "hbm:ammo_fuel",
+            "fluid": {
+              "id": "hbm:diesel",
+              "amount": 1000
+            }
+          }
+        ]
+      }
+    },
+    "hbm:turret_light": {
+      "sight": {
+        "range": 31.6,
+        "min_range": 0,
+        "elevation": 60,
+        "depression": 30,
+        "yaw_speed": 30,
+        "pitch_speed": 20
+      },
+      "fire": {
+        "interval": 2,
+        "height": 0.87,
+        "barrel": 1.4,
+        "sound": "hbm:weapon.rifleshoot",
+        "spin_up": 5,
+        "pitch": 0.6,
+        "start_sound": "hbm:weapon.ciwsspinup"
+      },
+      "ammo": [
+        "hbm:turret_light_ammo"
+      ]
+    },
+    "hbm:turret_heavy": {
+      "sight": {
+        "range": 31.6,
+        "min_range": 0,
+        "elevation": 60,
+        "depression": 30,
+        "yaw_speed": 30,
+        "pitch_speed": 20
+      },
+      "fire": {
+        "interval": 20,
+        "height": 1,
+        "barrel": 1,
+        "sound": "hbm:weapon.defabshoot",
+        "pitch": 0.75
+      },
+      "ammo": [
+        "hbm:turret_heavy_ammo"
+      ]
+    },
+    "hbm:turret_rocket": {
+      "sight": {
+        "range": 31.6,
+        "min_range": 0,
+        "elevation": 60,
+        "depression": 30,
+        "yaw_speed": 30,
+        "pitch_speed": 20
+      },
+      "fire": {
+        "interval": 10,
+        "height": 1,
+        "barrel": 1,
+        "sound": "hbm:weapon.rpgshoot",
+        "pitch": 0.75
+      },
+      "ammo": [
+        "hbm:turret_rocket_ammo"
+      ],
+      "magazine": {
+        "capacity": 4,
+        "reload_time": 70
+      }
+    },
+    "hbm:turret_flamer": {
+      "sight": {
+        "range": 18,
+        "min_range": 0,
+        "elevation": 60,
+        "depression": 30,
+        "yaw_speed": 30,
+        "pitch_speed": 20
+      },
+      "fire": {
+        "interval": 1,
+        "height": 1,
+        "barrel": 2,
+        "sound": "hbm:weapon.flamethrowershoot",
+        "start_sound": "hbm:weapon.flamethrowerignite"
+      },
+      "ammo": [
+        "hbm:turret_flamer_ammo"
+      ]
+    },
+    "hbm:turret_tau": {
+      "sight": {
+        "range": 31.6,
+        "min_range": 0,
+        "elevation": 60,
+        "depression": 30,
+        "yaw_speed": 30,
+        "pitch_speed": 20,
+        "through_walls": true
+      },
+      "fire": {
+        "interval": 4,
+        "height": 1,
+        "barrel": 1,
+        "sound": "hbm:weapon.taushoot",
+        "pitch": 0.5
+      },
+      "ammo": [
+        "hbm:turret_tau_ammo"
+      ],
+      "hitscan": {
+        "damage": {
+          "type": "minecraft:uniform",
+          "min_inclusive": 10,
+          "max_exclusive": 15
+        },
+        "damage_type": "hbm:tau",
+        "beam": {
+          "color": "#FFA200",
+          "width": 0.1,
+          "duration": 3
+        }
+      }
+    },
+    "hbm:turret_spitfire": {
+      "sight": {
+        "range": 54.8,
+        "min_range": 0,
+        "elevation": 60,
+        "depression": 30,
+        "yaw_speed": 30,
+        "pitch_speed": 20
+      },
+      "fire": {
+        "interval": 35,
+        "height": 1.5,
+        "barrel": 2.75,
+        "sound": "hbm:entity.oldexplosion",
+        "pitch": 0.5
+      },
+      "ammo": [
+        "hbm:turret_spitfire_ammo"
+      ]
+    },
+    "hbm:turret_cwis": {
+      "sight": {
+        "range": 500,
+        "min_range": 0,
+        "elevation": 80,
+        "depression": 30,
+        "yaw_speed": 30,
+        "pitch_speed": 20,
+        "only": "#hbm:missiles"
+      },
+      "fire": {
+        "interval": 2,
+        "height": 1.5,
+        "barrel": 2.5,
+        "sound": "hbm:weapon.ciwsfiringloop",
+        "spin_up": 5,
+        "pitch": 1.25,
+        "start_sound": "hbm:weapon.ciwsspinup"
+      },
+      "ammo": [
+        "hbm:turret_cwis_ammo"
+      ],
+      "hitscan": {
+        "damage": 10,
+        "chance": 0.5,
+        "damage_type": "hbm:shrapnel",
+        "relentless": true
+      }
+    },
+    "hbm:turret_cheapo": {
+      "sight": {
+        "range": 31.6,
+        "min_range": 0,
+        "elevation": 30,
+        "depression": 15,
+        "yaw_speed": 30,
+        "pitch_speed": 20
+      },
+      "fire": {
+        "interval": 2,
+        "height": 1.5,
+        "barrel": 1.5,
+        "sound": "hbm:weapon.sawshoot",
+        "spin_up": 5,
+        "volume": 3,
+        "start_sound": "hbm:weapon.spinup"
+      },
+      "ammo": [
+        "hbm:turret_cheapo_ammo"
+      ]
+    }
+  }
+}

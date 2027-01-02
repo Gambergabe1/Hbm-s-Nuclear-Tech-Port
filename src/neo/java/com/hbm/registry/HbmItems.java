@@ -1,5 +1,7 @@
 package com.hbm.registry;
 
+import com.hbm.item.TurretControllerItem;
+import com.hbm.item.TurretChipItem;
 import com.hbm.gun.DartGunItem;
 import com.hbm.gun.EnergyCellItem;
 import com.hbm.gun.EnergyGunItem;
@@ -86,6 +88,7 @@ import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -3163,6 +3166,27 @@ public final class HbmItems {
     public static final DeferredItem<Item> LASER_CRYSTAL_DEM = registerLaserCrystal("laser_crystal_dem", Wavelength.XRAY);
     public static final DeferredItem<Item> LASER_CRYSTAL_BALE = registerLaserCrystal("laser_crystal_bale", Wavelength.GAMMA);
     public static final DeferredItem<Item> LASER_CRYSTAL_DIGAMMA = registerLaserCrystal("laser_crystal_digamma", Wavelength.DIGAMMA);
+    public static final DeferredItem<BlockItem> TURRET_CHEKHOV = registerTurret("turret_chekhov", HbmBlocks.TURRET_CHEKHOV);
+    public static final DeferredItem<BlockItem> TURRET_FRIENDLY = registerTurret("turret_friendly", HbmBlocks.TURRET_FRIENDLY);
+    public static final DeferredItem<BlockItem> TURRET_JEREMY = registerTurret("turret_jeremy", HbmBlocks.TURRET_JEREMY);
+    public static final DeferredItem<BlockItem> TURRET_TAUON = registerTurret("turret_tauon", HbmBlocks.TURRET_TAUON);
+    public static final DeferredItem<BlockItem> TURRET_RICHARD = registerTurret("turret_richard", HbmBlocks.TURRET_RICHARD);
+    public static final DeferredItem<BlockItem> TURRET_HOWARD = registerTurret("turret_howard", HbmBlocks.TURRET_HOWARD);
+    public static final DeferredItem<BlockItem> TURRET_HOWARD_DAMAGED = registerTurret("turret_howard_damaged", HbmBlocks.TURRET_HOWARD_DAMAGED);
+    public static final DeferredItem<BlockItem> TURRET_MAXWELL = registerTurret("turret_maxwell", HbmBlocks.TURRET_MAXWELL);
+    public static final DeferredItem<BlockItem> TURRET_FRITZ = registerTurret("turret_fritz", HbmBlocks.TURRET_FRITZ);
+    public static final DeferredItem<BlockItem> TURRET_BRANDON = registerTurret("turret_brandon", HbmBlocks.TURRET_BRANDON);
+    public static final DeferredItem<BlockItem> TURRET_LIGHT = registerTurret("turret_light", HbmBlocks.TURRET_LIGHT);
+    public static final DeferredItem<BlockItem> TURRET_HEAVY = registerTurret("turret_heavy", HbmBlocks.TURRET_HEAVY);
+    public static final DeferredItem<BlockItem> TURRET_ROCKET = registerTurret("turret_rocket", HbmBlocks.TURRET_ROCKET);
+    public static final DeferredItem<BlockItem> TURRET_FLAMER = registerTurret("turret_flamer", HbmBlocks.TURRET_FLAMER);
+    public static final DeferredItem<BlockItem> TURRET_TAU = registerTurret("turret_tau", HbmBlocks.TURRET_TAU);
+    public static final DeferredItem<BlockItem> TURRET_SPITFIRE = registerTurret("turret_spitfire", HbmBlocks.TURRET_SPITFIRE);
+    public static final DeferredItem<BlockItem> TURRET_CWIS = registerTurret("turret_cwis", HbmBlocks.TURRET_CWIS);
+    public static final DeferredItem<BlockItem> TURRET_CHEAPO = registerTurret("turret_cheapo", HbmBlocks.TURRET_CHEAPO);
+    public static final DeferredItem<Item> TURRET_CHIP = registerWeaponItem("turret_chip", TurretChipItem::new);
+    public static final DeferredItem<Item> TURRET_BIOMETRY = registerWeaponItem("turret_biometry", TurretChipItem::new);
+    public static final DeferredItem<Item> TURRET_CONTROL = registerWeaponItem("turret_control", TurretControllerItem::new);
     public static final DeferredItem<Item> TURRET_LIGHT_AMMO = registerSimpleWeaponItem("turret_light_ammo");
     public static final DeferredItem<Item> TURRET_HEAVY_AMMO = registerSimpleWeaponItem("turret_heavy_ammo");
     public static final DeferredItem<Item> TURRET_ROCKET_AMMO = registerSimpleWeaponItem("turret_rocket_ammo");
@@ -4070,6 +4094,18 @@ public final class HbmItems {
 
     private static DeferredItem<Item> registerFoodItemNoTab(String name, int nutrition, float saturationModifier) {
         return ITEMS.register(name, () -> new Item(foodProperties(nutrition, saturationModifier)));
+    }
+
+    private static DeferredItem<BlockItem> registerTurret(String name, DeferredBlock<? extends Block> block) {
+        DeferredItem<BlockItem> item = ITEMS.registerSimpleBlockItem(name, block);
+        WEAPON_TAB_DYNAMIC_ITEMS.add(item);
+        return item;
+    }
+
+    private static DeferredItem<Item> registerWeaponItem(String name, Function<Item.Properties, ? extends Item> factory) {
+        DeferredItem<Item> item = ITEMS.registerItem(name, factory, new Item.Properties().stacksTo(1));
+        WEAPON_TAB_DYNAMIC_ITEMS.add(item);
+        return item;
     }
 
     private static DeferredItem<Item> registerSimpleWeaponItem(String name) {

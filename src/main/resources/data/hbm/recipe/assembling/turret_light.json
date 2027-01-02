@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/steel",
+      "count": 6
+    },
+    {
+      "item": "hbm:pipes_steel",
+      "count": 2
+    },
+    {
+      "tag": "c:ingots/mingrade",
+      "count": 2
+    },
+    {
+      "item": "hbm:motor",
+      "count": 2
+    },
+    {
+      "item": "hbm:circuit_basic",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "hbm:turret_light",
+    "count": 1
+  },
+  "duration": 200
+}

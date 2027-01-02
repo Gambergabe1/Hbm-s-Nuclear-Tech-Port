@@ -3,7 +3,10 @@ package com.hbm.client;
 import com.hbm.HbmNuclearTech;
 import com.hbm.client.model.CyberCrabModel;
 import com.hbm.client.model.ObjModel;
+import com.hbm.client.renderer.blockentity.TurretRenderer;
 import com.hbm.client.renderer.item.GunRenderer;
+import com.hbm.client.renderer.item.TurretItemRenderer;
+import com.hbm.client.screen.TurretScreen;
 import com.hbm.client.overlay.HbmGuiLayers;
 import com.hbm.client.particle.CoolingTowerParticle;
 import com.hbm.client.renderer.CyberCrabRenderer;
@@ -168,6 +171,7 @@ public final class HbmClientEvents {
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.BARREL.get(), FluidBarrelBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_ASSEMBLER.get(), AssemblerRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_CHEMPLANT.get(), ChemicalPlantRenderer::new);
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.TURRET.get(), TurretRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_CENTRIFUGE.get(), context -> new StaticMachineRenderer<>("centrifuge", "centrifuge_new", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_GASCENT.get(), context -> new StaticMachineRenderer<>("centrifuge_gas", "centrifuge_gas", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_SOLDERING_STATION.get(), SolderingStationRenderer::new);
@@ -234,6 +238,7 @@ public final class HbmClientEvents {
     }
 
     public static void registerMenuScreens(RegisterMenuScreensEvent event) {
+        event.register(HbmMenuTypes.TURRET.get(), TurretScreen::new);
         event.register(HbmMenuTypes.CRATE_DESH.get(), CrateDeshScreen::new);
         event.register(HbmMenuTypes.CRATE_IRON.get(), CrateIronScreen::new);
         event.register(HbmMenuTypes.CRATE_STEEL.get(), CrateSteelScreen::new);
@@ -317,6 +322,7 @@ public final class HbmClientEvents {
 
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
         HbmFluids.registerClientExtensions(event);
+        TurretItemRenderer.registerClientExtensions(event);
     }
 
     public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
