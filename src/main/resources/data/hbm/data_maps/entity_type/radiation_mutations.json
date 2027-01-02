@@ -16,6 +16,14 @@
     "minecraft:horse": {
       "into": "minecraft:zombie_horse",
       "rads": 800.0
+    },
+    "minecraft:blaze": {
+      "into": "hbm:entity_ntm_radiation_blaze",
+      "rads": 700.0
+    },
+    "hbm:entity_fucc_a_ducc": {
+      "into": "hbm:entity_elder_one",
+      "rads": 900.0
     }
   }
 }

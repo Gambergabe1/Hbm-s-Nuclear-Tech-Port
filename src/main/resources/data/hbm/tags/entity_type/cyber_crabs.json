@@ -1,0 +1,7 @@
+{
+  "values": [
+    "hbm:entity_cyber_crab",
+    "hbm:entity_tesla_crab",
+    "hbm:entity_taint_crab"
+  ]
+}

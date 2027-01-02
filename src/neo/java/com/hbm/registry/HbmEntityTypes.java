@@ -6,8 +6,16 @@ import com.hbm.entity.effect.OrbitalStrikeEntity;
 import com.hbm.entity.effect.PoisonCloudEntity;
 import com.hbm.entity.effect.SatelliteImpactEntity;
 import com.hbm.entity.mob.BallsOTronEntity;
+import com.hbm.entity.mob.DuckEntity;
+import com.hbm.entity.mob.FBIAgentEntity;
 import com.hbm.entity.mob.HunterChopperEntity;
 import com.hbm.entity.mob.MartianShipEntity;
+import com.hbm.entity.mob.MaskManEntity;
+import com.hbm.entity.mob.QuackosEntity;
+import com.hbm.entity.mob.RadiationBeastEntity;
+import com.hbm.entity.mob.TaintCrabEntity;
+import com.hbm.entity.mob.TeslaCrabEntity;
+import com.hbm.entity.mob.ThermonuclearCatEntity;
 import com.hbm.entity.projectile.BomberEntity;
 import com.hbm.entity.projectile.BombletEntity;
 import com.hbm.entity.projectile.CargoRocketEntity;
@@ -79,6 +87,76 @@ public final class HbmEntityTypes {
             .clientTrackingRange(8)
             .updateInterval(3)
             .build("entity_cyber_crab")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<TeslaCrabEntity>> ENTITY_TESLA_CRAB = ENTITY_TYPES.register(
+        "entity_tesla_crab",
+        () -> EntityType.Builder.of(TeslaCrabEntity::new, MobCategory.MONSTER)
+            .sized(0.75F, 1.25F)
+            .clientTrackingRange(8)
+            .updateInterval(3)
+            .build("entity_tesla_crab")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<TaintCrabEntity>> ENTITY_TAINT_CRAB = ENTITY_TYPES.register(
+        "entity_taint_crab",
+        () -> EntityType.Builder.of(TaintCrabEntity::new, MobCategory.MONSTER)
+            .sized(1.25F, 1.25F)
+            .clientTrackingRange(8)
+            .updateInterval(3)
+            .build("entity_taint_crab")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<MaskManEntity>> ENTITY_MASK_MAN = ENTITY_TYPES.register(
+        "entity_mask_man",
+        () -> EntityType.Builder.of(MaskManEntity::new, MobCategory.MONSTER)
+            .sized(2.0F, 5.0F)
+            .eyeHeight(4.0F)
+            .clientTrackingRange(16)
+            .updateInterval(3)
+            .fireImmune()
+            .build("entity_mask_man")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<RadiationBeastEntity>> ENTITY_NTM_RADIATION_BLAZE = ENTITY_TYPES.register(
+        "entity_ntm_radiation_blaze",
+        () -> EntityType.Builder.of(RadiationBeastEntity::new, MobCategory.MONSTER)
+            .sized(0.6F, 1.8F)
+            .clientTrackingRange(8)
+            .updateInterval(3)
+            .fireImmune()
+            .build("entity_ntm_radiation_blaze")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<FBIAgentEntity>> ENTITY_NTM_FBI = ENTITY_TYPES.register(
+        "entity_ntm_fbi",
+        () -> EntityType.Builder.of(FBIAgentEntity::new, MobCategory.MONSTER)
+            .sized(0.6F, 1.8F)
+            .clientTrackingRange(8)
+            .updateInterval(3)
+            .fireImmune()
+            .build("entity_ntm_fbi")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<DuckEntity>> ENTITY_FUCC_A_DUCC = ENTITY_TYPES.register(
+        "entity_fucc_a_ducc",
+        () -> EntityType.Builder.of(DuckEntity::new, MobCategory.CREATURE)
+            .sized(0.4F, 0.7F)
+            .clientTrackingRange(10)
+            .updateInterval(3)
+            .build("entity_fucc_a_ducc")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<QuackosEntity>> ENTITY_ELDER_ONE = ENTITY_TYPES.register(
+        "entity_elder_one",
+        () -> EntityType.Builder.of(QuackosEntity::new, MobCategory.CREATURE)
+            .sized(7.5F, 17.5F)
+            .clientTrackingRange(16)
+            .updateInterval(3)
+            .fireImmune()
+            .build("entity_elder_one")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<ThermonuclearCatEntity>> ENTITY_THERMO_CAT = ENTITY_TYPES.register(
+        "entity_thermo_cat",
+        () -> EntityType.Builder.of(ThermonuclearCatEntity::new, MobCategory.CREATURE)
+            .sized(0.6F, 0.7F)
+            .clientTrackingRange(8)
+            .updateInterval(3)
+            .fireImmune()
+            .build("entity_thermo_cat")
     );
     public static final DeferredHolder<EntityType<?>, EntityType<GrenadeEntity>> ENTITY_GRENADE_GENERIC = ENTITY_TYPES.register(
         "entity_grenade_generic",

@@ -742,6 +742,8 @@
     "hbm:factory_titanium_core",
     "hbm:factory_advanced_furnace",
     "hbm:factory_advanced_conductor",
-    "hbm:factory_advanced_core"
+    "hbm:factory_advanced_core",
+    "hbm:meteor_spawner",
+    "hbm:glow_spawner"
   ]
 }

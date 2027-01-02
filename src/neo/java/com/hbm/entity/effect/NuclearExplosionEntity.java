@@ -2,6 +2,7 @@ package com.hbm.entity.effect;
 
 import com.hbm.config.BombConfig;
 import com.hbm.entity.mob.GlowingOneEntity;
+import com.hbm.entity.mob.ThermonuclearCatEntity;
 import com.hbm.explosion.ExplosionNukeRayBatched;
 import com.hbm.registry.HbmAdvancements;
 import com.hbm.registry.HbmEntityTypes;
@@ -38,6 +39,8 @@ public class NuclearExplosionEntity extends AbstractExplosionEntity {
     private static final double SHOCK_RANGE = 160.0D;
     private static final int THUNDER_RADIUS = 30;
     private static final int ADVANCEMENT_RADIUS = 60;
+    /** Above this, cats get stronger. */
+    private static final int CAT_RADIUS = 120;
     /** How many blocks beyond the crater still lose their footing. */
     private static final int COLLAPSE_MARGIN = 4;
     private static final float SURFACE_FALLOUT_RANGE = 2.5F;
@@ -137,6 +140,9 @@ public class NuclearExplosionEntity extends AbstractExplosionEntity {
             if (!(zombie instanceof GlowingOneEntity) && zombie.distanceToSqr(this) < range * range) {
                 zombie.convertTo(HbmEntityTypes.ENTITY_GLOWING_ONE.get(), true);
             }
+        }
+        if (radius > CAT_RADIUS) {
+            ThermonuclearCatEntity.convertAround(level, position(), radius);
         }
         if (radius > ADVANCEMENT_RADIUS) {
             for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, new AABB(position(), position()).inflate(radius * 2.0D))) {

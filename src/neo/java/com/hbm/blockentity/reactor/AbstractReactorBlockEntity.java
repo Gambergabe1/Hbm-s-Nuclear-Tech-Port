@@ -11,6 +11,7 @@ import com.hbm.reactor.Meltdown;
 import com.hbm.reactor.SteamGrade;
 import com.hbm.registry.HbmFluids;
 import com.hbm.registry.HbmTags;
+import com.hbm.world.Visitors;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -194,6 +195,7 @@ public abstract class AbstractReactorBlockEntity extends AbstractPoweredMachineB
         serverLevel.removeBlock(pos, false);
         serverLevel.explode(null, x, y, z, power, true, Level.ExplosionInteraction.BLOCK);
         Meltdown.contaminate(serverLevel, pos);
+        Visitors.markWitnesses(serverLevel, pos);
         debris.run();
         ChunkRadiation.increase(serverLevel, pos, radiation, radiationLimit);
     }

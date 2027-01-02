@@ -1,12 +1,17 @@
 package com.hbm.client.renderer.effect;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.phys.Vec3;
 
 import org.joml.Matrix4f;
+import org.joml.Quaternionf;
 import org.joml.Vector2f;
+import org.joml.Vector3f;
 
 import java.util.function.IntFunction;
 
@@ -14,6 +19,11 @@ import java.util.function.IntFunction;
 public final class EnergyBeams {
     private static final int CORE_COLOR = 0xFF2C2C2C;
     private static final float TURN_PER_SEGMENT = Mth.PI / 4.0F;
+
+    /** Per block. */
+    private static final float ARC_SEGMENTS = 5.0F;
+    private static final float ARC_RADIUS = 0.03125F;
+    private static final float ARC_JITTER = 0.125F;
 
     private EnergyBeams() {
     }
@@ -46,6 +56,18 @@ public final class EnergyBeams {
             renderTube(buffer, pose, from, to, start, end, radius, color);
             from = to;
         }
+    }
+
+    /** Lightning to somewhere else, with a new shape for every seed. */
+    public static void renderArc(PoseStack poseStack, MultiBufferSource buffers, Vec3 path, long seed, int color) {
+        float length = (float) path.length();
+        if (length < 0.1F) {
+            return;
+        }
+        poseStack.pushPose();
+        poseStack.mulPose(new Quaternionf().rotationTo(new Vector3f(0.0F, 0.0F, 1.0F), path.toVector3f()));
+        render(buffers.getBuffer(EffectRenderTypes.GLOW), poseStack.last().pose(), length, Math.max(1, (int) (length * ARC_SEGMENTS)), ARC_RADIUS, color, jitter(seed, ARC_JITTER));
+        poseStack.popPose();
     }
 
     private static void renderTube(VertexConsumer buffer, Matrix4f pose, Vector2f from, Vector2f to, float start, float end, float radius, int color) {

@@ -1,0 +1,34 @@
+{
+  "damage": {
+    "min": 15,
+    "max": 20
+  },
+  "velocity": 5,
+  "spread": 0,
+  "pierces": true,
+  "breaks_glass": true,
+  "particle": {
+    "type": "minecraft:dust",
+    "color": [
+      1,
+      0,
+      0
+    ],
+    "scale": 1.0
+  },
+  "look": {
+    "shape": "bolt",
+    "color": "#4000BF"
+  },
+  "impact": {
+    "explosion": {
+      "radius": 0.5
+    }
+  },
+  "ricochet": {
+    "angle": 5,
+    "chance": 0.95,
+    "steep_chance": 0.02,
+    "speed": 0.8
+  }
+}

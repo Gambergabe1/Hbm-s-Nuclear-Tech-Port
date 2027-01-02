@@ -22,6 +22,7 @@ import com.hbm.item.MeteorRemoteItem;
 import com.hbm.item.MirrorToolItem;
 import com.hbm.item.MissilePartItem;
 import com.hbm.item.PadlockItem;
+import com.hbm.item.PeasItem;
 import com.hbm.item.PoweredArmorItem;
 import com.hbm.item.ReactorSensorItem;
 import com.hbm.item.SatelliteControllerItem;
@@ -326,6 +327,54 @@ public final class HbmItems {
     public static final DeferredItem<Item> ENTITY_TAINTED_CREEPER_SPAWN_EGG = ITEMS.register(
         "entity_tainted_creeper_spawn_egg",
         () -> new DeferredSpawnEggItem(HbmEntityTypes.ENTITY_TAINTED_CREEPER, 0x009CCA, 0x00F761, new Item.Properties())
+    );
+    public static final DeferredItem<Item> ENTITY_TESLA_CRAB_SPAWN_EGG = ITEMS.register(
+        "entity_tesla_crab_spawn_egg",
+        () -> new DeferredSpawnEggItem(HbmEntityTypes.ENTITY_TESLA_CRAB, 0x252324, 0xCF1718, new Item.Properties())
+    );
+    public static final DeferredItem<Item> ENTITY_TAINT_CRAB_SPAWN_EGG = ITEMS.register(
+        "entity_taint_crab_spawn_egg",
+        () -> new DeferredSpawnEggItem(HbmEntityTypes.ENTITY_TAINT_CRAB, 0x252324, 0x0082FF, new Item.Properties())
+    );
+    public static final DeferredItem<Item> ENTITY_MASK_MAN_SPAWN_EGG = ITEMS.register(
+        "entity_mask_man_spawn_egg",
+        () -> new DeferredSpawnEggItem(HbmEntityTypes.ENTITY_MASK_MAN, 0x78786F, 0x3E3E32, new Item.Properties())
+    );
+    public static final DeferredItem<Item> ENTITY_NTM_RADIATION_BLAZE_SPAWN_EGG = ITEMS.register(
+        "entity_ntm_radiation_blaze_spawn_egg",
+        () -> new DeferredSpawnEggItem(HbmEntityTypes.ENTITY_NTM_RADIATION_BLAZE, 0x303030, 0x27F000, new Item.Properties())
+    );
+    public static final DeferredItem<Item> ENTITY_NTM_FBI_SPAWN_EGG = ITEMS.register(
+        "entity_ntm_fbi_spawn_egg",
+        () -> new DeferredSpawnEggItem(HbmEntityTypes.ENTITY_NTM_FBI, 0xE79255, 0x1F3849, new Item.Properties())
+    );
+    public static final DeferredItem<Item> ENTITY_FUCC_A_DUCC_SPAWN_EGG = ITEMS.register(
+        "entity_fucc_a_ducc_spawn_egg",
+        () -> new DeferredSpawnEggItem(HbmEntityTypes.ENTITY_FUCC_A_DUCC, 0xD0D0D0, 0xEED900, new Item.Properties())
+    );
+    public static final DeferredItem<Item> ENTITY_ELDER_ONE_SPAWN_EGG = ITEMS.register(
+        "entity_elder_one_spawn_egg",
+        () -> new DeferredSpawnEggItem(HbmEntityTypes.ENTITY_ELDER_ONE, 0xFFFFFF, 0xFFBF00, new Item.Properties())
+    );
+    public static final DeferredItem<Item> ENTITY_THERMO_CAT_SPAWN_EGG = ITEMS.register(
+        "entity_thermo_cat_spawn_egg",
+        () -> new DeferredSpawnEggItem(HbmEntityTypes.ENTITY_THERMO_CAT, 0x2DBC14, 0xC2FF09, new Item.Properties())
+    );
+    public static final DeferredItem<Item> ENTITY_HUNTER_CHOPPER_SPAWN_EGG = ITEMS.register(
+        "entity_hunter_chopper_spawn_egg",
+        () -> new DeferredSpawnEggItem(HbmEntityTypes.ENTITY_HUNTER_CHOPPER, 0x000020, 0x2D2D72, new Item.Properties())
+    );
+    public static final DeferredItem<Item> ENTITY_CYBER_CRAB_SPAWN_EGG = ITEMS.register(
+        "entity_cyber_crab_spawn_egg",
+        () -> new DeferredSpawnEggItem(HbmEntityTypes.ENTITY_CYBER_CRAB, 0xAAAAAA, 0x444444, new Item.Properties())
+    );
+    public static final DeferredItem<Item> ENTITY_BALLS_O_TRON_SPAWN_EGG = ITEMS.register(
+        "entity_balls_o_tron_spawn_egg",
+        () -> new DeferredSpawnEggItem(HbmEntityTypes.ENTITY_BALLS_O_TRON, 0x434343, 0xA0A0A0, new Item.Properties())
+    );
+    public static final DeferredItem<Item> ENTITY_NTM_UFO_SPAWN_EGG = ITEMS.register(
+        "entity_ntm_ufo_spawn_egg",
+        () -> new DeferredSpawnEggItem(HbmEntityTypes.ENTITY_NTM_UFO, 0x00FFFF, 0x606060, new Item.Properties())
     );
     public static final DeferredItem<Item> MISSILE_NUCLEAR = ITEMS.registerSimpleItem("missile_nuclear");
     public static final DeferredItem<Item> AMMO_ROCKET = ITEMS.registerSimpleItem("ammo_rocket");
@@ -1962,6 +2011,8 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> FACTORY_ADVANCED_FURNACE = ITEMS.registerSimpleBlockItem("factory_advanced_furnace", HbmBlocks.FACTORY_ADVANCED_FURNACE);
     public static final DeferredItem<BlockItem> FACTORY_ADVANCED_CONDUCTOR = ITEMS.registerSimpleBlockItem("factory_advanced_conductor", HbmBlocks.FACTORY_ADVANCED_CONDUCTOR);
     public static final DeferredItem<BlockItem> FACTORY_ADVANCED_CORE = ITEMS.registerSimpleBlockItem("factory_advanced_core", HbmBlocks.FACTORY_ADVANCED_CORE);
+    public static final DeferredItem<BlockItem> METEOR_SPAWNER = ITEMS.registerSimpleBlockItem("meteor_spawner", HbmBlocks.METEOR_SPAWNER);
+    public static final DeferredItem<BlockItem> GLOW_SPAWNER = ITEMS.registerSimpleBlockItem("glow_spawner", HbmBlocks.GLOW_SPAWNER);
     public static final DeferredItem<BlockItem> MACHINE_LIQUEFACTOR = ITEMS.registerSimpleBlockItem("machine_liquefactor", HbmBlocks.MACHINE_LIQUEFACTOR);
     public static final DeferredItem<BlockItem> MACHINE_SOLIDIFIER = ITEMS.registerSimpleBlockItem("machine_solidifier", HbmBlocks.MACHINE_SOLIDIFIER);
     public static final DeferredItem<BlockItem> MACHINE_MIXER = ITEMS.registerSimpleBlockItem("machine_mixer", HbmBlocks.MACHINE_MIXER);
@@ -3293,7 +3344,7 @@ public final class HbmItems {
         (level, living) -> living.addEffect(new MobEffectInstance(HbmMobEffects.BANG, 30, 0)), HbmSoundEvents.ITEM_VICE);
     public static final DeferredItem<Item> CHOCOLATE_MILK = registerInstantConsumableItem("chocolate_milk", UnaryOperator.identity(),
         (level, living) -> level.explode(living, living.getX(), living.getY(), living.getZ(), 50.0F, true, net.minecraft.world.level.Level.ExplosionInteraction.TNT), net.minecraft.sounds.SoundEvents.GENERIC_DRINK);
-    public static final DeferredItem<Item> PEAS = registerConsumable("peas", properties -> new LoreItem(properties));
+    public static final DeferredItem<Item> PEAS = registerConsumable("peas", PeasItem::new);
     public static final DeferredItem<Item> PANCAKE = registerConsumable("pancake",
         properties -> new PancakeItem(properties.food(new FoodProperties.Builder().nutrition(20).saturationModifier(20.0F).alwaysEdible().build())));
     public static final DeferredItem<Item> APPLE_EUPHEMIUM = registerMeal("apple_euphemium", 20, 100.0F, living -> {

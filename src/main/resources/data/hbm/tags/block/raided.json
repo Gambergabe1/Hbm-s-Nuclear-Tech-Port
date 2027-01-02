@@ -1,0 +1,24 @@
+{
+  "values": [
+    "#minecraft:doors",
+    "#minecraft:trapdoors",
+    "#c:chests",
+    "hbm:machine_press",
+    "hbm:machine_epress",
+    "hbm:machine_assembler",
+    "hbm:machine_chemplant",
+    "hbm:machine_centrifuge",
+    "hbm:machine_gascent",
+    "hbm:machine_crystallizer",
+    "hbm:machine_reactor_small",
+    "hbm:machine_turbine",
+    "hbm:machine_large_turbine",
+    "hbm:crate_iron",
+    "hbm:crate_steel",
+    "hbm:machine_diesel",
+    "hbm:machine_selenium",
+    "hbm:machine_rtg_grey",
+    "hbm:machine_minirtg",
+    "hbm:machine_cyclotron"
+  ]
+}

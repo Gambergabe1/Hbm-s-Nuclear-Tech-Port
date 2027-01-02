@@ -1,0 +1,21 @@
+{
+  "damage": 100,
+  "velocity": 0.25,
+  "spread": 0,
+  "lifetime": 60,
+  "volley": {
+    "projectile": "hbm:maskman_bolt",
+    "interval": 10,
+    "range": 50,
+    "speed": 0.5,
+    "spread": 0.05
+  },
+  "look": {
+    "shape": "orb"
+  },
+  "impact": {
+    "explosion": {
+      "radius": 1.5
+    }
+  }
+}

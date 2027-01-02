@@ -1,5 +1,6 @@
 package com.hbm.config;
 
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class HbmCommonConfig {
@@ -17,6 +18,15 @@ public final class HbmCommonConfig {
     private static final ModConfigSpec.IntValue TAINTED_CREEPER_RADIATION_INTERVAL_TICKS;
     private static final ModConfigSpec.DoubleValue TAINTED_CREEPER_RADIATION_RADIUS;
     private static final ModConfigSpec.DoubleValue TAINTED_CREEPER_RADIATION_PER_PULSE;
+
+    public static final Visit MASK_MAN;
+    public static final Visit FBI_RAIDS;
+    public static final Visit ELEMENTALS;
+    private static final ModConfigSpec.DoubleValue MASK_MAN_RADIATION;
+    private static final ModConfigSpec.BooleanValue MASK_MAN_UNDERGROUND;
+    private static final ModConfigSpec.IntValue RAID_SIZE;
+    private static final ModConfigSpec.IntValue ELEMENTAL_COUNT;
+    private static final ModConfigSpec.BooleanValue DUCK_KEY;
 
     private static final ModConfigSpec.BooleanValue METEOR_STRIKES;
     private static final ModConfigSpec.IntValue METEOR_INTERVAL;
@@ -45,6 +55,21 @@ public final class HbmCommonConfig {
         TAINTED_CREEPER_RADIATION_PER_PULSE = builder.defineInRange("radiation_per_pulse", 1.0D, 0.0D, 1_000.0D);
         builder.pop();
 
+        builder.comment("Comes for players that have been exposed to radiation.").push("mask_man");
+        MASK_MAN = Visit.define(builder, true, 3 * 60 * 60 * 20, 3);
+        MASK_MAN_RADIATION = builder.comment("How much radiation a player needs to have for that.").defineInRange("radiation", 50.0D, 0.0D, 1000.0D);
+        MASK_MAN_UNDERGROUND = builder.comment("Whether only those who hide below the surface are in danger.").define("underground", true);
+        builder.pop();
+        builder.comment("Agents that break into bases.").push("fbi_raids");
+        FBI_RAIDS = Visit.define(builder, false, 30 * 60 * 60, 3);
+        RAID_SIZE = builder.comment("How many of them come at once.").defineInRange("size", 15, 1, 100);
+        builder.pop();
+        builder.comment("What comes for those who have seen a reactor melt down, once for each time.").push("meltdown_elementals");
+        ELEMENTALS = Visit.define(builder, true, 30 * 60 * 60, 2);
+        ELEMENTAL_COUNT = builder.comment("How many of them come at once.").defineInRange("count", 10, 1, 100);
+        builder.pop();
+        DUCK_KEY = builder.comment("Whether every player can get a duck with the duck key, once.").define("duck_key", true);
+
         builder.pop();
         builder.comment("Meteors that come down near players in the overworld.").push("meteors");
         METEOR_STRIKES = builder.comment("Whether there are any, other than those somebody asks for.").define("strikes", true);
@@ -56,6 +81,26 @@ public final class HbmCommonConfig {
     }
 
     private HbmCommonConfig() {
+    }
+
+    public static float maskManRadiation() {
+        return MASK_MAN_RADIATION.get().floatValue();
+    }
+
+    public static boolean maskManUnderground() {
+        return MASK_MAN_UNDERGROUND.get();
+    }
+
+    public static int raidSize() {
+        return RAID_SIZE.get();
+    }
+
+    public static int elementalCount() {
+        return ELEMENTAL_COUNT.get();
+    }
+
+    public static boolean duckKey() {
+        return DUCK_KEY.get();
     }
 
     public static boolean meteorStrikes() {
@@ -116,5 +161,20 @@ public final class HbmCommonConfig {
 
     public static float taintedCreeperRadiationPerPulse() {
         return TAINTED_CREEPER_RADIATION_PER_PULSE.get().floatValue();
+    }
+
+    /** Something that may happen to a random player at regular times. */
+    public record Visit(ModConfigSpec.BooleanValue enabled, ModConfigSpec.IntValue interval, ModConfigSpec.IntValue chance) {
+        private static Visit define(ModConfigSpec.Builder builder, boolean enabled, int interval, int chance) {
+            return new Visit(
+                builder.define("enabled", enabled),
+                builder.comment("How many ticks there are between attempts.").defineInRange("interval", interval, 1, Integer.MAX_VALUE),
+                builder.comment("One in how many attempts is successful.").defineInRange("chance", chance, 1, Integer.MAX_VALUE)
+            );
+        }
+
+        public boolean isDue(Level level) {
+            return enabled.get() && level.getGameTime() % interval.get() == 0 && level.random.nextInt(chance.get()) == 0;
+        }
     }
 }

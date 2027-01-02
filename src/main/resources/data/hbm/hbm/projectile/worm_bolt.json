@@ -1,0 +1,14 @@
+{
+  "damage": {
+    "min": 15,
+    "max": 25
+  },
+  "velocity": 5,
+  "spread": 0,
+  "lifetime": 60,
+  "pierces": true,
+  "look": {
+    "shape": "bolt",
+    "color": "#00FF00"
+  }
+}

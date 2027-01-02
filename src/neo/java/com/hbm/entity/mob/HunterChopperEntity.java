@@ -2,6 +2,7 @@ package com.hbm.entity.mob;
 
 import com.hbm.HbmNuclearTech;
 import com.hbm.entity.projectile.ChopperMineEntity;
+import com.hbm.gun.Ammunition;
 import com.hbm.gun.BulletImpact;
 import com.hbm.registry.HbmItems;
 import com.hbm.registry.HbmSoundEvents;
@@ -13,6 +14,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -52,6 +54,7 @@ public class HunterChopperEntity extends BossMob {
     private static final int ATTACK_CYCLE = 200;
     private static final int CHARGE_AT = 80;
     private static final int SHOOT_FROM = 120;
+    private static final ResourceKey<Ammunition> BULLET = Ammunition.projectile("chopper_bullet");
     private static final float BULLET_SPEED = 3.0F;
     private static final int MINE_COOLDOWN = 100;
     private static final double MINE_SPEED = 0.3D;
@@ -197,7 +200,7 @@ public class HunterChopperEntity extends BossMob {
             Vec3 look = getLookAngle();
             Vec3 from = position().add(look.x * 2.0D, -0.5D, look.z * 2.0D);
             Vec3 stray = new Vec3(random.nextInt(3) - 1, random.nextInt(3) - 1, random.nextInt(3) - 1);
-            BulletImpact.fire(level, this, HbmItems.SPAWN_CHOPPER.get(), from, target.getBoundingBox().getCenter().add(stray).subtract(from), BULLET_SPEED, 0.0F);
+            BulletImpact.fire(level, this, BULLET, from, target.getBoundingBox().getCenter().add(stray).subtract(from), BULLET_SPEED, 0.0F);
         }
         if (++mineTicks > MINE_COOLDOWN && random.nextInt(15) == 0) {
             mineTicks = 0;

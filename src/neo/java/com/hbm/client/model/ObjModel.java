@@ -83,8 +83,12 @@ public final class ObjModel {
     }
 
     public void render(PoseStack.Pose pose, VertexConsumer buffer, int light, int color) {
+        render(pose, buffer, light, OverlayTexture.NO_OVERLAY, color);
+    }
+
+    public void render(PoseStack.Pose pose, VertexConsumer buffer, int light, int overlay, int color) {
         for (int i = 0; i < vertices.length; i += STRIDE) {
-            addVertex(pose, buffer, i, vertices[i + 3], vertices[i + 4], light, color);
+            addVertex(pose, buffer, i, vertices[i + 3], vertices[i + 4], light, overlay, color);
         }
     }
 
@@ -100,7 +104,7 @@ public final class ObjModel {
         for (int i = 0; i < vertices.length; i += STRIDE) {
             // Textures repeat, sprites do not.
             float u = vertices[i + 3] < 0.0F ? vertices[i + 3] + 1.0F : vertices[i + 3];
-            addVertex(pose, buffer, i, sprite.getU(inset(u)), sprite.getV(inset(vertices[i + 4])), light, color);
+            addVertex(pose, buffer, i, sprite.getU(inset(u)), sprite.getV(inset(vertices[i + 4])), light, OverlayTexture.NO_OVERLAY, color);
         }
     }
 
@@ -109,11 +113,11 @@ public final class ObjModel {
         return Math.clamp(coordinate, 0.02F, 0.98F);
     }
 
-    private void addVertex(PoseStack.Pose pose, VertexConsumer buffer, int i, float u, float v, int light, int color) {
+    private void addVertex(PoseStack.Pose pose, VertexConsumer buffer, int i, float u, float v, int light, int overlay, int color) {
         buffer.addVertex(pose, vertices[i], vertices[i + 1], vertices[i + 2])
             .setColor(color)
             .setUv(u, v)
-            .setOverlay(OverlayTexture.NO_OVERLAY)
+            .setOverlay(overlay)
             .setLight(light)
             .setNormal(pose, vertices[i + 5], vertices[i + 6], vertices[i + 7]);
     }

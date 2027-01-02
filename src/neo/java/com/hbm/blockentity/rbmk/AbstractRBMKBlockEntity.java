@@ -7,6 +7,7 @@ import com.hbm.config.RBMKConfig;
 import com.hbm.registry.HbmFluids;
 import com.hbm.registry.HbmRBMKBlocks;
 import com.hbm.registry.HbmSoundEvents;
+import com.hbm.world.Visitors;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -158,6 +159,7 @@ public abstract class AbstractRBMKBlockEntity extends BlockEntity {
             maxZ = Math.max(maxZ, column.worldPosition.getZ());
         }
 
+        Visitors.markWitnesses(serverLevel, worldPosition);
         boolean digamma = false;
         List<BlockPos> corium = new ArrayList<>();
         for (AbstractRBMKBlockEntity column : columns) {

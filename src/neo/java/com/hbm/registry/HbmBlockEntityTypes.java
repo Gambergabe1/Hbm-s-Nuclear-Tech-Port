@@ -2,6 +2,7 @@ package com.hbm.registry;
 
 import com.hbm.blockentity.AmbientRadiationGeneratorBlockEntity;
 import com.hbm.blockentity.CombinationOvenBlockEntity;
+import com.hbm.blockentity.CreatureAssemblerBlockEntity;
 import com.hbm.blockentity.CustomLauncherBlockEntity;
 import com.hbm.blockentity.DecontaminatorBlockEntity;
 import com.hbm.blockentity.DudBlockEntity;
@@ -434,6 +435,8 @@ public final class HbmBlockEntityTypes {
         BLOCK_ENTITY_TYPES.register("factory_core", () -> BlockEntityType.Builder.of(
             FactoryCoreBlockEntity::new, HbmBlocks.FACTORY_TITANIUM_CORE.get(), HbmBlocks.FACTORY_ADVANCED_CORE.get()
         ).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CreatureAssemblerBlockEntity>> CREATURE_ASSEMBLER =
+        BLOCK_ENTITY_TYPES.register("creature_assembler", () -> BlockEntityType.Builder.of(CreatureAssemblerBlockEntity::new, HbmBlocks.METEOR_SPAWNER.get(), HbmBlocks.GLOW_SPAWNER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LiquefactorBlockEntity>> MACHINE_LIQUEFACTOR =
         BLOCK_ENTITY_TYPES.register("machine_liquefactor", () -> BlockEntityType.Builder.of(LiquefactorBlockEntity::new, HbmBlocks.MACHINE_LIQUEFACTOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolidifierBlockEntity>> MACHINE_SOLIDIFIER =

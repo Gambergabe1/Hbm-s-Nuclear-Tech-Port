@@ -465,6 +465,9 @@
     "hbm:glass_uranium": {
       "radiation": 0.035
     },
+    "hbm:glow_spawner": {
+      "radiation": 30000.0
+    },
     "hbm:gun_revolver_lead_ammo": {
       "radiation": 0.1
     },

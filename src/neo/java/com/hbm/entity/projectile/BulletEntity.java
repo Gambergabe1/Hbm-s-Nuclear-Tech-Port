@@ -14,8 +14,10 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -62,6 +64,9 @@ public class BulletEntity extends Projectile implements IEntityWithComplexSpawn 
     private static final double FUSE_SIZE = 0.5D;
 
     private Item ammo = Items.AIR;
+    /** What it is if it is not made of an item. */
+    @Nullable
+    private ResourceKey<Ammunition> projectile;
     private Item gun = Items.AIR;
     private boolean secondary;
     /** How much energy has gone into it; only known to the server. */
@@ -87,6 +92,11 @@ public class BulletEntity extends Projectile implements IEntityWithComplexSpawn 
         this.secondary = secondary;
     }
 
+    public BulletEntity(Level level, @Nullable Entity owner, ResourceKey<Ammunition> projectile) {
+        this(level, owner, Items.AIR, Items.AIR, false);
+        this.projectile = projectile;
+    }
+
     public void setCharge(int charge) {
         this.charge = charge;
     }
@@ -106,6 +116,9 @@ public class BulletEntity extends Projectile implements IEntityWithComplexSpawn 
     /** Null if a data pack has taken away what it was made of. */
     @Nullable
     public Ammunition ammunition() {
+        if (projectile != null) {
+            return registryAccess().registryOrThrow(Ammunition.PROJECTILES).get(projectile);
+        }
         Ammunition ammunition = Gun.ammunition(ammo);
         if (ammunition != null && charge > 0 && ammo instanceof EnergyGunItem energyGun) {
             return energyGun.charged(ammunition, charge);
@@ -176,6 +189,7 @@ public class BulletEntity extends Projectile implements IEntityWithComplexSpawn 
         }
         if (level() instanceof ServerLevel level) {
             steer(level, flight);
+            flight.volley().filter(volley -> age % volley.interval() == volley.interval() / 2).ifPresent(volley -> shootAround(level, volley));
             if (flight.fuse() > 0.0F && age >= FUSE_DELAY && isNearCreature(level, flight.fuse())) {
                 BulletImpact.apply(level, this, ammunition, position(), blockPosition());
                 discard();
@@ -192,6 +206,12 @@ public class BulletEntity extends Projectile implements IEntityWithComplexSpawn 
         face(getDeltaMovement());
         if (++age > flight.lifetime()) {
             discard();
+        }
+    }
+
+    private void shootAround(ServerLevel level, Ammunition.Volley volley) {
+        for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(volley.range()), this::canHitEntity)) {
+            BulletImpact.fire(level, getOwner(), volley.projectile(), position(), player.getEyePosition().subtract(position()), volley.speed(), volley.spread());
         }
     }
 
@@ -334,6 +354,9 @@ public class BulletEntity extends Projectile implements IEntityWithComplexSpawn 
     protected void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putString("ammo", BuiltInRegistries.ITEM.getKey(ammo).toString());
+        if (projectile != null) {
+            tag.putString("projectile", projectile.location().toString());
+        }
         tag.putInt("age", age);
         tag.putFloat("damage", damage);
     }
@@ -343,6 +366,8 @@ public class BulletEntity extends Projectile implements IEntityWithComplexSpawn 
         super.readAdditionalSaveData(tag);
         ResourceLocation id = ResourceLocation.tryParse(tag.getString("ammo"));
         ammo = id == null ? Items.AIR : BuiltInRegistries.ITEM.get(id);
+        ResourceLocation projectileId = tag.contains("projectile") ? ResourceLocation.tryParse(tag.getString("projectile")) : null;
+        projectile = projectileId == null ? null : ResourceKey.create(Ammunition.PROJECTILES, projectileId);
         age = tag.getInt("age");
         damage = tag.contains("damage") ? tag.getFloat("damage") : -1.0F;
     }
@@ -352,6 +377,7 @@ public class BulletEntity extends Projectile implements IEntityWithComplexSpawn 
         buffer.writeVarInt(BuiltInRegistries.ITEM.getId(ammo));
         buffer.writeVarInt(BuiltInRegistries.ITEM.getId(gun));
         buffer.writeBoolean(secondary);
+        buffer.writeNullable(projectile, FriendlyByteBuf::writeResourceKey);
         buffer.writeVec3(getDeltaMovement());
     }
 
@@ -360,6 +386,7 @@ public class BulletEntity extends Projectile implements IEntityWithComplexSpawn 
         ammo = BuiltInRegistries.ITEM.byId(buffer.readVarInt());
         gun = BuiltInRegistries.ITEM.byId(buffer.readVarInt());
         secondary = buffer.readBoolean();
+        projectile = buffer.readNullable(data -> data.readResourceKey(Ammunition.PROJECTILES));
         setDeltaMovement(buffer.readVec3());
         face(getDeltaMovement());
         yRotO = getYRot();

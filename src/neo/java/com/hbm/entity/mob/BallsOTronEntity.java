@@ -1,5 +1,6 @@
 package com.hbm.entity.mob;
 
+import com.hbm.gun.Ammunition;
 import com.hbm.gun.BulletImpact;
 import com.hbm.registry.HbmEntityTypes;
 import com.hbm.registry.HbmItems;
@@ -8,6 +9,7 @@ import com.hbm.registry.HbmSoundEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -24,7 +26,6 @@ import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.Vec3;
@@ -36,6 +37,8 @@ import javax.annotation.Nullable;
 
 /** The head of a mechanical worm that digs through anything. Its body follows it, and only as long as it lives. */
 public class BallsOTronEntity extends BossMob {
+    private static final ResourceKey<Ammunition> LASER = Ammunition.projectile("laser");
+    private static final ResourceKey<Ammunition> BOLT = Ammunition.projectile("worm_bolt");
     private static final int BODY_LENGTH = 74;
     private static final int BODY_CHECK_INTERVAL = 20;
     private static final double SIGHT = 128.0D;
@@ -126,7 +129,7 @@ public class BallsOTronEntity extends BossMob {
             if (++laserTicks >= LASER_INTERVAL) {
                 laserTicks = 0;
                 for (int i = 0; i < LASERS; i++) {
-                    shoot(level, target, HbmItems.SPAWN_WORM.get(), 1.0F, i * 0.05F);
+                    shoot(level, target, LASER, 1.0F, i * 0.05F);
                 }
                 playSound(HbmSoundEvents.WEAPON_BALLS_LASER, 5.0F, 0.75F);
             }
@@ -247,9 +250,9 @@ public class BallsOTronEntity extends BossMob {
         return !isInsideBlocks() && hasLineOfSight(target);
     }
 
-    protected void shoot(ServerLevel level, LivingEntity target, Item ammo, float speed, float spread) {
+    protected void shoot(ServerLevel level, LivingEntity target, ResourceKey<Ammunition> projectile, float speed, float spread) {
         Vec3 from = getBoundingBox().getCenter();
-        BulletImpact.fire(level, this, ammo, from, target.getBoundingBox().getCenter().subtract(from), speed, spread);
+        BulletImpact.fire(level, this, projectile, from, target.getBoundingBox().getCenter().subtract(from), speed, spread);
     }
 
     @Override
@@ -267,7 +270,7 @@ public class BallsOTronEntity extends BossMob {
     @Override
     protected void tickDeath() {
         if (deathTime == 19 && level() instanceof ServerLevel level && head() == this) {
-            reward(level, "bossworm", HbmItems.COIN_WORM.get());
+            reward(level, "bossworm", HbmItems.COIN_WORM.get(), REWARD_RANGE);
         }
         super.tickDeath();
     }
@@ -396,7 +399,7 @@ public class BallsOTronEntity extends BossMob {
             if (head.isAlive() && target != null && target.isAlive() && canSee(target)) {
                 if (++boltTicks == BOLT_DELAY) {
                     boltTicks = BOLT_COOLDOWN;
-                    shoot(level, target, HbmItems.COIN_WORM.get(), 0.5F, 0.125F);
+                    shoot(level, target, BOLT, 0.5F, 0.125F);
                     playSound(HbmSoundEvents.WEAPON_BALLS_LASER, 5.0F, 1.0F);
                 }
             } else if (boltTicks > 0) {

@@ -1,5 +1,6 @@
 package com.hbm.gun;
 
+import com.hbm.HbmNuclearTech;
 import com.hbm.entity.effect.BlackHoleEntity;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
@@ -7,10 +8,12 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.TextColor;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.ExtraCodecs;
@@ -25,6 +28,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.registries.DataPackRegistryEvent;
 
 import java.util.List;
 import java.util.Locale;
@@ -38,6 +42,10 @@ import java.util.Optional;
  * @param wear        how much a shot damages the gun
  */
 public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int wear, Flight flight, Look look, Hit hit, Impact impact) {
+    /** {@code data/<namespace>/hbm/projectile}: what is fired without being an item, such as what bosses shoot. */
+    public static final ResourceKey<Registry<Ammunition>> PROJECTILES =
+        ResourceKey.createRegistryKey(ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "projectile"));
+
     public static final Codec<Ammunition> CODEC = RecordCodecBuilder.create(instance -> instance.group(
         Damage.CODEC.optionalFieldOf("damage", Damage.NONE).forGetter(Ammunition::damage),
         ExtraCodecs.POSITIVE_INT.optionalFieldOf("rounds", 1).forGetter(Ammunition::rounds),
@@ -48,6 +56,14 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
         Hit.CODEC.optionalFieldOf("hit", Hit.NOTHING).forGetter(Ammunition::hit),
         Impact.CODEC.optionalFieldOf("impact", Impact.NOTHING).forGetter(Ammunition::impact)
     ).apply(instance, Ammunition::new));
+
+    public static void registerProjectiles(DataPackRegistryEvent.NewRegistry event) {
+        event.dataPackRegistry(PROJECTILES, CODEC, CODEC);
+    }
+
+    public static ResourceKey<Ammunition> projectile(String name) {
+        return ResourceKey.create(PROJECTILES, ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, name));
+    }
 
     public record Damage(float min, float max) {
         static final Damage NONE = new Damage(0.0F, 0.0F);
@@ -93,6 +109,7 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
         Optional<Ricochet> ricochet,
         Optional<Homing> homing,
         Optional<Split> split,
+        Optional<Volley> volley,
         Optional<ParticleOptions> particle
     ) {
         static final MapCodec<Flight> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
@@ -109,6 +126,7 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
             Ricochet.CODEC.optionalFieldOf("ricochet").forGetter(Flight::ricochet),
             Homing.CODEC.optionalFieldOf("homing").forGetter(Flight::homing),
             Split.CODEC.optionalFieldOf("split").forGetter(Flight::split),
+            Volley.CODEC.optionalFieldOf("volley").forGetter(Flight::volley),
             ParticleTypes.CODEC.optionalFieldOf("particle").forGetter(Flight::particle)
         ).apply(instance, Flight::new));
     }
@@ -160,6 +178,21 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
             GunCodecs.NON_NEGATIVE.optionalFieldOf("spread", 0.1F).forGetter(Split::spread),
             Codec.BOOL.optionalFieldOf("falls", false).forGetter(Split::falls)
         ).apply(instance, Split::new));
+    }
+
+    /**
+     * Shoots at every player around in flight.
+     *
+     * @param interval in ticks
+     */
+    public record Volley(ResourceKey<Ammunition> projectile, int interval, double range, float speed, float spread) {
+        static final Codec<Volley> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            ResourceKey.codec(PROJECTILES).fieldOf("projectile").forGetter(Volley::projectile),
+            ExtraCodecs.POSITIVE_INT.optionalFieldOf("interval", 10).forGetter(Volley::interval),
+            Codec.doubleRange(1.0D, 128.0D).optionalFieldOf("range", 50.0D).forGetter(Volley::range),
+            ExtraCodecs.POSITIVE_FLOAT.optionalFieldOf("speed", 1.0F).forGetter(Volley::speed),
+            GunCodecs.NON_NEGATIVE.optionalFieldOf("spread", 0.0F).forGetter(Volley::spread)
+        ).apply(instance, Volley::new));
     }
 
     public enum Shape implements StringRepresentable {
@@ -465,6 +498,7 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
                 modifiers.guided ? Optional.empty() : flight.ricochet,
                 modifiers.homing.or(flight::homing),
                 flight.split,
+                flight.volley,
                 modifiers.particle.or(flight::particle)
             ),
             modifiers.look.orElse(look),

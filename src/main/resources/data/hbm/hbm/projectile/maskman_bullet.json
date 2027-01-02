@@ -1,0 +1,37 @@
+{
+  "damage": {
+    "min": 5,
+    "max": 10
+  },
+  "velocity": 5,
+  "spread": 0,
+  "pierces": true,
+  "breaks_glass": true,
+  "ricochet": {
+    "angle": 5,
+    "chance": 0.95,
+    "steep_chance": 0.02,
+    "speed": 0.8
+  },
+  "particle": {
+    "type": "minecraft:dust",
+    "color": [
+      0,
+      0,
+      1
+    ],
+    "scale": 1.0
+  },
+  "look": {
+    "shape": "flechette"
+  },
+  "hit": {
+    "effects": [
+      {
+        "id": "hbm:lead",
+        "duration": 200,
+        "chance": 0.15
+      }
+    ]
+  }
+}

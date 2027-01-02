@@ -8,6 +8,7 @@ import com.hbm.block.ColliderPlugBlock;
 import com.hbm.block.CombinationOvenBlock;
 import com.hbm.block.CompactLauncherBlock;
 import com.hbm.block.CompactLauncherCoreBlock;
+import com.hbm.block.CreatureAssemblerBlock;
 import com.hbm.block.DarkFusionComponentBlock;
 import com.hbm.block.DarkFusionCoreBlock;
 import com.hbm.block.DecontaminatorBlock;
@@ -182,6 +183,8 @@ import com.hbm.blockentity.reactor.LargeReactorBlockEntity;
 import com.hbm.bomb.NuclearBomb;
 import com.hbm.door.LargeDoor;
 import com.hbm.entity.effect.PoisonCloudEntity;
+import com.hbm.entity.mob.CyberCrabEntity;
+import com.hbm.entity.mob.GlowingOneEntity;
 import com.hbm.factory.FactoryTier;
 
 import net.minecraft.core.Direction;
@@ -1750,6 +1753,28 @@ public final class HbmBlocks {
                 .strength(5.0F, 10.0F)
                 .sound(SoundType.METAL),
             FactoryTier.ADVANCED
+        )
+    );
+    public static final DeferredBlock<CreatureAssemblerBlock> METEOR_SPAWNER = BLOCKS.register(
+        "meteor_spawner",
+        () -> new CreatureAssemblerBlock(
+            random -> random.nextInt(5) == 0 ? HbmEntityTypes.ENTITY_TESLA_CRAB.get() : HbmEntityTypes.ENTITY_CYBER_CRAB.get(), CyberCrabEntity.class, 7, 5.0D,
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.COLOR_BLACK)
+                .requiresCorrectToolForDrops()
+                .strength(15.0F, 900.0F)
+                .noLootTable()
+        )
+    );
+    public static final DeferredBlock<CreatureAssemblerBlock> GLOW_SPAWNER = BLOCKS.register(
+        "glow_spawner",
+        () -> new CreatureAssemblerBlock(
+            random -> HbmEntityTypes.ENTITY_GLOWING_ONE.get(), GlowingOneEntity.class, 4, 10.0D,
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.COLOR_GREEN)
+                .requiresCorrectToolForDrops()
+                .strength(15.0F, 900.0F)
+                .noLootTable()
         )
     );
     public static final DeferredBlock<LiquefactorBlock> MACHINE_LIQUEFACTOR = BLOCKS.register(

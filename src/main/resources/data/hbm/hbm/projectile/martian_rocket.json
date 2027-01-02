@@ -1,0 +1,40 @@
+{
+  "damage": {
+    "min": 10,
+    "max": 15
+  },
+  "velocity": 2,
+  "spread": 0,
+  "lifetime": 300,
+  "fuse": 5,
+  "homing": {
+    "range": 100,
+    "angle": 90
+  },
+  "particle": {
+    "type": "minecraft:dust",
+    "color": [
+      1,
+      0,
+      0
+    ],
+    "scale": 1.0
+  },
+  "look": {
+    "shape": "rocket"
+  },
+  "impact": {
+    "burst": {
+      "radius": 50,
+      "heat": 500,
+      "sound": "hbm:entity.ufoblast"
+    },
+    "particles": {
+      "type": {
+        "type": "minecraft:soul_fire_flame"
+      },
+      "count": 150,
+      "speed": 0.5
+    }
+  }
+}

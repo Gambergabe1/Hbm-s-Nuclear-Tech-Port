@@ -1,0 +1,13 @@
+{
+  "damage": {
+    "min": 2,
+    "max": 4
+  },
+  "velocity": 1.6,
+  "spread": 0,
+  "lifetime": 60,
+  "look": {
+    "shape": "bolt",
+    "color": "#FFD28C"
+  }
+}

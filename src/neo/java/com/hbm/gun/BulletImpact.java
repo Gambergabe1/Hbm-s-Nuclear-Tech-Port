@@ -17,6 +17,7 @@ import com.hbm.util.HbmEffectUtil;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -307,6 +308,14 @@ public final class BulletImpact {
 
     public static void fire(ServerLevel level, @Nullable Entity owner, Item ammo, Vec3 from, Vec3 direction, float speed, float spread) {
         BulletEntity bullet = new BulletEntity(level, owner, ammo, Items.AIR, false);
+        bullet.launch(from, direction, speed, spread);
+        level.addFreshEntity(bullet);
+    }
+
+    public static void fire(
+        ServerLevel level, @Nullable Entity owner, ResourceKey<Ammunition> projectile, Vec3 from, Vec3 direction, float speed, float spread
+    ) {
+        BulletEntity bullet = new BulletEntity(level, owner, projectile);
         bullet.launch(from, direction, speed, spread);
         level.addFreshEntity(bullet);
     }

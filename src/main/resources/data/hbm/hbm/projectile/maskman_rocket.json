@@ -1,0 +1,22 @@
+{
+  "damage": {
+    "min": 15,
+    "max": 20
+  },
+  "velocity": 1,
+  "spread": 0,
+  "gravity": 0.1,
+  "lifetime": 300,
+  "look": {
+    "shape": "rocket"
+  },
+  "impact": {
+    "explosion": {
+      "radius": 5,
+      "breaks_blocks": false
+    }
+  },
+  "particle": {
+    "type": "minecraft:smoke"
+  }
+}

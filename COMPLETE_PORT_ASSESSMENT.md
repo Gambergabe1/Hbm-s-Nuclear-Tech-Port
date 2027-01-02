@@ -2,9 +2,9 @@
 
 ## Session update (2027-01-02)
 
-**Numbers, counted on a running server:** 3,373 items, 847 blocks, 120 block
-entity types, 89 menus and 43 recipe types of its own are registered, with 6,647
-recipes. The numbers in the sections below are older.
+**Numbers, counted on a running server:** 3,387 items, 849 blocks, 121 block
+entity types, 89 menus, 46 entity types and 43 recipe types of its own are
+registered, with 6,647 recipes. The numbers in the sections below are older.
 
 **Build and run status:** `./gradlew build` succeeds. The dedicated server starts
 without errors, with and without KubeJS, and no recipe fails to load.
@@ -18,11 +18,25 @@ these are not needed any more: the filler blocks of old multiblock machines and
 the lit twins of furnaces. The large pieces that are missing are
 the AMS, conveyors and cranes, several power generators, the mining laser and the excavator, and some RBMK parts.
 
-**Survival progression:** 2,591 of 3,361 items can be obtained, according to the
-same static check as before. 274 have a recipe but are out of reach, mostly
-because of the runes, the mask man and the last exotic metals.
+**Survival progression:** 2,622 of 3,375 items can be obtained, according to the
+same static check as before, which now also counts what creatures drop. 258 have a
+recipe but are out of reach, mostly because of the runes and the last exotic metals.
 
 **New since the last update, tried in game unless noted:**
+- **Creatures:** the mask man, the radiation elemental, the FBI agent, the duck and
+  Quackos, the Tesla crab, the taint crab and the thermonuclear cat, with their
+  drops. The cyber crab was rewritten, and twelve spawn eggs were added.
+  - Who comes by themselves: the mask man to irradiated players who hide
+    underground, elementals after a reactor meltdown, and FBI raids, which are off
+    by default. How often and how many is in the common config.
+  - The duck comes with a key (O by default), once per player.
+  - The meteor and the glowing spawner block make crabs and glowing ones.
+  - Not tried: cats changed by a real nuclear explosion (the change itself works),
+    the rare drops in a normal fight, and sounds.
+- For scripts: what creatures shoot is a datapack registry (`hbm/projectile`). What
+  agents break (`hbm:raided`), which armor insulates (`hbm:faraday_armor`), loot
+  tables and radiation mutations can be changed as well. A projectile, a mutation
+  and a raided block were added on a server with KubeJS.
 - **Small nuclear reactor:** twelve rods, water and coolant in, three grades of
   steam out. What stands at its open sides changes how it works, water next to it
   flows in, a breeder next to it gets heat, and it glows blue in water. Without

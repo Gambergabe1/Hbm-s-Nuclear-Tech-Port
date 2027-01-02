@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hbm:gas_mask_m65",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "hbm:gas_mask_filter": {
+                  "id": "hbm:gas_mask_filter_combo"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hbm:v1"
+        }
+      ]
+    },
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:skeleton_skull"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "hbm:entities/entity_mask_man"
+}

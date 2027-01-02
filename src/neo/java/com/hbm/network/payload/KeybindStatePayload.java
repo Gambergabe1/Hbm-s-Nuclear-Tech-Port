@@ -1,5 +1,7 @@
 package com.hbm.network.payload;
 
+import com.hbm.config.HbmCommonConfig;
+import com.hbm.entity.mob.DuckEntity;
 import com.hbm.gun.GunHandler;
 import com.hbm.HbmNuclearTech;
 import com.hbm.attachment.HbmAttachmentAccess;
@@ -54,6 +56,9 @@ public record KeybindStatePayload(HbmKey key, boolean pressed) implements Custom
                 HbmNetwork.sendHudNotification(player, playerData.isHovering() ? "Hover Mode ON" : "Hover Mode OFF");
             } else if (payload.key() == HbmKey.TOGGLE_HEAD) {
                 HbmNetwork.sendHudNotification(player, playerData.isHudEnabled() ? "HUD ON" : "HUD OFF");
+            } else if (payload.key() == HbmKey.DUCK && HbmCommonConfig.duckKey() && !playerData.hasDucked()) {
+                DuckEntity.launch(player);
+                playerData.setDucked(true);
             }
         });
     }

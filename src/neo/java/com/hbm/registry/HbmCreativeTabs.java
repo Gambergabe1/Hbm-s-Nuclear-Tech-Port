@@ -443,6 +443,8 @@ public final class HbmCreativeTabs {
         HbmBlocks.MACHINE_SHREDDER,
         HbmBlocks.PRESS_PREHEATER,
         HbmBlocks.METEOR_BATTERY,
+        HbmBlocks.METEOR_SPAWNER,
+        HbmBlocks.GLOW_SPAWNER,
         HbmBlocks.STEEL_GRATE,
         HbmBlocks.STEEL_BEAM,
         HbmBlocks.STEEL_SCAFFOLD,
@@ -720,7 +722,19 @@ public final class HbmCreativeTabs {
         sup(Items.SHIELD),
         HbmItems.ENTITY_GLOWING_ONE_SPAWN_EGG,
         HbmItems.ENTITY_NUCLEAR_CREEPER_SPAWN_EGG,
-        HbmItems.ENTITY_TAINTED_CREEPER_SPAWN_EGG
+        HbmItems.ENTITY_TAINTED_CREEPER_SPAWN_EGG,
+        HbmItems.ENTITY_TESLA_CRAB_SPAWN_EGG,
+        HbmItems.ENTITY_TAINT_CRAB_SPAWN_EGG,
+        HbmItems.ENTITY_MASK_MAN_SPAWN_EGG,
+        HbmItems.ENTITY_NTM_RADIATION_BLAZE_SPAWN_EGG,
+        HbmItems.ENTITY_NTM_FBI_SPAWN_EGG,
+        HbmItems.ENTITY_FUCC_A_DUCC_SPAWN_EGG,
+        HbmItems.ENTITY_ELDER_ONE_SPAWN_EGG,
+        HbmItems.ENTITY_THERMO_CAT_SPAWN_EGG,
+        HbmItems.ENTITY_HUNTER_CHOPPER_SPAWN_EGG,
+        HbmItems.ENTITY_CYBER_CRAB_SPAWN_EGG,
+        HbmItems.ENTITY_BALLS_O_TRON_SPAWN_EGG,
+        HbmItems.ENTITY_NTM_UFO_SPAWN_EGG
     );
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> CONSUMABLE = registerTab(

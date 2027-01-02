@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "entries": [
+    "hbm:spider_milk",
+    "hbm:serum",
+    "hbm:bandaid",
+    "hbm:heart_piece",
+    "hbm:wd40"
+  ]
+}

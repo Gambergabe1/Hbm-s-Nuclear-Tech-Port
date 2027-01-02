@@ -1,5 +1,8 @@
 package com.hbm.network;
 
+import com.hbm.attachment.HbmAttachmentAccess;
+import com.hbm.config.HbmCommonConfig;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -13,6 +16,9 @@ public final class HbmNetworkEvents {
         if (event.getEntity() instanceof ServerPlayer player) {
             HbmNetwork.syncPlayerAttachment(player);
             HbmNetwork.syncLivingAttachment(player);
+            if (HbmCommonConfig.duckKey() && !HbmAttachmentAccess.player(player).hasDucked()) {
+                player.sendSystemMessage(Component.translatable("chat.duck", Component.keybind("key.categories.hbm.duck")));
+            }
         }
     }
 

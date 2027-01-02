@@ -5,8 +5,14 @@ import com.hbm.client.armor.ArmorModels;
 import com.hbm.client.model.ModelAnimation;
 import com.hbm.client.particle.CollisionParticle;
 import com.hbm.client.renderer.BallsOTronRenderer;
+import com.hbm.client.renderer.DuckRenderer;
+import com.hbm.client.renderer.FBIAgentRenderer;
 import com.hbm.client.renderer.HunterChopperRenderer;
 import com.hbm.client.renderer.MartianShipRenderer;
+import com.hbm.client.renderer.MaskManRenderer;
+import com.hbm.client.renderer.RadiationBeastRenderer;
+import com.hbm.client.renderer.TeslaCrabRenderer;
+import com.hbm.client.renderer.ThermonuclearCatRenderer;
 import com.hbm.client.renderer.blockentity.CustomLauncherRenderer;
 import com.hbm.client.renderer.blockentity.DarkFusionComponentRenderer;
 import com.hbm.client.renderer.blockentity.DarkFusionCoreRenderer;
@@ -169,6 +175,7 @@ import com.hbm.client.screen.rbmk.RBMKFuelRodScreen;
 import com.hbm.client.screen.rbmk.RBMKOutgasserScreen;
 import com.hbm.client.state.HbmClientState;
 import com.hbm.client.state.SatelliteLink;
+import com.hbm.entity.mob.QuackosEntity;
 import com.hbm.foundry.Metal;
 import com.hbm.item.HotItem;
 import com.hbm.item.ScrapsItem;
@@ -232,6 +239,14 @@ public final class HbmClientEvents {
         event.registerEntityRenderer(HbmEntityTypes.ENTITY_NUCLEAR_CREEPER.get(), NuclearCreeperRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.ENTITY_TAINTED_CREEPER.get(), TaintedCreeperRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.ENTITY_CYBER_CRAB.get(), CyberCrabRenderer::new);
+        event.registerEntityRenderer(HbmEntityTypes.ENTITY_TESLA_CRAB.get(), TeslaCrabRenderer::tesla);
+        event.registerEntityRenderer(HbmEntityTypes.ENTITY_TAINT_CRAB.get(), TeslaCrabRenderer::taint);
+        event.registerEntityRenderer(HbmEntityTypes.ENTITY_MASK_MAN.get(), MaskManRenderer::new);
+        event.registerEntityRenderer(HbmEntityTypes.ENTITY_NTM_RADIATION_BLAZE.get(), RadiationBeastRenderer::new);
+        event.registerEntityRenderer(HbmEntityTypes.ENTITY_NTM_FBI.get(), FBIAgentRenderer::new);
+        event.registerEntityRenderer(HbmEntityTypes.ENTITY_FUCC_A_DUCC.get(), context -> new DuckRenderer(context, 1.0F));
+        event.registerEntityRenderer(HbmEntityTypes.ENTITY_ELDER_ONE.get(), context -> new DuckRenderer(context, QuackosEntity.SIZE));
+        event.registerEntityRenderer(HbmEntityTypes.ENTITY_THERMO_CAT.get(), ThermonuclearCatRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.ENTITY_GRENADE_GENERIC.get(), GrenadeRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.MISSILE.get(), MissileRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.POISON_CLOUD.get(), PoisonCloudRenderer::new);
@@ -347,6 +362,8 @@ public final class HbmClientEvents {
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(HunterChopperRenderer.LAYER, HunterChopperRenderer::createLayer);
         event.registerLayerDefinition(ChopperMineRenderer.LAYER, ChopperMineRenderer::createLayer);
+        event.registerLayerDefinition(RadiationBeastRenderer.MASK, RadiationBeastRenderer::createMask);
+        event.registerLayerDefinition(FBIAgentRenderer.LAYER, FBIAgentRenderer::createLayer);
         event.registerLayerDefinition(CyberCrabModel.LAYER_LOCATION, CyberCrabModel::createBodyLayer);
     }
 

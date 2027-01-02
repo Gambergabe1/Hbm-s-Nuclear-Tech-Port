@@ -43,6 +43,10 @@ public final class HbmTags {
     public static final TagKey<Item> IRON_TEETH = modItem("iron_teeth");
     /** Loads a bolt gun. */
     public static final TagKey<Item> BOLTS = modItem("bolts");
+    /** Four pieces of it keep electric arcs away. */
+    public static final TagKey<Item> FARADAY_ARMOR = modItem("faraday_armor");
+    /** What the FBI smashes on its way. */
+    public static final TagKey<Block> RAIDED = modBlock("raided");
     /** What a chainsaw gets out of creatures. */
     public static final TagKey<Item> CHAINSAW_DROPS = modItem("chainsaw_drops");
 

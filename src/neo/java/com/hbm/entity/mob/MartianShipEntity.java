@@ -2,6 +2,7 @@ package com.hbm.entity.mob;
 
 import com.hbm.entity.effect.NuclearExplosionEntity;
 import com.hbm.entity.projectile.BulletEntity;
+import com.hbm.gun.Ammunition;
 import com.hbm.gun.BulletImpact;
 import com.hbm.registry.HbmDamageTypes;
 import com.hbm.registry.HbmItems;
@@ -12,6 +13,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -41,6 +43,8 @@ import javax.annotation.Nullable;
 /** Circles over its target, shoots lasers and rockets and burns whatever it flies over. */
 public class MartianShipEntity extends BossMob {
     private static final EntityDataAccessor<Boolean> BEAM = SynchedEntityData.defineId(MartianShipEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final ResourceKey<Ammunition> LASER = Ammunition.projectile("laser");
+    private static final ResourceKey<Ammunition> ROCKET = Ammunition.projectile("martian_rocket");
     private static final double RANGE = 100.0D;
     private static final double VIEW_DISTANCE = 700.0D;
     private static final int SCAN_INTERVAL = 50;
@@ -210,13 +214,13 @@ public class MartianShipEntity extends BossMob {
         // From somewhere along the edge that faces the victim.
         Vec3 edge = victim.position().subtract(position()).multiply(1.0D, 0.0D, 1.0D).normalize().yRot((random.nextInt(160) - 80) * Mth.DEG_TO_RAD);
         Vec3 from = position().add(edge.scale(10.0D)).add(0.0D, 0.5D, 0.0D);
-        BulletImpact.fire(level, this, HbmItems.SPAWN_WORM.get(), from, victim.getBoundingBox().getCenter().subtract(from), 2.0F, 0.02F);
+        BulletImpact.fire(level, this, LASER, from, victim.getBoundingBox().getCenter().subtract(from), 2.0F, 0.02F);
         playSound(HbmSoundEvents.WEAPON_BALLS_LASER, 5.0F, 1.0F);
     }
 
     private void launchRocket(ServerLevel level, LivingEntity victim) {
         Vec3 from = position().subtract(0.0D, 0.5D, 0.0D);
-        BulletImpact.fire(level, this, HbmItems.SPAWN_UFO.get(), from, victim.getBoundingBox().getCenter().subtract(from), 2.0F, 0.02F);
+        BulletImpact.fire(level, this, ROCKET, from, victim.getBoundingBox().getCenter().subtract(from), 2.0F, 0.02F);
         playSound(HbmSoundEvents.TURRET_RICHARD_FIRE, 5.0F, 1.0F);
     }
 
@@ -229,7 +233,7 @@ public class MartianShipEntity extends BossMob {
                 playSound(HbmSoundEvents.ENTITY_CHOPPER_DAMAGE, getSoundVolume(), 1.0F);
             } else if (deathTime == 19) {
                 NuclearExplosionEntity.detonate(level, getBoundingBox().getCenter(), EXPLOSION_RADIUS, false);
-                reward(level, "bossufo", HbmItems.COIN_UFO.get());
+                reward(level, "bossufo", HbmItems.COIN_UFO.get(), REWARD_RANGE);
             }
         }
         super.tickDeath();

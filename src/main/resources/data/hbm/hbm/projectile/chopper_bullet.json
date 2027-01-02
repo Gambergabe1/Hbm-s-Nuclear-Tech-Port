@@ -1,0 +1,13 @@
+{
+  "damage": {
+    "min": 3,
+    "max": 8
+  },
+  "velocity": 1,
+  "spread": 0,
+  "gravity": 0.005,
+  "look": {
+    "shape": "bullet",
+    "texture": "hbm:textures/models/projectiles/emplacer.png"
+  }
+}

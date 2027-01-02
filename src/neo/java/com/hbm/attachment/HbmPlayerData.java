@@ -13,6 +13,8 @@ public final class HbmPlayerData extends EntityAttachmentData {
     private boolean backpackEnabled = true;
     private boolean hudEnabled = true;
     private boolean hovering;
+    private boolean ducked;
+    private boolean markedByMeltdown;
 
     public HbmPlayerData(IAttachmentHolder holder) {
         super(holder);
@@ -73,6 +75,24 @@ public final class HbmPlayerData extends EntityAttachmentData {
         return hovering;
     }
 
+    /** Whether the player has had their duck. */
+    public boolean hasDucked() {
+        return ducked;
+    }
+
+    public void setDucked(boolean ducked) {
+        this.ducked = ducked;
+    }
+
+    /** Whether the player was there when a reactor melted down, and nothing has come of it so far. */
+    public boolean isMarkedByMeltdown() {
+        return markedByMeltdown;
+    }
+
+    public void setMarkedByMeltdown(boolean marked) {
+        markedByMeltdown = marked;
+    }
+
     public boolean isJetpackActive() {
         return backpackEnabled && getKeyPressed(HbmKey.JETPACK);
     }
@@ -82,6 +102,8 @@ public final class HbmPlayerData extends EntityAttachmentData {
         copy.backpackEnabled = backpackEnabled;
         copy.hudEnabled = hudEnabled;
         copy.hovering = hovering;
+        copy.ducked = ducked;
+        copy.markedByMeltdown = markedByMeltdown;
         return copy;
     }
 
@@ -99,6 +121,8 @@ public final class HbmPlayerData extends EntityAttachmentData {
         tag.putBoolean("enableBackpack", backpackEnabled);
         tag.putBoolean("enableHUD", hudEnabled);
         tag.putBoolean("hovering", hovering);
+        tag.putBoolean("ducked", ducked);
+        tag.putBoolean("meltdown", markedByMeltdown);
         return tag;
     }
 
@@ -110,6 +134,8 @@ public final class HbmPlayerData extends EntityAttachmentData {
         }
 
         hovering = nbt.getBoolean("hovering");
+        ducked = nbt.getBoolean("ducked");
+        markedByMeltdown = nbt.getBoolean("meltdown");
         backpackEnabled = !nbt.contains("enableBackpack") || nbt.getBoolean("enableBackpack");
         hudEnabled = !nbt.contains("enableHUD") || nbt.getBoolean("enableHUD");
     }
