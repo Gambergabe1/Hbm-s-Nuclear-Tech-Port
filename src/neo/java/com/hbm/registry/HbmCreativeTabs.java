@@ -448,6 +448,7 @@ public final class HbmCreativeTabs {
         HbmBlocks.STEEL_SCAFFOLD,
         HbmBlocks.BRICK_JUNGLE,
         HbmBlocks.BRICK_JUNGLE_CRACKED,
+        HbmBlocks.BRICK_JUNGLE_CIRCLE,
         HbmBlocks.BLOCK_NITER,
         HbmBlocks.BLOCK_SULFUR,
         HbmBlocks.DECO_TITANIUM,

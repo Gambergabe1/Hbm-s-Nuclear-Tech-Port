@@ -4873,6 +4873,86 @@
         },
         "shrapnel": 8
       }
+    },
+    "hbm:spawn_chopper": {
+      "damage": {
+        "min": 3,
+        "max": 8
+      },
+      "velocity": 1,
+      "spread": 0,
+      "gravity": 0.005,
+      "look": {
+        "shape": "bullet",
+        "texture": "hbm:textures/models/projectiles/emplacer.png"
+      }
+    },
+    "hbm:spawn_worm": {
+      "damage": {
+        "min": 35,
+        "max": 60
+      },
+      "velocity": 5,
+      "spread": 0,
+      "pierces": true,
+      "look": {
+        "shape": "bolt",
+        "color": "#FF0000"
+      }
+    },
+    "hbm:coin_worm": {
+      "damage": {
+        "min": 15,
+        "max": 25
+      },
+      "velocity": 5,
+      "spread": 0,
+      "lifetime": 60,
+      "pierces": true,
+      "look": {
+        "shape": "bolt",
+        "color": "#00FF00"
+      }
+    },
+    "hbm:spawn_ufo": {
+      "damage": {
+        "min": 10,
+        "max": 15
+      },
+      "velocity": 2,
+      "spread": 0,
+      "lifetime": 300,
+      "fuse": 5,
+      "homing": {
+        "range": 100,
+        "angle": 90
+      },
+      "particle": {
+        "type": "minecraft:dust",
+        "color": [
+          1,
+          0,
+          0
+        ],
+        "scale": 1.0
+      },
+      "look": {
+        "shape": "rocket"
+      },
+      "impact": {
+        "burst": {
+          "radius": 50,
+          "heat": 500,
+          "sound": "hbm:entity.ufoblast"
+        },
+        "particles": {
+          "type": {
+            "type": "minecraft:soul_fire_flame"
+          },
+          "count": 150,
+          "speed": 0.5
+        }
+      }
     }
   }
 }

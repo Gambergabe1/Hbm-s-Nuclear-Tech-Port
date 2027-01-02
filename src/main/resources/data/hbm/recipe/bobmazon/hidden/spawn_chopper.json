@@ -1,0 +1,16 @@
+{
+  "type": "hbm:bobmazon",
+  "catalog": "hidden",
+  "result": {
+    "id": "hbm:spawn_chopper",
+    "count": 1
+  },
+  "price": 500,
+  "requirement": {
+    "advancement": "hbm:bobmetalworks",
+    "icon": {
+      "id": "hbm:bob_metalworks"
+    }
+  },
+  "position": 420
+}

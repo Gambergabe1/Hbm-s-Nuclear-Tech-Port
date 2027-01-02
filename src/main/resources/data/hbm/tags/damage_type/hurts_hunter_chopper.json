@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#minecraft:is_explosion",
+    "hbm:nuclear_blast",
+    "hbm:blast",
+    "hbm:black_hole",
+    "hbm:singularity",
+    "hbm:tau",
+    "hbm:tau_blast",
+    "hbm:gluon",
+    "hbm:electricity"
+  ]
+}

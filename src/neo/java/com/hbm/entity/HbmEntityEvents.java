@@ -1,7 +1,10 @@
 package com.hbm.entity;
 
+import com.hbm.entity.mob.BallsOTronEntity;
 import com.hbm.entity.mob.CyberCrabEntity;
 import com.hbm.entity.mob.GlowingOneEntity;
+import com.hbm.entity.mob.HunterChopperEntity;
+import com.hbm.entity.mob.MartianShipEntity;
 import com.hbm.entity.mob.NuclearCreeperEntity;
 import com.hbm.entity.mob.TaintedCreeperEntity;
 import com.hbm.registry.HbmEntityTypes;
@@ -24,6 +27,10 @@ public final class HbmEntityEvents {
         register(event, HbmEntityTypes.ENTITY_NUCLEAR_CREEPER.get(), NuclearCreeperEntity.createAttributes());
         register(event, HbmEntityTypes.ENTITY_TAINTED_CREEPER.get(), TaintedCreeperEntity.createAttributes());
         register(event, HbmEntityTypes.ENTITY_CYBER_CRAB.get(), CyberCrabEntity.createAttributes());
+        register(event, HbmEntityTypes.ENTITY_HUNTER_CHOPPER.get(), HunterChopperEntity.createAttributes());
+        register(event, HbmEntityTypes.ENTITY_NTM_UFO.get(), MartianShipEntity.createAttributes());
+        register(event, HbmEntityTypes.ENTITY_BALLS_O_TRON.get(), BallsOTronEntity.createAttributes());
+        register(event, HbmEntityTypes.ENTITY_BALLS_O_TRON_SEG.get(), BallsOTronEntity.createAttributes());
     }
 
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {

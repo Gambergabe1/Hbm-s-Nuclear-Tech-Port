@@ -22,6 +22,7 @@
     "hbm:spikes",
     "hbm:cloud",
     "hbm:monoxide",
-    "hbm:exhaust"
+    "hbm:exhaust",
+    "hbm:combine"
   ]
 }

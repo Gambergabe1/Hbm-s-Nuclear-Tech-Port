@@ -21,6 +21,7 @@ import com.hbm.block.LadderTopBlock;
 import com.hbm.block.LargePylonBlock;
 import com.hbm.block.LaunchTableBlock;
 import com.hbm.block.LaunchTableCoreBlock;
+import com.hbm.block.MechanistCircleBlock;
 import com.hbm.block.MetalFenceBlock;
 import com.hbm.block.MissileAssemblyBlock;
 import com.hbm.block.PlasmaHeaterBlock;
@@ -1939,6 +1940,8 @@ public final class HbmBlocks {
     public static final DeferredBlock<Block> BLOCK_METEOR_MOLTEN = registerRadioactiveBlock("block_meteor_molten", MapColor.STONE, 15.0F, 15.0F, SoundType.STONE);
     public static final DeferredBlock<Block> BRICK_JUNGLE_LAVA = registerRadioactiveBlock("brick_jungle_lava", MapColor.STONE, 15.0F, 900.0F, SoundType.STONE);
     public static final DeferredBlock<Block> BRICK_JUNGLE_OOZE = registerRadioactiveBlock("brick_jungle_ooze", MapColor.STONE, 15.0F, 900.0F, SoundType.STONE);
+    public static final DeferredBlock<MechanistCircleBlock> BRICK_JUNGLE_CIRCLE = BLOCKS.registerBlock("brick_jungle_circle", MechanistCircleBlock::new,
+        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).requiresCorrectToolForDrops().strength(15.0F, 900.0F));
     public static final DeferredBlock<Block> BRICK_JUNGLE_MYSTIC = registerRadioactiveBlock("brick_jungle_mystic", MapColor.STONE, 15.0F, 900.0F, SoundType.STONE);
     public static final DeferredBlock<Block> BLOCK_THORIUM = registerRadioactiveBlock("block_thorium", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);
     public static final DeferredBlock<Block> BLOCK_THORIUM_FUEL = registerRadioactiveBlock("block_thorium_fuel", MapColor.METAL, 5.0F, 5.0F, SoundType.METAL);

@@ -4,6 +4,7 @@
     "hbm:tau",
     "hbm:black_hole",
     "hbm:shrapnel",
-    "hbm:teleporter"
+    "hbm:teleporter",
+    "hbm:combine"
   ]
 }

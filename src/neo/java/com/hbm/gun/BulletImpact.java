@@ -243,6 +243,10 @@ public final class BulletImpact {
     }
 
     private static void burst(ServerLevel level, Entity source, Ammunition.Burst burst, Vec3 pos) {
+        burst.sound().ifPresent(sound -> level.playSound(null, pos.x, pos.y, pos.z, sound, SoundSource.HOSTILE, 5.0F, 0.9F + level.random.nextFloat() * 0.2F));
+        if (burst.heat() > 0.0F) {
+            HbmEffectUtil.radiate(level, pos, burst.radius(), 0.0F, burst.heat());
+        }
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos, pos).inflate(burst.radius()), LivingEntity::isAlive)) {
             // Starts a little off the wall it hit.
             Vec3 from = pos.lerp(target.getEyePosition(), 0.05D);

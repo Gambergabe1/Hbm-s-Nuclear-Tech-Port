@@ -9603,5 +9603,7 @@
     "radar.hbm.bomblet":  "Mirvlet",
     "radar.hbm.player":  "Player",
     "entity.hbm.carrier_rocket":  "Carrier Rocket",
-    "entity.hbm.rocket_booster":  "Rocket Booster"
+    "entity.hbm.rocket_booster":  "Rocket Booster",
+    "item.hbm.spawn_chopper":  "Hunter Chopper",
+    "item.hbm.spawn_worm.desc":  "Without a player in survival mode\nto target, he struggles around a lot.\n\nHe's doing his best so please show him\nsome consideration."
 }

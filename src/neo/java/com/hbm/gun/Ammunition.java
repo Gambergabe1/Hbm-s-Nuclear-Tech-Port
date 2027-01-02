@@ -356,12 +356,18 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
         ).apply(instance, Placement::new));
     }
 
-    /** Affects every creature around that the projectile can see, once. */
-    public record Burst(double radius, int fire, List<Effect> effects) {
+    /**
+     * Affects every creature around that the projectile can see, once.
+     *
+     * @param heat fire damage at a distance of one block, which gets weaker further away
+     */
+    public record Burst(double radius, int fire, float heat, List<Effect> effects, Optional<Holder<SoundEvent>> sound) {
         static final Codec<Burst> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.doubleRange(0.0D, 64.0D).fieldOf("radius").forGetter(Burst::radius),
             ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("fire", 0).forGetter(Burst::fire),
-            Effect.CODEC.listOf().optionalFieldOf("effects", List.of()).forGetter(Burst::effects)
+            GunCodecs.NON_NEGATIVE.optionalFieldOf("heat", 0.0F).forGetter(Burst::heat),
+            Effect.CODEC.listOf().optionalFieldOf("effects", List.of()).forGetter(Burst::effects),
+            BuiltInRegistries.SOUND_EVENT.holderByNameCodec().optionalFieldOf("sound").forGetter(Burst::sound)
         ).apply(instance, Burst::new));
     }
 

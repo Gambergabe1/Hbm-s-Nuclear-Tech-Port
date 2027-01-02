@@ -1,0 +1,42 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:heavy_components/tungsten",
+      "count": 1
+    },
+    {
+      "item": "hbm:motor",
+      "count": 64
+    },
+    {
+      "item": "hbm:glass_trinitite",
+      "count": 25
+    },
+    {
+      "tag": "c:dusts/redstone",
+      "count": 40
+    },
+    {
+      "tag": "c:dense_wires/gold",
+      "count": 32
+    },
+    {
+      "tag": "c:storage_blocks/polonium",
+      "count": 10
+    },
+    {
+      "item": "hbm:plate_armor_titanium",
+      "count": 50
+    },
+    {
+      "item": "hbm:coin_worm",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:spawn_worm",
+    "count": 1
+  },
+  "duration": 1200
+}

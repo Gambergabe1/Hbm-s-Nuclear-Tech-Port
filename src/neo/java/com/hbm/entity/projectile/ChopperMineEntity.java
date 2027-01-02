@@ -1,18 +1,18 @@
 package com.hbm.entity.projectile;
 
 import com.hbm.registry.HbmEntityTypes;
-import com.hbm.registry.HbmItems;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.projectile.ItemSupplier;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-public class ChopperMineEntity extends Entity implements ItemSupplier {
+public class ChopperMineEntity extends Entity {
 
     public int timer = 0;
     public Entity shooter;
@@ -26,11 +26,6 @@ public class ChopperMineEntity extends Entity implements ItemSupplier {
         this.setPos(x, y, z);
         this.setDeltaMovement(moX, moY, moZ);
         this.shooter = shooter;
-    }
-
-    @Override
-    public ItemStack getItem() {
-        return new ItemStack(HbmItems.AMMO_CHOPPER_MINE.get());
     }
 
     @Override
@@ -58,7 +53,8 @@ public class ChopperMineEntity extends Entity implements ItemSupplier {
         Vec3 movement = this.getDeltaMovement();
         this.setPos(getX() + movement.x, getY() + movement.y, getZ() + movement.z);
 
-        if (!this.level().getBlockState(this.blockPosition()).isAir() || timer >= 100) {
+        AABB path = getBoundingBox().expandTowards(movement.reverse());
+        if (!this.level().getBlockState(this.blockPosition()).isAir() || timer >= 100 || !this.level().getEntitiesOfClass(Player.class, path, EntitySelector.NO_SPECTATORS).isEmpty()) {
             if (!this.level().isClientSide) {
                 explode();
                 this.discard();
@@ -75,6 +71,6 @@ public class ChopperMineEntity extends Entity implements ItemSupplier {
     }
 
     private void explode() {
-        level().explode(shooter, getX(), getY(), getZ(), 5.0F, Level.ExplosionInteraction.TNT);
+        level().explode(shooter, getX(), getY(), getZ(), 5.0F, Level.ExplosionInteraction.MOB);
     }
 }

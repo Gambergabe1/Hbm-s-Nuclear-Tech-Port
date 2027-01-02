@@ -5,6 +5,9 @@ import com.hbm.entity.effect.HeatWaveEntity;
 import com.hbm.entity.effect.OrbitalStrikeEntity;
 import com.hbm.entity.effect.PoisonCloudEntity;
 import com.hbm.entity.effect.SatelliteImpactEntity;
+import com.hbm.entity.mob.BallsOTronEntity;
+import com.hbm.entity.mob.HunterChopperEntity;
+import com.hbm.entity.mob.MartianShipEntity;
 import com.hbm.entity.projectile.BomberEntity;
 import com.hbm.entity.projectile.BombletEntity;
 import com.hbm.entity.projectile.CargoRocketEntity;
@@ -175,8 +178,8 @@ public final class HbmEntityTypes {
     public static final DeferredHolder<EntityType<?>, EntityType<ChopperMineEntity>> ENTITY_CHOPPER_MINE = ENTITY_TYPES.register(
         "entity_chopper_mine",
         () -> EntityType.Builder.<ChopperMineEntity>of(ChopperMineEntity::new, MobCategory.MISC)
-            .sized(0.5F, 0.5F)
-            .clientTrackingRange(8)
+            .sized(0.75F, 0.75F)
+            .clientTrackingRange(16)
             .updateInterval(2)
             .build("entity_chopper_mine")
     );
@@ -287,6 +290,44 @@ public final class HbmEntityTypes {
             .updateInterval(1)
             .fireImmune()
             .build("rocket_booster")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<HunterChopperEntity>> ENTITY_HUNTER_CHOPPER = ENTITY_TYPES.register(
+        "entity_hunter_chopper",
+        () -> EntityType.Builder.<HunterChopperEntity>of(HunterChopperEntity::new, MobCategory.MONSTER)
+            .sized(8.25F, 3.0F)
+            .clientTrackingRange(64)
+            .updateInterval(1)
+            .fireImmune()
+            .build("entity_hunter_chopper")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<MartianShipEntity>> ENTITY_NTM_UFO = ENTITY_TYPES.register(
+        "entity_ntm_ufo",
+        () -> EntityType.Builder.<MartianShipEntity>of(MartianShipEntity::new, MobCategory.MONSTER)
+            .sized(15.0F, 4.0F)
+            .clientTrackingRange(64)
+            .updateInterval(1)
+            .fireImmune()
+            .build("entity_ntm_ufo")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<BallsOTronEntity>> ENTITY_BALLS_O_TRON = ENTITY_TYPES.register(
+        "entity_balls_o_tron",
+        () -> EntityType.Builder.<BallsOTronEntity>of(BallsOTronEntity::new, MobCategory.MONSTER)
+            .sized(3.0F, 3.0F)
+            .clientTrackingRange(64)
+            .updateInterval(1)
+            .fireImmune()
+            .build("entity_balls_o_tron")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<BallsOTronEntity.Segment>> ENTITY_BALLS_O_TRON_SEG = ENTITY_TYPES.register(
+        "entity_balls_o_tron_seg",
+        () -> EntityType.Builder.<BallsOTronEntity.Segment>of(BallsOTronEntity.Segment::new, MobCategory.MONSTER)
+            .sized(2.0F, 2.0F)
+            .clientTrackingRange(64)
+            .updateInterval(1)
+            .fireImmune()
+            .noSave()
+            .noSummon()
+            .build("entity_balls_o_tron_seg")
     );
     public static final DeferredHolder<EntityType<?>, EntityType<FalloutEntity>> FALLOUT = ENTITY_TYPES.register(
         "fallout",

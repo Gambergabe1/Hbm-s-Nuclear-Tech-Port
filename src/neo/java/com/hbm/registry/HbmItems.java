@@ -3,6 +3,7 @@ package com.hbm.registry;
 import com.hbm.api.block.Toolable;
 import com.hbm.item.BobmazonCatalogItem;
 import com.hbm.item.BombCallerItem;
+import com.hbm.item.BossSpawnItem;
 import com.hbm.item.CrateCallerItem;
 import com.hbm.item.CustomMissileItem;
 import com.hbm.item.DebugWandItem;
@@ -2255,6 +2256,7 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> BLOCK_METEOR_MOLTEN = ITEMS.registerSimpleBlockItem("block_meteor_molten", HbmBlocks.BLOCK_METEOR_MOLTEN);
     public static final DeferredItem<BlockItem> BRICK_JUNGLE_LAVA = ITEMS.registerSimpleBlockItem("brick_jungle_lava", HbmBlocks.BRICK_JUNGLE_LAVA);
     public static final DeferredItem<BlockItem> BRICK_JUNGLE_OOZE = ITEMS.registerSimpleBlockItem("brick_jungle_ooze", HbmBlocks.BRICK_JUNGLE_OOZE);
+    public static final DeferredItem<BlockItem> BRICK_JUNGLE_CIRCLE = ITEMS.registerSimpleBlockItem("brick_jungle_circle", HbmBlocks.BRICK_JUNGLE_CIRCLE);
     public static final DeferredItem<BlockItem> BRICK_JUNGLE_MYSTIC = ITEMS.registerSimpleBlockItem("brick_jungle_mystic", HbmBlocks.BRICK_JUNGLE_MYSTIC);
     public static final DeferredItem<BlockItem> BLOCK_THORIUM = ITEMS.registerSimpleBlockItem("block_thorium", HbmBlocks.BLOCK_THORIUM);
     public static final DeferredItem<BlockItem> BLOCK_THORIUM_FUEL = ITEMS.registerSimpleBlockItem("block_thorium_fuel", HbmBlocks.BLOCK_THORIUM_FUEL);
@@ -2348,6 +2350,14 @@ public final class HbmItems {
     public static final DeferredItem<Item> HS_VAULT = registerSimplePartItem("hs_vault");
     public static final DeferredItem<Item> COIN_RADIATION = registerSimpleConsumableItem("coin_radiation");
     public static final DeferredItem<Item> COIN_WORM = registerSimpleConsumableItem("coin_worm");
+    public static final DeferredItem<Item> SPAWN_CHOPPER = registerConsumableItem("spawn_chopper",
+        properties -> new BossSpawnItem<>(HbmEntityTypes.ENTITY_HUNTER_CHOPPER, 0, chopper -> {
+        }, properties.stacksTo(1)));
+    public static final DeferredItem<Item> SPAWN_WORM = registerConsumableItem("spawn_worm",
+        properties -> new BossSpawnItem<>(HbmEntityTypes.ENTITY_BALLS_O_TRON, 0, worm -> {
+        }, properties.stacksTo(1)));
+    public static final DeferredItem<Item> SPAWN_UFO = registerConsumableItem("spawn_ufo",
+        properties -> new BossSpawnItem<>(HbmEntityTypes.ENTITY_NTM_UFO, 35, ship -> ship.delay(100), properties.stacksTo(1)));
     public static final DeferredItem<Item> COIN_UFO = registerSimpleConsumableItem("coin_ufo");
     public static final DeferredItem<Item> PLATE_PAA = registerSimplePartItem("plate_paa");
     public static final DeferredItem<Item> PLATE_SCHRABIDIUM = registerSimplePartItem("plate_schrabidium");
@@ -4799,6 +4809,12 @@ public final class HbmItems {
                 .effect(() -> new MobEffectInstance(HbmMobEffects.RADAWAY, 80), 1.0F)
                 .build()
         )));
+        CONSUMABLE_TAB_DYNAMIC_ITEMS.add(item);
+        return item;
+    }
+
+    private static DeferredItem<Item> registerConsumableItem(String name, Function<Item.Properties, Item> factory) {
+        DeferredItem<Item> item = ITEMS.registerItem(name, factory);
         CONSUMABLE_TAB_DYNAMIC_ITEMS.add(item);
         return item;
     }

@@ -4,6 +4,9 @@ import com.hbm.client.armor.ArmorMeshLayer;
 import com.hbm.client.armor.ArmorModels;
 import com.hbm.client.model.ModelAnimation;
 import com.hbm.client.particle.CollisionParticle;
+import com.hbm.client.renderer.BallsOTronRenderer;
+import com.hbm.client.renderer.HunterChopperRenderer;
+import com.hbm.client.renderer.MartianShipRenderer;
 import com.hbm.client.renderer.blockentity.CustomLauncherRenderer;
 import com.hbm.client.renderer.blockentity.DarkFusionComponentRenderer;
 import com.hbm.client.renderer.blockentity.DarkFusionCoreRenderer;
@@ -31,6 +34,7 @@ import com.hbm.client.renderer.projectile.BomberRenderer;
 import com.hbm.client.renderer.projectile.BombletRenderer;
 import com.hbm.client.renderer.projectile.CargoRocketRenderer;
 import com.hbm.client.renderer.projectile.CarrierRocketRenderer;
+import com.hbm.client.renderer.projectile.ChopperMineRenderer;
 import com.hbm.client.renderer.projectile.DeliveryRocketRenderer;
 import com.hbm.client.renderer.projectile.MeteorRenderer;
 import com.hbm.client.renderer.projectile.MissileRenderer;
@@ -252,7 +256,11 @@ public final class HbmClientEvents {
         event.registerEntityRenderer(HbmEntityTypes.MUSHROOM_CLOUD.get(), MushroomCloudRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.BULLET.get(), BulletRenderer::new);
         event.registerEntityRenderer(HbmEntityTypes.FALLING_STRUCTURE.get(), FallingStructureRenderer::new);
-        event.registerEntityRenderer(HbmEntityTypes.ENTITY_CHOPPER_MINE.get(), context -> new ThrownItemRenderer<>(context, 1.0F, false));
+        event.registerEntityRenderer(HbmEntityTypes.ENTITY_CHOPPER_MINE.get(), ChopperMineRenderer::new);
+        event.registerEntityRenderer(HbmEntityTypes.ENTITY_HUNTER_CHOPPER.get(), HunterChopperRenderer::new);
+        event.registerEntityRenderer(HbmEntityTypes.ENTITY_NTM_UFO.get(), MartianShipRenderer::new);
+        event.registerEntityRenderer(HbmEntityTypes.ENTITY_BALLS_O_TRON.get(), context -> new BallsOTronRenderer<>(context, "head"));
+        event.registerEntityRenderer(HbmEntityTypes.ENTITY_BALLS_O_TRON_SEG.get(), context -> new BallsOTronRenderer<>(context, "body"));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_PRESS.get(), PressBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_EPRESS.get(), PressBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.BARREL.get(), FluidBarrelBlockEntityRenderer::new);
@@ -331,6 +339,8 @@ public final class HbmClientEvents {
     }
 
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(HunterChopperRenderer.LAYER, HunterChopperRenderer::createLayer);
+        event.registerLayerDefinition(ChopperMineRenderer.LAYER, ChopperMineRenderer::createLayer);
         event.registerLayerDefinition(CyberCrabModel.LAYER_LOCATION, CyberCrabModel::createBodyLayer);
     }
 

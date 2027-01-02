@@ -46,6 +46,8 @@ public final class HbmDamageTypes {
     public static final ResourceKey<DamageType> BOLT = key("bolt");
     /** Of a Soyuz that takes off. */
     public static final ResourceKey<DamageType> EXHAUST = key("exhaust");
+    /** Of the beam of a martian ship. */
+    public static final ResourceKey<DamageType> COMBINE = key("combine");
     public static final ResourceKey<DamageType> MKU = key("mku");
     public static final ResourceKey<DamageType> DIGAMMA = key("digamma");
 
