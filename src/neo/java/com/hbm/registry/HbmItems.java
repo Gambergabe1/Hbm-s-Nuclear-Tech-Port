@@ -2013,6 +2013,16 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> FACTORY_ADVANCED_CORE = ITEMS.registerSimpleBlockItem("factory_advanced_core", HbmBlocks.FACTORY_ADVANCED_CORE);
     public static final DeferredItem<BlockItem> METEOR_SPAWNER = ITEMS.registerSimpleBlockItem("meteor_spawner", HbmBlocks.METEOR_SPAWNER);
     public static final DeferredItem<BlockItem> GLOW_SPAWNER = ITEMS.registerSimpleBlockItem("glow_spawner", HbmBlocks.GLOW_SPAWNER);
+    public static final DeferredItem<BlockItem> FURNACE_IRON = ITEMS.registerSimpleBlockItem("furnace_iron", HbmBlocks.FURNACE_IRON);
+    public static final DeferredItem<BlockItem> FURNACE_STEEL = ITEMS.registerSimpleBlockItem("furnace_steel", HbmBlocks.FURNACE_STEEL);
+    public static final DeferredItem<BlockItem> MACHINE_NUKE_FURNACE = ITEMS.registerSimpleBlockItem("machine_nuke_furnace_off", HbmBlocks.MACHINE_NUKE_FURNACE);
+    public static final DeferredItem<BlockItem> MACHINE_ARC_FURNACE = ITEMS.registerSimpleBlockItem("machine_arc_furnace_off", HbmBlocks.MACHINE_ARC_FURNACE);
+    public static final DeferredItem<BlockItem> MACHINE_MICROWAVE = ITEMS.registerSimpleBlockItem("machine_microwave", HbmBlocks.MACHINE_MICROWAVE);
+    public static final DeferredItem<BlockItem> MACHINE_BAT9000 = ITEMS.registerSimpleBlockItem("machine_bat9000", HbmBlocks.MACHINE_BAT9000);
+    public static final DeferredItem<BlockItem> MACHINE_ORBUS = ITEMS.registerSimpleBlockItem("machine_orbus", HbmBlocks.MACHINE_ORBUS);
+    public static final DeferredItem<BlockItem> MACHINE_TURBOFAN = ITEMS.registerSimpleBlockItem("machine_turbofan", HbmBlocks.MACHINE_TURBOFAN);
+    public static final DeferredItem<BlockItem> MACHINE_RADGEN = ITEMS.registerSimpleBlockItem("machine_radgen", HbmBlocks.MACHINE_RADGEN);
+    public static final DeferredItem<BlockItem> TESLA = ITEMS.registerSimpleBlockItem("tesla", HbmBlocks.TESLA);
     public static final DeferredItem<BlockItem> MACHINE_LIQUEFACTOR = ITEMS.registerSimpleBlockItem("machine_liquefactor", HbmBlocks.MACHINE_LIQUEFACTOR);
     public static final DeferredItem<BlockItem> MACHINE_SOLIDIFIER = ITEMS.registerSimpleBlockItem("machine_solidifier", HbmBlocks.MACHINE_SOLIDIFIER);
     public static final DeferredItem<BlockItem> MACHINE_MIXER = ITEMS.registerSimpleBlockItem("machine_mixer", HbmBlocks.MACHINE_MIXER);

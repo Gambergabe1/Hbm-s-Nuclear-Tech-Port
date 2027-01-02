@@ -1,7 +1,6 @@
 package com.hbm.client.screen;
 
 import com.hbm.HbmNuclearTech;
-import com.hbm.blockentity.FluidTankBlockEntity;
 import com.hbm.menu.FluidTankMenu;
 
 import net.minecraft.client.gui.GuiGraphics;
@@ -19,13 +18,13 @@ public final class FluidTankScreen extends AbstractMachineScreen<FluidTankMenu> 
     @Override
     protected void renderMachineGraphics(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         blitTexture(guiGraphics, 151, 34, 176, menu.getOption() * 18, 18, 18);
-        renderFluid(guiGraphics, menu.getFluid(0), leftPos + 71, topPos + 17, 34, 52, FluidTankBlockEntity.TANK_CAPACITY);
+        renderFluid(guiGraphics, menu.getFluid(0), leftPos + 71, topPos + 17, 34, 52, menu.getCapacity());
     }
 
     @Override
     protected void renderExtraTooltips(GuiGraphics guiGraphics, int mouseX, int mouseY) {
         if (isHoveringArea(71, 17, 34, 52, mouseX, mouseY)) {
-            renderFluidTooltip(guiGraphics, menu.getFluid(0), FluidTankBlockEntity.TANK_CAPACITY, mouseX, mouseY);
+            renderFluidTooltip(guiGraphics, menu.getFluid(0), menu.getCapacity(), mouseX, mouseY);
         }
         if (isHoveringArea(151, 34, 18, 18, mouseX, mouseY)) {
             guiGraphics.renderTooltip(font, Component.translatable("hbm.tank.mode" + menu.getOption()), mouseX, mouseY);

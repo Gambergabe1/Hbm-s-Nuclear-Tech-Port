@@ -52,7 +52,7 @@ public final class FluidTankRenderer implements BlockEntityRenderer<FluidTankBlo
             default -> 90.0F;
         }));
         FRAME.render(poseStack, buffers, light);
-        FluidStack fluid = machine.getShownFluid();
+        FluidStack fluid = machine.getShownFluid().fluid();
         Optional<ResourceLocation> ownTexture = fluid.isEmpty() ? Optional.of(EMPTY) : textures.computeIfAbsent(fluid.getFluid(), FluidTankRenderer::findTexture);
         // Without one, the tank takes the colour of the fluid.
         int color = ownTexture.isPresent() ? -1 : 0xFF000000 | IClientFluidTypeExtensions.of(fluid.getFluidType()).getTintColor(fluid);

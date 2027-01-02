@@ -23,6 +23,7 @@
     "hbm:cloud",
     "hbm:monoxide",
     "hbm:exhaust",
-    "hbm:combine"
+    "hbm:combine",
+    "hbm:blender"
   ]
 }

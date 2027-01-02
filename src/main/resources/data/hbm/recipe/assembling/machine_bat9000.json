@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:plates/steel",
+      "count": 16
+    },
+    {
+      "tag": "c:welded_plates/titanium",
+      "count": 2
+    },
+    {
+      "item": "hbm:steel_scaffold",
+      "count": 16
+    },
+    {
+      "tag": "hbm:tar",
+      "count": 16
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_bat9000",
+    "count": 1
+  },
+  "duration": 150
+}

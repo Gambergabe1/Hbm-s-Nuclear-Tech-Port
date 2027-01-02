@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "hbm:ducttape"
+    },
+    "G": {
+      "item": "hbm:wire_gold"
+    },
+    "T": {
+      "item": "hbm:tesla"
+    }
+  },
+  "pattern": [
+    "DGD",
+    "GTG",
+    "DGD"
+  ],
+  "result": {
+    "id": "hbm:back_tesla",
+    "count": 1
+  }
+}

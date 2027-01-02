@@ -3,6 +3,7 @@
     "hbm:digamma",
     "hbm:mku",
     "hbm:teleporter",
-    "hbm:exhaust"
+    "hbm:exhaust",
+    "hbm:blender"
   ]
 }

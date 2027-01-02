@@ -1,0 +1,42 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/steel",
+      "count": 8
+    },
+    {
+      "tag": "c:plates/steel",
+      "count": 32
+    },
+    {
+      "item": "hbm:coil_magnetized_tungsten",
+      "count": 6
+    },
+    {
+      "item": "hbm:wire_magnetizedtungsten",
+      "count": 24
+    },
+    {
+      "item": "hbm:circuit_basic",
+      "count": 4
+    },
+    {
+      "item": "hbm:reactor_core",
+      "count": 3
+    },
+    {
+      "tag": "c:ingots/starmetal",
+      "count": 1
+    },
+    {
+      "tag": "c:dyes/red",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_radgen",
+    "count": 1
+  },
+  "duration": 400
+}

@@ -14,6 +14,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluid;
 
 public final class HbmTags {
+    /** What an arc furnace takes as electrodes; those with durability wear out. */
+    public static final TagKey<Item> ARC_ELECTRODES = modItem("arc_electrodes");
     /** Armor that keeps out what a dark fusion core radiates, if all four pieces are worn. */
     public static final TagKey<Item> CORE_PROTECTION = modItem("core_protection");
     /** The same, but even right next to the core. */
@@ -56,6 +58,8 @@ public final class HbmTags {
     /** What may be at the top and the bottom of a factory. */
     public static final TagKey<Block> TITANIUM_FACTORY_PORTS = modBlock("titanium_factory_ports");
     public static final TagKey<Block> ADVANCED_FACTORY_PORTS = modBlock("advanced_factory_ports");
+    /** A tesla coil on top of one of these always has power. */
+    public static final TagKey<Block> TESLA_POWER_SOURCES = modBlock("tesla_power_sources");
     public static final TagKey<Block> COLLIDER_PLATING = modBlock("collider_plating");
     /** What its analysis chamber is made of. */
     public static final TagKey<Block> COLLIDER_ANALYSIS = modBlock("collider_analysis");

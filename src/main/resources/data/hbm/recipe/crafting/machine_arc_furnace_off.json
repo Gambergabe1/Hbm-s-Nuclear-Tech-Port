@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/tungsten"
+    },
+    "T": {
+      "item": "hbm:machine_transformer"
+    },
+    "P": {
+      "tag": "c:cast_plates/copper"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    }
+  },
+  "pattern": [
+    "ITI",
+    "PFP",
+    "ITI"
+  ],
+  "result": {
+    "id": "hbm:machine_arc_furnace_off",
+    "count": 1
+  }
+}

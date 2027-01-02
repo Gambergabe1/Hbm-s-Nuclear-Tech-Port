@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:ingots/steel",
+      "count": 12
+    },
+    {
+      "tag": "hbm:welded_plates/any_resistant_alloy",
+      "count": 8
+    },
+    {
+      "tag": "c:plates/saturnite",
+      "count": 12
+    },
+    {
+      "item": "hbm:coil_advanced_alloy",
+      "count": 12
+    },
+    {
+      "item": "hbm:battery_sc_polonium",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "hbm:machine_orbus",
+    "count": 1
+  },
+  "duration": 200
+}

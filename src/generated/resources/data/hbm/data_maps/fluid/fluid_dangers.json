@@ -1,0 +1,368 @@
+{
+  "values": {
+    "hbm:steam": {
+      "reactivity": 1
+    },
+    "hbm:hotsteam": {
+      "reactivity": 2
+    },
+    "hbm:superhotsteam": {
+      "reactivity": 3
+    },
+    "hbm:ultrahotsteam": {
+      "reactivity": 4
+    },
+    "hbm:coolant": {
+      "health": 1
+    },
+    "hbm:hotcoolant": {
+      "health": 1,
+      "reactivity": 4
+    },
+    "hbm:perfluoromethyl": {
+      "health": 1,
+      "reactivity": 1
+    },
+    "minecraft:lava": {
+      "health": 4,
+      "symbol": "no_water"
+    },
+    "hbm:heavywater": {
+      "health": 1
+    },
+    "hbm:hydrogen": {
+      "health": 1,
+      "flammability": 4,
+      "symbol": "cryogenic"
+    },
+    "hbm:deuterium": {
+      "health": 2,
+      "flammability": 4,
+      "symbol": "cryogenic"
+    },
+    "hbm:tritium": {
+      "health": 3,
+      "flammability": 4,
+      "symbol": "radiation"
+    },
+    "hbm:oil": {
+      "health": 2,
+      "flammability": 1
+    },
+    "hbm:hotoil": {
+      "health": 2,
+      "flammability": 3
+    },
+    "hbm:crackoil": {
+      "health": 2,
+      "flammability": 1
+    },
+    "hbm:hotcrackoil": {
+      "health": 2,
+      "flammability": 3
+    },
+    "hbm:heavyoil": {
+      "health": 2,
+      "flammability": 1
+    },
+    "hbm:bitumen": {
+      "health": 2
+    },
+    "hbm:smear": {
+      "health": 2,
+      "flammability": 1
+    },
+    "hbm:heatingoil": {
+      "health": 2,
+      "flammability": 2
+    },
+    "hbm:reclaimed": {
+      "health": 2,
+      "flammability": 2
+    },
+    "hbm:petroil": {
+      "health": 1,
+      "flammability": 3
+    },
+    "hbm:chlorine": {
+      "health": 3,
+      "symbol": "oxidizer"
+    },
+    "hbm:phosgene": {
+      "health": 4,
+      "reactivity": 1
+    },
+    "hbm:woodoil": {
+      "health": 2,
+      "flammability": 2
+    },
+    "hbm:coalcreosote": {
+      "health": 3,
+      "flammability": 2
+    },
+    "hbm:coaloil": {
+      "health": 2,
+      "flammability": 1
+    },
+    "hbm:coalgas": {
+      "health": 1,
+      "flammability": 2
+    },
+    "hbm:coalgas_leaded": {
+      "health": 1,
+      "flammability": 2
+    },
+    "hbm:petroil_leaded": {
+      "health": 1,
+      "flammability": 3
+    },
+    "hbm:gasoline_leaded": {
+      "health": 1,
+      "flammability": 2
+    },
+    "hbm:syngas": {
+      "health": 1,
+      "flammability": 4,
+      "reactivity": 2
+    },
+    "hbm:fracksol": {
+      "health": 1,
+      "flammability": 3,
+      "reactivity": 3,
+      "symbol": "acid"
+    },
+    "hbm:lubricant": {
+      "health": 2,
+      "flammability": 1
+    },
+    "hbm:naphtha": {
+      "health": 2,
+      "flammability": 1
+    },
+    "hbm:diesel": {
+      "health": 1,
+      "flammability": 2
+    },
+    "hbm:lightoil": {
+      "health": 1,
+      "flammability": 2
+    },
+    "hbm:kerosene": {
+      "health": 1,
+      "flammability": 2
+    },
+    "hbm:gas": {
+      "health": 1,
+      "flammability": 4,
+      "reactivity": 1
+    },
+    "hbm:petroleum": {
+      "health": 1,
+      "flammability": 4,
+      "reactivity": 1
+    },
+    "hbm:aromatics": {
+      "health": 1,
+      "flammability": 4,
+      "reactivity": 1
+    },
+    "hbm:unsaturateds": {
+      "health": 1,
+      "flammability": 4,
+      "reactivity": 1
+    },
+    "hbm:biogas": {
+      "health": 1,
+      "flammability": 4,
+      "reactivity": 1
+    },
+    "hbm:biofuel": {
+      "health": 1,
+      "flammability": 2
+    },
+    "hbm:ethanol": {
+      "health": 2,
+      "flammability": 3,
+      "reactivity": 1
+    },
+    "hbm:fishoil": {
+      "flammability": 1
+    },
+    "hbm:sunfloweroil": {
+      "flammability": 1
+    },
+    "hbm:nitan": {
+      "health": 2,
+      "flammability": 4,
+      "reactivity": 1
+    },
+    "hbm:uf6": {
+      "health": 4,
+      "reactivity": 2,
+      "symbol": "radiation"
+    },
+    "hbm:puf6": {
+      "health": 4,
+      "reactivity": 4,
+      "symbol": "radiation"
+    },
+    "hbm:sas3": {
+      "health": 5,
+      "reactivity": 4,
+      "symbol": "radiation"
+    },
+    "hbm:schrabidic": {
+      "health": 5,
+      "reactivity": 5,
+      "symbol": "acid"
+    },
+    "hbm:amat": {
+      "health": 6,
+      "reactivity": 6,
+      "symbol": "antimatter"
+    },
+    "hbm:aschrab": {
+      "health": 6,
+      "flammability": 1,
+      "reactivity": 6,
+      "symbol": "antimatter"
+    },
+    "hbm:acid": {
+      "health": 3,
+      "reactivity": 1,
+      "symbol": "oxidizer"
+    },
+    "hbm:sulfuric_acid": {
+      "health": 3,
+      "reactivity": 2,
+      "symbol": "acid"
+    },
+    "hbm:nitric_acid": {
+      "health": 3,
+      "reactivity": 3,
+      "symbol": "acid"
+    },
+    "hbm:solvent": {
+      "health": 2,
+      "flammability": 3,
+      "symbol": "acid"
+    },
+    "hbm:radiosolvent": {
+      "health": 3,
+      "flammability": 3,
+      "symbol": "acid"
+    },
+    "hbm:nitroglycerin": {
+      "flammability": 4,
+      "reactivity": 4
+    },
+    "hbm:liquid_osmiridium": {
+      "health": 5,
+      "reactivity": 5,
+      "symbol": "oxidizer"
+    },
+    "hbm:mud_fluid": {
+      "health": 4,
+      "reactivity": 1,
+      "symbol": "acid"
+    },
+    "hbm:cryogel": {
+      "health": 2,
+      "symbol": "cryogenic"
+    },
+    "hbm:oxygen": {
+      "health": 3,
+      "symbol": "cryogenic"
+    },
+    "hbm:xenon": {
+      "symbol": "asphyxiant"
+    },
+    "hbm:balefire": {
+      "health": 4,
+      "flammability": 4,
+      "reactivity": 5,
+      "symbol": "radiation"
+    },
+    "hbm:mercury": {
+      "health": 2
+    },
+    "hbm:pain": {
+      "health": 2,
+      "reactivity": 1,
+      "symbol": "acid"
+    },
+    "hbm:wastefluid": {
+      "health": 2,
+      "reactivity": 1,
+      "symbol": "radiation"
+    },
+    "hbm:wastegas": {
+      "health": 2,
+      "reactivity": 1,
+      "symbol": "radiation"
+    },
+    "hbm:gasoline": {
+      "health": 2,
+      "reactivity": 1
+    },
+    "hbm:plasma_dt": {
+      "flammability": 4,
+      "symbol": "radiation"
+    },
+    "hbm:plasma_hd": {
+      "flammability": 4,
+      "symbol": "radiation"
+    },
+    "hbm:plasma_ht": {
+      "flammability": 4,
+      "symbol": "radiation"
+    },
+    "hbm:plasma_put": {
+      "health": 2,
+      "flammability": 3,
+      "reactivity": 1,
+      "symbol": "radiation"
+    },
+    "hbm:plasma_xm": {
+      "flammability": 4,
+      "reactivity": 1,
+      "symbol": "radiation"
+    },
+    "hbm:plasma_bf": {
+      "health": 4,
+      "flammability": 5,
+      "reactivity": 4,
+      "symbol": "radiation"
+    },
+    "hbm:iongel": {
+      "health": 1,
+      "reactivity": 4
+    },
+    "hbm:ic2uu_matter": {
+      "health": 6,
+      "flammability": 2,
+      "reactivity": 6,
+      "symbol": "acid"
+    },
+    "hbm:toxic_fluid": {
+      "health": 3,
+      "reactivity": 4,
+      "symbol": "radiation"
+    },
+    "hbm:radwater_fluid": {
+      "health": 2,
+      "symbol": "radiation"
+    },
+    "hbm:corium_fluid": {
+      "health": 4,
+      "reactivity": 2,
+      "symbol": "radiation"
+    },
+    "hbm:volcanic_lava_fluid": {
+      "health": 4,
+      "flammability": 1,
+      "reactivity": 1,
+      "symbol": "no_water"
+    }
+  }
+}

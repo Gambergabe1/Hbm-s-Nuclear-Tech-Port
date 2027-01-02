@@ -3,10 +3,11 @@ package com.hbm.blockentity;
 import com.hbm.api.fluid.HbmFluidTank;
 import com.hbm.api.fluid.HbmFluidTraits;
 import com.hbm.block.AbstractMultiblockMachineBlock;
+import com.hbm.machine.LargeTankKind;
 import com.hbm.machine.MachinePort;
+import com.hbm.machine.ShownFluid;
 import com.hbm.menu.FluidTankMenu;
 import com.hbm.menu.slot.FluidContainerSlot;
-import com.hbm.registry.HbmBlockEntityTypes;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,39 +25,36 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 import java.util.List;
 
-/** Stores 256 buckets. Its mode says whether pipes may fill it, whether it pumps into them, both or neither. */
-public final class FluidTankBlockEntity extends AbstractPoweredMachineBlockEntity {
+/** A tank of any size. Its mode says whether pipes may fill it, whether it pumps into them, both or neither. */
+public final class FluidTankBlockEntity extends AbstractPoweredMachineBlockEntity implements ShownFluid.Holder {
     public static final int SLOT_DRAIN = 0;
     public static final int SLOT_DRAINED = 1;
     public static final int SLOT_FILL = 2;
     public static final int SLOT_FILLED = 3;
     public static final int SLOT_COUNT = 4;
-    public static final int TANK_CAPACITY = 256_000;
     public static final int MODE_COUNT = 4;
 
     private static final int MODE_INPUT = 0;
     private static final int MODE_BUFFER = 1;
     private static final int MODE_OUTPUT = 2;
     private static final int PUMP_INTERVAL = 10;
-    private static final List<MachinePort> PORTS = List.of(
-        new MachinePort(1, 0, -2, Direction.NORTH),
-        new MachinePort(-1, 0, -2, Direction.NORTH),
-        new MachinePort(1, 0, 2, Direction.SOUTH),
-        new MachinePort(-1, 0, 2, Direction.SOUTH)
-    );
 
-    private final HbmFluidTank tank = new HbmFluidTank(TANK_CAPACITY).setChangeListener(this::setChanged);
-    private final List<HbmFluidTank> tanks = List.of(tank);
+    private final LargeTankKind kind;
+    private final HbmFluidTank tank;
+    private final List<HbmFluidTank> tanks;
     private final IFluidHandler fluidHandler = new PipeView();
     private int mode;
-    /** What the label on the tank says; known to clients too. */
-    private FluidStack shownFluid = FluidStack.EMPTY;
+    private final ShownFluid shownFluid = new ShownFluid();
 
-    public FluidTankBlockEntity(BlockPos pos, BlockState blockState) {
-        super(HbmBlockEntityTypes.MACHINE_FLUIDTANK.get(), pos, blockState, SLOT_COUNT, 0);
+    public FluidTankBlockEntity(LargeTankKind kind, BlockPos pos, BlockState blockState) {
+        super(kind.blockEntityType(), pos, blockState, SLOT_COUNT, 0);
+        this.kind = kind;
+        tank = new HbmFluidTank(kind.capacity()).setChangeListener(this::setChanged);
+        tanks = List.of(tank);
     }
 
-    public FluidStack getShownFluid() {
+    @Override
+    public ShownFluid getShownFluid() {
         return shownFluid;
     }
 
@@ -87,19 +85,19 @@ public final class FluidTankBlockEntity extends AbstractPoweredMachineBlockEntit
         if (changed) {
             setChanged();
         }
-        if (HbmFluidTraits.getContainerReaction(tank.getFluid(), HbmFluidTraits.ContainerMaterial.STEEL) == HbmFluidTraits.ContainerReaction.EXPLODES) {
+        if (kind.explosionPower() > 0.0F
+            && HbmFluidTraits.getContainerReaction(tank.getFluid(), HbmFluidTraits.ContainerMaterial.STEEL) == HbmFluidTraits.ContainerReaction.EXPLODES) {
             level.destroyBlock(worldPosition, false);
             level.explode(
-                null, worldPosition.getX() + 0.5D, worldPosition.getY() + 0.5D, worldPosition.getZ() + 0.5D, 5.0F, true, Level.ExplosionInteraction.TNT
+                null, worldPosition.getX() + 0.5D, worldPosition.getY() + 0.5D, worldPosition.getZ() + 0.5D, kind.explosionPower(), true, Level.ExplosionInteraction.TNT
             );
             return;
         }
-        if (!FluidStack.isSameFluidSameComponents(tank.getFluid(), shownFluid)) {
-            shownFluid = tank.getFluid().copy();
+        if (shownFluid.update(tank.getFluid(), kind.capacity())) {
             syncToClients();
         }
         if ((mode == MODE_BUFFER || mode == MODE_OUTPUT) && level.getGameTime() % PUMP_INTERVAL == 0) {
-            MachinePort.pushFluid(level, worldPosition, getBlockState().getValue(AbstractMultiblockMachineBlock.FACING), PORTS, tank);
+            MachinePort.pushFluid(level, worldPosition, getBlockState().getValue(AbstractMultiblockMachineBlock.FACING), kind.ports(), tank);
         }
     }
 
@@ -124,17 +122,17 @@ public final class FluidTankBlockEntity extends AbstractPoweredMachineBlockEntit
 
     @Override
     protected Component getDefaultName() {
-        return Component.translatable("container.fluidtank");
+        return Component.translatable(kind.title());
     }
 
     @Override
     protected AbstractContainerMenu createMenu(int containerId, Inventory inventory) {
-        return new FluidTankMenu(containerId, inventory, this, menuData);
+        return new FluidTankMenu(kind, containerId, inventory, this, menuData);
     }
 
     @Override
     protected void saveClientData(CompoundTag tag, HolderLookup.Provider registries) {
-        tag.put("shown_fluid", shownFluid.saveOptional(registries));
+        shownFluid.save(tag, registries);
     }
 
     @Override
@@ -147,7 +145,7 @@ public final class FluidTankBlockEntity extends AbstractPoweredMachineBlockEntit
     protected void loadTankData(CompoundTag tag, HolderLookup.Provider registries) {
         mode = Math.floorMod(tag.getInt("mode"), MODE_COUNT);
         tank.load(registries, tag.getCompound("tank"));
-        shownFluid = FluidStack.parseOptional(registries, tag.getCompound("shown_fluid"));
+        shownFluid.load(tag, registries);
     }
 
     /** The tank as pipes see it, which depends on the mode. */

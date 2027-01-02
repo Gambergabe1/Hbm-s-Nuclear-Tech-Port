@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "hbm:plate_polymer"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "G": {
+      "tag": "c:glass_panes"
+    },
+    "M": {
+      "item": "hbm:magnetron"
+    },
+    "D": {
+      "item": "hbm:motor"
+    }
+  },
+  "pattern": [
+    "III",
+    "SGM",
+    "IDI"
+  ],
+  "result": {
+    "id": "hbm:machine_microwave",
+    "count": 1
+  }
+}

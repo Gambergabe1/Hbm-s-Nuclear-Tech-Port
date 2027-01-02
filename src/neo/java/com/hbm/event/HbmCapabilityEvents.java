@@ -129,6 +129,18 @@ public final class HbmCapabilityEvents {
             BlockEntity core = above instanceof FactoryCoreBlockEntity ? above : level.getBlockEntity(pos.below());
             return core instanceof FactoryCoreBlockEntity factory ? factory.getEnergyStorage() : null;
         }, HbmBlocks.FACTORY_TITANIUM_CONDUCTOR.get(), HbmBlocks.FACTORY_ADVANCED_CONDUCTOR.get());
+        registerLargeMachine(event, HbmBlocks.FURNACE_IRON.get());
+        registerLargeMachine(event, HbmBlocks.FURNACE_STEEL.get());
+        registerLargeMachine(event, HbmBlocks.MACHINE_BAT9000.get());
+        registerLargeMachine(event, HbmBlocks.MACHINE_ORBUS.get());
+        registerLargeMachine(event, HbmBlocks.MACHINE_TURBOFAN.get());
+        registerLargeMachine(event, HbmBlocks.MACHINE_RADGEN.get());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HbmBlockEntityTypes.MACHINE_NUKE_FURNACE.get(), (blockEntity, context) -> blockEntity.getItemHandler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HbmBlockEntityTypes.MACHINE_ARC_FURNACE.get(), (blockEntity, context) -> blockEntity.getItemHandler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HbmBlockEntityTypes.MACHINE_MICROWAVE.get(), (blockEntity, context) -> blockEntity.getItemHandler());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, HbmBlockEntityTypes.MACHINE_ARC_FURNACE.get(), (blockEntity, context) -> blockEntity.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, HbmBlockEntityTypes.MACHINE_MICROWAVE.get(), (blockEntity, context) -> blockEntity.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, HbmBlockEntityTypes.TESLA.get(), (blockEntity, context) -> blockEntity.getEnergyStorage());
         registerLargeMachine(event, HbmBlocks.MACHINE_COKER.get());
         registerLargeMachine(event, HbmBlocks.WATZ.get());
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, HbmBlockEntityTypes.MACHINE_TELEPORTER.get(), (teleporter, side) -> teleporter.getEnergyStorage());

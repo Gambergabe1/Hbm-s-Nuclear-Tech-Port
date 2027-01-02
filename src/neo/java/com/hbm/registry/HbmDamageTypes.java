@@ -31,6 +31,8 @@ public final class HbmDamageTypes {
     public static final ResourceKey<DamageType> MONOXIDE = key("monoxide");
     public static final ResourceKey<DamageType> SPIKES = key("spikes");
     public static final ResourceKey<DamageType> TELEPORTER = key("teleporter");
+    /** In the blades of a turbofan. */
+    public static final ResourceKey<DamageType> BLENDER = key("blender");
     public static final ResourceKey<DamageType> BOXCAR = key("boxcar");
     public static final ResourceKey<DamageType> BUILDING = key("building");
     public static final ResourceKey<DamageType> BOAT = key("boat");

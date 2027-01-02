@@ -133,7 +133,7 @@ public final class HazardHandler {
         for (ItemStack stack : stacks) {
             if (!stack.isEmpty()) {
                 HbmDataMaps.Hazards hazards = HbmDataMaps.hazards(stack);
-                radiation += (hazards.radiation() + stack.getOrDefault(HbmDataComponents.ITEM_RADIATION, 0.0F)) * stack.getCount();
+                radiation += HbmDataMaps.radiation(stack) * stack.getCount();
                 heat = Math.max(heat, hazards.heat());
                 blinding |= hazards.blinding();
                 asbestos += hazards.asbestos() * stack.getCount();

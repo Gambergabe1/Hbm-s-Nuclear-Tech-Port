@@ -9677,5 +9677,10 @@
     "chat.maskman":  "The mask man is about to claim another victim.",
     "chat.raid":  "FBI, OPEN UP!",
     "chat.elementals":  "You hear a faint clicking...",
-    "key.categories.hbm.duck":  "Duck"
+    "key.categories.hbm.duck":  "Duck",
+    "gui.hbm.furnace_steel.bonus":  "Bonus: %s%%",
+    "gui.hbm.nuke_furnace.operations":  "%s operation(s) left",
+    "gui.hbm.radgen.fuel":  "Fuel: %s%%",
+    "gui.hbm.radgen.fuels":  "Accepted Fuels:$  ANYTHING radioactive$  so even waste like dead grass and contaminated items!$  fuel amount of an item is sqrt(item radiation)",
+    "gui.hbm.radgen.power":  "Power generation rate:$  up to 200k HE/s$(Generation rate depends on how much fuel there is)"
 }

@@ -1,6 +1,7 @@
 package com.hbm.registry;
 
 import com.hbm.block.AmbientRadiationGeneratorBlock;
+import com.hbm.block.BigTankBlock;
 import com.hbm.block.ColliderAccessBlock;
 import com.hbm.block.ColliderCoreBlock;
 import com.hbm.block.ColliderDiodeBlock;
@@ -23,6 +24,7 @@ import com.hbm.block.LadderTopBlock;
 import com.hbm.block.LargePylonBlock;
 import com.hbm.block.LaunchTableBlock;
 import com.hbm.block.LaunchTableCoreBlock;
+import com.hbm.block.MagneticTankBlock;
 import com.hbm.block.MechanistCircleBlock;
 import com.hbm.block.MetalFenceBlock;
 import com.hbm.block.MissileAssemblyBlock;
@@ -33,6 +35,7 @@ import com.hbm.block.PorousStoneBlock;
 import com.hbm.block.PylonBlock;
 import com.hbm.block.RadarBlock;
 import com.hbm.block.RadiationAbsorberBlock;
+import com.hbm.block.RadiationEngineBlock;
 import com.hbm.block.RadiationSensorBlock;
 import com.hbm.block.RailingBlock;
 import com.hbm.block.SafeCoreBlock;
@@ -50,7 +53,9 @@ import com.hbm.block.SoyuzLauncherBlock;
 import com.hbm.block.SubstationBlock;
 import com.hbm.block.SupplyCrateBlock;
 import com.hbm.block.TeleporterBlock;
+import com.hbm.block.TeslaCoilBlock;
 import com.hbm.block.TungstenCrateBlock;
+import com.hbm.block.TurbofanBlock;
 import com.hbm.block.VolcanoCoreBlock;
 import com.hbm.block.TaintBlock;
 import com.hbm.block.LaunchPadBlock;
@@ -145,6 +150,11 @@ import com.hbm.block.foundry.CrucibleBlock;
 import com.hbm.block.foundry.FoundryChannelBlock;
 import com.hbm.block.foundry.FoundryMoldBlock;
 import com.hbm.block.foundry.FoundryOutletBlock;
+import com.hbm.block.furnace.ArcFurnaceBlock;
+import com.hbm.block.furnace.IronFurnaceBlock;
+import com.hbm.block.furnace.MicrowaveBlock;
+import com.hbm.block.furnace.NuclearFurnaceBlock;
+import com.hbm.block.furnace.SteelFurnaceBlock;
 import com.hbm.block.gas.ChlorineGasBlock;
 import com.hbm.block.gas.CloudResidueBlock;
 import com.hbm.block.gas.GasBlock;
@@ -1775,6 +1785,110 @@ public final class HbmBlocks {
                 .requiresCorrectToolForDrops()
                 .strength(15.0F, 900.0F)
                 .noLootTable()
+        )
+    );
+    public static final DeferredBlock<IronFurnaceBlock> FURNACE_IRON = BLOCKS.register(
+        "furnace_iron",
+        () -> new IronFurnaceBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<SteelFurnaceBlock> FURNACE_STEEL = BLOCKS.register(
+        "furnace_steel",
+        () -> new SteelFurnaceBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<NuclearFurnaceBlock> MACHINE_NUKE_FURNACE = BLOCKS.register(
+        "machine_nuke_furnace_off",
+        () -> new NuclearFurnaceBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+                .lightLevel(state -> state.getValue(NuclearFurnaceBlock.LIT) ? 13 : 0)
+        )
+    );
+    public static final DeferredBlock<ArcFurnaceBlock> MACHINE_ARC_FURNACE = BLOCKS.register(
+        "machine_arc_furnace_off",
+        () -> new ArcFurnaceBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+                .lightLevel(state -> state.getValue(ArcFurnaceBlock.LIT) ? 13 : 0)
+        )
+    );
+    public static final DeferredBlock<MicrowaveBlock> MACHINE_MICROWAVE = BLOCKS.register(
+        "machine_microwave",
+        () -> new MicrowaveBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+                .noOcclusion()
+        )
+    );
+    public static final DeferredBlock<BigTankBlock> MACHINE_BAT9000 = BLOCKS.register(
+        "machine_bat9000",
+        () -> new BigTankBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<MagneticTankBlock> MACHINE_ORBUS = BLOCKS.register(
+        "machine_orbus",
+        () -> new MagneticTankBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<TurbofanBlock> MACHINE_TURBOFAN = BLOCKS.register(
+        "machine_turbofan",
+        () -> new TurbofanBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<RadiationEngineBlock> MACHINE_RADGEN = BLOCKS.register(
+        "machine_radgen",
+        () -> new RadiationEngineBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<TeslaCoilBlock> TESLA = BLOCKS.register(
+        "tesla",
+        () -> new TeslaCoilBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+                .noOcclusion()
         )
     );
     public static final DeferredBlock<LiquefactorBlock> MACHINE_LIQUEFACTOR = BLOCKS.register(

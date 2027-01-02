@@ -1,0 +1,31 @@
+{
+  "values": {
+    "minecraft:coal": 1.25,
+    "minecraft:charcoal": 1.25,
+    "minecraft:coal_block": 1.25,
+    "hbm:powder_coal": 1.25,
+    "hbm:powder_coal_tiny": 1.25,
+    "hbm:pellet_coal": 1.25,
+    "hbm:coal_infernal": 1.25,
+    "hbm:block_coal_infernal": 1.25,
+    "hbm:briquette_lignite": 1.25,
+    "hbm:lignite": 1.25,
+    "hbm:block_lignite": 1.25,
+    "hbm:powder_lignite": 1.25,
+    "#hbm:gems/any_coke": 1.5,
+    "hbm:block_coke": 1.5,
+    "hbm:solid_fuel": 2.0,
+    "hbm:solid_fuel_bf": 2.0,
+    "hbm:block_solid_fuel": 2.0,
+    "hbm:block_solid_fuel_bf": 2.0,
+    "hbm:solid_fuel_presto": 2.0,
+    "hbm:solid_fuel_presto_bf": 2.0,
+    "hbm:block_solid_fuel_presto": 2.0,
+    "hbm:block_solid_fuel_presto_bf": 2.0,
+    "hbm:solid_fuel_presto_triplet": 2.0,
+    "hbm:solid_fuel_presto_triplet_bf": 2.0,
+    "hbm:block_solid_fuel_presto_triplet": 2.0,
+    "hbm:block_solid_fuel_presto_triplet_bf": 2.0,
+    "hbm:rocket_fuel": 2.0
+  }
+}

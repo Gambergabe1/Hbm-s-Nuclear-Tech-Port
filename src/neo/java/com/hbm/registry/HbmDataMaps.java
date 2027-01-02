@@ -1,5 +1,6 @@
 package com.hbm.registry;
 
+import com.hbm.api.fluid.FluidDanger;
 import com.hbm.darkfusion.DarkFusionCatalyst;
 import com.hbm.darkfusion.DarkFusionCore;
 import com.hbm.darkfusion.DarkFusionFuel;
@@ -37,6 +38,7 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
@@ -143,6 +145,16 @@ public final class HbmDataMaps {
             Codec.BOOL.optionalFieldOf("large", false).forGetter(Mold::large)
         ).apply(instance, Mold::new));
     }
+
+    /** For how much longer than in other furnaces a fuel burns in an iron furnace. */
+    public static final DataMapType<Item, Float> IRON_FURNACE_FUELS = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "iron_furnace_fuels"), Registries.ITEM, ExtraCodecs.POSITIVE_FLOAT).synced(ExtraCodecs.POSITIVE_FLOAT, true).build();
+    /** What share of another result an item gives in a steel furnace, in percent. */
+    public static final DataMapType<Item, Integer> STEEL_FURNACE_BONUS = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "steel_furnace_bonus"), Registries.ITEM, ExtraCodecs.POSITIVE_INT).synced(ExtraCodecs.POSITIVE_INT, true).build();
+    /** What the signs on large tanks warn of. */
+    public static final DataMapType<Fluid, FluidDanger> FLUID_DANGERS = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "fluid_dangers"), Registries.FLUID, FluidDanger.CODEC).synced(FluidDanger.CODEC, true).build();
 
     /** {@code data/hbm/data_maps/item/molds.json}. */
     public static final DataMapType<Item, Mold> MOLDS = DataMapType
@@ -338,6 +350,9 @@ public final class HbmDataMaps {
         event.register(FLARE_FUELS);
         event.register(COMBUSTION_FUELS);
         event.register(FIREBOX_FUELS);
+        event.register(IRON_FURNACE_FUELS);
+        event.register(STEEL_FURNACE_BONUS);
+        event.register(FLUID_DANGERS);
         event.register(MOLDS);
         event.register(BREEDER_FUELS);
         event.register(HAZARDS);
@@ -404,6 +419,28 @@ public final class HbmDataMaps {
     public static Hazards hazards(ItemStack stack) {
         Hazards hazards = stack.getItemHolder().getData(HAZARDS);
         return hazards == null ? Hazards.NONE : hazards;
+    }
+
+    /** In RAD/s for a single item, with what it was contaminated with. */
+    public static float radiation(ItemStack stack) {
+        return stack.isEmpty() ? 0.0F : hazards(stack).radiation() + stack.getOrDefault(HbmDataComponents.ITEM_RADIATION, 0.0F);
+    }
+
+    /** How long an item burns in an iron furnace, in ticks. */
+    public static int ironFurnaceBurnTime(ItemStack stack) {
+        Float factor = stack.isEmpty() ? null : stack.getItemHolder().getData(IRON_FURNACE_FUELS);
+        return (int) (stack.getBurnTime(RecipeType.SMELTING) * (factor == null ? 1.0F : factor));
+    }
+
+    /** What share of another result an item gives in a steel furnace, in percent. */
+    public static int steelFurnaceBonus(ItemStack stack) {
+        Integer bonus = stack.getItemHolder().getData(STEEL_FURNACE_BONUS);
+        return bonus == null ? 0 : bonus;
+    }
+
+    public static FluidDanger fluidDanger(FluidStack fluid) {
+        FluidDanger danger = fluid.getFluidHolder().getData(FLUID_DANGERS);
+        return danger == null ? FluidDanger.NONE : danger;
     }
 
     /** Null if radiation simply kills the creature. */

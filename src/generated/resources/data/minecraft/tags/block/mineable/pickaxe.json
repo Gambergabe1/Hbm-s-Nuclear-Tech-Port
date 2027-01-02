@@ -744,6 +744,16 @@
     "hbm:factory_advanced_conductor",
     "hbm:factory_advanced_core",
     "hbm:meteor_spawner",
-    "hbm:glow_spawner"
+    "hbm:glow_spawner",
+    "hbm:furnace_iron",
+    "hbm:furnace_steel",
+    "hbm:machine_nuke_furnace_off",
+    "hbm:machine_arc_furnace_off",
+    "hbm:machine_microwave",
+    "hbm:machine_bat9000",
+    "hbm:machine_orbus",
+    "hbm:machine_turbofan",
+    "hbm:machine_radgen",
+    "hbm:tesla"
   ]
 }

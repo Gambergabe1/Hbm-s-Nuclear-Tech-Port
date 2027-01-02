@@ -33,6 +33,11 @@ public final class MachineLoopSound extends AbstractTickableSoundInstance {
     }
 
     public static void update(BlockEntity machine, SoundEvent sound, float volume, boolean running) {
+        update(machine, sound, volume, 1.0F, running);
+    }
+
+    /** Volume and pitch may change while the sound goes on. */
+    public static void update(BlockEntity machine, SoundEvent sound, float volume, float pitch, boolean running) {
         Map<SoundEvent, MachineLoopSound> sounds = PLAYING.computeIfAbsent(machine, key -> new HashMap<>());
         MachineLoopSound playing = sounds.get(sound);
         if (!running) {
@@ -47,6 +52,8 @@ public final class MachineLoopSound extends AbstractTickableSoundInstance {
             sounds.put(sound, playing);
             Minecraft.getInstance().getSoundManager().play(playing);
         }
+        playing.volume = volume;
+        playing.pitch = pitch;
         playing.idleTicks = 0;
     }
 

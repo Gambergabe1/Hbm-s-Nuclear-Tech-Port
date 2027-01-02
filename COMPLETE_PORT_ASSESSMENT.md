@@ -2,9 +2,9 @@
 
 ## Session update (2027-01-02)
 
-**Numbers, counted on a running server:** 3,387 items, 849 blocks, 121 block
-entity types, 89 menus, 46 entity types and 43 recipe types of its own are
-registered, with 6,647 recipes. The numbers in the sections below are older.
+**Numbers, counted on a running server:** 3,397 items, 859 blocks, 131 block
+entity types, 98 menus, 46 entity types and 43 recipe types of its own are
+registered, with 6,661 recipes. The numbers in the sections below are older.
 
 **Build and run status:** `./gradlew build` succeeds. The dedicated server starts
 without errors, with and without KubeJS, and no recipe fails to load.
@@ -13,16 +13,27 @@ without errors, with and without KubeJS, and no recipe fails to load.
 them still wait for a source or for the machine they belong to. Machines that are
 missing below also count as missing items, as their blocks do not exist yet.
 
-**Blocks:** 162 legacy names have no block of the same name. Around a third of
+**Blocks:** 152 legacy names have no block of the same name. Around a third of
 these are not needed any more: the filler blocks of old multiblock machines and
 the lit twins of furnaces. The large pieces that are missing are
-the AMS, conveyors and cranes, several power generators, the mining laser and the excavator, and some RBMK parts.
+the AMS, conveyors and cranes, the industrial generator, the mining laser and the excavator, and some RBMK parts.
 
-**Survival progression:** 2,622 of 3,375 items can be obtained, according to the
+**Survival progression:** 2,628 of 3,385 items can be obtained, according to the
 same static check as before, which now also counts what creatures drop. 258 have a
 recipe but are out of reach, mostly because of the runes and the last exotic metals.
 
 **New since the last update, tried in game unless noted:**
+- **Furnaces, generators and tanks:** the iron, steel, nuclear and arc furnaces, the
+  microwave, the turbofan, the radiation-powered engine, the Tesla coil, the Big-Ass
+  Tank 9000 and the magnetic tank Orbus.
+  - Antimatter blows up the Big-Ass Tank but not Orbus. The fastest setting still blows
+    up the microwave. The turbofan pulls creatures into its blades and burns what stands
+    behind it with an afterburner.
+  - New data maps, which packs and KubeJS can extend: `iron_furnace_fuels` (how much
+    longer a fuel burns), `steel_furnace_bonus` (extra output in percent) and
+    `fluid_dangers` (the signs on the Big-Ass Tank). Tags: `arc_electrodes` and
+    `tesla_power_sources`.
+  - Not tried: the sounds, and crafting the machines in survival.
 - **Creatures:** the mask man, the radiation elemental, the FBI agent, the duck and
   Quackos, the Tesla crab, the taint crab and the thermonuclear cat, with their
   drops. The cyber crab was rewritten, and twelve spawn eggs were added.
@@ -356,7 +367,7 @@ Little Boy made 40 scorched and 1 schrabidium ore out of 86 that survived it.
   and energy, as in the original, in a data map. The geothermal generator needs
   corium, volcanic lava or a geyser next to it.
   The actinium and polonium cells have recipes, but their pellets cannot be made
-  in survival yet. Not ported: turbofan and radiation generator.
+  in survival yet. The turbofan and the radiation generator followed later.
 - **Cables and pipes** now reach out to what they are connected to, have a
   matching outline, and pipes take the color of what flowed through them last.
   They were plain cubes before. The coated and sealed cable blocks are new, which

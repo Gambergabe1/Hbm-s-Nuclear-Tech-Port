@@ -1,6 +1,7 @@
 package com.hbm.block;
 
 import com.hbm.blockentity.FluidTankBlockEntity;
+import com.hbm.machine.LargeTankKind;
 
 import com.mojang.serialization.MapCodec;
 
@@ -48,6 +49,6 @@ public final class FluidTankBlock extends AbstractFrontMachineBlock {
 
     @Override
     protected BlockEntity createMachine(BlockPos pos, BlockState state) {
-        return new FluidTankBlockEntity(pos, state);
+        return new FluidTankBlockEntity(LargeTankKind.FLUIDTANK, pos, state);
     }
 }

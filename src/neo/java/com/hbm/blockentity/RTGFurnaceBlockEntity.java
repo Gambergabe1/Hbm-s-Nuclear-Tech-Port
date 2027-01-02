@@ -1,6 +1,7 @@
 package com.hbm.blockentity;
 
 import com.hbm.item.RTGPelletItem;
+import com.hbm.machine.Smelting;
 import com.hbm.menu.RTGFurnaceMenu;
 import com.hbm.registry.HbmBlockEntityTypes;
 
@@ -9,8 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** A furnace that never runs out of fuel; three pellets heat it. */
@@ -31,7 +30,7 @@ public final class RTGFurnaceBlockEntity extends AbstractPoweredMachineBlockEnti
     @Override
     public void serverTick() {
         heat = RTGPelletItem.tickAll(items.subList(FIRST_PELLET_SLOT, SLOT_OUTPUT));
-        ItemStack result = heat > 0 ? smelt(items.get(SLOT_INPUT)) : ItemStack.EMPTY;
+        ItemStack result = heat > 0 ? Smelting.result(level, items.get(SLOT_INPUT)) : ItemStack.EMPTY;
         boolean working = canMergeResultIntoSlot(SLOT_OUTPUT, result);
         progress = working ? progress + heat : 0;
         if (progress >= HEAT_PER_ITEM) {
@@ -44,12 +43,6 @@ public final class RTGFurnaceBlockEntity extends AbstractPoweredMachineBlockEnti
         }
         setActive(working);
         setLit(working);
-    }
-
-    private ItemStack smelt(ItemStack stack) {
-        SingleRecipeInput input = new SingleRecipeInput(stack);
-        return stack.isEmpty() ? ItemStack.EMPTY : level.getRecipeManager().getRecipeFor(RecipeType.SMELTING, input, level)
-            .map(recipe -> recipe.value().assemble(input, level.registryAccess())).orElse(ItemStack.EMPTY);
     }
 
     private static boolean isPelletSlot(int slot) {
@@ -73,7 +66,7 @@ public final class RTGFurnaceBlockEntity extends AbstractPoweredMachineBlockEnti
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
-        return slot == SLOT_INPUT ? level == null || !smelt(stack).isEmpty() : isPelletSlot(slot) && stack.getItem() instanceof RTGPelletItem;
+        return slot == SLOT_INPUT ? level == null || Smelting.canSmelt(level, stack) : isPelletSlot(slot) && stack.getItem() instanceof RTGPelletItem;
     }
 
     @Override

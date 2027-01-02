@@ -42,7 +42,7 @@ public final class ObjModel {
     }
 
     /** @param width the larger one of both horizontal directions */
-    public record Bounds(float minY, float maxY, float width) {
+    public record Bounds(float minY, float maxY, float width, float centerX, float centerZ) {
     }
 
     public Bounds bounds() {
@@ -55,7 +55,7 @@ public final class ObjModel {
                     max[axis] = i == 0 ? vertices[axis] : Math.max(max[axis], vertices[i + axis]);
                 }
             }
-            bounds = new Bounds(min[1], max[1], Math.max(max[0] - min[0], max[2] - min[2]));
+            bounds = new Bounds(min[1], max[1], Math.max(max[0] - min[0], max[2] - min[2]), (min[0] + max[0]) * 0.5F, (min[2] + max[2]) * 0.5F);
         }
         return bounds;
     }
