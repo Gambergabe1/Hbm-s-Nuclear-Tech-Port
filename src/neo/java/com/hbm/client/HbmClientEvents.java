@@ -1,13 +1,17 @@
 package com.hbm.client;
 
+import com.hbm.client.particle.CollisionParticle;
 import com.hbm.client.renderer.blockentity.DarkFusionComponentRenderer;
 import com.hbm.client.renderer.blockentity.DarkFusionCoreRenderer;
 import com.hbm.client.renderer.blockentity.FusionReactorRenderer;
 import com.hbm.client.renderer.blockentity.PlasmaHeaterRenderer;
+import com.hbm.client.renderer.blockentity.SafeCoreRenderer;
 import com.hbm.client.renderer.blockentity.StructureCoreRenderer;
 import com.hbm.client.renderer.projectile.BombletRenderer;
 import com.hbm.client.renderer.projectile.MissileRenderer;
 import com.hbm.client.renderer.blockentity.LaunchPadRenderer;
+import com.hbm.client.screen.BoxcarsBookScreen;
+import com.hbm.client.screen.ColliderScreen;
 import com.hbm.client.screen.CombinationOvenScreen;
 import com.hbm.client.screen.CrateTungstenScreen;
 import com.hbm.client.screen.FusionReactorScreen;
@@ -20,6 +24,7 @@ import com.hbm.client.renderer.item.GunRenderer;
 import com.hbm.client.renderer.item.LaunchPadItemRenderer;
 import com.hbm.client.renderer.item.TurretItemRenderer;
 import com.hbm.client.screen.PlasmaHeaterScreen;
+import com.hbm.client.screen.SafeReactorScreen;
 import com.hbm.client.screen.TurretScreen;
 import com.hbm.client.overlay.HbmGuiLayers;
 import com.hbm.client.particle.CoolingTowerParticle;
@@ -214,6 +219,7 @@ public final class HbmClientEvents {
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.DFC_INJECTOR.get(), DarkFusionComponentRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.DFC_RECEIVER.get(), DarkFusionComponentRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.DFC_STABILIZER.get(), DarkFusionComponentRenderer::new);
+        event.registerBlockEntityRenderer(HbmBlockEntityTypes.FWATZ_CORE.get(), SafeCoreRenderer::new);
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_COKER.get(), context -> new StaticMachineRenderer<>("machines/coker", "coker", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_HYDROTREATER.get(), context -> new StaticMachineRenderer<>("machines/hydrotreater", "hydrotreater", 0.0F));
         event.registerBlockEntityRenderer(HbmBlockEntityTypes.MACHINE_CATALYTIC_REFORMER.get(), context -> new StaticMachineRenderer<>("machines/catalytic_reformer", "catalytic_reformer", 90.0F));
@@ -263,6 +269,7 @@ public final class HbmClientEvents {
     public static void registerParticles(RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(HbmParticleTypes.COOLING_TOWER_SMALL.get(), sprites -> CoolingTowerParticle.provider(sprites, false));
         event.registerSpriteSet(HbmParticleTypes.COOLING_TOWER_LARGE.get(), sprites -> CoolingTowerParticle.provider(sprites, true));
+        event.registerSpriteSet(HbmParticleTypes.COLLISION.get(), CollisionParticle::provider);
         event.registerSpriteSet(HbmParticleTypes.COKER_SMOKE.get(), CoolingTowerParticle::smokeProvider);
     }
 
@@ -295,6 +302,9 @@ public final class HbmClientEvents {
         event.register(HbmMenuTypes.MACHINE_SOLIDIFIER.get(), LiquidConverterScreen::new);
         event.register(HbmMenuTypes.MACHINE_LIQUEFACTOR.get(), LiquidConverterScreen::new);
         event.register(HbmMenuTypes.MACHINE_COKER.get(), CokerScreen::new);
+        event.register(HbmMenuTypes.BOOK_OF_BOXCARS.get(), BoxcarsBookScreen::new);
+        event.register(HbmMenuTypes.FWATZ.get(), SafeReactorScreen::new);
+        event.register(HbmMenuTypes.HADRON.get(), ColliderScreen::new);
         event.register(HbmMenuTypes.DFC_CORE.get(), DarkFusionCoreScreen::new);
         event.register(HbmMenuTypes.DFC_EMITTER.get(), DarkFusionEmitterScreen::new);
         event.register(HbmMenuTypes.DFC_INJECTOR.get(), DarkFusionInjectorScreen::new);

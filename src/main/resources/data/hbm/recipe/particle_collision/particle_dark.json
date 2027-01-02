@@ -1,0 +1,23 @@
+{
+  "type": "hbm:particle_collision",
+  "ingredients": [
+    {
+      "item": "hbm:particle_aschrab"
+    },
+    {
+      "item": "hbm:particle_aschrab"
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:particle_dark",
+      "count": 1
+    },
+    {
+      "id": "hbm:particle_empty",
+      "count": 1
+    }
+  ],
+  "momentum": 100000,
+  "linear": false
+}

@@ -1,7 +1,11 @@
 package com.hbm.registry;
 
+import com.hbm.item.BalefireAndSteelItem;
+import com.hbm.item.BoxcarsBookItem;
+import com.hbm.item.BrittleSpadeItem;
 import com.hbm.item.DesignatorItem;
 import com.hbm.item.InfiniteWaterItem;
+import com.hbm.item.RodOfDiscordItem;
 import com.hbm.item.StabilizerLensItem;
 import com.hbm.item.TurretControllerItem;
 import com.hbm.item.TurretChipItem;
@@ -53,6 +57,7 @@ import com.hbm.item.ServoArmorModItem;
 import com.hbm.item.SurveyLensArmorModItem;
 import com.hbm.item.SurveyScannerItem;
 import com.hbm.item.TooltipArmorModItem;
+import com.hbm.item.UnstableItem;
 import com.hbm.item.machine.AssemblyTemplateItem;
 import com.hbm.item.machine.ChemistryTemplateItem;
 import com.hbm.item.machine.CrucibleTemplateItem;
@@ -1532,6 +1537,8 @@ public final class HbmItems {
         registerInfiniteWater("inf_water_mk3", 5_000),
         registerInfiniteWater("inf_water_mk4", 50_000)
     );
+    public static final DeferredItem<Item> PARTICLE_DIGAMMA = registerSimpleControlItem("particle_digamma");
+    public static final DeferredItem<Item> CAPSULE_XEN = registerSimpleControlItem("capsule_xen");
     public static final DeferredItem<Item> PISTON_SELENIUM = registerSimpleControlItem("piston_selenium", properties -> properties.stacksTo(1));
     public static final DeferredItem<Item> THERMO_ELEMENT = registerSimpleControlItem("thermo_element", properties -> properties.stacksTo(16));
     public static final DeferredItem<Item> CATALYTIC_CONVERTER = registerSimpleControlItem("catalytic_converter", properties -> properties.stacksTo(1));
@@ -1721,6 +1728,16 @@ public final class HbmItems {
     public static final DeferredItem<BlockItem> DFC_RECEIVER = ITEMS.registerSimpleBlockItem("dfc_receiver", HbmBlocks.DFC_RECEIVER);
     public static final DeferredItem<BlockItem> DFC_STABILIZER = ITEMS.registerSimpleBlockItem("dfc_stabilizer", HbmBlocks.DFC_STABILIZER);
     public static final DeferredItem<BlockItem> CRATE_TUNGSTEN = ITEMS.registerSimpleBlockItem("crate_tungsten", HbmBlocks.CRATE_TUNGSTEN);
+    public static final DeferredItem<BlockItem> HADRON_CORE = ITEMS.registerSimpleBlockItem("hadron_core", HbmBlocks.HADRON_CORE);
+    public static final DeferredItem<BlockItem> HADRON_POWER = ITEMS.registerSimpleBlockItem("hadron_power", HbmBlocks.HADRON_POWER);
+    public static final DeferredItem<BlockItem> HADRON_DIODE = ITEMS.registerSimpleBlockItem("hadron_diode", HbmBlocks.HADRON_DIODE);
+    public static final DeferredItem<BlockItem> HADRON_ACCESS = ITEMS.registerSimpleBlockItem("hadron_access", HbmBlocks.HADRON_ACCESS);
+    public static final DeferredItem<BlockItem> FWATZ_CORE = ITEMS.registerSimpleBlockItem("fwatz_core", HbmBlocks.FWATZ_CORE);
+    public static final DeferredItem<BlockItem> FWATZ_HATCH = ITEMS.registerSimpleBlockItem("fwatz_hatch", HbmBlocks.FWATZ_HATCH);
+    public static final DeferredItem<BlockItem> FWATZ_COOLER = ITEMS.registerSimpleBlockItem("fwatz_cooler", HbmBlocks.FWATZ_COOLER);
+    public static final DeferredItem<BlockItem> FWATZ_CONDUCTOR = ITEMS.registerSimpleBlockItem("fwatz_conductor", HbmBlocks.FWATZ_CONDUCTOR);
+    public static final DeferredItem<BlockItem> FWATZ_PLASMA = ITEMS.registerSimpleBlockItem("fwatz_plasma", HbmBlocks.FWATZ_PLASMA);
+    public static final DeferredItem<BlockItem> NTM_DIRT = ITEMS.registerSimpleBlockItem("ntm_dirt", HbmBlocks.NTM_DIRT);
     public static final DeferredItem<BlockItem> MACHINE_LIQUEFACTOR = ITEMS.registerSimpleBlockItem("machine_liquefactor", HbmBlocks.MACHINE_LIQUEFACTOR);
     public static final DeferredItem<BlockItem> MACHINE_SOLIDIFIER = ITEMS.registerSimpleBlockItem("machine_solidifier", HbmBlocks.MACHINE_SOLIDIFIER);
     public static final DeferredItem<BlockItem> MACHINE_MIXER = ITEMS.registerSimpleBlockItem("machine_mixer", HbmBlocks.MACHINE_MIXER);
@@ -2114,7 +2131,16 @@ public final class HbmItems {
     public static final DeferredItem<Item> RAG_PISS = registerSimplePartItem("rag_piss");
     public static final DeferredItem<Item> RING_PULL = registerSimpleConsumableItem("ring_pull");
     public static final DeferredItem<Item> COIN_MASKMAN = registerSimpleConsumableItem("coin_maskman");
-    public static final DeferredItem<Item> BOOK_OF_BOXCARS = registerLoreControlItem("book_of_", properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> BOOK_OF_BOXCARS = registerControlItem("book_of_", BoxcarsBookItem::new, properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> ROD_OF_DISCORD = registerControlItem("rod_of_discord", RodOfDiscordItem::new, properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> BALEFIRE_AND_STEEL = registerControlItem("balefire_and_steel", BalefireAndSteelItem::new, properties -> properties.durability(256));
+    public static final DeferredItem<Item> MYSTERYSHOVEL = registerControlItem("mysteryshovel", BrittleSpadeItem::new, properties -> properties.stacksTo(1));
+    public static final DeferredItem<Item> INGOT_U238M2 = registerControlItem("ingot_u238m2", UnstableItem::new, UnaryOperator.identity());
+    public static final DeferredItem<Item> INGOT_ELECTRONIUM = registerControlItem("ingot_electronium", UnstableItem::new, UnaryOperator.identity());
+    public static final DeferredItem<Item> NUGGET_U238M2 = registerSimplePartItem("nugget_u238m2");
+    public static final DeferredItem<Item> HS_ELEMENTS = registerSimplePartItem("hs_elements");
+    public static final DeferredItem<Item> HS_ARSENIC = registerSimplePartItem("hs_arsenic");
+    public static final DeferredItem<Item> HS_VAULT = registerSimplePartItem("hs_vault");
     public static final DeferredItem<Item> COIN_RADIATION = registerSimpleConsumableItem("coin_radiation");
     public static final DeferredItem<Item> COIN_WORM = registerSimpleConsumableItem("coin_worm");
     public static final DeferredItem<Item> COIN_UFO = registerSimpleConsumableItem("coin_ufo");
@@ -4390,6 +4416,12 @@ public final class HbmItems {
 
     public static List<FluidContainerItem> fluidContainers() {
         return List.of(CANISTER_GENERIC.get(), GAS_CANISTER.get(), CELL.get(), FLUID_TANK_FULL.get(), FLUID_TANK_LEAD_FULL.get(), FLUID_BARREL_FULL.get());
+    }
+
+    private static DeferredItem<Item> registerControlItem(String name, Function<Item.Properties, Item> factory, UnaryOperator<Item.Properties> propertiesFactory) {
+        DeferredItem<Item> item = ITEMS.register(name, () -> factory.apply(propertiesFactory.apply(new Item.Properties())));
+        CONTROL_TAB_DYNAMIC_ITEMS.add(item);
+        return item;
     }
 
     private static DeferredItem<Item> registerLoreControlItem(String name, UnaryOperator<Item.Properties> propertiesFactory) {

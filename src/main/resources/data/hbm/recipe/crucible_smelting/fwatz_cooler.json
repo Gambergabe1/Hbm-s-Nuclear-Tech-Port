@@ -1,0 +1,12 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:fwatz_cooler"
+  },
+  "results": [
+    {
+      "material": "hbm:schrabidate",
+      "amount": 288
+    }
+  ]
+}

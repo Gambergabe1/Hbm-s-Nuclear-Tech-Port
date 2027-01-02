@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:ingots/saturnite"
+    },
+    "U": {
+      "item": "hbm:machine_transformer"
+    },
+    "D": {
+      "item": "hbm:machine_transformer_20"
+    },
+    "C": {
+      "item": "hbm:circuit_basic"
+    },
+    "P": {
+      "item": "hbm:hadron_plating_blue"
+    }
+  },
+  "pattern": [
+    "SDS",
+    "CPC",
+    "SUS"
+  ],
+  "result": {
+    "id": "hbm:hadron_power",
+    "count": 1
+  }
+}

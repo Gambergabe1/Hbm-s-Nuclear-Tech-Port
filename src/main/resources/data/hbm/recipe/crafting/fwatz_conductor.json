@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:plates/titanium"
+    },
+    "P": {
+      "item": "hbm:coil_magnetized_tungsten"
+    },
+    "F": {
+      "item": "hbm:hadron_coil_neodymium"
+    }
+  },
+  "pattern": [
+    "IPI",
+    "PFP",
+    "IPI"
+  ],
+  "result": {
+    "id": "hbm:fwatz_conductor",
+    "count": 2
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "hbm:book_crafting",
+  "ingredients": [
+    {
+      "item": "hbm:pellet_charged"
+    },
+    {
+      "item": "hbm:pellet_charged"
+    },
+    {
+      "tag": "c:ingots/dineutronium"
+    },
+    {
+      "tag": "c:ingots/dineutronium"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_electronium",
+    "count": 1
+  }
+}

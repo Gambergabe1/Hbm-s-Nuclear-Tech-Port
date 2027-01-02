@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:barrier"
+      "id": "hbm:particle_digamma"
     },
     "title": {
       "translate": "hbm.achievement.omega12"

@@ -1,0 +1,21 @@
+{
+  "type": "hbm:book_crafting",
+  "ingredients": [
+    {
+      "item": "hbm:ammo_44"
+    },
+    {
+      "item": "hbm:powder_magic"
+    },
+    {
+      "item": "hbm:powder_magic"
+    },
+    {
+      "item": "hbm:powder_magic"
+    }
+  ],
+  "result": {
+    "id": "hbm:ammo_44_pip",
+    "count": 1
+  }
+}

@@ -7,7 +7,7 @@ KubeJS is optional. HBM has no compile-time dependency on it and runs without it
 Checked on a dedicated server with KubeJS 2101.7.2-build.382:
 
 - KubeJS loads alongside HBM.
-- Scripts can add recipes to all 40 HBM recipe types, and the recipes are present
+- Scripts can add recipes to all 42 HBM recipe types, and the recipes are present
   in the recipe manager afterwards:
 
   ```js
@@ -472,11 +472,47 @@ ServerEvents.recipes(event => {
 - `#hbm:core_protection` holds the armor that keeps the heat of a running core
   off, and `#hbm:heavy_core_protection` what helps close to it.
 
+## Particle accelerator, S.A.F.E. reactor and Book of Boxcars
+
+```js
+// kubejs/server_scripts/collider.js
+ServerEvents.recipes(event => {
+  // one or two results, the two items to shoot, the momentum, and whether it takes a linear accelerator
+  event.recipes.hbm.particle_collision(['minecraft:diamond', 'minecraft:emerald'], ['minecraft:coal', 'minecraft:dirt'], 1000, true)
+  event.recipes.hbm.particle_collision(['2x minecraft:coal'], ['minecraft:stone', 'minecraft:apple'], 500)
+  // result, one to four ingredients in reading order
+  event.recipes.hbm.book_crafting('minecraft:elytra', ['minecraft:feather', '#minecraft:planks'])
+})
+
+ServerEvents.generateData('after_mods', event => {
+  event.json('hbm:data_maps/block/collider_coils', { values: { 'minecraft:gold_block': 20 } })
+  event.json('hbm:tags/block/collider_plating', { values: ['minecraft:iron_block'] })
+  event.json('hbm:data_maps/item/safe_cores', { values: {
+    'minecraft:nether_star': { power: 100000000, antimatter: 20, antischrabidium: 20, coolant: 100, coolant_recovery: 400, kind: 'black_hole', size: 0.3 }
+  }})
+})
+```
+
+- The momentum of a particle is the sum of the strengths of all the coils it has
+  passed, eight for each block of the way. If several recipes fit, the one with
+  the highest momentum that was reached is made.
+- `hbm:collider_coils` is a **block** data map; the strength is shown in the
+  tooltip. `#hbm:collider_plating` and `#hbm:collider_analysis` hold the blocks
+  for the outer wall and for the analysis chamber.
+- `hbm:safe_cores` is an item data map, also shown in the tooltip: `power` in HE
+  per tick, the rest in mB per tick. `kind` is one of `singularity`,
+  `counter_resonant`, `super_heated`, `black_hole` and `raging`; `size` and `pull`
+  are optional, and so is `grows_into`, an item it becomes some time.
+
 ## Radiation, bombs and kits
 
 What an item does to whoever carries it is the data map `hbm:hazards`:
 `{ "values": { "minecraft:emerald": { "radiation": 5, "heat": 3, "blinding": true } } }`.
-Radiation is in RAD/s per item, heat in seconds of fire; all three are optional.
+Radiation is in RAD/s per item, heat in seconds of fire. `"digamma"` is in DRX/s
+per item: every DRX halves the health of a player for good, and 10 kill.
+`"explosion_radius"` makes an item unstable: after 72,000 ticks divided by the
+radius, in an inventory or on the ground, it sets off a nuclear explosion. All of
+them are optional. A full suit of `#hbm:digamma_protection` keeps digamma off.
 
 What radiation turns a creature into is the entity type data map
 `hbm:radiation_mutations`: `{ "into": "minecraft:mooshroom", "rads": 500, "chance": 1 }`.

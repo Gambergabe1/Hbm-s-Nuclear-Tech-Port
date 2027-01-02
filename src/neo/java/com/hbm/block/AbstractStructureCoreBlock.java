@@ -53,7 +53,7 @@ public abstract class AbstractStructureCoreBlock extends BaseEntityBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         return level.isClientSide ? null : (serverLevel, pos, core, blockEntity) -> {
-            if (serverLevel.getGameTime() % CHECK_INTERVAL == 0 && blueprint().isComplete(serverLevel, pos, core.getValue(FACING))) {
+            if (serverLevel.getGameTime() % CHECK_INTERVAL == 0 && blueprint().pattern().isComplete(serverLevel, pos, core.getValue(FACING))) {
                 blueprint().assemble(serverLevel, pos, core.getValue(FACING));
             }
         };

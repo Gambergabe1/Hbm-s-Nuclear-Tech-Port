@@ -1,0 +1,23 @@
+{
+  "type": "hbm:particle_collision",
+  "ingredients": [
+    {
+      "item": "hbm:particle_aschrab"
+    },
+    {
+      "item": "hbm:capsule_xen"
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:particle_empty",
+      "count": 1
+    },
+    {
+      "id": "hbm:capsule_sing_tiny",
+      "count": 1
+    }
+  ],
+  "momentum": 4000,
+  "linear": true
+}

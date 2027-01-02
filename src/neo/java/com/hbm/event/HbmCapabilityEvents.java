@@ -3,16 +3,20 @@ package com.hbm.event;
 import com.hbm.api.fluid.HbmFluidContainers;
 import com.hbm.block.AbstractPoweredMachineBlock;
 import com.hbm.block.AbstractTankMachineBlock;
+import com.hbm.block.ColliderAccessBlock;
+import com.hbm.block.SafeHatchBlock;
 import com.hbm.block.heater.AbstractHeaterBlock;
 import com.hbm.block.rbmk.RBMKColumnBlock;
 import com.hbm.blockentity.AbstractPoweredMachineBlockEntity;
 import com.hbm.blockentity.AbstractTankMachineBlockEntity;
 import com.hbm.blockentity.BlastFurnaceBlockEntity;
+import com.hbm.blockentity.collider.ColliderCoreBlockEntity;
 import com.hbm.blockentity.foundry.CrucibleBlockEntity;
 import com.hbm.blockentity.heater.AbstractHeaterBlockEntity;
 import com.hbm.blockentity.rbmk.RBMKBoilerBlockEntity;
 import com.hbm.blockentity.rbmk.RBMKFuelRodBlockEntity;
 import com.hbm.blockentity.rbmk.RBMKOutgasserBlockEntity;
+import com.hbm.blockentity.safe.SafeCoreBlockEntity;
 import com.hbm.item.BatteryItem;
 import com.hbm.registry.HbmBlockEntityTypes;
 import com.hbm.registry.HbmBlocks;
@@ -112,6 +116,24 @@ public final class HbmCapabilityEvents {
         registerLargeMachine(event, HbmBlocks.MACHINE_SOLIDIFIER.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_LIQUEFACTOR.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_COKER.get());
+        event.registerBlock(Capabilities.FluidHandler.BLOCK, (level, pos, state, blockEntity, side) -> {
+            SafeCoreBlockEntity core = SafeHatchBlock.coreBehind(level, pos, state);
+            return core == null ? null : core.getFluidHandler();
+        }, HbmBlocks.FWATZ_HATCH.get());
+        event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, blockEntity, side) -> {
+            SafeCoreBlockEntity core = SafeHatchBlock.coreBehind(level, pos, state);
+            return core == null ? null : core.getItemHandler();
+        }, HbmBlocks.FWATZ_HATCH.get());
+        event.registerBlock(Capabilities.EnergyStorage.BLOCK, (level, pos, state, blockEntity, side) -> {
+            SafeCoreBlockEntity core = SafeHatchBlock.coreBehind(level, pos, state);
+            return core == null ? null : core.getPowerOutput();
+        }, HbmBlocks.FWATZ_HATCH.get());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HbmBlockEntityTypes.HADRON_CORE.get(), (core, side) -> core.getItemHandler());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, HbmBlockEntityTypes.HADRON_POWER.get(), (plug, side) -> plug.getEnergyStorage());
+        event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, blockEntity, side) -> {
+            ColliderCoreBlockEntity core = ColliderAccessBlock.coreBehind(level, pos, state);
+            return core == null ? null : core.getItemHandler();
+        }, HbmBlocks.HADRON_ACCESS.get());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HbmBlockEntityTypes.DFC_CORE.get(), (core, side) -> core.getItemHandler());
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, HbmBlockEntityTypes.DFC_EMITTER.get(), (emitter, side) -> emitter.getEnergyStorage());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, HbmBlockEntityTypes.DFC_EMITTER.get(), (emitter, side) -> emitter.getFluidHandler());

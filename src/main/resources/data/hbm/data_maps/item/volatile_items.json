@@ -71,6 +71,18 @@
         "radius": 25,
         "height": 75
       }
+    },
+    "hbm:particle_digamma": {
+      "black_hole": {
+        "size": 5.0,
+        "kind": "raging"
+      }
+    },
+    "hbm:capsule_xen": {
+      "lifts": {
+        "radius": 3,
+        "height": 8
+      }
     }
   }
 }

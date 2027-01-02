@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "hbm:plate_polymer"
+    },
+    "G": {
+      "tag": "c:glass_panes"
+    },
+    "C": {
+      "item": "hbm:circuit_atomic_clock"
+    },
+    "R": {
+      "item": "hbm:circuit_controller_advanced"
+    },
+    "P": {
+      "item": "hbm:hadron_plating_blue"
+    }
+  },
+  "pattern": [
+    "IGI",
+    "CRC",
+    "IPI"
+  ],
+  "result": {
+    "id": "hbm:hadron_access",
+    "count": 1
+  }
+}

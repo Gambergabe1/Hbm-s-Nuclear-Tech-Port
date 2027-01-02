@@ -1,0 +1,33 @@
+{
+  "type": "hbm:isotope_separating",
+  "ingredient": {
+    "item": "hbm:ancient_scrap"
+  },
+  "results": [
+    {
+      "id": "hbm:block_electrical_scrap",
+      "count": 1
+    },
+    {
+      "id": "hbm:undefined",
+      "count": 1
+    },
+    {
+      "id": "hbm:chlorine_pinwheel",
+      "count": 1
+    },
+    {
+      "id": "hbm:ingot_electronium",
+      "count": 1
+    }
+  ],
+  "weights": [
+    720,
+    20,
+    2,
+    1
+  ],
+  "solution": 1000,
+  "consumption": 640,
+  "laser": "drx"
+}

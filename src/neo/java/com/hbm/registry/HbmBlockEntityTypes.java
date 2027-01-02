@@ -71,6 +71,8 @@ import com.hbm.blockentity.TransmutatorBlockEntity;
 import com.hbm.blockentity.TurbineBlockEntity;
 import com.hbm.blockentity.VacuumDistilleryBlockEntity;
 import com.hbm.blockentity.WasteDrumBlockEntity;
+import com.hbm.blockentity.collider.ColliderCoreBlockEntity;
+import com.hbm.blockentity.collider.ColliderPlugBlockEntity;
 import com.hbm.blockentity.darkfusion.DarkFusionCoreBlockEntity;
 import com.hbm.blockentity.darkfusion.DarkFusionEmitterBlockEntity;
 import com.hbm.blockentity.darkfusion.DarkFusionInjectorBlockEntity;
@@ -86,6 +88,7 @@ import com.hbm.blockentity.heater.HeatExchangerBlockEntity;
 import com.hbm.blockentity.heater.HeatingOvenBlockEntity;
 import com.hbm.blockentity.heater.OilburnerBlockEntity;
 import com.hbm.blockentity.heater.RadioThermalHeaterBlockEntity;
+import com.hbm.blockentity.safe.SafeCoreBlockEntity;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -320,6 +323,12 @@ public final class HbmBlockEntityTypes {
         BLOCK_ENTITY_TYPES.register("dfc_stabilizer", () -> BlockEntityType.Builder.of(DarkFusionStabilizerBlockEntity::new, HbmBlocks.DFC_STABILIZER.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TungstenCrateBlockEntity>> CRATE_TUNGSTEN =
         BLOCK_ENTITY_TYPES.register("crate_tungsten", () -> BlockEntityType.Builder.of(TungstenCrateBlockEntity::new, HbmBlocks.CRATE_TUNGSTEN.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ColliderCoreBlockEntity>> HADRON_CORE =
+        BLOCK_ENTITY_TYPES.register("hadron_core", () -> BlockEntityType.Builder.of(ColliderCoreBlockEntity::new, HbmBlocks.HADRON_CORE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ColliderPlugBlockEntity>> HADRON_POWER =
+        BLOCK_ENTITY_TYPES.register("hadron_power", () -> BlockEntityType.Builder.of(ColliderPlugBlockEntity::new, HbmBlocks.HADRON_POWER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SafeCoreBlockEntity>> FWATZ_CORE =
+        BLOCK_ENTITY_TYPES.register("fwatz_core", () -> BlockEntityType.Builder.of(SafeCoreBlockEntity::new, HbmBlocks.FWATZ_CORE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LiquefactorBlockEntity>> MACHINE_LIQUEFACTOR =
         BLOCK_ENTITY_TYPES.register("machine_liquefactor", () -> BlockEntityType.Builder.of(LiquefactorBlockEntity::new, HbmBlocks.MACHINE_LIQUEFACTOR.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolidifierBlockEntity>> MACHINE_SOLIDIFIER =

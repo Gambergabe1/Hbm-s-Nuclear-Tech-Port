@@ -580,6 +580,14 @@
     "hbm:dfc_injector",
     "hbm:dfc_receiver",
     "hbm:dfc_stabilizer",
-    "hbm:crate_tungsten"
+    "hbm:crate_tungsten",
+    "hbm:hadron_core",
+    "hbm:hadron_power",
+    "hbm:hadron_diode",
+    "hbm:hadron_access",
+    "hbm:fwatz_core",
+    "hbm:fwatz_hatch",
+    "hbm:fwatz_cooler",
+    "hbm:fwatz_conductor"
   ]
 }

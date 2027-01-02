@@ -1,0 +1,23 @@
+{
+  "type": "hbm:particle_collision",
+  "ingredients": [
+    {
+      "item": "hbm:particle_strange"
+    },
+    {
+      "item": "hbm:powder_magic"
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:particle_sparkticle",
+      "count": 1
+    },
+    {
+      "id": "hbm:dust",
+      "count": 1
+    }
+  ],
+  "momentum": 500000,
+  "linear": false
+}

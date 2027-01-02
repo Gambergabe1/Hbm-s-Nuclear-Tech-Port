@@ -38,14 +38,22 @@ public final class BlackHoleRenderer extends EntityRenderer<BlackHoleEntity> {
 
     @Override
     public void render(BlackHoleEntity hole, float yaw, float partialTick, PoseStack poseStack, MultiBufferSource buffers, int light) {
-        float age = hole.tickCount + partialTick;
-        int seed = Math.floorMod(hole.getId() * 97, 360);
+        render(poseStack, buffers, hole.kind(), hole.size(), hole.tickCount + partialTick, Math.floorMod(hole.getId() * 97, 360));
+    }
+
+    /**
+     * Draws a black hole that is not an entity.
+     *
+     * @param age  in ticks, which makes it turn
+     * @param tilt in degrees
+     */
+    public static void render(PoseStack poseStack, MultiBufferSource buffers, BlackHoleEntity.Kind kind, float size, float age, int tilt) {
         poseStack.pushPose();
-        poseStack.scale(hole.size(), hole.size(), hole.size());
+        poseStack.scale(size, size, size);
         drawBall(poseStack.last().pose(), buffers.getBuffer(EffectRenderTypes.DARKNESS));
-        poseStack.mulPose(Axis.XP.rotationDegrees(seed % 90 - 45));
-        poseStack.mulPose(Axis.YP.rotationDegrees(seed));
-        boolean disc = hole.kind() == BlackHoleEntity.Kind.BLACK_HOLE;
+        poseStack.mulPose(Axis.XP.rotationDegrees(tilt % 90 - 45));
+        poseStack.mulPose(Axis.YP.rotationDegrees(tilt));
+        boolean disc = kind == BlackHoleEntity.Kind.BLACK_HOLE;
         if (disc) {
             for (int layer = 0; layer < DISC_LAYERS; layer++) {
                 poseStack.pushPose();
@@ -59,10 +67,10 @@ public final class BlackHoleRenderer extends EntityRenderer<BlackHoleEntity> {
         } else {
             poseStack.pushPose();
             poseStack.mulPose(Axis.YN.rotationDegrees(age * 5.0F % 360.0F));
-            drawDisc(poseStack.last().pose(), buffers, EffectRenderTypes.SWIRL, EffectRenderTypes.SWIRL_GLOW, SWIRL_RADIUS, hole.kind().color(), 0.0F);
+            drawDisc(poseStack.last().pose(), buffers, EffectRenderTypes.SWIRL, EffectRenderTypes.SWIRL_GLOW, SWIRL_RADIUS, kind.color(), 0.0F);
             poseStack.popPose();
         }
-        if (disc || hole.kind() == BlackHoleEntity.Kind.RAGING) {
+        if (disc || kind == BlackHoleEntity.Kind.RAGING) {
             drawJets(poseStack.last().pose(), buffers.getBuffer(EffectRenderTypes.GLOW));
         }
         poseStack.popPose();

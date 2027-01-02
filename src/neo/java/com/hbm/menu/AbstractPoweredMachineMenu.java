@@ -42,7 +42,7 @@ public abstract class AbstractPoweredMachineMenu extends AbstractMachineMenu {
 
     /** Large machines stay open as long as the player is near any part of them. */
     @Override
-    public final boolean stillValid(Player player) {
+    public boolean stillValid(Player player) {
         if (container instanceof BlockEntity machine && machine.getBlockState().getBlock() instanceof AbstractMultiblockMachineBlock block) {
             return !machine.isRemoved() && blocks.stream().anyMatch(valid -> valid.get() == block)
                 && player.canInteractWithEntity(block.boundsInWorld(machine.getBlockState(), machine.getBlockPos()), REACH);

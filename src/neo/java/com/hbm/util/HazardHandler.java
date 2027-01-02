@@ -5,6 +5,8 @@ import com.hbm.attachment.HbmAttachmentAccess;
 import com.hbm.attachment.HbmLivingData;
 import com.hbm.config.RadiationConfig;
 import com.hbm.radiation.ChunkRadiation;
+import com.hbm.radiation.Digamma;
+import com.hbm.radiation.Instability;
 import com.hbm.registry.HbmAdvancements;
 import com.hbm.registry.HbmDamageTypes;
 import com.hbm.registry.HbmDataComponents;
@@ -16,6 +18,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -93,6 +96,8 @@ public final class HazardHandler {
             data.decreaseRads(RadiationConfig.passiveDrainPerSecond());
         }
 
+        Digamma.tick((ServerLevel) living.level(), living, data.getDigamma());
+
         // Apply radiation effects
         float rads = data.getRads();
         if (rads >= RADIATION_POISONING && living.tickCount % 20 == 0 && living instanceof ServerPlayer player) {
@@ -125,6 +130,7 @@ public final class HazardHandler {
             : living.getAllSlots();
         float radiation = 0.0F;
         float heat = 0.0F;
+        float digamma = 0.0F;
         boolean blinding = false;
         for (ItemStack stack : stacks) {
             if (!stack.isEmpty()) {
@@ -132,9 +138,12 @@ public final class HazardHandler {
                 radiation += (hazards.radiation() + stack.getOrDefault(HbmDataComponents.ITEM_RADIATION, 0.0F)) * stack.getCount();
                 heat = Math.max(heat, hazards.heat());
                 blinding |= hazards.blinding();
+                digamma += hazards.digamma() * stack.getCount();
+                Instability.age((ServerLevel) living.level(), living, stack);
             }
         }
         HbmEffectUtil.applyRadiation(living, radiation);
+        Digamma.apply(living, digamma);
         if (living instanceof Player player && (player.isCreative() || player.isSpectator())) {
             return;
         }
@@ -181,6 +190,17 @@ public final class HazardHandler {
         }
         if (hazards.blinding()) {
             event.getToolTip().add(trait("trait.blinding", ChatFormatting.DARK_AQUA));
+        }
+        if (hazards.digamma() > 0.0F) {
+            event.getToolTip().add(trait("trait.digamma", ChatFormatting.RED));
+            event.getToolTip().add(Component.literal(" " + format(hazards.digamma() * 1000.0F) + " ").append(Component.translatable("desc.digammaed")).withStyle(ChatFormatting.DARK_RED));
+            if (stack.getCount() > 1) {
+                event.getToolTip().add(Component.literal(" ").append(Component.translatable("desc.stack"))
+                    .append(" " + format(hazards.digamma() * 1000.0F * stack.getCount()) + " ").append(Component.translatable("desc.digammaed")).withStyle(ChatFormatting.DARK_RED));
+            }
+        }
+        if (hazards.explosionRadius() > 0) {
+            Instability.addTooltip(event.getToolTip(), stack, hazards.explosionRadius());
         }
     }
 

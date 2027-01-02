@@ -26,7 +26,7 @@ public class ToolingItem extends Item {
     public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
         Level level = context.getLevel();
         var state = level.getBlockState(context.getClickedPos());
-        if (!(state.getBlock() instanceof Toolable block) || !block.onTool(level, state, context.getClickedPos(), context.getPlayer(), tool)) {
+        if (!(state.getBlock() instanceof Toolable block) || !block.onTool(level, state, context.getClickedPos(), context.getClickedFace(), context.getPlayer(), tool)) {
             return InteractionResult.PASS;
         }
         if (!level.isClientSide && context.getPlayer() != null) {

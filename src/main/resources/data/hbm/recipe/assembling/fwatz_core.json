@@ -1,0 +1,42 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:block_meteor",
+      "count": 1
+    },
+    {
+      "item": "hbm:wire_magnetizedtungsten",
+      "count": 24
+    },
+    {
+      "tag": "c:dusts/diamond",
+      "count": 8
+    },
+    {
+      "tag": "c:dusts/magnetized_tungsten",
+      "count": 12
+    },
+    {
+      "tag": "c:heavy_components/desh",
+      "count": 1
+    },
+    {
+      "item": "hbm:upgrade_screm",
+      "count": 1
+    },
+    {
+      "item": "hbm:upgrade_overdrive_3",
+      "count": 1
+    },
+    {
+      "item": "hbm:circuit_quantum",
+      "count": 8
+    }
+  ],
+  "result": {
+    "id": "hbm:fwatz_core",
+    "count": 1
+  },
+  "duration": 450
+}

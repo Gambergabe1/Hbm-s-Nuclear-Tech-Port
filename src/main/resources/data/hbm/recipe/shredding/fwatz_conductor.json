@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:fwatz_conductor"
+  },
+  "result": {
+    "id": "hbm:powder_titanium",
+    "count": 2
+  }
+}

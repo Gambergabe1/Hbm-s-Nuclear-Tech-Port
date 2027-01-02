@@ -1,0 +1,13 @@
+{
+  "values": {
+    "hbm:hadron_coil_alloy": 10,
+    "hbm:hadron_coil_gold": 25,
+    "hbm:hadron_coil_neodymium": 50,
+    "hbm:hadron_coil_magtung": 100,
+    "hbm:hadron_coil_schrabidium": 250,
+    "hbm:hadron_coil_schrabidate": 500,
+    "hbm:hadron_coil_starmetal": 1000,
+    "hbm:hadron_coil_chlorophyte": 2500,
+    "hbm:hadron_coil_mese": 10000
+  }
+}

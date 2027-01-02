@@ -1,0 +1,23 @@
+{
+  "type": "hbm:particle_collision",
+  "ingredients": [
+    {
+      "item": "minecraft:chicken"
+    },
+    {
+      "item": "minecraft:chicken"
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:nugget",
+      "count": 1
+    },
+    {
+      "id": "hbm:nugget",
+      "count": 1
+    }
+  ],
+  "momentum": 100,
+  "linear": false
+}

@@ -1,0 +1,21 @@
+{
+  "type": "hbm:book_crafting",
+  "ingredients": [
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "item": "hbm:ingot_polymer"
+    },
+    {
+      "tag": "c:plates/gold"
+    }
+  ],
+  "result": {
+    "id": "hbm:gun_darter",
+    "count": 1
+  }
+}

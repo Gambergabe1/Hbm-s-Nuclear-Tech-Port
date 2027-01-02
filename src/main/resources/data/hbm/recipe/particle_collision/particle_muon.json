@@ -1,0 +1,23 @@
+{
+  "type": "hbm:particle_collision",
+  "ingredients": [
+    {
+      "item": "hbm:particle_hydrogen"
+    },
+    {
+      "item": "hbm:particle_amat"
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:particle_muon",
+      "count": 1
+    },
+    {
+      "id": "hbm:particle_empty",
+      "count": 1
+    }
+  ],
+  "momentum": 2000,
+  "linear": true
+}

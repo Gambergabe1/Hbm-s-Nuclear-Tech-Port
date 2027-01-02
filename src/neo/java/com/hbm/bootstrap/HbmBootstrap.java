@@ -7,6 +7,7 @@ import com.hbm.client.MissileTooltip;
 import com.hbm.client.sound.EntityLoopSound;
 import com.hbm.client.renderer.item.GunRenderer;
 import com.hbm.client.HbmClientInput;
+import com.hbm.collider.CoilTooltip;
 import com.hbm.darkfusion.DarkFusionTooltip;
 import com.hbm.fusion.FusionShield;
 import com.hbm.gun.GunHandler;
@@ -18,6 +19,7 @@ import com.hbm.network.HbmNetwork;
 import com.hbm.network.HbmNetworkEvents;
 import com.hbm.registry.HbmCreativeTabs;
 import com.hbm.registry.HbmDataMaps;
+import com.hbm.safe.SafeCore;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -48,6 +50,7 @@ public final class HbmBootstrap {
         NeoForge.EVENT_BUS.addListener(com.hbm.util.HazardHandler::onLivingTick);
         NeoForge.EVENT_BUS.addListener(com.hbm.radiation.ChunkRadiation::onLevelTick);
         NeoForge.EVENT_BUS.addListener(com.hbm.gun.VolatileItems::onEntityTick);
+        NeoForge.EVENT_BUS.addListener(com.hbm.radiation.Instability::onEntityTick);
         NeoForge.EVENT_BUS.addListener(com.hbm.event.HbmAdvancementEvents::onDeath);
         NeoForge.EVENT_BUS.addListener(com.hbm.item.GrenadeItem::onRightClickItem);
         NeoForge.EVENT_BUS.addListener(GunHandler::onPlayerTick);
@@ -77,6 +80,8 @@ public final class HbmBootstrap {
             NeoForge.EVENT_BUS.addListener(GunClient::addTooltip);
             NeoForge.EVENT_BUS.addListener(MissileTooltip::addTooltip);
             NeoForge.EVENT_BUS.addListener(FusionShield::addTooltip);
+            NeoForge.EVENT_BUS.addListener(SafeCore::addTooltip);
+            NeoForge.EVENT_BUS.addListener(CoilTooltip::addTooltip);
             NeoForge.EVENT_BUS.addListener(DarkFusionTooltip::addTooltip);
             NeoForge.EVENT_BUS.addListener(HbmClientEvents::onClientLogout);
             NeoForge.EVENT_BUS.addListener(HbmClientEvents::onRecipesUpdated);

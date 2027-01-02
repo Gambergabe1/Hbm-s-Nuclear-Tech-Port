@@ -1,0 +1,109 @@
+{
+  "values": {
+    "hbm:capsule_sing_tiny": {
+      "power": 800000000,
+      "antimatter": 50,
+      "antischrabidium": 50,
+      "coolant": 200,
+      "coolant_recovery": 1600,
+      "kind": "singularity",
+      "size": 0.14,
+      "pull": 0.6,
+      "grows_into": "hbm:singularity"
+    },
+    "hbm:singularity": {
+      "power": 2000000000,
+      "antimatter": 50,
+      "antischrabidium": 50,
+      "coolant": 200,
+      "coolant_recovery": 1600,
+      "kind": "singularity",
+      "size": 0.7,
+      "pull": 3.0
+    },
+    "hbm:capsule_sing_counter_tiny": {
+      "power": 400000000,
+      "antimatter": 50,
+      "antischrabidium": 25,
+      "coolant": 100,
+      "coolant_recovery": 640,
+      "kind": "counter_resonant",
+      "size": 0.12,
+      "pull": 0.5,
+      "grows_into": "hbm:singularity_counter_resonant"
+    },
+    "hbm:singularity_counter_resonant": {
+      "power": 1000000000,
+      "antimatter": 50,
+      "antischrabidium": 25,
+      "coolant": 100,
+      "coolant_recovery": 640,
+      "kind": "counter_resonant",
+      "size": 0.6,
+      "pull": 2.5
+    },
+    "hbm:capsule_sing_super_tiny": {
+      "power": 1200000000,
+      "antimatter": 75,
+      "antischrabidium": 150,
+      "coolant": 1600,
+      "coolant_recovery": 800,
+      "kind": "super_heated",
+      "size": 0.16,
+      "pull": 0.7,
+      "grows_into": "hbm:singularity_super_heated"
+    },
+    "hbm:singularity_super_heated": {
+      "power": 3000000000,
+      "antimatter": 75,
+      "antischrabidium": 150,
+      "coolant": 1600,
+      "coolant_recovery": 800,
+      "kind": "super_heated",
+      "size": 0.8,
+      "pull": 3.5
+    },
+    "hbm:capsule_hole_tiny": {
+      "power": 3000000000,
+      "antimatter": 100,
+      "antischrabidium": 100,
+      "coolant": 640,
+      "coolant_recovery": 640,
+      "kind": "black_hole",
+      "size": 0.18,
+      "pull": 0.8,
+      "grows_into": "hbm:black_hole"
+    },
+    "hbm:black_hole": {
+      "power": 7500000000,
+      "antimatter": 100,
+      "antischrabidium": 100,
+      "coolant": 640,
+      "coolant_recovery": 640,
+      "kind": "black_hole",
+      "size": 0.9,
+      "pull": 4.0
+    },
+    "hbm:capsule_sing_spark_tiny": {
+      "power": 40000000000,
+      "antimatter": 500,
+      "antischrabidium": 500,
+      "coolant": 1280,
+      "coolant_recovery": 320,
+      "kind": "raging",
+      "size": 0.2,
+      "pull": 0.9,
+      "grows_into": "hbm:singularity_spark"
+    },
+    "hbm:singularity_spark": {
+      "power": 100000000000,
+      "antimatter": 500,
+      "antischrabidium": 500,
+      "coolant": 1280,
+      "coolant_recovery": 320,
+      "kind": "raging",
+      "size": 1.0,
+      "pull": 4.5
+    }
+  }
+}

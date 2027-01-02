@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "hbm:hadron_coil_alloy"
+    },
+    "D": {
+      "item": "hbm:hadron_diode"
+    },
+    "S": {
+      "item": "hbm:circuit_controller_quantum"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "DSD",
+    "CCC"
+  ],
+  "result": {
+    "id": "hbm:hadron_core",
+    "count": 1
+  }
+}

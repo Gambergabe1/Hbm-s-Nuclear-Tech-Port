@@ -1,0 +1,21 @@
+{
+  "type": "hbm:book_crafting",
+  "ingredients": [
+    {
+      "item": "hbm:gun_fatman"
+    },
+    {
+      "item": "hbm:egg_balefire_shard"
+    },
+    {
+      "item": "hbm:powder_magic"
+    },
+    {
+      "item": "hbm:powder_magic"
+    }
+  ],
+  "result": {
+    "id": "hbm:gun_bf",
+    "count": 1
+  }
+}

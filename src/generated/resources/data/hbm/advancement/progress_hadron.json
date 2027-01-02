@@ -1,20 +1,26 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:barrier"
+      "id": "hbm:hadron_core"
     },
     "title": {
       "translate": "hbm.achievement.progress_hadron"
     },
     "description": {
       "translate": "hbm.achievement.progress_hadron.desc"
-    },
-    "hidden": true
+    }
   },
   "parent": "hbm:progress_schrabidium",
   "criteria": {
-    "crafting_table": {
-      "trigger": "minecraft:impossible"
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hbm:hadron_core"
+          }
+        ]
+      }
     }
   },
   "rewards": {

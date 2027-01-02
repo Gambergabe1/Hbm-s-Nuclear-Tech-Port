@@ -43,6 +43,8 @@ public final class HbmDataComponents {
     /** Ticks until a hot piece of metal is cold. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> HEAT = register("heat", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
     /** When a pellet started to decay, in ticks of real time. */
+    /** For how many ticks an unstable item has been carried around. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> INSTABILITY = register("instability", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> DECAY_START = register("decay_start", builder -> builder.persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> TIMES_FORGED = register("times_forged", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
     /** Food that kills whoever eats it. */

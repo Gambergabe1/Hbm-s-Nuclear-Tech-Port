@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Q": {
+      "item": "hbm:glass_ash"
+    },
+    "U": {
+      "item": "hbm:undefined"
+    },
+    "E": {
+      "item": "hbm:ingot_electronium"
+    }
+  },
+  "pattern": [
+    "QUQ",
+    "UEU",
+    "QUQ"
+  ],
+  "result": {
+    "id": "hbm:laser_crystal_digamma",
+    "count": 1
+  }
+}

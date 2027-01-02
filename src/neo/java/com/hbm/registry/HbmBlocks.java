@@ -1,5 +1,9 @@
 package com.hbm.registry;
 
+import com.hbm.block.ColliderAccessBlock;
+import com.hbm.block.ColliderCoreBlock;
+import com.hbm.block.ColliderDiodeBlock;
+import com.hbm.block.ColliderPlugBlock;
 import com.hbm.block.CombinationOvenBlock;
 import com.hbm.block.DarkFusionComponentBlock;
 import com.hbm.block.DarkFusionCoreBlock;
@@ -7,6 +11,8 @@ import com.hbm.block.FusionReactorBlock;
 import com.hbm.block.FusionReactorCoreBlock;
 import com.hbm.block.PlasmaHeaterBlock;
 import com.hbm.block.PlasmaHeaterCoreBlock;
+import com.hbm.block.SafeCoreBlock;
+import com.hbm.block.SafeHatchBlock;
 import com.hbm.block.TungstenCrateBlock;
 import com.hbm.block.VolcanoCoreBlock;
 import com.hbm.block.TaintBlock;
@@ -1000,6 +1006,84 @@ public final class HbmBlocks {
                 .sound(SoundType.METAL)
         )
     );
+    public static final DeferredBlock<ColliderCoreBlock> HADRON_CORE = BLOCKS.register(
+        "hadron_core",
+        () -> new ColliderCoreBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<ColliderPlugBlock> HADRON_POWER = BLOCKS.register(
+        "hadron_power",
+        () -> new ColliderPlugBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<ColliderDiodeBlock> HADRON_DIODE = BLOCKS.register(
+        "hadron_diode",
+        () -> new ColliderDiodeBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<ColliderAccessBlock> HADRON_ACCESS = BLOCKS.register(
+        "hadron_access",
+        () -> new ColliderAccessBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<SafeCoreBlock> FWATZ_CORE = BLOCKS.register(
+        "fwatz_core",
+        () -> new SafeCoreBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+                .lightLevel(state -> 15)
+        )
+    );
+    public static final DeferredBlock<SafeHatchBlock> FWATZ_HATCH = BLOCKS.register(
+        "fwatz_hatch",
+        () -> new SafeHatchBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 10.0F)
+                .sound(SoundType.METAL)
+        )
+    );
+    public static final DeferredBlock<Block> FWATZ_COOLER = registerMetalBlock("fwatz_cooler", 5.0F, 10.0F);
+    public static final DeferredBlock<Block> FWATZ_CONDUCTOR = registerMetalBlock("fwatz_conductor", 5.0F, 10.0F);
+    public static final DeferredBlock<PlasmaBlock> FWATZ_PLASMA = BLOCKS.register(
+        "fwatz_plasma",
+        () -> new PlasmaBlock(
+            BlockBehaviour.Properties.of()
+                .mapColor(MapColor.FIRE)
+                .strength(5.0F, 6000.0F)
+                .sound(SoundType.GLASS)
+                .lightLevel(state -> 15)
+                .noCollission()
+                .noOcclusion()
+                .noLootTable()
+                .randomTicks()
+        )
+    );
+    public static final DeferredBlock<Block> NTM_DIRT = BLOCKS.registerSimpleBlock("ntm_dirt", BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.DIRT));
     public static final DeferredBlock<LiquefactorBlock> MACHINE_LIQUEFACTOR = BLOCKS.register(
         "machine_liquefactor",
         () -> new LiquefactorBlock(

@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "item": "hbm:fwatz_scaffold",
+      "count": 4
+    },
+    {
+      "item": "hbm:circuit_chip_bismoid",
+      "count": 1
+    },
+    {
+      "item": "hbm:circuit_chip",
+      "count": 2
+    },
+    {
+      "item": "hbm:wire_mingrade",
+      "count": 16
+    },
+    {
+      "tag": "c:plates/combine_steel",
+      "count": 16
+    }
+  ],
+  "result": {
+    "id": "hbm:fwatz_hatch",
+    "count": 1
+  },
+  "duration": 250
+}

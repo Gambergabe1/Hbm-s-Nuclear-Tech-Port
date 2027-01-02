@@ -14,6 +14,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionResult;
@@ -69,7 +70,7 @@ public class RBMKColumnBlock extends BaseEntityBlock implements Toolable {
 
     /** A screwdriver takes the lid off. */
     @Override
-    public boolean onTool(Level level, BlockState state, BlockPos pos, @Nullable Player player, Tool tool) {
+    public boolean onTool(Level level, BlockState state, BlockPos pos, Direction side, @Nullable Player player, Tool tool) {
         if (tool != Tool.SCREWDRIVER || state.getValue(LID) == RBMKLid.NONE) {
             return false;
         }

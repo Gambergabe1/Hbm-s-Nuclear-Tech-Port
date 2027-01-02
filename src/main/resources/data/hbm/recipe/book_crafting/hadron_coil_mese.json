@@ -1,0 +1,21 @@
+{
+  "type": "hbm:book_crafting",
+  "ingredients": [
+    {
+      "item": "hbm:hadron_coil_chlorophyte"
+    },
+    {
+      "tag": "c:dense_wires/dineutronium"
+    },
+    {
+      "item": "hbm:plate_desh"
+    },
+    {
+      "tag": "c:dense_wires/gold"
+    }
+  ],
+  "result": {
+    "id": "hbm:hadron_coil_mese",
+    "count": 1
+  }
+}

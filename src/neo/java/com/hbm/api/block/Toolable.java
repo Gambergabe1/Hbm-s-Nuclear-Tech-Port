@@ -1,6 +1,7 @@
 package com.hbm.api.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -13,6 +14,6 @@ public interface Toolable {
         HAND_DRILL
     }
 
-    /** @return whether the tool did something; called on both sides */
-    boolean onTool(Level level, BlockState state, BlockPos pos, @Nullable Player player, Tool tool);
+    /** @return whether the tool did something; called on both the client and the server */
+    boolean onTool(Level level, BlockState state, BlockPos pos, Direction side, @Nullable Player player, Tool tool);
 }

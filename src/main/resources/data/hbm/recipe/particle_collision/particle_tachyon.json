@@ -1,0 +1,23 @@
+{
+  "type": "hbm:particle_collision",
+  "ingredients": [
+    {
+      "item": "hbm:particle_muon"
+    },
+    {
+      "item": "hbm:particle_higgs"
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:particle_tachyon",
+      "count": 1
+    },
+    {
+      "id": "hbm:particle_empty",
+      "count": 1
+    }
+  ],
+  "momentum": 10000,
+  "linear": true
+}

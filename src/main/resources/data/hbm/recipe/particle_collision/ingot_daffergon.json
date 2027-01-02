@@ -1,0 +1,23 @@
+{
+  "type": "hbm:particle_collision",
+  "ingredients": [
+    {
+      "item": "hbm:particle_sparkticle"
+    },
+    {
+      "tag": "c:ingots/unobtainium"
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:particle_empty",
+      "count": 1
+    },
+    {
+      "id": "hbm:ingot_daffergon",
+      "count": 1
+    }
+  ],
+  "momentum": 600000,
+  "linear": false
+}

@@ -8,6 +8,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -107,7 +108,7 @@ public final class FoundryMoldBlock extends BaseEntityBlock implements Toolable 
 
     /** Takes the mold out. */
     @Override
-    public boolean onTool(Level level, BlockState state, BlockPos pos, @Nullable Player player, Tool tool) {
+    public boolean onTool(Level level, BlockState state, BlockPos pos, Direction side, @Nullable Player player, Tool tool) {
         if (tool != Tool.SCREWDRIVER || !(level.getBlockEntity(pos) instanceof FoundryMoldBlockEntity basin) || basin.mold().isEmpty() || basin.material() != null) {
             return false;
         }

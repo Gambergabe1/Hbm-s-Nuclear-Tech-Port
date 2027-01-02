@@ -1,10 +1,13 @@
 package com.hbm.registry;
 
+import com.hbm.menu.BoxcarsBookMenu;
+import com.hbm.menu.ColliderMenu;
 import com.hbm.menu.CombinationOvenMenu;
 import com.hbm.menu.CrateTungstenMenu;
 import com.hbm.menu.FusionReactorMenu;
 import com.hbm.menu.LaunchPadMenu;
 import com.hbm.menu.PlasmaHeaterMenu;
+import com.hbm.menu.SafeReactorMenu;
 import com.hbm.menu.TurretMenu;
 import com.hbm.HbmNuclearTech;
 import com.hbm.menu.AnvilMenu;
@@ -179,6 +182,12 @@ public final class HbmMenuTypes {
         MENU_TYPES.register("dfc_stabilizer", () -> new MenuType<>(DarkFusionStabilizerMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<CrateTungstenMenu>> CRATE_TUNGSTEN =
         MENU_TYPES.register("crate_tungsten", () -> new MenuType<>(CrateTungstenMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<ColliderMenu>> HADRON =
+        MENU_TYPES.register("hadron", () -> new MenuType<>(ColliderMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<SafeReactorMenu>> FWATZ =
+        MENU_TYPES.register("fwatz", () -> new MenuType<>(SafeReactorMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<BoxcarsBookMenu>> BOOK_OF_BOXCARS =
+        MENU_TYPES.register("book_of_boxcars", () -> new MenuType<>(BoxcarsBookMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<LiquidConverterMenu>> MACHINE_LIQUEFACTOR =
         MENU_TYPES.register("machine_liquefactor", () -> new MenuType<>((id, inventory) -> new LiquidConverterMenu(LiquidConverterMenu.Kind.LIQUEFACTOR, id, inventory), FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<LiquidConverterMenu>> MACHINE_SOLIDIFIER =

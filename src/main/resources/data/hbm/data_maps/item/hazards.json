@@ -6,6 +6,9 @@
     "hbm:anvil_ferrouranium": {
       "radiation": 1.75
     },
+    "hbm:anvil_osmiridium": {
+      "digamma": 0.4
+    },
     "hbm:anvil_schrabidate": {
       "radiation": 30.0
     },
@@ -23,6 +26,9 @@
     },
     "hbm:arc_electrode_burnt": {
       "heat": 2.0
+    },
+    "hbm:ash_digamma": {
+      "digamma": 0.001
     },
     "hbm:assembly_lead": {
       "radiation": 0.1
@@ -1006,6 +1012,10 @@
     "hbm:part_plutonium": {
       "radiation": 5.625
     },
+    "hbm:particle_digamma": {
+      "digamma": 0.3333,
+      "radiation": 100.0
+    },
     "hbm:pellet_charged": {
       "radiation": 420.0
     },
@@ -1138,12 +1148,21 @@
       "radiation": 45.0,
       "heat": 1.0
     },
+    "hbm:powder_impure_osmiridium": {
+      "digamma": 0.01
+    },
     "hbm:powder_magnetized_tungsten": {
       "radiation": 2.25
     },
     "hbm:powder_neptunium": {
       "radiation": 7.5,
       "heat": 1.0
+    },
+    "hbm:powder_paleogenite": {
+      "digamma": 0.005
+    },
+    "hbm:powder_paleogenite_tiny": {
+      "digamma": 0.0005
     },
     "hbm:powder_pb209": {
       "radiation": 30000.0,
@@ -1906,6 +1925,12 @@
     "hbm:wire_schrabidium": {
       "radiation": 1.5,
       "blinding": true
+    },
+    "hbm:ingot_u238m2": {
+      "explosion_radius": 360
+    },
+    "hbm:ingot_electronium": {
+      "explosion_radius": 30
     }
   }
 }

@@ -1,0 +1,23 @@
+{
+  "type": "hbm:particle_collision",
+  "ingredients": [
+    {
+      "item": "hbm:particle_tachyon"
+    },
+    {
+      "tag": "c:ingots/verticium"
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:particle_empty",
+      "count": 1
+    },
+    {
+      "id": "hbm:ingot_unobtainium",
+      "count": 1
+    }
+  ],
+  "momentum": 40000,
+  "linear": false
+}

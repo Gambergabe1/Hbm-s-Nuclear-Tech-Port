@@ -17,18 +17,39 @@ This replaces the 2026-11-03 section, which was written without a compiler.
   its GUIs. Armor, mobs, larger cable and pipe networks and most other GUIs have **not**
   been exercised in game.
 
-**Coverage:** 1,975 / 2,322 legacy item declarations (85.1%) and 658 / 990
-block declarations (66.5%) have a registered counterpart. **Registered does not
+**Coverage:** 1,983 / 2,322 legacy item declarations (85.4%) and 668 / 990
+block declarations (67.5%) have a registered counterpart. **Registered does not
 mean working:** many bulk-ported items are inert, and large systems (custom
 missiles, satellites, many machines, worldgen structures) are still missing.
 
-**Survival progression:** 2,104 of 2,847 mod items can now be obtained in
+**Survival progression:** 2,121 of 2,865 mod items can now be obtained in
 survival, up from 205 at the start of this session, according to a script that
-follows ores, drops and recipes. It is a static check, not a playthrough. 319
+follows ores, drops and recipes. It is a static check, not a playthrough. 347
 items have a recipe but are still out of reach. Silicon, microchips, the gas
 centrifuge and enriched uranium can now be made. What holds back most of the
-rest is balefire, combine steel and the products of the hadron collider and of
-the safe.
+rest is the missing Watz reactor: its mud is the only way to combine steel and to
+the quantum circuit, which the cores of the particle accelerator, the S.A.F.E.
+reactor and the dark fusion chain need. Balefire comes next.
+- **Particle accelerator:** linear and circular, with plugs, coils of nine
+  strengths, diodes, access blocks, the analysis chamber, menu, error messages
+  and all 18 recipes of the original. In scripted runs a linear one made
+  antiprotons and positrons and a ring a Higgs boson, also through a diode, and a
+  diode the wrong way round and too little charge stopped the particle with the
+  right message. Branches of diodes have not been tried.
+- **Digamma radiation:** the particle halves the health of whoever carries it
+  again and again. In a scripted run a player fell from 20 to under 2 health
+  within 11 seconds. Nothing in the game protects from it yet, as the FAU and DNS
+  armor are missing.
+- **S.A.F.E. reactor (FWatz):** 1,330 blocks around a core that shows the lowest
+  layer that is still missing. In a scripted run a tiny black hole made 3 GHE per
+  tick from antimatter and antischrabidium, charged a battery at a hatch, and
+  pulled at creatures once the hull was broken. Its pause for cooling down and the
+  growth of the core have not been waited for.
+- **The Book of Boxcars** opens its crafting grid, with the 13 recipes of the
+  original. New with it are the Rod of Discord, Balefire and Steel, the Brittle
+  Spade, and the unstable U-238-2 and electronium ingots, which blow up after a
+  while. The book, the rod, the spade, the fire and the U-238-2 explosion were
+  tried in game. The dirt that the spade digs in is creative only for now.
 The first schrabidium comes from a nuclear bomb, as in the original: fallout
 turns some of the uranium ore it reaches into schrabidium ore. In a scripted run
 Little Boy made 40 scorched and 1 schrabidium ore out of 86 that survived it.
@@ -40,8 +61,8 @@ Little Boy made 40 scorched and 1 schrabidium ore out of 86 that survived it.
   burned, and without a field the core broke out.
   - In survival it cannot be built yet: the emitter and the stabilizer need
     welded osmiridium plates, which depend on machines that are still missing.
-  - Sounds have not been heard. The unstable uranium ingot, the crucible sword and
-    the "glitch", which the crate also handled, are not ported.
+  - Sounds have not been heard. The crucible sword and the "glitch", which
+    the crate also handled, are not ported.
 - **Artificial xen crystal and infinite water tanks:** dropped, the crystal lifts
   the ground and everyone on it 75 blocks up, seen in game. Unlike the original,
   bedrock stays, and chests keep their contents.
@@ -58,8 +79,8 @@ Little Boy made 40 scorched and 1 schrabidium ore out of 86 that survived it.
     too hot for it, it bursts back into its blocks, with an explosion, fire and
     radiation. The core now drops: left in place, it put an undamaged reactor
     back together at once.
-  - It also made its byproduct: 4 charged pellets in about 3,000 ticks. The Watz,
-    ICF and FWatz reactors are still missing.
+  - It also made its byproduct: 4 charged pellets in about 3,000 ticks. The Watz
+    and ICF reactors are still missing.
 - **Combination oven:** chars coal, wood, glowstone and others over a heater and
   catches the fluid that comes out. It is the first source of chlorine, and with
   that of PVC, polycarbonate and the launch pad. Checked with glowstone.
@@ -84,8 +105,7 @@ Little Boy made 40 scorched and 1 schrabidium ore out of 86 that survived it.
   runs 16 of them turned to a target, shot and hurt it.
   - The small CIWS only shoots at missiles, and does. Turret
     "Brandon" does nothing, as in the original.
-  - Not tried: multiplayer and the biometric scanner. Sounds have not been heard. The recipe of "Fritz" needs a steel
-    barrel, which is not ported, so it is creative only.
+  - Not tried: multiplayer and the biometric scanner. Sounds have not been heard.
 - **Grenades:** all 42 thrown grenades of the original work; before, only the
   plain one did. They bounce, roll, stick or go off on impact, and dispensers
   throw them. In a scripted run 38 of them were thrown and did what they should.

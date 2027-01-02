@@ -1,46 +1,181 @@
 {
-	"forge_marker": 1,
-	"defaults": {
-		"model": "hbm:block/hadron_diode",
-		"textures": {
-			"north": "hbm:blocks/hadron_diode",
-			"south": "hbm:blocks/hadron_diode",
-			"east": "hbm:blocks/hadron_diode",
-			"west": "hbm:blocks/hadron_diode",
-			"up": "hbm:blocks/hadron_diode",
-			"down": "hbm:blocks/hadron_diode"
-		}
-	},
-	"variants": {
-		"north": {
-			"0": { "textures": { "north": "hbm:blocks/hadron_diode"} },
-			"1": { "textures": { "north": "hbm:blocks/hadron_diode_in"} },
-			"2": { "textures": { "north": "hbm:blocks/hadron_diode_out"} }
-		},
-		"south": {
-			"0": { "textures": { "south": "hbm:blocks/hadron_diode"} },
-			"1": { "textures": { "south": "hbm:blocks/hadron_diode_in"} },
-			"2": { "textures": { "south": "hbm:blocks/hadron_diode_out"} }
-		},
-		"east": {
-			"0": { "textures": { "east": "hbm:blocks/hadron_diode"} },
-			"1": { "textures": { "east": "hbm:blocks/hadron_diode_in"} },
-			"2": { "textures": { "east": "hbm:blocks/hadron_diode_out"} }
-		},
-		"west": {
-			"0": { "textures": { "west": "hbm:blocks/hadron_diode"} },
-			"1": { "textures": { "west": "hbm:blocks/hadron_diode_in"} },
-			"2": { "textures": { "west": "hbm:blocks/hadron_diode_out"} }
-		},
-		"up": {
-			"0": { "textures": { "up": "hbm:blocks/hadron_diode"} },
-			"1": { "textures": { "up": "hbm:blocks/hadron_diode_in"} },
-			"2": { "textures": { "up": "hbm:blocks/hadron_diode_out"} }
-		},
-		"down": {
-			"0": { "textures": { "down": "hbm:blocks/hadron_diode"} },
-			"1": { "textures": { "down": "hbm:blocks/hadron_diode_in"} },
-			"2": { "textures": { "down": "hbm:blocks/hadron_diode_out"} }
-		}
-	}
+  "multipart": [
+    {
+      "when": {
+        "north": "none"
+      },
+      "apply": {
+        "model": "hbm:block/hadron_diode_side",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "north": "in"
+      },
+      "apply": {
+        "model": "hbm:block/hadron_diode_side_in",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "north": "out"
+      },
+      "apply": {
+        "model": "hbm:block/hadron_diode_side_out",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "south": "none"
+      },
+      "apply": {
+        "model": "hbm:block/hadron_diode_side",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "south": "in"
+      },
+      "apply": {
+        "model": "hbm:block/hadron_diode_side_in",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "south": "out"
+      },
+      "apply": {
+        "model": "hbm:block/hadron_diode_side_out",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "west": "none"
+      },
+      "apply": {
+        "model": "hbm:block/hadron_diode_side",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "west": "in"
+      },
+      "apply": {
+        "model": "hbm:block/hadron_diode_side_in",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "west": "out"
+      },
+      "apply": {
+        "model": "hbm:block/hadron_diode_side_out",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "none"
+      },
+      "apply": {
+        "model": "hbm:block/hadron_diode_side",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "in"
+      },
+      "apply": {
+        "model": "hbm:block/hadron_diode_side_in",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "out"
+      },
+      "apply": {
+        "model": "hbm:block/hadron_diode_side_out",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "up": "none"
+      },
+      "apply": {
+        "model": "hbm:block/hadron_diode_side",
+        "x": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "up": "in"
+      },
+      "apply": {
+        "model": "hbm:block/hadron_diode_side_in",
+        "x": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "up": "out"
+      },
+      "apply": {
+        "model": "hbm:block/hadron_diode_side_out",
+        "x": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "down": "none"
+      },
+      "apply": {
+        "model": "hbm:block/hadron_diode_side",
+        "x": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "down": "in"
+      },
+      "apply": {
+        "model": "hbm:block/hadron_diode_side_in",
+        "x": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "down": "out"
+      },
+      "apply": {
+        "model": "hbm:block/hadron_diode_side_out",
+        "x": 90,
+        "uvlock": true
+      }
+    }
+  ]
 }

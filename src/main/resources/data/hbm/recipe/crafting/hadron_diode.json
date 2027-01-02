@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "hbm:hadron_coil_alloy"
+    },
+    "I": {
+      "tag": "c:ingots/steel"
+    },
+    "S": {
+      "item": "hbm:circuit_advanced"
+    }
+  },
+  "pattern": [
+    "CIC",
+    "ISI",
+    "CIC"
+  ],
+  "result": {
+    "id": "hbm:hadron_diode",
+    "count": 1
+  }
+}

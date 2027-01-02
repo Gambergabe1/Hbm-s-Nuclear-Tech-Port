@@ -1,0 +1,21 @@
+{
+  "values": [
+    "hbm:hadron_plating",
+    "hbm:hadron_plating_blue",
+    "hbm:hadron_plating_black",
+    "hbm:hadron_plating_yellow",
+    "hbm:hadron_plating_striped",
+    "hbm:hadron_plating_voltz",
+    "hbm:hadron_plating_glass",
+    "hbm:hadron_coil_alloy",
+    "hbm:hadron_coil_gold",
+    "hbm:hadron_coil_neodymium",
+    "hbm:hadron_coil_magtung",
+    "hbm:hadron_coil_schrabidium",
+    "hbm:hadron_coil_schrabidate",
+    "hbm:hadron_coil_starmetal",
+    "hbm:hadron_coil_chlorophyte",
+    "hbm:hadron_coil_mese",
+    "hbm:hadron_access"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "hbm:book_crafting",
+  "ingredients": [
+    {
+      "item": "hbm:gravel_diamond"
+    },
+    {
+      "item": "hbm:gravel_diamond"
+    },
+    {
+      "item": "hbm:gravel_diamond"
+    },
+    {
+      "item": "hbm:lead_gavel"
+    }
+  ],
+  "result": {
+    "id": "hbm:diamond_gavel",
+    "count": 1
+  }
+}

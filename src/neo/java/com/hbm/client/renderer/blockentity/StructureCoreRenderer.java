@@ -14,9 +14,13 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.client.model.data.ModelData;
+
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
 /** Shows the blocks that are still missing around the core of a large machine. */
 public final class StructureCoreRenderer implements BlockEntityRenderer<StructureCoreBlockEntity> {
@@ -37,22 +41,29 @@ public final class StructureCoreRenderer implements BlockEntityRenderer<Structur
             return;
         }
         BlockPos origin = core.getBlockPos();
+        Direction facing = core.getBlockState().getValue(AbstractStructureCoreBlock.FACING);
+        render(blocks, poseStack, buffers, origin, ghosts -> block.blueprint().pattern().forEachMissing(core.getLevel(), origin, facing, ghosts));
+    }
+
+    /**
+     * Shows blocks as ghosts.
+     *
+     * @param origin where the pose is
+     * @param source gives all the blocks to the consumer that it gets
+     */
+    static void render(BlockRenderDispatcher blocks, PoseStack poseStack, MultiBufferSource buffers, BlockPos origin, Consumer<BiConsumer<BlockPos, BlockState>> source) {
         VertexConsumer buffer = new Ghost(buffers.getBuffer(Sheets.translucentCullBlockSheet()));
-        block.blueprint().forEachMissing(core.getLevel(), origin, core.getBlockState().getValue(AbstractStructureCoreBlock.FACING), (pos, state) -> {
+        source.accept((pos, state) -> {
             poseStack.pushPose();
             poseStack.translate(pos.getX() - origin.getX() + 0.5F, pos.getY() - origin.getY() + 0.5F, pos.getZ() - origin.getZ() + 0.5F);
             poseStack.scale(SCALE, SCALE, SCALE);
             poseStack.translate(-0.5F, -0.5F, -0.5F);
-            renderBlock(state, poseStack, buffer);
+            blocks.getModelRenderer().renderModel(
+                poseStack.last(), buffer, state, blocks.getBlockModel(state), 1.0F, 1.0F, 1.0F,
+                LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, (RenderType) null
+            );
             poseStack.popPose();
         });
-    }
-
-    private void renderBlock(BlockState state, PoseStack poseStack, VertexConsumer buffer) {
-        blocks.getModelRenderer().renderModel(
-            poseStack.last(), buffer, state, blocks.getBlockModel(state), 1.0F, 1.0F, 1.0F,
-            LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, (RenderType) null
-        );
     }
 
     @Override

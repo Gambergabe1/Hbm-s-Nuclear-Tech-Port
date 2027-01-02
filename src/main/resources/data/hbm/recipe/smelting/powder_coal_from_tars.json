@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "tag": "hbm:tars"
+  },
+  "result": {
+    "id": "hbm:powder_coal",
+    "count": 1
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

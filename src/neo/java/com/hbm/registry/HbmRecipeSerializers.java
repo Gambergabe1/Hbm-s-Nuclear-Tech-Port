@@ -6,6 +6,7 @@ import com.hbm.recipe.AnvilConstructionRecipe;
 import com.hbm.recipe.AnvilSmithingRecipe;
 import com.hbm.recipe.AssemblerRecipe;
 import com.hbm.recipe.BoilingRecipe;
+import com.hbm.recipe.BookCraftingRecipe;
 import com.hbm.recipe.CastingRecipe;
 import com.hbm.recipe.CentrifugeRecipe;
 import com.hbm.recipe.ChemistryRecipe;
@@ -23,6 +24,7 @@ import com.hbm.recipe.IsotopeSeparatingRecipe;
 import com.hbm.recipe.LiquefyingRecipe;
 import com.hbm.recipe.MixingRecipe;
 import com.hbm.recipe.OutgassingRecipe;
+import com.hbm.recipe.ParticleCollisionRecipe;
 import com.hbm.recipe.PlasmaHeatingRecipe;
 import com.hbm.recipe.PressRecipe;
 import com.hbm.recipe.RBMKPelletRecipe;
@@ -272,6 +274,20 @@ public final class HbmRecipeSerializers {
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, SparkInfusionRecipe.Serializer> SPARK_INFUSION_SERIALIZER =
         RECIPE_SERIALIZERS.register("spark_infusion", SparkInfusionRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<ParticleCollisionRecipe>> PARTICLE_COLLISION_TYPE =
+        RECIPE_TYPES.register("particle_collision", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "particle_collision")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, ParticleCollisionRecipe.Serializer> PARTICLE_COLLISION_SERIALIZER =
+        RECIPE_SERIALIZERS.register("particle_collision", ParticleCollisionRecipe.Serializer::new);
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<BookCraftingRecipe>> BOOK_CRAFTING_TYPE =
+        RECIPE_TYPES.register("book_crafting", () -> net.minecraft.world.item.crafting.RecipeType.simple(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "book_crafting")));
+
+    public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, BookCraftingRecipe.Serializer> BOOK_CRAFTING_SERIALIZER =
+        RECIPE_SERIALIZERS.register("book_crafting", BookCraftingRecipe.Serializer::new);
 
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<CyclotronRecipe>> CYCLOTRON_TYPE =
         RECIPE_TYPES.register("cyclotron", () -> net.minecraft.world.item.crafting.RecipeType.simple(

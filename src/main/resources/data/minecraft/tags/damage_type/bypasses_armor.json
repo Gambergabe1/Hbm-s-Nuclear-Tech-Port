@@ -11,6 +11,7 @@
     "hbm:electricity",
     "hbm:taint",
     "hbm:core_radiation",
-    "hbm:singularity"
+    "hbm:singularity",
+    "hbm:digamma"
   ]
 }

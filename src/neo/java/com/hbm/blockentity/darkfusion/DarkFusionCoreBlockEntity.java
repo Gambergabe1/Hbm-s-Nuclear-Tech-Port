@@ -27,7 +27,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -69,7 +68,6 @@ public final class DarkFusionCoreBlockEntity extends AbstractPoweredMachineBlock
     private static final float FIRE_SECONDS = 3.0F;
     /** Clients hear of a new size of the glow in steps. */
     private static final float SIZE_STEP = 0.05F;
-    private static final EquipmentSlot[] ARMOR = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
     private final List<HbmFluidTank> tanks = Stream.generate(() -> new HbmFluidTank(TANK_CAPACITY).setChangeListener(this::setChanged)).limit(2).toList();
     /** What has come together since the last tick. */
@@ -211,15 +209,7 @@ public final class DarkFusionCoreBlockEntity extends AbstractPoweredMachineBlock
 
     /** Only a full suit helps. */
     private static boolean isProtected(Entity entity, TagKey<Item> armor) {
-        if (!(entity instanceof LivingEntity living)) {
-            return false;
-        }
-        for (EquipmentSlot slot : ARMOR) {
-            if (!living.getItemBySlot(slot).is(armor)) {
-                return false;
-            }
-        }
-        return true;
+        return entity instanceof LivingEntity living && HbmTags.wearsFully(living, armor);
     }
 
     private boolean isInSight(ServerLevel serverLevel, Entity entity, Vec3 center) {

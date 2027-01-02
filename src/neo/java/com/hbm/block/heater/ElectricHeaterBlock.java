@@ -6,6 +6,7 @@ import com.hbm.api.block.Toolable;
 import com.hbm.blockentity.heater.ElectricHeaterBlockEntity;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -47,7 +48,7 @@ public final class ElectricHeaterBlock extends AbstractHeaterBlock implements To
 
     /** A screwdriver turns it up, a hand drill turns it down. */
     @Override
-    public boolean onTool(Level level, BlockState state, BlockPos pos, @Nullable Player player, Tool tool) {
+    public boolean onTool(Level level, BlockState state, BlockPos pos, Direction side, @Nullable Player player, Tool tool) {
         if (!level.isClientSide && heaterAt(level, state, pos) instanceof ElectricHeaterBlockEntity heater) {
             heater.turn(tool == Tool.SCREWDRIVER ? 1 : -1);
         }

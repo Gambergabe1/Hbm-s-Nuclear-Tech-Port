@@ -64,9 +64,7 @@ public class BlackHoleEntity extends Entity {
     private static final float PULL_RANGE = 30.0F;
     private static final float PULL = 8.0F;
     private static final float EVENT_HORIZON = 1.5F;
-    private static final float SWIRL = 15.0F * Mth.DEG_TO_RAD;
     private static final float INDESTRUCTIBLE = 3_600_000.0F;
-    private static final float DAMAGE = 1000.0F;
 
     public BlackHoleEntity(EntityType<? extends BlackHoleEntity> type, Level level) {
         super(type, level);
@@ -157,29 +155,7 @@ public class BlackHoleEntity extends Entity {
 
     private void pull() {
         float size = size();
-        double range = size * PULL_RANGE;
-        for (Entity entity : level().getEntities(this, getBoundingBox().inflate(range))) {
-            if (entity instanceof Player player && (player.isCreative() || player.isSpectator())) {
-                continue;
-            }
-            Vec3 path = position().subtract(entity.position());
-            double distance = path.length();
-            if (distance > range || distance < 1.0E-4D) {
-                continue;
-            }
-            Vec3 direction = path.normalize();
-            if (!(entity instanceof ItemEntity)) {
-                direction = direction.yRot(SWIRL);
-            }
-            // Players move themselves, everything else is moved by the server.
-            if (entity instanceof Player player ? player.isLocalPlayer() : !level().isClientSide()) {
-                double strength = size * PULL / Math.max(distance * distance, 1.0D);
-                entity.setDeltaMovement(entity.getDeltaMovement().add(direction.x * strength, direction.y * strength * 2.0D, direction.z * strength));
-            }
-            if (level() instanceof ServerLevel level && !(entity instanceof BlackHoleEntity) && distance < size * EVENT_HORIZON && swallow(level, entity)) {
-                return;
-            }
-        }
+        Gravity.pull(level(), this, position(), size * PULL_RANGE, size * PULL, size * EVENT_HORIZON, this::swallow);
     }
 
     /** Returns whether that was the end of it. */
@@ -190,11 +166,7 @@ public class BlackHoleEntity extends Entity {
             level.explode(this, getX(), getY(), getZ(), 5.0F, true, Level.ExplosionInteraction.TNT);
             return true;
         }
-        if (entity instanceof LivingEntity) {
-            entity.hurt(new DamageSource(level.damageSources().source(HbmDamageTypes.BLACK_HOLE).typeHolder(), this), DAMAGE);
-        } else {
-            entity.discard();
-        }
+        Gravity.crush(level, entity, this);
         return false;
     }
 

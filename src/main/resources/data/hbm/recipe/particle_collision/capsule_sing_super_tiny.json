@@ -1,0 +1,23 @@
+{
+  "type": "hbm:particle_collision",
+  "ingredients": [
+    {
+      "item": "hbm:particle_tachyon"
+    },
+    {
+      "item": "hbm:singularity_counter_resonant"
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:particle_empty",
+      "count": 1
+    },
+    {
+      "id": "hbm:capsule_sing_super_tiny",
+      "count": 1
+    }
+  ],
+  "momentum": 20000,
+  "linear": true
+}

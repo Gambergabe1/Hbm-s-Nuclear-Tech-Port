@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "hbm:fau_helmet",
+      "required": false
+    },
+    {
+      "id": "hbm:fau_plate",
+      "required": false
+    },
+    {
+      "id": "hbm:fau_legs",
+      "required": false
+    },
+    {
+      "id": "hbm:fau_boots",
+      "required": false
+    },
+    {
+      "id": "hbm:dns_helmet",
+      "required": false
+    },
+    {
+      "id": "hbm:dns_plate",
+      "required": false
+    },
+    {
+      "id": "hbm:dns_legs",
+      "required": false
+    },
+    {
+      "id": "hbm:dns_boots",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "hbm:particle_collision",
+  "ingredients": [
+    {
+      "item": "hbm:particle_hydrogen"
+    },
+    {
+      "item": "hbm:particle_copper"
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:particle_aproton",
+      "count": 1
+    },
+    {
+      "id": "hbm:particle_aelectron",
+      "count": 1
+    }
+  ],
+  "momentum": 900,
+  "linear": true
+}

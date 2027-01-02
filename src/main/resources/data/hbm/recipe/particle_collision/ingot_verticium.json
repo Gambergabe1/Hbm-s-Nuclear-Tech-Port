@@ -1,0 +1,23 @@
+{
+  "type": "hbm:particle_collision",
+  "ingredients": [
+    {
+      "item": "hbm:particle_higgs"
+    },
+    {
+      "tag": "c:ingots/australium"
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:particle_empty",
+      "count": 1
+    },
+    {
+      "id": "hbm:ingot_verticium",
+      "count": 1
+    }
+  ],
+  "momentum": 10000,
+  "linear": false
+}

@@ -1,0 +1,40 @@
+{
+  "type": "hbm:chemistry",
+  "ingredients": [
+    {
+      "item": "hbm:particle_digamma",
+      "count": 1
+    },
+    {
+      "tag": "c:ingots/dineutronium",
+      "count": 16
+    },
+    {
+      "item": "hbm:catalyst_clay",
+      "count": 64
+    }
+  ],
+  "fluid_ingredients": [
+    {
+      "fluid": "hbm:cryogel",
+      "amount": 8000
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:particle_empty",
+      "count": 1
+    },
+    {
+      "id": "hbm:ingot_electronium",
+      "count": 1
+    }
+  ],
+  "fluid_results": [
+    {
+      "id": "hbm:mud_fluid",
+      "amount": 800
+    }
+  ],
+  "duration": 12000
+}

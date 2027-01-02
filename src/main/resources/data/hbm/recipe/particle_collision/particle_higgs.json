@@ -1,0 +1,23 @@
+{
+  "type": "hbm:particle_collision",
+  "ingredients": [
+    {
+      "item": "hbm:particle_hydrogen"
+    },
+    {
+      "item": "hbm:particle_lead"
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:particle_higgs",
+      "count": 1
+    },
+    {
+      "id": "hbm:particle_empty",
+      "count": 1
+    }
+  ],
+  "momentum": 5000,
+  "linear": false
+}

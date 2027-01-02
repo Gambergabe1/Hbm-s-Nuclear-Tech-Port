@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:plates/steel"
+    },
+    "P": {
+      "tag": "c:ingots/steel"
+    },
+    "O": {
+      "tag": "hbm:tars"
+    }
+  },
+  "pattern": [
+    "IPI",
+    "IOI",
+    "IPI"
+  ],
+  "result": {
+    "id": "hbm:barrel_steel",
+    "count": 1
+  }
+}

@@ -32,6 +32,8 @@ public final class HbmDamageTypes {
     public static final ResourceKey<DamageType> CORE_RADIATION = key("core_radiation");
     public static final ResourceKey<DamageType> SINGULARITY = key("singularity");
 
+    public static final ResourceKey<DamageType> DIGAMMA = key("digamma");
+
     private static ResourceKey<DamageType> key(String name) {
         return ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, name));
     }

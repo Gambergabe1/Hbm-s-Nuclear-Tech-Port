@@ -1,0 +1,28 @@
+{
+  "type": "hbm:crucible_smelting",
+  "ingredient": {
+    "item": "hbm:fwatz_conductor"
+  },
+  "results": [
+    {
+      "material": "hbm:iron",
+      "amount": 144
+    },
+    {
+      "material": "hbm:titanium",
+      "amount": 144
+    },
+    {
+      "material": "hbm:magnetized_tungsten",
+      "amount": 144
+    },
+    {
+      "material": "hbm:gold",
+      "amount": 72
+    },
+    {
+      "material": "hbm:neodymium",
+      "amount": 72
+    }
+  ]
+}

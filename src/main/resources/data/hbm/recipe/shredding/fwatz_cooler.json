@@ -1,0 +1,10 @@
+{
+  "type": "hbm:shredding",
+  "ingredient": {
+    "item": "hbm:fwatz_cooler"
+  },
+  "result": {
+    "id": "hbm:powder_schrabidate",
+    "count": 4
+  }
+}

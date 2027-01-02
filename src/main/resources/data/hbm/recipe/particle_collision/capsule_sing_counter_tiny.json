@@ -1,0 +1,23 @@
+{
+  "type": "hbm:particle_collision",
+  "ingredients": [
+    {
+      "item": "hbm:particle_muon"
+    },
+    {
+      "item": "hbm:singularity"
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:particle_empty",
+      "count": 1
+    },
+    {
+      "id": "hbm:capsule_sing_counter_tiny",
+      "count": 1
+    }
+  ],
+  "momentum": 8000,
+  "linear": true
+}

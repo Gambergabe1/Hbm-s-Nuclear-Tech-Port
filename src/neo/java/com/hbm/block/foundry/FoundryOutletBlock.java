@@ -126,7 +126,7 @@ public final class FoundryOutletBlock extends BaseEntityBlock implements Toolabl
 
     /** The screwdriver removes the filter, the hand drill inverts it. */
     @Override
-    public boolean onTool(Level level, BlockState state, BlockPos pos, @Nullable Player player, Tool tool) {
+    public boolean onTool(Level level, BlockState state, BlockPos pos, Direction side, @Nullable Player player, Tool tool) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof FoundryOutletBlockEntity outlet) {
             if (tool == Tool.SCREWDRIVER) {
                 outlet.setFilter(null);

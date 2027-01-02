@@ -1,0 +1,18 @@
+{
+  "type": "hbm:book_crafting",
+  "ingredients": [
+    {
+      "item": "hbm:hs_elements"
+    },
+    {
+      "item": "hbm:hs_arsenic"
+    },
+    {
+      "item": "hbm:hs_vault"
+    }
+  ],
+  "result": {
+    "id": "hbm:ingot_u238m2",
+    "count": 1
+  }
+}

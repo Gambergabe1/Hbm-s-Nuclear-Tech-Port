@@ -1,0 +1,23 @@
+{
+  "type": "hbm:particle_collision",
+  "ingredients": [
+    {
+      "item": "hbm:particle_muon"
+    },
+    {
+      "item": "hbm:particle_dark"
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:particle_strange",
+      "count": 1
+    },
+    {
+      "id": "hbm:particle_empty",
+      "count": 1
+    }
+  ],
+  "momentum": 200000,
+  "linear": false
+}

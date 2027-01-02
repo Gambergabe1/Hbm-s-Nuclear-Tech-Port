@@ -1,0 +1,23 @@
+{
+  "type": "hbm:particle_collision",
+  "ingredients": [
+    {
+      "item": "hbm:particle_sparkticle"
+    },
+    {
+      "item": "hbm:particle_higgs"
+    }
+  ],
+  "results": [
+    {
+      "id": "hbm:particle_digamma",
+      "count": 1
+    },
+    {
+      "id": "hbm:particle_empty",
+      "count": 1
+    }
+  ],
+  "momentum": 1000000,
+  "linear": false
+}

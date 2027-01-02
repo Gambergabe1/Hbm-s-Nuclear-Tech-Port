@@ -1,0 +1,11 @@
+{
+  "type": "hbm:spark_infusion",
+  "ingredient": {
+    "tag": "c:ingots/uranium238"
+  },
+  "result": {
+    "id": "hbm:ingot_u238m2",
+    "count": 1
+  },
+  "sparks": 400000000000
+}

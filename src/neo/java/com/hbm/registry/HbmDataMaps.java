@@ -9,6 +9,7 @@ import com.hbm.fusion.FusionShield;
 import com.hbm.gun.Ammunition;
 import com.hbm.gun.Gun;
 import com.hbm.gun.VolatileItem;
+import com.hbm.safe.SafeCore;
 import com.hbm.turret.Turret;
 import com.hbm.HbmNuclearTech;
 import com.hbm.gun.Grenade;
@@ -125,13 +126,17 @@ public final class HbmDataMaps {
      * @param radiation in RAD/s for a single item
      * @param heat      for how many seconds it sets the carrier on fire, unless they are wet
      * @param blinding  whether looking at it blinds
+     * @param digamma   in DRX/s for a single item
+     * @param explosionRadius how large it blows up after some time, or 0 if it does not
      */
-    public record Hazards(float radiation, float heat, boolean blinding) {
-        public static final Hazards NONE = new Hazards(0.0F, 0.0F, false);
+    public record Hazards(float radiation, float heat, boolean blinding, float digamma, int explosionRadius) {
+        public static final Hazards NONE = new Hazards(0.0F, 0.0F, false, 0.0F, 0);
         private static final Codec<Hazards> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ExtraCodecs.POSITIVE_FLOAT.optionalFieldOf("radiation", 0.0F).forGetter(Hazards::radiation),
             ExtraCodecs.POSITIVE_FLOAT.optionalFieldOf("heat", 0.0F).forGetter(Hazards::heat),
-            Codec.BOOL.optionalFieldOf("blinding", false).forGetter(Hazards::blinding)
+            Codec.BOOL.optionalFieldOf("blinding", false).forGetter(Hazards::blinding),
+            ExtraCodecs.POSITIVE_FLOAT.optionalFieldOf("digamma", 0.0F).forGetter(Hazards::digamma),
+            ExtraCodecs.POSITIVE_INT.optionalFieldOf("explosion_radius", 0).forGetter(Hazards::explosionRadius)
         ).apply(instance, Hazards::new));
     }
 
@@ -223,6 +228,12 @@ public final class HbmDataMaps {
     /** Fluids that a dark fusion core burns. */
     public static final DataMapType<Fluid, DarkFusionFuel> DFC_FUELS = DataMapType.builder(
         ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "dfc_fuels"), Registries.FLUID, DarkFusionFuel.CODEC).synced(DarkFusionFuel.CODEC, true).build();
+    /** How much speed a coil gives to the particles in an accelerator, which costs them as much charge. */
+    public static final DataMapType<Block, Integer> COLLIDER_COILS = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "collider_coils"), Registries.BLOCK, ExtraCodecs.POSITIVE_INT).synced(ExtraCodecs.POSITIVE_INT, true).build();
+    /** Items that the S.A.F.E. reactor makes power with. */
+    public static final DataMapType<Item, SafeCore> SAFE_CORES = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "safe_cores"), Registries.ITEM, SafeCore.CODEC).synced(SafeCore.CODEC, true).build();
 
     public static void register(RegisterDataMapTypesEvent event) {
         event.register(BLAST_FURNACE_FUELS);
@@ -241,6 +252,8 @@ public final class HbmDataMaps {
         event.register(TURRETS);
         event.register(FUSION_PLASMAS);
         event.register(FUSION_SHIELDS);
+        event.register(COLLIDER_COILS);
+        event.register(SAFE_CORES);
         event.register(DFC_CATALYSTS);
         event.register(DFC_CORES);
         event.register(DFC_LENSES);
