@@ -56,13 +56,19 @@ public class NuclearExplosionEntity extends AbstractExplosionEntity {
 
     /** Sets off an explosion along with its mushroom cloud. */
     public static void detonate(ServerLevel level, Vec3 pos, int radius, boolean fallout) {
+        detonate(level, pos, radius, fallout, true);
+    }
+
+    public static void detonate(ServerLevel level, Vec3 pos, int radius, boolean fallout, boolean mushroomCloud) {
         NuclearExplosionEntity explosion = new NuclearExplosionEntity(HbmEntityTypes.NUCLEAR_EXPLOSION.get(), level);
         explosion.setPos(pos);
         explosion.radius = Math.max(1, radius);
         explosion.fallout = fallout && BombConfig.falloutEnabled();
         explosion.flood = BombConfig.floodCraters() && isWet(level, BlockPos.containing(pos));
         level.addFreshEntity(explosion);
-        MushroomCloudEntity.spawn(level, pos, radius);
+        if (mushroomCloud) {
+            MushroomCloudEntity.spawn(level, pos, radius);
+        }
     }
 
     private static boolean isWet(ServerLevel level, BlockPos pos) {

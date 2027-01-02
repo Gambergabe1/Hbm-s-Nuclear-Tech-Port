@@ -1,5 +1,6 @@
 package com.hbm.network;
 
+import com.hbm.network.payload.DesignatorPayload;
 import com.hbm.network.payload.GunTriggerPayload;
 import com.hbm.network.payload.TemplatePayload;
 import com.hbm.network.payload.TurretNamePayload;
@@ -54,6 +55,7 @@ public final class HbmNetwork {
         registrar.playToServer(MachineSettingPayload.TYPE, MachineSettingPayload.STREAM_CODEC, MachineSettingPayload::handle);
         registrar.playToServer(GunTriggerPayload.TYPE, GunTriggerPayload.STREAM_CODEC, GunTriggerPayload::handle);
         registrar.playToServer(TurretNamePayload.TYPE, TurretNamePayload.STREAM_CODEC, TurretNamePayload::handle);
+        registrar.playToServer(DesignatorPayload.TYPE, DesignatorPayload.STREAM_CODEC, DesignatorPayload::handle);
         registrar.playToServer(TemplatePayload.TYPE, TemplatePayload.STREAM_CODEC, TemplatePayload::handle);
     }
 

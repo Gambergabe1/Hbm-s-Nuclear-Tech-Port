@@ -1,4 +1,4 @@
-package com.hbm.gun;
+package com.hbm.explosion;
 
 import com.hbm.registry.HbmBlocks;
 
@@ -14,23 +14,34 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 /** What extreme cold does to the world. */
-final class Freezing {
+public final class Freezing {
     private Freezing() {
     }
 
-    static void freeze(ServerLevel level, BlockPos center, int radius) {
-        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius))) {
-            if (pos.distSqr(center) <= radius * radius) {
-                BlockState frozen = frozen(level.getBlockState(pos));
-                if (frozen != null) {
-                    level.setBlock(pos, frozen, Block.UPDATE_ALL);
-                }
+    public static void freeze(ServerLevel level, BlockPos center, int radius) {
+        for (int x = -radius; x <= radius; x++) {
+            for (int z = -radius; z <= radius; z++) {
+                freezeColumn(level, center, x, z, radius);
             }
         }
+    }
+
+    /** @param x how far the column is from the middle */
+    public static void freezeColumn(ServerLevel level, BlockPos center, int x, int z, int radius) {
+        int left = radius * radius - x * x - z * z;
+        if (left < 0) {
+            return;
+        }
+        int reach = (int) Math.sqrt(left);
         BlockState snow = Blocks.SNOW.defaultBlockState();
-        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, -radius, -radius), center.offset(radius, radius + 1, radius))) {
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (int y = -reach; y <= reach + 1; y++) {
+            pos.setWithOffset(center, x, y, z);
             BlockState state = level.getBlockState(pos);
-            if (pos.distSqr(center) <= radius * radius + 1 && (state.isAir() || state.is(BlockTags.FIRE)) && snow.canSurvive(level, pos)) {
+            BlockState frozen = y > reach ? null : frozen(state);
+            if (frozen != null) {
+                level.setBlock(pos, frozen, Block.UPDATE_ALL);
+            } else if ((state.isAir() || state.is(BlockTags.FIRE)) && snow.canSurvive(level, pos)) {
                 level.setBlock(pos, snow, Block.UPDATE_ALL);
             }
         }

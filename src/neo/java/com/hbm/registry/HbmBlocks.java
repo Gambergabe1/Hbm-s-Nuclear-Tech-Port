@@ -1,5 +1,8 @@
 package com.hbm.registry;
 
+import com.hbm.block.VolcanoCoreBlock;
+import com.hbm.block.TaintBlock;
+import com.hbm.block.LaunchPadBlock;
 import com.hbm.block.BalefireBlock;
 import com.hbm.HbmNuclearTech;
 import com.hbm.armor.HbmHazardClass;
@@ -1408,6 +1411,21 @@ public final class HbmBlocks {
     // --- BlockFallingBase / BlockHazardFalling. The hazard variants do not emit radiation yet. ---
     public static final DeferredBlock<Block> BLOCK_SCRAP = registerFallingBlock("block_scrap", MapColor.DIRT, 2.5F, 5.0F, SoundType.GRAVEL, false);
     public static final DeferredBlock<Block> BLOCK_ELECTRICAL_SCRAP = registerFallingBlock("block_electrical_scrap", MapColor.METAL, 2.5F, 5.0F, SoundType.METAL, true);
+    public static final DeferredBlock<LaunchPadBlock> LAUNCH_PAD = BLOCKS.registerBlock(
+        "launch_pad",
+        LaunchPadBlock::new,
+        BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(5.0F, 10.0F).sound(SoundType.METAL).noOcclusion()
+    );
+    public static final DeferredBlock<TaintBlock> TAINT = BLOCKS.registerBlock(
+        "taint",
+        TaintBlock::new,
+        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).requiresCorrectToolForDrops().strength(15.0F, 10.0F).sound(SoundType.SLIME_BLOCK).randomTicks().noCollission()
+    );
+    public static final DeferredBlock<VolcanoCoreBlock> VOLCANO_CORE = BLOCKS.registerBlock(
+        "volcano_core",
+        VolcanoCoreBlock::new,
+        BlockBehaviour.Properties.of().mapColor(MapColor.NETHER).strength(-1.0F, 10000.0F).noLootTable()
+    );
     public static final DeferredBlock<TurretBlock> TURRET_CHEKHOV = registerTurret("turret_chekhov", 600.0F);
     public static final DeferredBlock<TurretBlock> TURRET_FRIENDLY = registerTurret("turret_friendly", 10.0F);
     public static final DeferredBlock<TurretBlock> TURRET_JEREMY = registerTurret("turret_jeremy", 600.0F);

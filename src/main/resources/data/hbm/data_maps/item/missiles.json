@@ -1,0 +1,955 @@
+{
+  "values": {
+    "hbm:missile_generic": {
+      "label": {
+        "translate": "desc.hemissile",
+        "with": [
+          "I"
+        ],
+        "color": "gray"
+      },
+      "acceleration": 1.5,
+      "health": 30,
+      "warhead": {
+        "blast": {
+          "radius": 15
+        }
+      },
+      "debris": [
+        {
+          "item": "hbm:plate_titanium",
+          "count": 4
+        },
+        {
+          "item": "hbm:thruster_small"
+        }
+      ],
+      "model": {
+        "model": "hbm:models/missile_v2.obj",
+        "texture": "hbm:textures/models/missiles/missile_v2.png"
+      }
+    },
+    "hbm:missile_strong": {
+      "label": {
+        "translate": "desc.hemissile",
+        "with": [
+          "II"
+        ],
+        "color": "gray"
+      },
+      "acceleration": 1.25,
+      "health": 40,
+      "warhead": {
+        "blast": {
+          "radius": 25
+        }
+      },
+      "debris": [
+        {
+          "item": "hbm:plate_steel",
+          "count": 10
+        },
+        {
+          "item": "hbm:plate_titanium",
+          "count": 6
+        },
+        {
+          "item": "hbm:thruster_medium"
+        }
+      ],
+      "model": {
+        "model": "hbm:models/missile_strong.obj",
+        "texture": "hbm:textures/models/missiles/missile_strong.png"
+      }
+    },
+    "hbm:missile_burst": {
+      "label": {
+        "translate": "desc.hemissile",
+        "with": [
+          "III"
+        ],
+        "color": "gray"
+      },
+      "acceleration": 1.0,
+      "health": 50,
+      "warhead": {
+        "blast": {
+          "radius": 50
+        }
+      },
+      "debris": [
+        {
+          "item": "hbm:plate_steel",
+          "count": 16
+        },
+        {
+          "item": "hbm:plate_titanium",
+          "count": 10
+        },
+        {
+          "item": "hbm:thruster_large"
+        }
+      ],
+      "model": {
+        "model": "hbm:models/missile_huge.obj",
+        "texture": "hbm:textures/models/missiles/missile_huge.png",
+        "scale": 0.8
+      }
+    },
+    "hbm:missile_incendiary": {
+      "label": {
+        "translate": "desc.icmissile",
+        "with": [
+          "I"
+        ],
+        "color": "gold"
+      },
+      "acceleration": 1.5,
+      "health": 30,
+      "warhead": {
+        "blast": {
+          "radius": 10,
+          "fire": true
+        },
+        "ignites": 12
+      },
+      "debris": [
+        {
+          "item": "hbm:plate_titanium",
+          "count": 4
+        },
+        {
+          "item": "hbm:thruster_small"
+        }
+      ],
+      "model": {
+        "model": "hbm:models/missile_v2.obj",
+        "texture": "hbm:textures/models/missiles/missile_v2_inc.png"
+      }
+    },
+    "hbm:missile_incendiary_strong": {
+      "label": {
+        "translate": "desc.icmissile",
+        "with": [
+          "II"
+        ],
+        "color": "gold"
+      },
+      "acceleration": 1.25,
+      "health": 40,
+      "warhead": {
+        "blast": {
+          "radius": 20,
+          "fire": true
+        },
+        "ignites": 18
+      },
+      "debris": [
+        {
+          "item": "hbm:plate_steel",
+          "count": 10
+        },
+        {
+          "item": "hbm:plate_titanium",
+          "count": 6
+        },
+        {
+          "item": "hbm:thruster_medium"
+        }
+      ],
+      "model": {
+        "model": "hbm:models/missile_strong.obj",
+        "texture": "hbm:textures/models/missiles/missile_strong_inc.png"
+      }
+    },
+    "hbm:missile_inferno": {
+      "label": {
+        "translate": "desc.icmissile",
+        "with": [
+          "III"
+        ],
+        "color": "gold"
+      },
+      "acceleration": 1.0,
+      "health": 50,
+      "warhead": {
+        "blast": {
+          "radius": 40,
+          "fire": true
+        },
+        "ignites": 18,
+        "burns": 7
+      },
+      "debris": [
+        {
+          "item": "hbm:plate_steel",
+          "count": 16
+        },
+        {
+          "item": "hbm:plate_titanium",
+          "count": 10
+        },
+        {
+          "item": "hbm:thruster_large"
+        }
+      ],
+      "model": {
+        "model": "hbm:models/missile_huge.obj",
+        "texture": "hbm:textures/models/missiles/missile_huge_inc.png",
+        "scale": 0.8
+      }
+    },
+    "hbm:missile_cluster": {
+      "label": {
+        "translate": "desc.clmissile",
+        "with": [
+          "I"
+        ],
+        "color": "dark_blue"
+      },
+      "acceleration": 1.5,
+      "health": 30,
+      "split": {
+        "count": 25,
+        "spread": 0.5,
+        "into": {
+          "warhead": {
+            "blast": {
+              "radius": 5
+            }
+          },
+          "gravity": 0.25
+        }
+      },
+      "debris": [
+        {
+          "item": "hbm:plate_titanium",
+          "count": 4
+        },
+        {
+          "item": "hbm:thruster_small"
+        }
+      ],
+      "model": {
+        "model": "hbm:models/missile_v2.obj",
+        "texture": "hbm:textures/models/missiles/missile_v2_cl.png"
+      }
+    },
+    "hbm:missile_cluster_strong": {
+      "label": {
+        "translate": "desc.clmissile",
+        "with": [
+          "II"
+        ],
+        "color": "dark_blue"
+      },
+      "acceleration": 1.25,
+      "health": 40,
+      "split": {
+        "count": 50,
+        "spread": 0.7,
+        "into": {
+          "warhead": {
+            "blast": {
+              "radius": 7
+            }
+          },
+          "gravity": 0.25
+        }
+      },
+      "debris": [
+        {
+          "item": "hbm:plate_steel",
+          "count": 10
+        },
+        {
+          "item": "hbm:plate_titanium",
+          "count": 6
+        },
+        {
+          "item": "hbm:thruster_medium"
+        }
+      ],
+      "model": {
+        "model": "hbm:models/missile_strong.obj",
+        "texture": "hbm:textures/models/missiles/missile_strong_cl.png"
+      }
+    },
+    "hbm:missile_rain": {
+      "label": {
+        "translate": "desc.clmissile",
+        "with": [
+          "III"
+        ],
+        "color": "dark_blue"
+      },
+      "acceleration": 1.0,
+      "health": 50,
+      "split": {
+        "count": 100,
+        "spread": 1.0,
+        "into": {
+          "warhead": {
+            "blast": {
+              "radius": 10
+            }
+          },
+          "gravity": 0.25
+        }
+      },
+      "debris": [
+        {
+          "item": "hbm:plate_steel",
+          "count": 16
+        },
+        {
+          "item": "hbm:plate_titanium",
+          "count": 10
+        },
+        {
+          "item": "hbm:thruster_large"
+        }
+      ],
+      "model": {
+        "model": "hbm:models/missile_huge.obj",
+        "texture": "hbm:textures/models/missiles/missile_huge_cl.png",
+        "scale": 0.8
+      }
+    },
+    "hbm:missile_buster": {
+      "label": {
+        "translate": "desc.bumissile",
+        "with": [
+          "I"
+        ],
+        "color": "dark_gray"
+      },
+      "acceleration": 1.5,
+      "health": 30,
+      "warhead": {
+        "blast": {
+          "radius": 15,
+          "depth": 15
+        }
+      },
+      "debris": [
+        {
+          "item": "hbm:plate_titanium",
+          "count": 4
+        },
+        {
+          "item": "hbm:thruster_small"
+        }
+      ],
+      "model": {
+        "model": "hbm:models/missile_v2.obj",
+        "texture": "hbm:textures/models/missiles/missile_v2_bu.png"
+      }
+    },
+    "hbm:missile_buster_strong": {
+      "label": {
+        "translate": "desc.bumissile",
+        "with": [
+          "II"
+        ],
+        "color": "dark_gray"
+      },
+      "acceleration": 1.25,
+      "health": 40,
+      "warhead": {
+        "blast": {
+          "radius": 20,
+          "depth": 20
+        }
+      },
+      "debris": [
+        {
+          "item": "hbm:plate_steel",
+          "count": 10
+        },
+        {
+          "item": "hbm:plate_titanium",
+          "count": 6
+        },
+        {
+          "item": "hbm:thruster_medium"
+        }
+      ],
+      "model": {
+        "model": "hbm:models/missile_strong.obj",
+        "texture": "hbm:textures/models/missiles/missile_strong_bu.png"
+      }
+    },
+    "hbm:missile_drill": {
+      "label": {
+        "translate": "desc.bumissile",
+        "with": [
+          "III"
+        ],
+        "color": "dark_gray"
+      },
+      "acceleration": 1.0,
+      "health": 50,
+      "warhead": {
+        "blast": {
+          "radius": 30,
+          "depth": 30
+        }
+      },
+      "debris": [
+        {
+          "item": "hbm:plate_steel",
+          "count": 16
+        },
+        {
+          "item": "hbm:plate_titanium",
+          "count": 10
+        },
+        {
+          "item": "hbm:thruster_large"
+        }
+      ],
+      "model": {
+        "model": "hbm:models/missile_huge.obj",
+        "texture": "hbm:textures/models/missiles/missile_huge_bu.png",
+        "scale": 0.8
+      }
+    },
+    "hbm:missile_n2": {
+      "label": {
+        "translate": "desc.n2missile",
+        "color": "red"
+      },
+      "acceleration": 0.8,
+      "health": 60,
+      "warhead": {
+        "blast": {
+          "radius": 80,
+          "mushroom_cloud": true
+        }
+      },
+      "debris": [
+        {
+          "item": "hbm:plate_titanium",
+          "count": 16
+        },
+        {
+          "item": "hbm:plate_steel",
+          "count": 20
+        },
+        {
+          "item": "hbm:plate_aluminium",
+          "count": 12
+        },
+        {
+          "item": "hbm:thruster_large"
+        }
+      ],
+      "model": {
+        "model": "hbm:models/missileneon.obj",
+        "texture": "hbm:textures/models/missiles/missilen2.png",
+        "scale": 1.5
+      }
+    },
+    "hbm:missile_nuclear": {
+      "label": {
+        "translate": "desc.numissile",
+        "color": "dark_green"
+      },
+      "acceleration": 0.8,
+      "health": 60,
+      "warhead": {
+        "blast": {
+          "radius": 100,
+          "fallout": true,
+          "mushroom_cloud": true
+        }
+      },
+      "debris": [
+        {
+          "item": "hbm:plate_titanium",
+          "count": 16
+        },
+        {
+          "item": "hbm:plate_steel",
+          "count": 20
+        },
+        {
+          "item": "hbm:plate_aluminium",
+          "count": 12
+        },
+        {
+          "item": "hbm:thruster_large"
+        }
+      ],
+      "model": {
+        "model": "hbm:models/missileneon.obj",
+        "texture": "hbm:textures/models/missiles/missileneon.png",
+        "scale": 1.5
+      }
+    },
+    "hbm:missile_nuclear_cluster": {
+      "label": {
+        "translate": "desc.tumissile",
+        "color": "gold"
+      },
+      "acceleration": 0.8,
+      "health": 60,
+      "warhead": {
+        "blast": {
+          "radius": 200,
+          "fallout": true,
+          "mushroom_cloud": true
+        }
+      },
+      "debris": [
+        {
+          "item": "hbm:plate_titanium",
+          "count": 16
+        },
+        {
+          "item": "hbm:plate_steel",
+          "count": 20
+        },
+        {
+          "item": "hbm:plate_aluminium",
+          "count": 12
+        },
+        {
+          "item": "hbm:thruster_large"
+        }
+      ],
+      "model": {
+        "model": "hbm:models/missileneon.obj",
+        "texture": "hbm:textures/models/missiles/missileneonh.png",
+        "scale": 1.5
+      }
+    },
+    "hbm:missile_volcano": {
+      "label": {
+        "translate": "desc.tecmissile",
+        "color": "dark_red"
+      },
+      "acceleration": 0.8,
+      "health": 60,
+      "warhead": {
+        "impact": {
+          "explosion": {
+            "radius": 10
+          }
+        },
+        "builds": [
+          {
+            "block": {
+              "Name": "hbm:fluid_volcanic_lava_fluid"
+            },
+            "reach": 1
+          },
+          {
+            "block": {
+              "Name": "hbm:volcano_core",
+              "Properties": {
+                "growing": "false",
+                "extinguishing": "false"
+              }
+            }
+          }
+        ]
+      },
+      "debris": [
+        {
+          "item": "hbm:plate_titanium",
+          "count": 16
+        },
+        {
+          "item": "hbm:plate_steel",
+          "count": 20
+        },
+        {
+          "item": "hbm:plate_aluminium",
+          "count": 12
+        },
+        {
+          "item": "hbm:thruster_large"
+        }
+      ],
+      "model": {
+        "model": "hbm:models/missileneon.obj",
+        "texture": "hbm:textures/models/missiles/missileneonv.png",
+        "scale": 1.5
+      }
+    },
+    "hbm:missile_endo": {
+      "label": {
+        "translate": "desc.thermalmissile",
+        "color": "dark_aqua"
+      },
+      "acceleration": 0.8,
+      "health": 60,
+      "warhead": {
+        "heat": {
+          "radius": 42,
+          "cold": true
+        }
+      },
+      "debris": [
+        {
+          "item": "hbm:plate_titanium",
+          "count": 10
+        },
+        {
+          "item": "hbm:plate_steel",
+          "count": 14
+        },
+        {
+          "item": "hbm:plate_aluminium",
+          "count": 8
+        },
+        {
+          "item": "hbm:thruster_large"
+        }
+      ],
+      "model": {
+        "model": "hbm:models/missilethermo.obj",
+        "texture": "hbm:textures/models/missiles/missileendo.png",
+        "scale": 1.5
+      }
+    },
+    "hbm:missile_exo": {
+      "label": {
+        "translate": "desc.thermalmissile",
+        "color": "dark_red"
+      },
+      "acceleration": 0.8,
+      "health": 60,
+      "warhead": {
+        "heat": {
+          "radius": 42
+        }
+      },
+      "debris": [
+        {
+          "item": "hbm:plate_titanium",
+          "count": 10
+        },
+        {
+          "item": "hbm:plate_steel",
+          "count": 14
+        },
+        {
+          "item": "hbm:plate_aluminium",
+          "count": 8
+        },
+        {
+          "item": "hbm:thruster_large"
+        }
+      ],
+      "model": {
+        "model": "hbm:models/missilethermo.obj",
+        "texture": "hbm:textures/models/missiles/missileexo.png",
+        "scale": 1.5
+      }
+    },
+    "hbm:missile_doomsday": {
+      "label": {
+        "translate": "desc.cmmmmissile",
+        "color": "dark_purple"
+      },
+      "acceleration": 0.5,
+      "health": 60,
+      "warhead": {
+        "blast": {
+          "radius": 10
+        }
+      },
+      "split": {
+        "count": 6,
+        "early": true,
+        "spread": 0.0,
+        "into": {
+          "warhead": {
+            "blast": {
+              "radius": 50,
+              "fire": true
+            },
+            "ignites": 0
+          },
+          "scale": 1.5,
+          "sheds": {
+            "warhead": {
+              "blast": {
+                "radius": 20,
+                "fire": true
+              },
+              "ignites": 18
+            }
+          }
+        }
+      },
+      "model": {
+        "model": "hbm:models/missiledoomsday.obj",
+        "texture": "hbm:textures/models/missiles/missiledoomsday.png",
+        "scale": 2.0
+      }
+    },
+    "hbm:missile_taint": {
+      "label": {
+        "translate": "desc.esmissile",
+        "color": "light_purple"
+      },
+      "acceleration": 2.0,
+      "health": 20,
+      "warhead": {
+        "ignites": 5,
+        "impact": {
+          "explosion": {
+            "radius": 5
+          },
+          "places": [
+            {
+              "block": {
+                "Name": "hbm:taint",
+                "Properties": {
+                  "taintage": "0"
+                }
+              },
+              "radius": 5,
+              "chance": 0.1
+            }
+          ]
+        }
+      },
+      "debris": [
+        {
+          "item": "hbm:wire_aluminum",
+          "count": 4
+        },
+        {
+          "item": "hbm:plate_titanium",
+          "count": 4
+        },
+        {
+          "item": "hbm:hull_small_aluminium",
+          "count": 2
+        },
+        {
+          "item": "hbm:powder_magic"
+        }
+      ],
+      "model": {
+        "model": "hbm:models/missiletaint.obj",
+        "texture": "hbm:textures/models/missiles/missilemicrotaint.png",
+        "scale": 2.0
+      }
+    },
+    "hbm:missile_micro": {
+      "label": {
+        "translate": "desc.numicromissile",
+        "color": "dark_green"
+      },
+      "acceleration": 2.0,
+      "health": 20,
+      "warhead": {
+        "blast": {
+          "radius": 35,
+          "fallout": true,
+          "mushroom_cloud": true
+        }
+      },
+      "debris": [
+        {
+          "item": "hbm:wire_aluminum",
+          "count": 4
+        },
+        {
+          "item": "hbm:plate_titanium",
+          "count": 4
+        },
+        {
+          "item": "hbm:hull_small_aluminium",
+          "count": 2
+        },
+        {
+          "item": "hbm:ducttape"
+        }
+      ],
+      "model": {
+        "model": "hbm:models/missiletaint.obj",
+        "texture": "hbm:textures/models/missiles/missilemicro.png",
+        "scale": 2.0
+      }
+    },
+    "hbm:missile_bhole": {
+      "label": {
+        "translate": "desc.sinmissile",
+        "color": "black"
+      },
+      "acceleration": 2.0,
+      "health": 20,
+      "warhead": {
+        "impact": {
+          "explosion": {
+            "radius": 1.5
+          },
+          "black_hole": {
+            "size": 1.5,
+            "kind": "black_hole"
+          }
+        }
+      },
+      "debris": [
+        {
+          "item": "hbm:wire_aluminum",
+          "count": 4
+        },
+        {
+          "item": "hbm:plate_titanium",
+          "count": 4
+        },
+        {
+          "item": "hbm:hull_small_aluminium",
+          "count": 2
+        },
+        {
+          "item": "hbm:ducttape"
+        }
+      ],
+      "model": {
+        "model": "hbm:models/missiletaint.obj",
+        "texture": "hbm:textures/models/missiles/missilemicrobhole.png",
+        "scale": 2.0
+      }
+    },
+    "hbm:missile_schrabidium": {
+      "label": {
+        "translate": "desc.schrabmissile",
+        "color": "aqua"
+      },
+      "acceleration": 2.0,
+      "health": 20,
+      "warhead": {
+        "impact": {
+          "energy_sphere": 20
+        }
+      },
+      "debris": [
+        {
+          "item": "hbm:wire_aluminum",
+          "count": 4
+        },
+        {
+          "item": "hbm:plate_titanium",
+          "count": 4
+        },
+        {
+          "item": "hbm:hull_small_aluminium",
+          "count": 2
+        },
+        {
+          "item": "hbm:ducttape"
+        }
+      ],
+      "model": {
+        "model": "hbm:models/missiletaint.obj",
+        "texture": "hbm:textures/models/missiles/missilemicroschrab.png",
+        "scale": 2.0
+      }
+    },
+    "hbm:missile_emp": {
+      "label": {
+        "translate": "desc.empmissile",
+        "color": "dark_aqua"
+      },
+      "acceleration": 2.0,
+      "health": 20,
+      "warhead": {
+        "impact": {
+          "emp": 50
+        }
+      },
+      "debris": [
+        {
+          "item": "hbm:wire_aluminum",
+          "count": 4
+        },
+        {
+          "item": "hbm:plate_titanium",
+          "count": 4
+        },
+        {
+          "item": "hbm:hull_small_aluminium",
+          "count": 2
+        },
+        {
+          "item": "hbm:ducttape"
+        }
+      ],
+      "model": {
+        "model": "hbm:models/missiletaint.obj",
+        "texture": "hbm:textures/models/missiles/missilemicroemp.png",
+        "scale": 2.0
+      }
+    },
+    "hbm:missile_emp_strong": {
+      "label": {
+        "translate": "desc.empmissile",
+        "color": "dark_aqua"
+      },
+      "acceleration": 1.25,
+      "health": 40,
+      "warhead": {
+        "impact": {
+          "emp": 100
+        }
+      },
+      "debris": [
+        {
+          "item": "hbm:plate_steel",
+          "count": 10
+        },
+        {
+          "item": "hbm:plate_titanium",
+          "count": 6
+        },
+        {
+          "item": "hbm:thruster_medium"
+        }
+      ],
+      "model": {
+        "model": "hbm:models/missile_strong.obj",
+        "texture": "hbm:textures/models/missiles/missile_strong_emp.png"
+      }
+    },
+    "hbm:missile_anti_ballistic": {
+      "label": {
+        "translate": "desc.abmissile",
+        "color": "dark_gray"
+      },
+      "acceleration": 1.5,
+      "health": 10,
+      "warhead": {
+        "blast": {
+          "radius": 10
+        }
+      },
+      "interceptor": {
+        "range": 1000,
+        "radius": 25,
+        "damage": 50
+      },
+      "debris": [
+        {
+          "item": "hbm:plate_titanium",
+          "count": 4
+        },
+        {
+          "item": "hbm:thruster_small"
+        }
+      ],
+      "model": {
+        "model": "hbm:models/missile_abm.obj",
+        "texture": "hbm:textures/models/missiles/missile_abm.png"
+      }
+    }
+  }
+}

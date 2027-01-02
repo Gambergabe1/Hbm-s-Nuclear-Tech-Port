@@ -8,6 +8,7 @@ import com.hbm.effect.PotionSicknessMobEffect;
 import com.hbm.effect.RadawayMobEffect;
 import com.hbm.effect.RadiationMobEffect;
 import com.hbm.effect.SimpleMobEffect;
+import com.hbm.effect.TaintMobEffect;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
@@ -47,6 +48,11 @@ public final class HbmMobEffects {
     public static final DeferredHolder<MobEffect, MobEffect> LEAD = MOB_EFFECTS.register(
         "lead",
         () -> new LeadPoisoningMobEffect(0x767682)
+    );
+    /** What creeping taint does to those who touch it. */
+    public static final DeferredHolder<MobEffect, MobEffect> TAINT = MOB_EFFECTS.register(
+        "taint",
+        () -> new TaintMobEffect(0x800080)
     );
     /** Blows up whoever has it once it runs out. */
     public static final DeferredHolder<MobEffect, MobEffect> BANG = MOB_EFFECTS.register(

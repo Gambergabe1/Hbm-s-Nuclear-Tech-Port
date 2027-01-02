@@ -1,5 +1,6 @@
 package com.hbm.registry;
 
+import com.hbm.blockentity.LaunchPadBlockEntity;
 import com.hbm.blockentity.TurretBlockEntity;
 import com.hbm.HbmNuclearTech;
 import com.hbm.blockentity.ArcWelderBlockEntity;
@@ -240,6 +241,8 @@ public final class HbmBlockEntityTypes {
         BLOCK_ENTITY_TYPES.register("machine_coal_off", () -> BlockEntityType.Builder.of(CombustionGeneratorBlockEntity::new, HbmBlocks.MACHINE_COAL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DieselGeneratorBlockEntity>> MACHINE_DIESEL =
         BLOCK_ENTITY_TYPES.register("machine_diesel", () -> BlockEntityType.Builder.of(DieselGeneratorBlockEntity::new, HbmBlocks.MACHINE_DIESEL.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LaunchPadBlockEntity>> LAUNCH_PAD =
+        BLOCK_ENTITY_TYPES.register("launch_pad", () -> BlockEntityType.Builder.of(LaunchPadBlockEntity::new, HbmBlocks.LAUNCH_PAD.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TurretBlockEntity>> TURRET =
         BLOCK_ENTITY_TYPES.register("turret", () -> BlockEntityType.Builder.of(
             TurretBlockEntity::new,

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "tag": "hbm:ingots/any_plastic"
+    },
+    "A": {
+      "tag": "c:plates/lead"
+    },
+    "B": {
+      "item": "hbm:circuit_advanced"
+    },
+    "C": {
+      "item": "hbm:designator"
+    }
+  },
+  "pattern": [
+    "  A",
+    "#C#",
+    "#B#"
+  ],
+  "result": {
+    "id": "hbm:designator_manual",
+    "count": 1
+  }
+}

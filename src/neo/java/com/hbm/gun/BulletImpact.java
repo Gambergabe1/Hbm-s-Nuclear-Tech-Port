@@ -8,6 +8,7 @@ import com.hbm.entity.effect.NuclearExplosionEntity;
 import com.hbm.entity.projectile.BulletEntity;
 import com.hbm.entity.projectile.FallingStructureEntity;
 import com.hbm.explosion.ExplosionLarge;
+import com.hbm.explosion.Freezing;
 import com.hbm.registry.HbmBlocks;
 import com.hbm.registry.HbmDamageTypes;
 import com.hbm.registry.HbmSoundEvents;

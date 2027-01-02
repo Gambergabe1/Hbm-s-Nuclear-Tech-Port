@@ -1,0 +1,76 @@
+package com.hbm.entity.projectile;
+
+import com.hbm.block.VolcanoCoreBlock;
+import com.hbm.registry.HbmDamageTypes;
+import com.hbm.registry.HbmEntityTypes;
+import com.hbm.registry.HbmFluids;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.Vec3;
+
+/** A piece of glowing rock from a volcano, which becomes lava where it lands. */
+public class VolcanicBombEntity extends ThrowableItemProjectile {
+    private static final float DAMAGE = 15.0F;
+    /** It has to leave the volcano first. */
+    private static final int ARMING_TIME = 5;
+    private static final float CEILING_BLAST = 7.0F;
+
+    public VolcanicBombEntity(EntityType<? extends VolcanicBombEntity> type, Level level) {
+        super(type, level);
+    }
+
+    public static void launch(ServerLevel level, Vec3 from, Vec3 motion) {
+        VolcanicBombEntity bomb = new VolcanicBombEntity(HbmEntityTypes.VOLCANIC_BOMB.get(), level);
+        bomb.setPos(from);
+        bomb.setDeltaMovement(motion);
+        level.addFreshEntity(bomb);
+    }
+
+    @Override
+    protected Item getDefaultItem() {
+        return Items.MAGMA_BLOCK;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level().isClientSide) {
+            level().addParticle(ParticleTypes.FLAME, getX(), getY(), getZ(), 0.0D, 0.0D, 0.0D);
+        }
+    }
+
+    @Override
+    protected void onHitEntity(EntityHitResult result) {
+        result.getEntity().hurt(level().damageSources().source(HbmDamageTypes.SHRAPNEL, this), DAMAGE);
+        if (tickCount > ARMING_TIME) {
+            discard();
+        }
+    }
+
+    @Override
+    protected void onHitBlock(BlockHitResult result) {
+        super.onHitBlock(result);
+        if (tickCount <= ARMING_TIME || !(level() instanceof ServerLevel level)) {
+            return;
+        }
+        discard();
+        BlockPos landing = result.getBlockPos().above();
+        if (getDeltaMovement().y > 0.0D) {
+            VolcanoCoreBlock.melt(level, result.getBlockPos().getCenter(), CEILING_BLAST);
+        } else if (level.getBlockState(landing).canBeReplaced()) {
+            level.setBlockAndUpdate(landing, HbmFluids.VOLCANIC_LAVA_FLUID.source().get().defaultFluidState().createLegacyBlock());
+        }
+        level.playSound(null, getX(), getY(), getZ(), SoundEvents.LAVA_EXTINGUISH, SoundSource.HOSTILE, 1.0F, 1.0F);
+    }
+}

@@ -361,9 +361,48 @@ ServerEvents.generateData('after_mods', event => {
 - `upgradable` puts upgrades where the ammunition goes, `autonomous` makes the
   turret shoot at everyone without a menu.
 - Entity type tags: `hbm:turret_machines` (what the button for machines means) and
-  `hbm:turret_ignored` (never shot at). `hbm:missiles` is empty until there are
-  missiles; the CIWS shoots at nothing else.
+  `hbm:turret_ignored` (never shot at). `hbm:missiles` is what the CIWS shoots at.
 - Ammunition has a `fuse` now: it goes off that many blocks from a creature.
+
+## Missiles
+
+`hbm:missiles` is an **item** data map, synced to clients. Any item with an entry
+can stand on a launch pad and fly. An entry replaces the built-in one.
+
+```js
+// kubejs/server_scripts/missiles.js
+ServerEvents.generateData('after_mods', event => {
+  event.json('hbm:data_maps/item/missiles', { values: {
+    'minecraft:firework_rocket': {
+      label: 'Homemade',
+      acceleration: 2,
+      health: 5,
+      warhead: { impact: { explosion: { radius: 4 } }, ignites: 6 },
+      debris: [{ item: 'minecraft:paper', count: 3 }],
+      model: { model: 'hbm:models/missile_v2.obj', texture: 'hbm:textures/models/missiles/missile_v2.png' }
+    }
+  }})
+})
+```
+
+- `label` (a text component) is shown in the tooltip, which lists the rest itself.
+- `acceleration` decides how fast it gets to speed, `health` how much damage it
+  takes before it falls apart into `debris`.
+- `warhead`:
+  - `blast`: `radius`, `fallout`, `fire`, `mushroom_cloud`, `depth` (repeats the
+    blast that far into the ground).
+  - `ignites` and `burns`: radius of the fire, on what can burn or on everything.
+  - `heat`: `radius` (up to 128) and `cold`, a wave that scorches or freezes.
+  - `builds`: a list of `block` (a block state) and `reach`, cubes around the point
+    of impact.
+  - `impact`: the same as `impact` of ammunition.
+- `split`: `count` bomblets, `spread`, `early` (on the way instead of above the
+  target) and `into`: `warhead`, `gravity`, `scale`, and `sheds` for bomblets
+  that drop bomblets.
+- `interceptor` (`range`, `radius`, `damage`) hunts entities of the tag
+  `hbm:missiles` and needs no target.
+- The item component `hbm:missile_target` (`{x: 0, z: 0}`) marks the target. Any
+  item that has it works in the launch pad, not just designators.
 
 ## Radiation, bombs and kits
 

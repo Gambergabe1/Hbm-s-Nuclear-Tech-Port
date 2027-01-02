@@ -5,6 +5,7 @@ import com.hbm.gun.Gun;
 import com.hbm.turret.Turret;
 import com.hbm.HbmNuclearTech;
 import com.hbm.gun.Grenade;
+import com.hbm.missile.Missile;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -189,6 +190,9 @@ public final class HbmDataMaps {
     /** Items that can be thrown and go off. */
     public static final DataMapType<Item, Grenade> GRENADES = DataMapType.builder(
         ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "grenades"), Registries.ITEM, Grenade.CODEC).synced(Grenade.CODEC, true).build();
+    /** Items that launch pads can fire. */
+    public static final DataMapType<Item, Missile> MISSILES = DataMapType.builder(
+        ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "missiles"), Registries.ITEM, Missile.CODEC).synced(Missile.CODEC, true).build();
     /** What items do when they are dropped. */
     public static final DataMapType<Item, Ammunition.Impact> VOLATILE_ITEMS = DataMapType.builder(
         ResourceLocation.fromNamespaceAndPath(HbmNuclearTech.MODID, "volatile_items"), Registries.ITEM, Ammunition.Impact.CODEC).build();
@@ -206,6 +210,7 @@ public final class HbmDataMaps {
         event.register(AMMUNITION);
         event.register(VOLATILE_ITEMS);
         event.register(GRENADES);
+        event.register(MISSILES);
         event.register(TURRETS);
     }
 

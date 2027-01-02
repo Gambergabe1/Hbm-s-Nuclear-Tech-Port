@@ -17,24 +17,39 @@ This replaces the 2026-11-03 section, which was written without a compiler.
   its GUIs. Armor, mobs, larger cable and pipe networks and most other GUIs have **not**
   been exercised in game.
 
-**Coverage:** 1,954 / 2,322 legacy item declarations (84.2%) and 616 / 990
-block declarations (62.2%) have a registered counterpart. **Registered does not
-mean working:** many bulk-ported items are inert, and large systems (missiles,
-many machines, worldgen structures) are still missing.
+**Coverage:** 1,957 / 2,322 legacy item declarations (84.3%) and 619 / 990
+block declarations (62.5%) have a registered counterpart. **Registered does not
+mean working:** many bulk-ported items are inert, and large systems (custom
+missiles, satellites, many machines, worldgen structures) are still missing.
 
-**Survival progression:** 1,986 of 2,784 mod items can now be obtained in
+**Survival progression:** 1,989 of 2,790 mod items can now be obtained in
 survival, up from 205 at the start of this session, according to a script that
-follows ores, drops and recipes. It is a static check, not a playthrough. 411
+follows ores, drops and recipes. It is a static check, not a playthrough. 412
 items have a recipe but are still out of reach. Silicon, microchips, the gas
 centrifuge and enriched uranium can now be made. What holds back most of the
 rest is balefire, combine steel and the fusion reactor's products.
 The first schrabidium comes from a nuclear bomb, as in the original: fallout
 turns some of the uranium ore it reaches into schrabidium ore. In a scripted run
 Little Boy made 40 scorched and 1 schrabidium ore out of 86 that survived it.
+- **Missiles:** the launch pad, the three designators and 26 standard missiles
+  work, with 3D models, smoke, debris, menu and tooltips. They fly through
+  unloaded chunks, can be shot down, and are fired by redstone or a detonator.
+  In scripted runs missiles flew to the coordinates they were given, an
+  anti-ballistic missile and a CIWS turret each shot others down, cluster and
+  doomsday missiles split, and these warheads were set off: HE I, incendiary I,
+  buster I, both thermal ones, tectonic, taint, black hole, schrabidium and EMP.
+  - Not set off: the nuclear ones (N2, nuclear, hydrogen, micro) and the larger versions of
+    the above, which share their code with others. Sounds have not been heard.
+  - The launch pad has a recipe, but it needs polycarbonate or PVC, which cannot
+    be made yet. The endothermic, exothermic, EMP and taint missiles have no
+    recipe yet.
+  - The carrier rocket waits for satellites. Custom missiles, the compact
+    launcher, the launch table and the radar are not ported.
+  - Taint and the volcano are in as well.
 - **Turrets:** all 18 are in, with their 3D models in the world and in hand, the
   menu with its list of friends, chips, and the handheld controller. In scripted
   runs 16 of them turned to a target, shot and hurt it.
-  - The small CIWS only shoots at missiles, which do not exist yet. Turret
+  - The small CIWS only shoots at missiles, and does. Turret
     "Brandon" does nothing, as in the original.
   - Not tried: multiplayer and the biometric scanner. Sounds have not been heard. The recipe of "Fritz" needs a steel
     barrel, which is not ported, so it is creative only.

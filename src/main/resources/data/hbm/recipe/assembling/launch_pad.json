@@ -1,0 +1,26 @@
+{
+  "type": "hbm:assembling",
+  "ingredients": [
+    {
+      "tag": "c:welded_plates/steel",
+      "count": 8
+    },
+    {
+      "tag": "hbm:concrete",
+      "count": 8
+    },
+    {
+      "tag": "hbm:ingots/any_hard_plastic",
+      "count": 16
+    },
+    {
+      "item": "hbm:circuit_advanced",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "hbm:launch_pad",
+    "count": 1
+  },
+  "duration": 400
+}

@@ -8,6 +8,7 @@
     "hbm:gluon",
     "hbm:black_hole",
     "hbm:suicide",
-    "hbm:electricity"
+    "hbm:electricity",
+    "hbm:taint"
   ]
 }

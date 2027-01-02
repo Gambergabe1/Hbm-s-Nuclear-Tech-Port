@@ -9224,5 +9224,17 @@
     "item.hbm.grenade_smart.desc":  "§7\"Why did it not blow up????\"$§7§oIf it didn't blow up it means it worked.",
     "turret.rounds":  "Rounds: %s",
     "block.hbm.turret_brandon":  "Rocket Launcher Turret \"Brandon\"",
-    "container.turretBrandon":  "Brandon"
+    "container.turretBrandon":  "Brandon",
+    "effect.hbm.taint":  "Tainted",
+    "tooltip.hbm.taint":  "DO NOT TOUCH, BREATHE OR STARE AT. RUN!",
+    "gui.designator":  "Manual Designator",
+    "gui.designator.flip_x":  "Click to flip X to -X",
+    "gui.designator.flip_z":  "Click to flip Z to -Z",
+    "gui.designator.here":  "Set coordinates to your position",
+    "gui.designator.save":  "Save coordinates",
+    "gui.designator.distance":  "Distance from you to the coordinates",
+    "entity.hbm.missile":  "Missile",
+    "entity.hbm.bomblet":  "Bomblet",
+    "entity.hbm.volcanic_bomb":  "Volcanic Bomb",
+    "entity.hbm.heat_wave":  "Heat Wave"
 }

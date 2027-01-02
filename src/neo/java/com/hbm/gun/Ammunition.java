@@ -271,7 +271,7 @@ public record Ammunition(Damage damage, int rounds, IntProvider projectiles, int
             RADIUS.optionalFieldOf("nuclear", 0).forGetter(Impact::nuclear),
             EnergySphere.CODEC.optionalFieldOf("energy_sphere", EnergySphere.NONE).forGetter(Impact::energySphere),
             Codec.intRange(0, 32).optionalFieldOf("annihilates", 0).forGetter(Impact::annihilates),
-            Codec.intRange(0, 64).optionalFieldOf("emp", 0).forGetter(Impact::emp),
+            Codec.intRange(0, 128).optionalFieldOf("emp", 0).forGetter(Impact::emp),
             RADIUS.optionalFieldOf("shrapnel", 0).forGetter(Impact::shrapnel),
             Codec.BOOL.optionalFieldOf("mushroom_cloud", false).forGetter(Impact::mushroomCloud),
             Burst.CODEC.optionalFieldOf("burst").forGetter(Impact::burst),

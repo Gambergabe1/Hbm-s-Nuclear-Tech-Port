@@ -205,8 +205,12 @@ public final class TurretBlockEntity extends AbstractPoweredMachineBlockEntity {
         if (entity == part && entity instanceof EnderDragon || entity != part && !(entity instanceof EnderDragon)) {
             return false;
         }
-        if (entity.getType().is(TURRET_IGNORED) || turret.sight().only().isPresent() && !entity.getType().is(turret.sight().only().get())) {
+        if (entity.getType().is(TURRET_IGNORED)) {
             return false;
+        }
+        // Whatever a turret is made for, it shoots at without being told to.
+        if (turret.sight().only().isPresent() && !(entity instanceof Player)) {
+            return entity.getType().is(turret.sight().only().get());
         }
         if (entity instanceof Player player) {
             return hasSetting(turret, PLAYERS) && !player.isCreative() && !player.isSpectator() && !isWhitelisted(player);

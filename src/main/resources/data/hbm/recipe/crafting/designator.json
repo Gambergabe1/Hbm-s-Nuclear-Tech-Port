@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "tag": "c:plates/iron"
+    },
+    "A": {
+      "tag": "c:plates/steel"
+    },
+    "B": {
+      "item": "hbm:circuit_basic"
+    }
+  },
+  "pattern": [
+    "  A",
+    "#B#",
+    "#B#"
+  ],
+  "result": {
+    "id": "hbm:designator",
+    "count": 1
+  }
+}

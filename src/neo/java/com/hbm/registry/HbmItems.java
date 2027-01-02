@@ -1,5 +1,6 @@
 package com.hbm.registry;
 
+import com.hbm.item.DesignatorItem;
 import com.hbm.item.TurretControllerItem;
 import com.hbm.item.TurretChipItem;
 import com.hbm.gun.DartGunItem;
@@ -747,6 +748,8 @@ public final class HbmItems {
     public static final DeferredItem<Item> GEIGER_COUNTER = registerMeter("geiger_counter", properties -> new RadiationMeterItem(properties, true));
     public static final DeferredItem<Item> DIGAMMA_DIAGNOSTIC = registerMeter("digamma_diagnostic", DigammaDiagnosticItem::new);
     public static final DeferredItem<Item> SURVEY_SCANNER = registerMeter("survey_scanner", SurveyScannerItem::new);
+    public static final DeferredItem<BlockItem> TAINT = ITEMS.registerSimpleBlockItem("taint", HbmBlocks.TAINT);
+    public static final DeferredItem<BlockItem> VOLCANO_CORE = ITEMS.registerSimpleBlockItem("volcano_core", HbmBlocks.VOLCANO_CORE);
     public static final DeferredItem<BlockItem> NUKE_GADGET = ITEMS.registerSimpleBlockItem("nuke_gadget", HbmBlocks.NUKE_GADGET);
     public static final DeferredItem<BlockItem> NUKE_BOY = ITEMS.registerSimpleBlockItem("nuke_boy", HbmBlocks.NUKE_BOY);
     public static final DeferredItem<BlockItem> NUKE_MAN = ITEMS.registerSimpleBlockItem("nuke_man", HbmBlocks.NUKE_MAN);
@@ -2707,6 +2710,10 @@ public final class HbmItems {
     public static final DeferredItem<Item> BALEFIRE_KIT = registerSimpleNukeItem("balefire_kit");
     public static final DeferredItem<Item> MULTI_KIT = registerSimpleNukeItem("multi_kit");
     public static final DeferredItem<Item> CUSTOM_KIT = registerSimpleNukeItem("custom_kit");
+    public static final DeferredItem<BlockItem> LAUNCH_PAD = registerMissileTabItem(ITEMS.registerSimpleBlockItem("launch_pad", HbmBlocks.LAUNCH_PAD));
+    public static final DeferredItem<DesignatorItem> DESIGNATOR = registerDesignator("designator", DesignatorItem.Kind.SHORT_RANGE);
+    public static final DeferredItem<DesignatorItem> DESIGNATOR_RANGE = registerDesignator("designator_range", DesignatorItem.Kind.LONG_RANGE);
+    public static final DeferredItem<DesignatorItem> DESIGNATOR_MANUAL = registerDesignator("designator_manual", DesignatorItem.Kind.MANUAL);
     public static final DeferredItem<Item> MISSILE_KIT = registerSimpleMissileItem("missile_kit");
     public static final DeferredItem<Item> T45_KIT = registerSimpleConsumableItem("t45_kit", properties -> properties.stacksTo(1));
     public static final DeferredItem<Item> HAZMAT_KIT = registerKit("hazmat_kit", CONSUMABLE_TAB_DYNAMIC_ITEMS);
@@ -4240,6 +4247,15 @@ public final class HbmItems {
     private static DeferredItem<Item> registerSimpleNukeItem(String name) {
         DeferredItem<Item> item = ITEMS.registerSimpleItem(name);
         NUKE_TAB_DYNAMIC_ITEMS.add(item);
+        return item;
+    }
+
+    private static DeferredItem<DesignatorItem> registerDesignator(String name, DesignatorItem.Kind kind) {
+        return registerMissileTabItem(ITEMS.registerItem(name, properties -> new DesignatorItem(kind, properties), new Item.Properties().stacksTo(1)));
+    }
+
+    private static <T extends Item> DeferredItem<T> registerMissileTabItem(DeferredItem<T> item) {
+        MISSILE_TAB_DYNAMIC_ITEMS.add(item);
         return item;
     }
 

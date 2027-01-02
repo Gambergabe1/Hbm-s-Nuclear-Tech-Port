@@ -21,6 +21,8 @@ public final class HbmDamageTypes {
     public static final ResourceKey<DamageType> BLACK_HOLE = key("black_hole");
     public static final ResourceKey<DamageType> SUICIDE = key("suicide");
     public static final ResourceKey<DamageType> LEAD = key("lead");
+    public static final ResourceKey<DamageType> SHRAPNEL = key("shrapnel");
+    public static final ResourceKey<DamageType> TAINT = key("taint");
     public static final ResourceKey<DamageType> BANG = key("bang");
     public static final ResourceKey<DamageType> BOXCAR = key("boxcar");
     public static final ResourceKey<DamageType> BUILDING = key("building");

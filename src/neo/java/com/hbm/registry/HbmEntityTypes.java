@@ -1,5 +1,9 @@
 package com.hbm.registry;
 
+import com.hbm.entity.effect.HeatWaveEntity;
+import com.hbm.entity.projectile.BombletEntity;
+import com.hbm.entity.projectile.MissileEntity;
+import com.hbm.entity.projectile.VolcanicBombEntity;
 import com.hbm.entity.projectile.BulletEntity;
 import com.hbm.entity.projectile.FallingStructureEntity;
 import com.hbm.HbmNuclearTech;
@@ -75,6 +79,42 @@ public final class HbmEntityTypes {
             .clientTrackingRange(8)
             .updateInterval(2)
             .build("entity_aa_shell")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<MissileEntity>> MISSILE = ENTITY_TYPES.register(
+        "missile",
+        () -> EntityType.Builder.<MissileEntity>of(MissileEntity::new, MobCategory.MISC)
+            .sized(1.5F, 9.0F)
+            .clientTrackingRange(64)
+            .updateInterval(1)
+            .fireImmune()
+            .build("missile")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<BombletEntity>> BOMBLET = ENTITY_TYPES.register(
+        "bomblet",
+        () -> EntityType.Builder.<BombletEntity>of(BombletEntity::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .clientTrackingRange(32)
+            .updateInterval(2)
+            .fireImmune()
+            .build("bomblet")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<VolcanicBombEntity>> VOLCANIC_BOMB = ENTITY_TYPES.register(
+        "volcanic_bomb",
+        () -> EntityType.Builder.<VolcanicBombEntity>of(VolcanicBombEntity::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .clientTrackingRange(16)
+            .updateInterval(5)
+            .fireImmune()
+            .build("volcanic_bomb")
+    );
+    public static final DeferredHolder<EntityType<?>, EntityType<HeatWaveEntity>> HEAT_WAVE = ENTITY_TYPES.register(
+        "heat_wave",
+        () -> EntityType.Builder.<HeatWaveEntity>of(HeatWaveEntity::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .clientTrackingRange(1)
+            .updateInterval(200)
+            .fireImmune()
+            .build("heat_wave")
     );
     public static final DeferredHolder<EntityType<?>, EntityType<RocketEntity>> ENTITY_ROCKET = ENTITY_TYPES.register(
         "entity_rocket",

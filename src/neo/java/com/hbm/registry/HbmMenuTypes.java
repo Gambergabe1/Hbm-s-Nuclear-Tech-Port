@@ -1,5 +1,6 @@
 package com.hbm.registry;
 
+import com.hbm.menu.LaunchPadMenu;
 import com.hbm.menu.TurretMenu;
 import com.hbm.HbmNuclearTech;
 import com.hbm.menu.AnvilMenu;
@@ -135,6 +136,8 @@ public final class HbmMenuTypes {
         MENU_TYPES.register("machine_diesel", () -> new MenuType<>(DieselGeneratorMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<RadialEngineMenu>> MACHINE_SELENIUM =
         MENU_TYPES.register("machine_selenium", () -> new MenuType<>(RadialEngineMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final DeferredHolder<MenuType<?>, MenuType<LaunchPadMenu>> LAUNCH_PAD =
+        MENU_TYPES.register("launch_pad", () -> new MenuType<>(LaunchPadMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<RTGMenu>> MACHINE_RTG_GREY =
         MENU_TYPES.register("machine_rtg_grey", () -> new MenuType<>(RTGMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final DeferredHolder<MenuType<?>, MenuType<RTGFurnaceMenu>> MACHINE_RTG_FURNACE =

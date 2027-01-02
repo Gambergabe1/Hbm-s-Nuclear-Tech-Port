@@ -8,7 +8,7 @@ import net.neoforged.neoforge.energy.EnergyStorage;
 
 import java.util.function.BooleanSupplier;
 
-public class HbmEnergyStorage extends EnergyStorage {
+public class HbmEnergyStorage extends EnergyStorage implements DrainableEnergyStorage {
     private Runnable changeListener = () -> {};
 
     public HbmEnergyStorage(int capacity) {
@@ -76,6 +76,11 @@ public class HbmEnergyStorage extends EnergyStorage {
         return received;
     }
 
+    @Override
+    public void drain() {
+        setEnergyStored(0);
+    }
+
     /** Uses up energy inside the machine; unlike {@link #extractEnergy}, this is not bound by the output rate. */
     public void consumeEnergy(int amount) {
         setEnergyStored(energy - amount);
@@ -121,7 +126,7 @@ public class HbmEnergyStorage extends EnergyStorage {
 
         @Override
         public void drain() {
-            setEnergyStored(0);
+            HbmEnergyStorage.this.drain();
         }
 
         @Override

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "C": {
+      "item": "hbm:circuit_advanced"
+    },
+    "D": {
+      "item": "hbm:designator"
+    },
+    "I": {
+      "tag": "c:ingots/steel"
+    }
+  },
+  "pattern": [
+    "RRD",
+    "PIC",
+    "  P"
+  ],
+  "result": {
+    "id": "hbm:designator_range",
+    "count": 1
+  }
+}

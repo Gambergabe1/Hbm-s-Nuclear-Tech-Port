@@ -99,6 +99,8 @@ public final class HbmCapabilityEvents {
                 level.getBlockEntity(pos.below()) instanceof BlastFurnaceBlockEntity furnace ? furnace.getItemHandler() : null,
             HbmBlocks.MACHINE_DIFURNACE_EXT.get()
         );
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, HbmBlockEntityTypes.LAUNCH_PAD.get(), (pad, side) -> pad.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HbmBlockEntityTypes.LAUNCH_PAD.get(), (pad, side) -> pad.getItemHandler());
         registerLargeMachine(event, HbmBlocks.MACHINE_ASSEMBLER.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_CHEMPLANT.get());
         registerLargeMachine(event, HbmBlocks.MACHINE_CENTRIFUGE.get());

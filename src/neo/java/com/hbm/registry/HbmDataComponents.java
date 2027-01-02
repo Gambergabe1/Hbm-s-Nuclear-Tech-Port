@@ -1,5 +1,6 @@
 package com.hbm.registry;
 
+import com.hbm.missile.MissileTarget;
 import com.hbm.HbmNuclearTech;
 import com.hbm.foundry.Metal;
 import com.hbm.rbmk.RBMKFuelState;
@@ -46,6 +47,8 @@ public final class HbmDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> TIMES_FORGED = register("times_forged", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
     /** Food that kills whoever eats it. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> POISONED = register("poisoned", builder -> builder.persistent(Unit.CODEC).networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
+    /** Where a missile is supposed to go. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<MissileTarget>> MISSILE_TARGET = register("missile_target", builder -> builder.persistent(MissileTarget.CODEC).networkSynchronized(MissileTarget.STREAM_CODEC));
     /** What a fluid container holds. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<SimpleFluidContent>> FLUID = register("fluid", builder -> builder.persistent(SimpleFluidContent.CODEC).networkSynchronized(SimpleFluidContent.STREAM_CODEC));
     /** The recipe an assembly template stands for. */
