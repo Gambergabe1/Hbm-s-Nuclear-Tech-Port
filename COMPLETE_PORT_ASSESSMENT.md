@@ -1,5 +1,46 @@
 # HBM Nuclear Tech - Complete Port Assessment
 
+## Session update (2027-01-02)
+
+**Numbers, counted on a running server:** 3,218 items, 705 blocks, 103 block
+entity types, 78 menus and 43 recipe types of its own are registered, with about
+6,400 recipes. The numbers in the sections below are older.
+
+**Build and run status:** `./gradlew build` succeeds. The dedicated server starts
+without errors, with and without KubeJS, and no recipe fails to load.
+
+**Items:** of the legacy items that were real items, 13 are left. Each of them
+belongs to something that is missing as a whole:
+- `spawn_chopper`, `spawn_worm`, `spawn_ufo`: the bosses
+- `missile_soyuz0` to `2`: the Soyuz rocket and its launcher
+- `sat_coord`, `sat_interface`: satellites
+- `sliding_blast_door_skin0` to `2`: the large doors
+- `reactor_sensor`: the small reactor
+- `wand_s`: the structure wand
+
+**Blocks:** 304 legacy names have no block of the same name. Around a third of
+these are not needed any more: the filler blocks of old multiblock machines and
+the lit twins of furnaces. The large pieces that are missing are the Watz reactor,
+the small and large reactors, the AMS, satellites and radar, conveyors and
+cranes, the large doors, land mines and barbed wire, gases and vents, several
+power generators, the mining laser and the excavator, and some RBMK parts.
+
+**Survival progression:** 2,332 of 3,205 items can be obtained, according to the
+same static check as before. 374 have a recipe but are out of reach, mostly
+because of the Watz reactor.
+
+**New since the last update, tried in game unless noted:**
+- **Teleporter and telelinker.** Without a destination it kills.
+- **Power lines:** wooden poles, steel pylons, substations and the cable drum.
+  They belong to the same network as cables. Power went through two pylons and
+  two substations into a battery.
+- **Solar tower boiler, mirrors and the adjustment tool.** 25 mirrors boiled water
+  at noon. That it sets fire to creatures near an idle, hot boiler has not been
+  seen.
+- **Infinite fluid barrel:** gives more of whatever a tank already holds.
+- **Bobmazon catalogs** with 166 offers, and the manuals. 14 offers wait for their
+  items.
+
 ## Session update (2027-01-01)
 
 This replaces the 2026-11-03 section, which was written without a compiler.
@@ -464,6 +505,9 @@ Work done this session (see git log on `claude/brave-carson-unvk0j`):
   remaining item gap is now concentrated in armor materials, jetpacks,
   satellites, and OBJ-rendered parts; the remaining block gap in ore
   worldgen, multiblock doors, pipes, and the old-style reactor.
+
+> **Everything from here on is the first assessment. It is out of date and only kept
+> as a list of what the original mod contains.**
 
 ## Current Status: Infrastructure Complete, Content Port ~10%
 

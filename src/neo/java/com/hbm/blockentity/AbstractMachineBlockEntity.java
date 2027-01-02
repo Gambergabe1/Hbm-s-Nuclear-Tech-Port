@@ -177,7 +177,7 @@ public abstract class AbstractMachineBlockEntity extends BaseContainerBlockEntit
             done = container.fill(moved.copyWithAmount(Integer.MAX_VALUE), IFluidHandler.FluidAction.SIMULATE) == 0;
         } else {
             container.drain(moved, IFluidHandler.FluidAction.EXECUTE);
-            done = container.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE).isEmpty();
+            done = container.drain(moved.copyWithAmount(Integer.MAX_VALUE), IFluidHandler.FluidAction.SIMULATE).isEmpty();
         }
         ItemStack result = container.getContainer();
         if (done ? !result.isEmpty() && !canMergeResultIntoSlot(outputSlot, result) : input.getCount() > 1) {
